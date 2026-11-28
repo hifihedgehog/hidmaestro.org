@@ -64,6 +64,10 @@ STEPS = [
      {'verdicts': True,
       'rule': 'a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031',
       'note': 'In this session three charted paths moved between groups of runs on one build: CreateController on the Xbox 360, whose 2.3.0 round medians ran from 322 to 475 ms, SubmitState on the DualShock 4, from 152 to 787 ns, and Dispose on the DualSense over USB/IP, from 2.5 to 11.7 ms. The notes read those three level. The one charted path the session read slower is SubmitState on the Switch 2 Pro, by 1.8% at p50.'}),
+    ('2.4.0', '2.4.1', 'v2.4.1', 'six rounds alternating the two builds in one session on a desktop PC with an AMD Ryzen 9 9950X3D, each round installing each build\'s own driver once for the device paths',
+     {'verdicts': True,
+      'rule': 'a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031',
+      'note': 'The session read two charted paths faster at p50, both on the DualShock 4: CreateController by 6.2% and Dispose by 5.3%. SubmitState to a game\'s ReadFile on the DualShock 3 reads level: its round medians ran from 36 to 58 µs on 2.4.0 and from 28 to 59 µs on 2.4.1. Dispose on the DualSense over USB/IP moved between 3.4 and 21.8 ms from round to round on 2.4.1 alone.'}),
 ]
 VALUE = re.compile(r'^\s*(?P<p50>[\d,]+(?:\.\d+)?)(?:\s*\((?P<p95>[\d,]+(?:\.\d+)?)\))?\s*$')
 

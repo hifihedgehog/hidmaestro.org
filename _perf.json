@@ -7,7 +7,8 @@
     "2.0.2",
     "2.1.0",
     "2.3.0",
-    "2.4.0"
+    "2.4.0",
+    "2.4.1"
   ],
   "steps": [
     {
@@ -56,6 +57,15 @@
       "verdicts": true,
       "rule": "a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031",
       "note": "In this session three charted paths moved between groups of runs on one build: CreateController on the Xbox 360, whose 2.3.0 round medians ran from 322 to 475 ms, SubmitState on the DualShock 4, from 152 to 787 ns, and Dispose on the DualSense over USB/IP, from 2.5 to 11.7 ms. The notes read those three level. The one charted path the session read slower is SubmitState on the Switch 2 Pro, by 1.8% at p50."
+    },
+    {
+      "from": "2.4.0",
+      "to": "2.4.1",
+      "notes": "https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.1",
+      "method": "six rounds alternating the two builds in one session on a desktop PC with an AMD Ryzen 9 9950X3D, each round installing each build's own driver once for the device paths",
+      "verdicts": true,
+      "rule": "a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031",
+      "note": "The session read two charted paths faster at p50, both on the DualShock 4: CreateController by 6.2% and Dispose by 5.3%. SubmitState to a game's ReadFile on the DualShock 3 reads level: its round medians ran from 36 to 58 µs on 2.4.0 and from 28 to 59 µs on 2.4.1. Dispose on the DualSense over USB/IP moved between 3.4 and 21.8 ms from round to round on 2.4.1 alone."
     }
   ],
   "metrics": [
@@ -126,6 +136,17 @@
           "after": [
             500.9,
             526.3
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            498.1,
+            527.4
+          ],
+          "after": [
+            498.7,
+            524.1
           ],
           "verdict": "level"
         }
@@ -200,6 +221,17 @@
             226.5
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            199.0,
+            218.6
+          ],
+          "after": [
+            187.8,
+            205.4
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -270,6 +302,17 @@
           "after": [
             343.6,
             381.8
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            431.8,
+            463.9
+          ],
+          "after": [
+            431.4,
+            463.0
           ],
           "verdict": "level"
         }
@@ -344,6 +387,17 @@
             5.9
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            5.5,
+            6.7
+          ],
+          "after": [
+            5.6,
+            6.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -416,6 +470,17 @@
             147.2
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            118.2,
+            138.4
+          ],
+          "after": [
+            114.5,
+            163.9
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -486,6 +551,17 @@
           "after": [
             201.2,
             227.7
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            185.1,
+            219.5
+          ],
+          "after": [
+            185.7,
+            204.9
           ],
           "verdict": "level"
         }
@@ -560,6 +636,17 @@
             24.1
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            10.3,
+            26.0
+          ],
+          "after": [
+            10.5,
+            25.9
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -630,6 +717,17 @@
           "after": [
             34.0,
             47.2
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            31.6,
+            51.8
+          ],
+          "after": [
+            34.9,
+            51.0
           ],
           "verdict": "level"
         }
@@ -704,6 +802,17 @@
             43.0
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            33.3,
+            54.8
+          ],
+          "after": [
+            30.8,
+            52.2
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -774,6 +883,17 @@
           "after": [
             38.0,
             64.0
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            52.5,
+            68.3
+          ],
+          "after": [
+            36.5,
+            61.6
           ],
           "verdict": "level"
         }
@@ -848,6 +968,17 @@
             68.8
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            48.1,
+            66.7
+          ],
+          "after": [
+            48.6,
+            67.2
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -918,6 +1049,17 @@
           "after": [
             91.7,
             127.1
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            92.0,
+            124.2
+          ],
+          "after": [
+            88.2,
+            123.2
           ],
           "verdict": "level"
         }
@@ -992,6 +1134,17 @@
             48.0
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            29.4,
+            44.1
+          ],
+          "after": [
+            28.1,
+            43.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1062,6 +1215,17 @@
           "after": [
             20.4,
             34.4
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            20.4,
+            38.0
+          ],
+          "after": [
+            20.4,
+            38.3
           ],
           "verdict": "level"
         }
@@ -1136,6 +1300,17 @@
             1129.6
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            143.3,
+            886.7
+          ],
+          "after": [
+            131.9,
+            893.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1206,6 +1381,17 @@
           "after": [
             558.1,
             732.5
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            559.2,
+            644.4
+          ],
+          "after": [
+            563.3,
+            655.3
           ],
           "verdict": "level"
         }
@@ -1280,6 +1466,17 @@
             297.3
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            232.7,
+            256.0
+          ],
+          "after": [
+            230.7,
+            256.8
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1350,6 +1547,17 @@
           "after": [
             182.1,
             202.5
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            179.6,
+            187.1
+          ],
+          "after": [
+            180.4,
+            185.4
           ],
           "verdict": "level"
         }
@@ -1424,6 +1632,17 @@
             283.4
           ],
           "verdict": "slower"
+        },
+        {
+          "before": [
+            241.0,
+            267.9
+          ],
+          "after": [
+            235.9,
+            262.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1493,6 +1712,17 @@
           ],
           "after": [
             13861510.0,
+            null
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            14066568.0,
+            null
+          ],
+          "after": [
+            14175646.0,
             null
           ],
           "verdict": "level"

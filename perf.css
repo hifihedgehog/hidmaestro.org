@@ -67,6 +67,12 @@
 .perf-tick { right: calc(100% + 0.7rem); transform: translateY(-50%); color: var(--text-3); }
 .perf-tick.base { color: var(--text-2); }
 .perf-rel { top: calc(100% + 0.7rem); transform: translateX(-50%); color: var(--text-2); }
+/* PERF-AXIS:BEGIN, written by tools/build_perf.py from the release count: the
+   label rules for 8 releases, 2rem and 1rem a step (THIN in that script). */
+.perf-plot { container-type: inline-size; }
+@container (width < 14rem) { .perf-rel.thin-off { display: none; } }
+@container (width < 7rem) { .perf-rel.mid { display: none; } }
+/* PERF-AXIS:END */
 .perf-pt {
     position: absolute; z-index: 2;
     width: 10px; height: 10px; margin: -5px 0 0 -5px;

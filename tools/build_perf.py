@@ -37,6 +37,17 @@ HOME = ["start-ds4", "read-ds4", "submit-x360"]
 PRESS = ["start-ds4", "create-x360", "dispose-ds-usbip", "read-ds4", "xinput-x360", "submit-x360"]
 LAST = len(REL) - 1
 W = 300           # SVG user units across the plot. The SVG stretches to the plot box.
+# The release labels under an HTML chart. Each needs about 2rem, so with
+# less than 2rem a step a chart keeps the first, the last and every second
+# label back from the last (THIN), and with less than 1rem a step the first
+# and the last alone. perf.css holds those two widths between its PERF-AXIS
+# markers, written by axis_css() from the release count. The tooltip and the
+# table under each chart name every release.
+THIN = {0, LAST} | set(range(LAST - 2, 1, -2))
+
+
+def rel_class(i):
+    return ("" if i in THIN else " thin-off") + (" mid" if 0 < i < LAST else "")
 
 
 def esc(s):
@@ -122,7 +133,7 @@ def plot(m, idx):
            '<polyline points="%s" vector-effect="non-scaling-stroke"/></svg>' % (W, TOP, lines, poly))
     ticks = "".join('<span class="perf-tick%s" style="top:%s%%">%d%%</span>'
                     % (" base" if t == 100 else "", top(t), t) for t in TICKS)
-    rels = "".join('<span class="perf-rel" style="left:%s%%">%s</span>' % (left(i), esc(r)) for i, r in enumerate(REL))
+    rels = "".join('<span class="perf-rel%s" style="left:%s%%">%s</span>' % (rel_class(i), left(i), esc(r)) for i, r in enumerate(REL))
     # The current release's point is the live one, in ember (perf.css).
     pts = "".join('<span class="perf-pt%s" style="left:%s%%;top:%s%%"></span>'
                   % (" now" if i == len(idx) - 1 else "", left(i), top(v)) for i, v in enumerate(idx))
@@ -231,7 +242,7 @@ TEMPLATE = '''<!DOCTYPE html>
     <meta name="description" content="The %(n)d paths every HIDMaestro release comparison since %(first)s has measured against the release before, charted to %(last)s: start, create, removal, input to the game, output and the cost of a submit.">
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="stylesheet" href="style.css?v=13">
-    <link rel="stylesheet" href="perf.css?v=2">
+    <link rel="stylesheet" href="perf.css?v=3">
     <script>document.documentElement.classList.add('js');</script>
     <script src="perf.js?v=1" defer></script>
 </head>
@@ -420,17 +431,28 @@ def press_svg():
     return "\n".join(o) + "\n"
 
 
-def splice(path, block):
+def splice(path, block, begin="<!-- PERF:BEGIN", end="<!-- PERF:END -->"):
     s = io.open(path, encoding="utf-8").read()
-    a = s.index("<!-- PERF:BEGIN")
-    b = s.index("<!-- PERF:END -->") + len("<!-- PERF:END -->")
+    a = s.index(begin)
+    b = s.index(end) + len(end)
     io.open(path, "w", encoding="utf-8", newline="\n").write(s[:a] + block + s[b:])
+
+
+def axis_css():
+    """perf.css's container rules for the release labels (THIN above)."""
+    return ('/* PERF-AXIS:BEGIN, written by tools/build_perf.py from the release count: the\n'
+            '   label rules for %d releases, 2rem and 1rem a step (THIN in that script). */\n'
+            '.perf-plot { container-type: inline-size; }\n'
+            '@container (width < %drem) { .perf-rel.thin-off { display: none; } }\n'
+            '@container (width < %drem) { .perf-rel.mid { display: none; } }\n'
+            '/* PERF-AXIS:END */' % (len(REL), 2 * LAST, LAST))
 
 
 io.open(os.path.join(ROOT, "performance.html"), "w", encoding="utf-8", newline="\n").write(page())
 io.open(os.path.join(ROOT, "press", "performance.svg"), "w", encoding="utf-8", newline="\n").write(press_svg())
 splice(os.path.join(ROOT, "index.html"), home_block())
 splice(os.path.join(ROOT, "press", "index.html"), press_block())
+splice(os.path.join(ROOT, "perf.css"), axis_css(), "/* PERF-AXIS:BEGIN", "/* PERF-AXIS:END */")
 print("performance.html, press/performance.svg, and the index.html and press/index.html sections: %d paths, %s, axis 0 to %d%%"
       % (len(METRICS), ", ".join(REL), TOP))
 for m in METRICS:

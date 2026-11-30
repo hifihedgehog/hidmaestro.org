@@ -1,18 +1,18 @@
 HIDMaestro
-Product information | November 27, 2026
+Product information | November 30, 2026
 
 HIDMaestro is a free, open-source SDK for creating virtual game controllers, keyboards, mice, touchscreens, touchpads and pens on Windows. Applications use its C# API and JSON device profiles to define device identity, submit input, and receive output such as rumble and force feedback. PadForge uses HIDMaestro for virtual controller output. HIDMaestro is available under the MIT license, including for commercial use.
 
 Website: https://hidmaestro.org/
 Press resources: https://hidmaestro.org/press/
-Current release: v2.4.1, November 27, 2026
-Release notes and downloads: https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.1
+Current release: v2.4.2, November 30, 2026
+Release notes and downloads: https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.2
 Performance, release over release: https://hidmaestro.org/performance.html
 Platforms: Windows 10 and 11 on x64. Windows 11 on ARM64.
 SDK: C# / .NET 10. The driver and device profiles are embedded in HIDMaestro.Core.dll.
 Price: Free.
 License: MIT. Commercial use is permitted subject to the license terms.
-License text: https://github.com/hifihedgehog/HIDMaestro/blob/v2.4.1/LICENSE
+License text: https://github.com/hifihedgehog/HIDMaestro/blob/v2.4.2/LICENSE
 
 Architecture
 Applications submit input through the C# SDK. JSON profiles describe device
@@ -51,7 +51,7 @@ Version 2.4.0 adds touchscreens, precision touchpads and pens on both
 drivers, and Windows writes a touchscreen's Device Mode and a touchpad's
 Input Mode as it does for hardware. A USB/IP speaker now drains one 10 ms
 period at a time, as a real pad's does, through usbip-win2's root hub
-filter on HIDMaestro's own hub alone. The UMDF2 driver is 2.4.1.
+filter on HIDMaestro's own hub alone. The UMDF2 driver is 2.4.2.
 Version 2.4.1 puts every button of the dualshock-3 profile where a
 DualShock 3 sends it, with the D-pad and analog L2 and R2, and gives the 23
 Xbox profiles the names Windows' own drivers give the real controllers. On
@@ -59,10 +59,19 @@ UMDF2 the wired Xbox One and Series pads present their HID device as
 045E:02FF, as Windows' own Xbox driver makes a real pad's. Its UMDF2 driver
 is version 2.4.1, the 2.4.0 code under the new version, so the first install
 after an upgrade deploys it.
+Version 2.4.2 decodes every way a host writes state to a DualSense over
+Bluetooth on the three DualSense Bluetooth profiles: report 0x31 in both of
+its framings, and the state packet in reports 0x32 to 0x39. On the UMDF2
+driver a Bluetooth controller's HID device has the path a real Bluetooth
+device of its transport has. Its UMDF2 driver is version 2.4.2, the 2.4.0
+code under the new version, so the first install after an upgrade deploys
+it.
 
 Setup and validation
 Device creation and driver installation require administrator rights.
-For 2.4.1, the 115-scenario regression battery passed on three systems. On a
+For 2.4.2, the 115-scenario regression battery passed on four systems.
+On a Lenovo Legion Pro 7 16AFR10H laptop (AMD Ryzen 9 9955HX3D, 64 GB
+DDR5-5600, Windows 11 IoT Enterprise LTSC), all 115 scenarios passed. On a
 desktop PC with an ASUS ROG Crosshair X870E Extreme motherboard (AMD Ryzen 9
 9950X3D, 96 GB DDR5-6000, Windows 11 IoT Enterprise LTSC) and on a MeLE
 PCG02 GLE stick PC (Intel Celeron J4125, 8 GB LPDDR4-2133, Windows 10 IoT
@@ -118,4 +127,4 @@ https://github.com/nefarius/DsHidMini
 The DualShock 3 profile's report descriptor is DsHidMini's, under its BSD 3-Clause license.
 Composite USB profiles use usbip-win2 by Vadym Hrynchyshyn:
 https://github.com/vadimgrn/usbip-win2
-Third-party notices: https://github.com/hifihedgehog/HIDMaestro/blob/v2.4.1/sdk/HIDMaestro.Core/THIRD-PARTY-NOTICES.txt
+Third-party notices: https://github.com/hifihedgehog/HIDMaestro/blob/v2.4.2/sdk/HIDMaestro.Core/THIRD-PARTY-NOTICES.txt

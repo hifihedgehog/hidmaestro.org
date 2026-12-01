@@ -68,6 +68,10 @@ STEPS = [
      {'verdicts': True,
       'rule': 'a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031',
       'note': 'The session read two charted paths faster at p50, both on the DualShock 4: CreateController, 199.0 to 187.8 ms, and Dispose, 118.2 to 114.5 ms. SubmitState to a game\'s ReadFile on the DualShock 3 reads level: its round medians ran from 36 to 58 µs on 2.4.0 and from 28 to 59 µs on 2.4.1. Dispose on the DualSense over USB/IP moved between 3.4 and 21.8 ms from round to round on 2.4.1 alone.'}),
+    ('2.4.1', '2.4.2', 'v2.4.2', 'six rounds alternating the two builds in one session on a desktop PC with an AMD Ryzen 9 9950X3D, each round installing each build\'s own driver once for the device paths',
+     {'verdicts': True,
+      'rule': 'a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031',
+      'note': 'The session read one charted path slower at p50: process start to the first DualShock 4 controller, 470.8 to 472.3 ms. Dispose on the DualSense over USB/IP reads level: its round medians ran from 3.0 to 11.7 ms on 2.4.1 and from 6.9 to 10.4 ms on 2.4.2.'}),
 ]
 VALUE = re.compile(r'^\s*(?P<p50>[\d,]+(?:\.\d+)?)(?:\s*\((?P<p95>[\d,]+(?:\.\d+)?)\))?\s*$')
 

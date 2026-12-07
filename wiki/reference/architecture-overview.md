@@ -148,7 +148,7 @@ Detail: [SwDevice and PnP](swdevice-and-pnp.md).
 
 ### 5. The 344-profile catalog
 
-Embedded as a JSON resource inside `HIDMaestro.Core.dll`. 73 vendors across 59 folders, 1 to 46 profiles each, 103 of the profiles keyboards and mice. See [Profile System](../profiles/profile-system.md) for the schema and runtime classification.
+Embedded as a JSON resource inside `HIDMaestro.Core.dll`. 74 vendors across 60 folders, 1 to 46 profiles each, 103 of the profiles keyboards and mice. See [Profile System](../profiles/profile-system.md) for the schema and runtime classification.
 
 A profile can describe more than a report. As of v2.0.0 `extendedReport.ports` describes a report that carries several controllers, the top-level `protocol` describes the commands a USB/IP device answers and when it sends input, `stateBlock` and `inputReports` describe a device that builds its reports from its own state, and `usbConfiguration.winUsb` names the interface GUID a WinUSB binding registers. The SDK checks them when a file loads and compiles them once at create. The Wii U GameCube adapter and the Switch 2 Pro composite use them, and no SDK code names either device. A profile takes the feature answers, protocol and presentation it does not carry itself from a model it names with `deviceModelFrom`, or from the identity defaults. See [Device models](../profiles/profile-system.md#device-models-v200). See [Wii U GameCube Adapter](../sdk/gamecube-adapter.md) and [Profile System](../profiles/profile-system.md#devices-with-ports-and-protocols-v200).
 

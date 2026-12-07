@@ -5,7 +5,7 @@ title: Profiles
 # Profiles
 
 Every device HIDMaestro can emulate is a JSON file. 344 ship in the
-embedded catalog across 73 vendors, 103 of them keyboards and mice, and runtime-built profiles authored
+embedded catalog across 74 vendors, 103 of them keyboards and mice, and runtime-built profiles authored
 via `HMProfileBuilder` work identically.
 
 - **[Profile System](profile-system.md)**: the

@@ -126,7 +126,7 @@
                 </div>
                 <div class="spec-row">
                     <dt>Event-driven output at 0.15 ms</dt>
-                    <dd>Rumble, force feedback, and LED packets are signaled to the consumer per captured packet at ~0.18 ms median, roughly 50x faster than the 9.4 ms poll-quantized path it replaced. A controller at rest costs no measurable CPU unless its profile repeats its last report at rest as the real device does, as 21 profiles do: a DualSense over Bluetooth every 1.25 ms, a DualShock 4 every 4 ms.</dd>
+                    <dd>Rumble, force feedback, and LED packets are signaled to the consumer as the driver captures each one. In v1.3.19, the first release with this, the median from the game's write to the callback was 0.15 ms. The 8 ms poll before it took 9.4 ms. A controller at rest costs no measurable CPU unless its profile repeats its last report at rest as the real device does, as 21 profiles do: a DualSense over Bluetooth every 1.25 ms, a DualShock 4 every 4 ms.</dd>
                 </div>
                 <div class="spec-row">
                     <dt>No socket, no batching cap</dt>
@@ -592,7 +592,7 @@
                 </details>
                 <details class="detail">
                     <summary>Does HIDMaestro support ARM64?</summary>
-                    <div class="detail-body">Yes, every profile as of v2.3.0. HIDMaestro self-signs its UMDF2 driver on each machine, and Windows on ARM64 does not allow installing a self-signed UMDF2 driver. So there every controller runs on HIDMaestro's USB/IP driver, the usbip-win2 host controller it carries, as a USB device that Windows' own drivers bind, and a program needs no code change. The release has an ARM64 ZIP with an ARM64 test app and profile extractor, and the 114-scenario battery runs on an ARM64 Microsoft Surface Pro.</div>
+                    <div class="detail-body">Yes, every profile as of v2.3.0. HIDMaestro self-signs its UMDF2 driver on each machine, and Windows on ARM64 does not allow installing a self-signed UMDF2 driver. So there every controller runs on HIDMaestro's USB/IP driver, the usbip-win2 host controller it carries, as a USB device that Windows' own drivers bind, and a program needs no code change. The release has an ARM64 ZIP with an ARM64 test app and profile extractor, and the 115-scenario battery runs on an ARM64 Microsoft Surface Pro.</div>
                 </details>
             </div>
         </section>

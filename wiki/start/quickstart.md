@@ -117,9 +117,9 @@ ctrl1.OutputReceived += (sender, packet) =>
 };
 ```
 
-The output channel is a 64-slot ring drained on every SDK poll (~125 Hz). Multiple `OutputReceived` invocations per poll iteration are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three surface here. See [Output Passthrough](../sdk/output-passthrough.md) for the wire format and decoding.
+The output channel is a 64-slot ring, and the driver wakes the SDK's reader thread for each packet. Multiple `OutputReceived` invocations in a row are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three surface here. See [Output Passthrough](../sdk/output-passthrough.md) for the wire format and decoding.
 
-Handlers run on the SDK's poll thread, **not** your UI thread. Marshal back if needed. Keep handlers cheap: the ring will overwrite the oldest packets if a reader stalls past ~512 ms.
+Handlers run on that thread, **not** your UI thread. Marshal back if needed. Keep handlers cheap: when a handler stalls while a host writes more than 64 packets, the oldest get overwritten.
 
 ---
 

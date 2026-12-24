@@ -19,7 +19,7 @@ The transport index drives:
 - The shared memory section names (`Global\HIDMaestroInput<N>`, etc.), listed by `HMController.SectionNames`.
 - The per-instance registry path (`HKLM\SOFTWARE\HIDMaestro\Controller<N>`).
 - The `ControllerIndex` the driver reads from its device key, and the serial number string (`HM-CTL-<N>` zero-padded to 4 digits).
-- The default identity of a controller created without an identity key, and with it the ContainerID GUID's last 16 bits (`{48494430-...-4F000000<idx:X4>}`).
+- The default identity of a controller created without an identity key, and with it the ContainerID GUID's last 16 bits (`{48494430-...-4F00<idx:X4>}`).
 
 The devnode instance names and the ContainerID derive from the identity key when the caller passes one, and from the transport index otherwise, so a controller created with a key comes back at the same paths across processes. A keyless controller can land on another transport index, and so another identity, when another program holds its slot's index. See [SwDevice and PnP](swdevice-and-pnp.md#stable-device-identity) and [Programs Side by Side](../sdk/programs-side-by-side.md#transport-index).
 

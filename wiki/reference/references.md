@@ -35,7 +35,7 @@ For symbols below, search [learn.microsoft.com](https://learn.microsoft.com/) by
 
 - **`SwDeviceCreate` (cfgmgr32 / swdevice.h)**: topic: "SwDeviceCreate function." The `pContainerId` parameter is the linchpin of the slot-1-skip fix in [SwDevice and PnP](swdevice-and-pnp.md). The `SWDeviceLifetimeParentPresent` lifetime flag and the only-documented-teardown-path are described in the same topic.
 
-- **`SetupDiCreateDeviceInfoW`**: topic: "SetupDiCreateDeviceInfoW function." The older device-creation API used by HIDMaestro for plain HID profiles, mice excepted as of v2.4.3. Does NOT expose ContainerID assignment (the gap that forced the SwDevice migration).
+- **`SetupDiCreateDeviceInfoW`**: topic: "SetupDiCreateDeviceInfoW function." The older device-creation API used by HIDMaestro for plain HID profiles. Does NOT expose ContainerID assignment (the gap that forced the SwDevice migration).
 
 - **`DEVPKEY_Device_ContainerId`**: topic by exact name. Defines the GUID that groups multiple devnodes as one logical device, including the null sentinel `{00000000-0000-0000-FFFF-FFFFFFFFFFFF}` that triggers the slot-1-skip path documented in [SwDevice and PnP](swdevice-and-pnp.md).
 
@@ -117,7 +117,7 @@ For symbols below, search [learn.microsoft.com](https://learn.microsoft.com/) by
 
 - **switch2_controller_research**: [github.com/ndeadly/switch2_controller_research](https://github.com/ndeadly/switch2_controller_research). The Switch 2 controllers' command protocol (`commands.md`), reports (`hid_reports.md`), descriptors and flash layout, and `captures/usb/rumble-procon-gccon.pcapng`, the link-layer capture of a console driving a Pro Controller 2 that `switch2-pro-controller-composite` reproduces.
 
-- **SDL's Switch 2 driver**: `src/joystick/hidapi/SDL_hidapi_switch2.c` in SDL3. The start sequence, the parsing of report `0x05` and, since commit c6153337 of November 17, 2026, of report `0x09`'s motion block, the sensor constants and the rumble encoding the Switch 2 Pro persona answers.
+- **SDL's Switch 2 driver**: `src/joystick/hidapi/SDL_hidapi_switch2.c` in SDL3. The start sequence, report `0x05` parsing, the sensor constants and the rumble encoding the Switch 2 Pro persona answers.
 
 - **Switch 2 device emulations**: [VIIPER](https://github.com/Alia5/VIIPER)'s `device/ns2pro` over USB/IP, [switch2-controllers-windows10-gyro](https://github.com/TommyWabg/switch2-controllers-windows10-gyro)'s `src/usbip_server.py`, and [XinHeLianSheng-Pro2-Bridge](https://github.com/LeonChrome/XinHeLianSheng-Pro2-Bridge)'s `usb_switch2_vendor.c`. The last two serve the Microsoft OS 1.0 descriptors the persona serves. [switch2-controllers](https://github.com/Nadeflore/switch2-controllers)' `controller.py` gives the rumble frame's bit layout.
 

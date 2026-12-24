@@ -119,7 +119,7 @@ set HIDMAESTRO_DIAG=1
 Common causes:
 
 - **xinputhid binding hung.** Xbox Series BT profiles need `xinputhid.sys` to bind on the HID child. If the kernel xinputhid allocator is in a stuck state from prior session residue, the bind never completes. Reboot fixes it (clears xinputhid kernel state). v1.3.2's 500ms `WaitForXInputSlotClaim` cap means the consumer no longer freezes for 15s on this case: the controller still creates, just may not have an XInput slot until xinputhid recovers on its own (typically next reboot).
-- **Empty registry shell.** Before v1.1.30 a removal could leave a software device half removed, and the next create of the same name reconnected to it, with no driver and no interface. v1.1.30 gave every create a name of its own, and since v1.1.31 a removal closes the software device (see [SwDevice and PnP](reference/swdevice-and-pnp.md#the-suffix-that-came-before)). If you hit it on a current build, capture `teardown_diag.log` and the registry state.
+- **Stale ContainerID.** The reuse-existing fast path (see [SwDevice and PnP](reference/swdevice-and-pnp.md)) leaves an empty registry shell. v1.x.x.1's per-call atomic sequence number prevents this. If you hit it on a current build, capture `teardown_diag.log` and the registry state.
 
 ### Single Xbox Series BT create takes 13-14 seconds
 
@@ -143,14 +143,14 @@ If you're on the latest build and still see slot-1-skip, the per-controller Cont
 
 ### Subsequent run after a fresh boot is fast (~2 s); same-boot relaunch is slow (65 s) and XInput loses visibility
 
-**Cause**: a build before v1.1.30. Its next create reconnected to the companion device the last run had half removed, an empty registry shell.
+**Cause**: pre-v1.x.x.0 with the sticky `(enumerator + suffix + ContainerId)` reuse-fast-path leaving subsequent-run companion devnodes as empty registry shells.
 
-**Fix**: upgrade. Since v1.1.31 a removal closes the software device, and as of v1.8.0 the companion's name is the same on every life of its controller (see [SwDevice and PnP](reference/swdevice-and-pnp.md#the-suffix-that-came-before)). Verify by checking the companion's instance ID:
+**Fix**: upgrade to a build with the per-process PID prefix on SwD instance-IDs (current). Verify by checking the companion's instance ID:
 
 ```cmd
 Get-PnpDevice -InstanceId 'SWD\HIDMAESTRO\*'
-:: As of v1.8.0 it is SWD\HIDMAESTRO\HM_0000 for index 0, or HM_ and sixteen
-:: hex digits for a controller with an identity key
+:: Instance ID should look like "<HEXPID><HEX4>_<DEC4>", e.g. "A7B40001_0002"
+:: NOT just "0001_0002" or "0_0002"
 ```
 
 ### `hmswd.exe` returns `E_FAIL`
@@ -281,7 +281,7 @@ Console.WriteLine($"PID FFB enabled (load status: {bl.LoadStatus})");
 
 **Cause options**:
 
-- For Xbox 360 Wired: the xinputhid UpperFilter tripwire isn't on the XUSB companion. Check `HKLM\SYSTEM\CurrentControlSet\Enum\SWD\HIDMAESTRO\<token>\UpperFilters`: should contain `xinputhid`. INF carries this; if missing, the install was corrupt.
+- For Xbox 360 Wired: the xinputhid UpperFilter tripwire isn't on the XUSB companion. Check `HKLM\SYSTEM\CurrentControlSet\Enum\SWD\HIDMAESTRO\<sid>_<idx>\UpperFilters`: should contain `xinputhid`. INF carries this; if missing, the install was corrupt.
 - For Xbox Series BT: xinputhid handles vibration internally as a HID Output report. Surfaces as `HMOutputSource.HidOutput` not `HMOutputSource.XInput`.
 - For plain HID: WGI dispatches a HID Output report directly. Subscribe to `HidOutput` source, not just `XInput`.
 
@@ -365,9 +365,9 @@ Same root cause. The SwD-first ordering shortened it to ~500 ms, measured at v1.
 
 ### `HMResourceInUseException` from `CreateController`
 
-**Cause**: another live controller holds what the create asked for: its identity key, in this program or another, or the ParentIdPrefix the key derives. When the identity key is held by a program on HIDMaestro 2.0.0 or later, the message and the exception's `OwnerProcessId`, `OwnerImagePath` and `OwnerSdkVersion` name it. The other refusals name the holder in the message at most, and leave those properties null. The same exception comes when no transport index is free, when a program built on v1.12.0 started on the create's index while it ran, when another program made one of the index's events first, and for a key that a context of the same process dropped without `Dispose` still holds, which the message says. As of v2.4.3 it also comes when a device that a closed program left under the key cannot be removed, unless that device has the new controller's own instance ID, and the message names the device. v2.4.2 threw it for some devices of another kind that a killed program left there, and said that a running program held them. A keyed create first waits up to 120 seconds when no running program's record lists the key, since another program's sweep may hold it while it removes a dead program's device. When the indices are taken by objects other programs made under HIDMaestro's names, the message counts them and names one.
+**Cause**: another live controller holds what the create asked for: its identity key, in this program or another, or the ParentIdPrefix the key derives. When the identity key is held by a program on HIDMaestro 2.0.0 or later, the message and the exception's `OwnerProcessId`, `OwnerImagePath` and `OwnerSdkVersion` name it. The other refusals name the holder in the message at most, and leave those properties null. The same exception comes when no transport index is free, when a program built on v1.12.0 started on the create's index while it ran, when another program made one of the index's events first, and for a key that a context of the same process dropped without `Dispose` still holds, which the message says. A keyed create first waits up to 120 seconds when no running program's record lists the key, since another program's sweep may hold it while it removes a dead program's device. When the indices are taken by objects other programs made under HIDMaestro's names, the message counts them and names one.
 
-**Fix**: dispose the holder first, or create with another identity key. Two programs that want the same key name the same device, and only one of them can have it. When a v1.12.0 program took the index during the create, create the controller again, and it takes another index. For a key a dropped context holds, dispose the context before dropping it, or use another key in that process. When a device a closed program left cannot be removed, a program usually has it open: close that program, or use another key. On v2.4.2, upgrade to v2.4.3.
+**Fix**: dispose the holder first, or create with another identity key. Two programs that want the same key name the same device, and only one of them can have it. When a v1.12.0 program took the index during the create, create the controller again, and it takes another index. For a key a dropped context holds, dispose the context before dropping it, or use another key in that process.
 
 ### `HMDriverVersionException` from `CreateController`
 

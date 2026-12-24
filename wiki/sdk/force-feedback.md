@@ -105,7 +105,7 @@ The driver allocates EBIs synchronously inside its `SetFeature(0x11 Create New E
 | `Full = 2` | Pool was full. Host should fail or retry. |
 | `Error = 3` | Allocation failed for some other reason. |
 
-**Note on threading:** `OutputReceived` is delivered on the SDK's reader thread, which the driver wakes once it has captured the packet. It is **not** synchronous with the kernel SetFeature IOCTL. The driver completes that IOCTL without waiting for the handler, so a `PublishPidBlockLoad` from inside it races dinput8's follow-up `GetFeature(BlockLoad)` and can land too late to influence that read. The driver-side allocation in v1.1.37 is what makes the handshake work.
+**Note on threading:** `OutputReceived` is delivered on the SDK's poll thread (~8 ms latency). It is **not** synchronous with the kernel SetFeature IOCTL. Calling `PublishPidBlockLoad` from inside the handler runs after dinput8 has already issued its follow-up `GetFeature(BlockLoad)`, so the publish lands too late to influence that read. The driver-side allocation in v1.1.37 is what makes the handshake work.
 
 ### `PublishPidState`: current device state
 
@@ -151,7 +151,7 @@ ctrl.OutputReceived += (sender, packet) =>
 };
 ```
 
-Returns a snapshot of the PID Block Load Report fields the driver populated synchronously inside its `SetFeature(0x11)` handler. The driver picks the next free EBI from a bitmap, updates BL fields atomically and then signals the packet to the SDK, both before it completes the IOCTL, so by the time the consumer's `OutputReceived` handler fires the BL state is already canonical.
+Returns a snapshot of the PID Block Load Report fields the driver populated synchronously inside its `SetFeature(0x11)` handler. The driver picks the next free EBI from a bitmap, updates BL fields atomically before completing the IOCTL, so by the time the consumer's `OutputReceived` handler fires (8 ms-ish later via the SDK's poll loop) the BL state is already canonical.
 
 Returns a default-zero `HMPidBlockLoad` if `PublishPidPool` hasn't been called yet (FFB not enabled: the shared section doesn't exist).
 
@@ -217,9 +217,9 @@ The byte layouts match HID PID 1.0 §5 exactly; consumers typically port a small
 
 Pre-1.1.40 the output channel was a single slot, latest-write-wins. That coalesced `pid.dll`'s tight three-packet bursts within 1-3 ms vs the SDK's 8 ms poll interval: middle packets dropped, magnitude never reached the consumer. Issue #16.
 
-v1.1.40+ uses a **64-slot ring with monotonic seqlock per slot**. Writer (driver) increments a global Head counter, writes `slot[(Head-1) % N]`, readers track LastSeen and process slots from `LastSeen+1` to `Head`. The SDK's reader drains every slot the driver has written since it last looked, in monotonic SeqNo order, so all three packets of a Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start burst surface in the right order.
+v1.1.40+ uses a **64-slot ring with monotonic seqlock per slot**. Writer (driver) increments a global Head counter, writes `slot[(Head-1) % N]`, readers track LastSeen and process slots from `LastSeen+1` to `Head`. The SDK's poll loop drains every slot the driver has written since the last poll, in monotonic SeqNo order: so all three bytes of a Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start burst surface in the right order on the next poll iteration.
 
-Ring depth is 64 slots × 256-byte payload. If the consumer's handler stalls while the driver writes more than 64 packets, the oldest get overwritten. **Keep the handler cheap**: no synchronous I/O, no long locks. See [Output Passthrough](output-passthrough.md) for the wire format.
+Ring depth is 64 slots × 256-byte payload. If the consumer's handler stalls for >512 ms while the driver is writing at burst rate, the oldest packets get overwritten. **Keep the handler cheap**: no synchronous I/O, no long locks. See [Output Passthrough](output-passthrough.md) for the wire format.
 
 ---
 
@@ -231,11 +231,11 @@ The shared `HIDMAESTRO_SHARED_PID_STATE` section carries an `EbiAllocBitmap` (32
 2. Updates `BL_EffectBlockIndex`, `BL_LoadStatus = Success`, `BL_RAMPoolAvailable` inside the seqlock.
 3. Completes the IOCTL.
 
-`pid.dll`'s follow-up `GetFeature(0x12 BlockLoad)` reads the freshly written values from the shared section: the driver's IOCTL handler reads the same memory the SDK consumer would read. The consumer then sees the SetFeature notification surface as `OutputReceived(HidFeature, 0x11)` and reads the assigned EBI via `GetCurrentPidBlockLoad`.
+`pid.dll`'s follow-up `GetFeature(0x12 BlockLoad)` reads the freshly written values from the shared section: the driver's IOCTL handler reads the same memory the SDK consumer would read. The consumer then sees the SetFeature notification surface as `OutputReceived(HidFeature, 0x11)` ~8 ms later and reads the assigned EBI via `GetCurrentPidBlockLoad`.
 
-If no EBI is free when an allocation request arrives, the driver writes `BL_LoadStatus = Full` and `BL_EffectBlockIndex = 0`. `pid.dll` propagates this to the game (the game knows the device is FFB-capable but couldn't allocate this effect).
+If the bitmap is full when an allocation request arrives, the driver writes `BL_LoadStatus = Full` and `BL_EffectBlockIndex = 0`. `pid.dll` propagates this to the game as `DI_OK_NOEFFECT` (the game knows the device is FFB-capable but couldn't allocate this effect).
 
-The driver clears the bit on `PID Block Free (0x1B)`, and all of them on a `PID Device Control` reset (0x1C, value 4), when the report arrives by `HidD_SetOutputReport` or `HidD_SetFeature`. Both packets then surface through `OutputReceived`, so the consumer frees only its own copy of the effect. A Block Free sent with `WriteFile` reaches the consumer and leaves the bitmap as it was.
+`PID Block Free (0x1B)` clears the bit when the consumer's `OutputReceived` handler decodes it: the driver does **not** auto-free; the consumer is responsible for routing Block Free packets back to the bitmap (or, more typically, just trusting `pid.dll` to send Block Free for every allocation it released and ignoring the bookkeeping).
 
 The 32-bit bitmap caps at 32 simultaneous effects, well above any consumer pool you'd realistically advertise via `Pool_MaxSimultaneousEffects`. Mirrors vJoy's `Ffb_GetNextFreeEffect`.
 

@@ -180,13 +180,13 @@ Each `TryReadOutputFrame` call reads `Head`, computes slots from `lastSeen + 1` 
 
 ### Why the ring depth is 64
 
-`pid.dll` writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms. Pre-1.1.40 the channel was a single slot: the magnitude packet (Set Constant Force, in the middle) got coalesced and dropped. With 64 slots the ring holds 21 such bursts before the oldest slot is overwritten.
+`pid.dll` writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms. Pre-1.1.40 the channel was a single slot: the magnitude packet (Set Constant Force, in the middle) got coalesced and dropped. With 64 slots the reader has 512 ms of headroom (handler-stall bound) before the oldest slot would be overwritten, which is plenty for any realistic FFB burst pattern.
 
 The 256-byte payload covers DualSense BT report 0x31 (78 bytes) and any current PID FFB Output (largest is Set Effect at 22 bytes). Profile descriptors with larger output reports than 256 bytes would need the section widened.
 
 ### Reader-stall threshold
 
-If the consumer's handler stalls while the driver writes more than 64 packets, the oldest get overwritten. The consumer would see a `SeqNo` jump (e.g. from 17 to 80) that signals a drop. **Keep handlers cheap**: no synchronous I/O, no long locks, no UI marshaling on the SDK poll thread (use `Dispatcher.BeginInvoke` to fire-and-forget the marshal).
+If the consumer's handler stalls for >512 ms while the driver is writing at burst rate, the oldest packets get overwritten. The consumer would see a `SeqNo` jump (e.g. from 17 to 80) that signals a drop. **Keep handlers cheap**: no synchronous I/O, no long locks, no UI marshaling on the SDK poll thread (use `Dispatcher.BeginInvoke` to fire-and-forget the marshal).
 
 ---
 

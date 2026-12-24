@@ -2199,7 +2199,7 @@
 </tr>
 <tr>
 <td><strong>xinputhid</strong></td>
-<td><code>xinputhid.sys</code>: Microsoft's inbox kernel filter for Xbox controllers using the GIP (Gaming Input Protocol) descriptor over HID. Binds as an upper filter on HID children matching <code>[GIP_Hid]</code> hardware IDs in <code>xinputhid.inf</code>. Provides XInput delivery and the 16-button HID descriptor synthesis natively. Used by the twelve Xbox One, Series, Elite and Adaptive profiles, wired and Bluetooth.</td>
+<td><code>xinputhid.sys</code>: Microsoft's inbox kernel filter for Xbox controllers using the GIP (Gaming Input Protocol) descriptor over HID. Binds as an upper filter on HID children matching <code>[GIP_Hid]</code> hardware IDs in <code>xinputhid.inf</code>. Provides XInput delivery and the 16-button HID descriptor synthesis natively. Used by Xbox Series / Xbox One / Xbox Elite v2 BT profiles.</td>
 </tr>
 <tr>
 <td><strong>xinputhid UpperFilter tripwire</strong></td>
@@ -2207,7 +2207,7 @@
 </tr>
 <tr>
 <td><strong>driverMode</strong></td>
-<td>Profile-level field. <code>"xinputhid"</code> = the profile binds Microsoft's xinputhid kernel filter for native XInput + 16-button synthesis (the Xbox One, Series, Elite and Adaptive profiles). <code>null</code> (default) = plain HID via <code>mshidumdf</code>. As of v2.0.0 it is the alias of the <code>xinput</code> block's <code>"via": "xinputhid"</code>, and the <code>xinput</code> block, or the presentation the profile takes from a model, selects which of the three architecture groups the profile lands in.</td>
+<td>Profile-level field. <code>"xinputhid"</code> = the profile binds Microsoft's xinputhid kernel filter for native XInput + 16-button synthesis (Xbox Series BT, Xbox One BT, Xbox Elite v2 BT). <code>null</code> (default) = plain HID via <code>mshidumdf</code>. As of v2.0.0 it is the alias of the <code>xinput</code> block's <code>"via": "xinputhid"</code>, and the <code>xinput</code> block, or the presentation the profile takes from a model, selects which of the three architecture groups the profile lands in.</td>
 </tr>
 <tr>
 <td><strong>Profile</strong></td>
@@ -2266,7 +2266,7 @@
 </tr>
 <tr>
 <td><strong>Devnode</strong></td>
-<td>One entry in the PnP tree. Identified by <code>&lt;EnumeratorPrefix&gt;\&lt;Suffix&gt;</code>, e.g. <code>ROOT\VID_045E&amp;PID_028E&amp;IG_00\HM_0000</code> or <code>SWD\HIDMAESTRO\HM_0000</code>.</td>
+<td>One entry in the PnP tree. Identified by <code>&lt;EnumeratorPrefix&gt;\&lt;Suffix&gt;</code>, e.g. <code>ROOT\VID_045E&amp;PID_028E&amp;IG_00\0000</code> or <code>SWD\HIDMAESTRO\A7B4_0002</code>.</td>
 </tr>
 <tr>
 <td><strong>DriverStore</strong></td>
@@ -2274,7 +2274,7 @@
 </tr>
 <tr>
 <td><strong>ContainerID</strong></td>
-<td>A devnode property (<code>DEVPKEY_Device_ContainerId</code>) grouping multiple devnodes that belong to the same physical device. HIDMaestro gives each controller one, <code>{48494430-4D41-4553-5452-4F000000&lt;idx&gt;}</code> without an identity key, on the devnodes it makes with <code>SwDeviceCreate</code>: an xinputhid pad's parent, an XUSB companion and, as of v2.4.3, a mouse's parent. A devnode under <code>ROOT\</code> stays in the computer's container, an Xbox 360 pad's main HID device among them. See <a href="../../reference/swdevice-and-pnp/#which-devices-get-the-controllers-containerid">SwDevice and PnP</a>.</td>
+<td>A devnode property (<code>DEVPKEY_Device_ContainerId</code>) grouping multiple devnodes that belong to the same physical device. Two devnodes sharing a ContainerID dedupe in WGI / Settings / <code>xinput1_4.dll</code>. HIDMaestro's main HID device and its XUSB companion share <code>{48494430-4D41-4553-5452-4F00...&lt;idx&gt;}</code> so they appear as one logical controller.</td>
 </tr>
 <tr>
 <td><strong>Null-sentinel ContainerID</strong></td>
@@ -2286,7 +2286,7 @@
 </tr>
 <tr>
 <td><strong>SWDeviceLifetimeParentPresent</strong></td>
-<td>The SwDevice lifetime flag that keeps the device alive as long as its PnP parent is present (i.e. across process exit). HIDMaestro uses this so a virtual outlives the creating SDK process. The only documented teardown path is to re-<code>SwDeviceCreate</code> with identical args (returns a fresh handle), downgrade lifetime to <code>Handle</code>, then <code>SwDeviceClose</code>.</td>
+<td>The SwDevice lifetime flag that keeps the device alive as long as its PnP parent is present (i.e. across process exit). HIDMaestro uses this so a virtual outlives the creating SDK process and can be cleanly removed via <code>DIF_REMOVE</code> later. The only documented teardown path is to re-<code>SwDeviceCreate</code> with identical args (returns a fresh handle), downgrade lifetime to <code>Handle</code>, then <code>SwDeviceClose</code>.</td>
 </tr>
 <tr>
 <td><strong>DIF_REMOVE</strong></td>

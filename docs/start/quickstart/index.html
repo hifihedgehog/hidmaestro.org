@@ -2195,8 +2195,8 @@
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="p">};</span>
 </code></pre></div>
-<p>The output channel is a 64-slot ring, and the driver wakes the SDK's reader thread for each packet. Multiple <code>OutputReceived</code> invocations in a row are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three surface here. See <a href="../../sdk/output-passthrough/">Output Passthrough</a> for the wire format and decoding.</p>
-<p>Handlers run on that thread, <strong>not</strong> your UI thread. Marshal back if needed. Keep handlers cheap: when a handler stalls while a host writes more than 64 packets, the oldest get overwritten.</p>
+<p>The output channel is a 64-slot ring drained on every SDK poll (~125 Hz). Multiple <code>OutputReceived</code> invocations per poll iteration are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three surface here. See <a href="../../sdk/output-passthrough/">Output Passthrough</a> for the wire format and decoding.</p>
+<p>Handlers run on the SDK's poll thread, <strong>not</strong> your UI thread. Marshal back if needed. Keep handlers cheap: the ring will overwrite the oldest packets if a reader stalls past ~512 ms.</p>
 <hr />
 <h2 id="step-5-submit-input">Step 5: submit input<a class="headerlink" href="#step-5-submit-input" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">sw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Diagnostics</span><span class="p">.</span><span class="n">Stopwatch</span><span class="p">.</span><span class="n">StartNew</span><span class="p">();</span>

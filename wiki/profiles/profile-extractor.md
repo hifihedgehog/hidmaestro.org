@@ -101,14 +101,14 @@ The tool calls `HMDeviceExtractor.Extract(device)`. Internally:
 3. **Query strings** via `HidD_GetProductString`, `HidD_GetManufacturerString`, `HidD_GetSerialNumberString`.
 4. **Query preparsed data** via `HidD_GetPreparsedData` &rarr; opaque blob with Microsoft's compressed representation of the descriptor.
 5. **Reconstruct the descriptor** via the libusb/hidapi C# port (Chromium WebHID team's reverse engineering of the preparsed-data layout).
-6. **Build the profile** with inferred `type`, `connection`, slug-from-product-string ID, timestamped notes. As of v2.0.0 `connection` comes from the parent devnode's compatible IDs, as hidapi and SDL read the bus: the first that holds `USB`, `BTHENUM` or `BTHLEDEVICE` decides, Bluetooth LE for the last, and anything else reads as USB. A Bluetooth device, a HIDMaestro Bluetooth controller included, extracts as `bluetooth` with its `bluetoothTransport`, and with `bluetoothVendorIdSource` when the parent's hardware IDs carry the Bluetooth SIG's vendor ID source. Through v1.12.0 the bus came from the device path, and a HIDMaestro Bluetooth controller, whose HID child was `HID\HIDCLASS\...`, extracted as USB.
+6. **Build the profile** with inferred `type`, `connection`, slug-from-product-string ID, timestamped notes. As of v2.0.0 `connection` comes from the parent devnode's compatible IDs, as hidapi and SDL read the bus: the first that holds `USB`, `BTHENUM` or `BTHLEDEVICE` decides, Bluetooth LE for the last, and anything else reads as USB. A Bluetooth device, a HIDMaestro Bluetooth controller included, extracts as `bluetooth` with its `bluetoothTransport`, and with `bluetoothVendorIdSource` when the parent's hardware IDs carry the Bluetooth SIG's vendor ID source. Through v1.12.0 the bus came from the device path, and a HIDMaestro Bluetooth controller, whose HID child is `HID\HIDCLASS\...`, extracted as USB.
 7. **Return** as `HMProfile`.
 
 Step 5 is the interesting one. Windows doesn't expose the original device descriptor bytes through any user-mode API: only the preparsed blob. The [HIDAPI algorithm](https://github.com/libusb/hidapi/blob/master/windows/hidapi_descriptor_reconstruct.c) (originally contributed by the Chromium WebHID team) walks the blob's `LinkCollection`, `ButtonCaps`, `ValueCaps`, and Usage tables and emits a HID descriptor byte stream that, when re-parsed by `HidP_GetCaps`, produces the same preparsed blob (within the bounds of legal HID descriptor variations).
 
 The output is **logically equivalent** to the device's real descriptor: same report IDs, field layouts, logical ranges, usage pages, sizes. It's not byte-for-byte identical: the original descriptor might have used a 2-byte Logical Maximum where the reconstruction emits a 4-byte form, or the order of unrelated items might differ. For HIDMaestro's purpose (creating a virtual that behaves the same as the physical), logical equivalence is the correct fidelity bar; filter drivers can mutate the descriptor before it reaches user mode anyway.
 
-The reconstruction code is about 1,000 lines, in `HidDescriptorReconstructor.cs`.
+The reconstruction code is ~1000 lines of `HidDescriptorReconstructor.cs`: the fifth-longest source file in the SDK after `DeviceOrchestrator.cs`, `HMController.cs`, `DeviceManager.cs` and `HidReportBuilder.cs`.
 
 ---
 

@@ -10,8 +10,6 @@ Source: the profiles under [`profiles/`](https://github.com/hifihedgehog/HIDMaes
 
 A keyboard or mouse profile is created like any other plain HID profile and reaches Windows as the device its descriptor describes. Windows' keyboard and mouse class drivers open its collections and Raw Input lists each one as its kind. A Scroll Lock pressed on a virtual keyboard turns Scroll Lock on, and the mouse moves the cursor.
 
-As of v2.4.3 a mouse on the UMDF2 driver is in a device container of its own, as a separate USB mouse is. Through v2.4.2 it sat in the computer's own container, where Windows groups built-in devices. On the laptop it was measured on, which has a precision touchpad, Windows 11 drops the left clicks of a mouse there for about 0.7 s after a typed letter or Space, and for as long as a letter is held, so a game lost a shot fired while W was held ([issue #81](https://github.com/hifihedgehog/HIDMaestro/issues/81)). A keyboard whose descriptor has a mouse collection gets its own container too. On the USB/IP driver every device already had one.
-
 A profile carries one interface of the real device. Its other interfaces, including the ones vendor configuration tools talk to, are not emulated. Keyboard and mouse profiles get no GameInput mapping and no joy.cpl name.
 
 ## Driving one
@@ -56,7 +54,7 @@ Windows sends a keyboard its LED state when it arrives and on every change, and 
 
 ## Stable paths and timing
 
-Four mice with one VID and PID are four Raw Input devices, and each identity key gets the same device path back on every life, as with every other profile. On the UMDF2 driver a USB mouse's path starts with `HID\VID_vvvv&PID_pppp` as of v2.4.3, as a real one's does. Through v2.4.2 it started with `HID\HIDCLASS`, so a program that stored such a path sees a new device once. In v1.12.0 creating a mouse took 386 to 458 ms and `Dispose` 87 to 196 ms.
+Four mice with one VID and PID are four Raw Input devices, and each identity key gets the same device path back on every life, as with every other profile. Creating a mouse took 386 to 458 ms and `Dispose` 87 to 196 ms.
 
 ## When the consumer goes away
 
@@ -87,6 +85,5 @@ Battery scenario S70 runs through Raw Input:
 - An absolute mouse arrives flagged `MOUSE_MOVE_ABSOLUTE`, and buttons six and eight arrive through the vendor collection.
 - Two keyboards, one without report IDs and one with Report ID 2, each hold the LED state Windows sent on arrival, and a Scroll Lock pressed on one reaches both as the new state.
 - A consumer usage arrives as a HID report, and output and feature reports reach `OutputReceived` split at their first byte.
-- Every catalog keyboard and mouse starts, reaches Raw Input as its kind and confirms delivery, and each mouse is in a container of its own (v2.4.3).
+- Every catalog keyboard and mouse starts, reaches Raw Input as its kind and confirms delivery.
 - A consumer killed while it holds a key, a mouse button and an absolute pointer leaves the key and button up and the pointer where it was, and the cleanup after it removes all three of its devices.
-- A left click sent 100 ms after a typed K or Space, or while K is held, arrives (v2.4.3). A mouse made in the computer's own container is the control.

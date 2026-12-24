@@ -137,7 +137,7 @@ The returned `HMController` is live. Dispose it to remove the device, or dispose
 
 #### Identity keys (v1.8.0)
 
-The `identityKey` overloads give the controller a durable identity. Every device path, the ContainerId and, for a USB/IP persona, the USB serial derive from the key, so a controller created again with the same key comes back at the same paths after a dispose, a process restart, a reboot or a driver upgrade. Programs that store a binding against a device path (SDL joystick path, RawInput name, GameInput device path) or a USB serial (Steam's per-controller configuration) keep it across those lives. Two upgrades gave some devices on the UMDF2 driver a new path once: v2.4.2 the Bluetooth profiles and v2.4.3 the USB mice. v2.4.3 also gave every mouse a new ContainerId.
+The `identityKey` overloads give the controller a durable identity. Every device path, the ContainerId and, for a USB/IP persona, the USB serial derive from the key, so a controller created again with the same key comes back at the same paths after a dispose, a process restart, a reboot or a driver upgrade. Programs that store a binding against a device path (SDL joystick path, RawInput name, GameInput device path) or a USB serial (Steam's per-controller configuration) keep it across those lives.
 
 Name the controller the way your program thinks of it, such as a slot number plus a profile id:
 
@@ -151,7 +151,6 @@ Rules:
 - Keys are trimmed and case-sensitive. As of v2.0.0 one identity is held by one live controller on the whole machine, in whichever program created it. A second create with a held key throws `HMResourceInUseException`, and does no PnP work, so the holder's devices stay as they were. The exception names a holder on v2.0.0 or later. A v1.12.0 holder is named only as a running program built on HIDMaestro 1.12.0. While no live record lists the key, the create first waits up to 120 seconds for the claim, since another program's sweep holds it while it removes a dead program's device of that identity.
 - A keyless controller's transport index, and so its default identity, can differ between runs when other programs that embed HIDMaestro are running. Pass a key for paths that must stay put. When another program's sweep holds the identity of the chosen index, a keyless create waits up to 120 seconds for it, as a keyed create does, and keeps its index.
 - A different profile at the same key keeps the identity and refreshes the descriptor.
-- A create first removes the devices a closed program left under its key, whatever kind of controller they were (v2.4.3). v2.4.2 refused some creates of another kind there and made others beside the old devices.
 - DirectInput's instance GUID is DirectInput's own per-VID/PID ordinal and is not derived from the key; it moves when a same-VID/PID pad in front of it leaves.
 
 The per-family mechanism is in [SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity).
@@ -275,9 +274,9 @@ Throws `InvalidOperationException` when the profile runs on the UMDF2 driver or 
 public event Action<HMController, HMOutputPacket>? OutputReceived;
 ```
 
-Raised on the SDK's reader thread whenever a host application sends a rumble, haptic, FFB, feature, or LED command to this virtual. The driver wakes that thread for each packet. Multiple invocations per wake are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms, and the thread drains every new packet before it waits again.
+Raised on the SDK's output-polling thread (~125 Hz, ~8 ms cadence) whenever a host application sends a rumble, haptic, FFB, feature, or LED command to this virtual. Multiple invocations per poll iteration are normal (DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms; the ring buffer drains all three on the next poll).
 
-Handlers run on that thread, **not the consumer's UI thread**. Marshal back to UI thread if needed. Keep handlers cheap: the ring buffer holds 64 slots × 256-byte payload, and when a handler stalls while a host writes more than 64 packets, the oldest get overwritten.
+Handlers run on the polling thread, **not the consumer's UI thread**. Marshal back to UI thread if needed. Keep handlers cheap: the ring buffer holds 64 slots × 256-byte payload; if a reader stalls past ~512 ms while the producer is bursting, the oldest packets get overwritten.
 
 `HMOutputPacket` carries `Source` (HidOutput / HidFeature / XInput), `ReportId`, `Data` (a `ReadOnlyMemory<byte>` over the SDK's reusable buffer: copy if you need it past the handler return), and a monotonic `SeqNo`.
 
@@ -991,7 +990,7 @@ public sealed class HMPayloadMissingException : InvalidOperationException
 }
 ```
 
-`HMResourceInUseException` is thrown by a create that asks for something another live controller holds: its identity key, a transport index when none is left, or the ParentIdPrefix its identity derives. It is also thrown when a v1.12.0 program starts on the create's transport index during the create, when another program made one of the index's events after the index was chosen, and for a key a context of the same process dropped without `Dispose` still holds. As of v2.4.3 it is thrown as well when a device that a closed program left under the key cannot be removed, and the message names the device. One with the new controller's own instance ID gives a plain `InvalidOperationException` instead. A refused create removes only what it made, so the other program's devices and configuration stay. When no index is left because other programs made objects under the SDK's names, the message counts those indices and names one. The owner fields are set only for an identity key that a program built on HIDMaestro 2.0.0 or later holds. Every other refusal leaves them null, and names the holder in its message at most.
+`HMResourceInUseException` is thrown by a create that asks for something another live controller holds: its identity key, a transport index when none is left, or the ParentIdPrefix its identity derives. It is also thrown when a v1.12.0 program starts on the create's transport index during the create, when another program made one of the index's events after the index was chosen, and for a key a context of the same process dropped without `Dispose` still holds. A refused create removes only what it made, so the other program's devices and configuration stay. When no index is left because other programs made objects under the SDK's names, the message counts those indices and names one. The owner fields are set only for an identity key that a program built on HIDMaestro 2.0.0 or later holds. Every other refusal leaves them null, and names the holder in its message at most.
 
 `HMDriverVersionException` is thrown by a UMDF2 create once its device has started, when the driver that started it does not serve this SDK's protocol 4 (`Problem` is `ProtocolNotServed`) or could not read a value the create wrote (`ValueNotRead`). The create removes its device first. A create installs its own driver over an older one, so `ProtocolNotServed` means a newer driver that dropped protocol 4, which needs an SDK of its release, or a mis-stamped one. No deploy throws it.
 
@@ -1051,7 +1050,7 @@ See [Output Passthrough](output-passthrough.md) and [Force Feedback](force-feedb
 | `HMController.SubmitState` / `SubmitRawReport` | Any | Seqlock write, ~250 ns per call. On a profile with an idle clock (the Valve personas), a per-controller lock serializes it with the idle repeat. Can be called from any thread but typically the consumer's input-poll thread. |
 | `HMPort.SubmitState` / `SubmitRaw` / `Connect` / `Disconnect`, `HMPortFlags` setter | Any | Under the controller's submit lock, so ports can be written from several threads. |
 | `HMPort.OutputChanged` | SDK output thread | NOT the consumer's thread, as with `OutputReceived`. |
-| `HMController.OutputReceived` | SDK reader thread | NOT the consumer's thread. Marshal back if needed. Keep handlers cheap: the ring holds 64 packets. |
+| `HMController.OutputReceived` | SDK poll thread | NOT the consumer's thread. Marshal back if needed. Keep handlers cheap (<512 ms total). |
 | `HMController.PublishPid*` | Any | Lock-protected per-controller (so pool/state writes don't tear). Cheap. |
 | `HMOemNameOverride.Set` / `Clear` | Any (admin) | Global mutex around all three registry writes. |
 | `HMDeviceExtractor.ListDevices` / `Extract` | Any | Read-only. Re-enumerates on every call. |

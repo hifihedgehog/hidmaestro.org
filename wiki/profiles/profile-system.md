@@ -17,13 +17,13 @@ profiles/
     xbox-360-wired.json
     xbox-series-xs-bt.json
     xbox-elite-v2.json
-    ...32 Microsoft profiles
+    ...23 Microsoft profiles
   sony/
     dualsense.json
     dualsense-edge.json
     dualshock-4-v1.json
     dualshock-3.json
-    ...17 Sony profiles
+    ...16 Sony profiles
   nintendo/
     switch-pro.json
     switch2-pro.json
@@ -32,13 +32,13 @@ profiles/
     gamecube-adapter.json
     n64-nso.json
     snes-nso.json
-    ...19 Nintendo profiles
+    ...12 Nintendo profiles
   thrustmaster/
     t300rs.json
     t-flight-hotas-4.json
     t16000m.json
     ...20 Thrustmaster profiles
-  ...56 more vendor folders
+  ...28 more vendor folders
 ```
 
 Vendor folder names are slugs of the manufacturer (`thrustmaster`, `8bitdo`, `vkbsim`). File names are slugs of the model (`xbox-360-wired`, `t-flight-hotas-x`, `dualsense-edge-bt`).
@@ -422,7 +422,6 @@ How a USB/IP device behaves beyond its descriptors. As of v2.0.0 `protocol` sits
 | `commands` | The interrupt OUT `endpoint`, whose packets are each a command. `setReport` makes a SET_REPORT(Output) one command too, its whole data stage, report ID first. `setReportStripsId`, with `setReport` only, drops a leading byte that matches wValue's report ID, when that ID is not 0, from a data stage longer than one byte, as tinyusb does. A reply prefix and status, then `rules`, tried in order: the first that matches applies, and a command no rule matches is ignored. A rule matches a command's bytes, with `..` for any byte, and its length, then sets, stores, ORs or clears registers, writes memory, decodes or raises an output report, and queues a `reply` built from the registers before the rule ran: constant bytes, echoed command bytes, a register, a counter, memory, a bitmap, a layout's bytes, a value or a `snapshot`'s bytes for every port. Each part can take a `while`, and is zeros when it does not hold |
 | `replies` | The channel replies go out on (the input endpoint, or a bulk IN endpoint), `pending`, how many can wait (1 when absent), and `overflow`, which one a reply past them drops |
 | `decoders` | Output reports decoded into named values that `OutputDecoded` carries |
-| `orientation` | v2.4.3. A unit quaternion the device turns by three rates of its state block, for a report that carries the rotation as an orientation. For each report its clock sends, the device writes a block after the state block's last byte, and a layout copies from it: the number of the newest sensor sample, the samples since the last report, the index of the largest component, and the three that follow it, each divided by the largest. The Switch 2 Pro composite's report `0x09` uses it |
 | `halt` | The registers under which the device answers nothing, at least one, and the `status` transfers fail with until a port reset: `EPROTO`, the default, or `EPIPE` |
 | `setProtocol` | `"ack"`, or `"stall"`, the default |
 | `getStatus` | `"descriptor"`: the self-powered bit the configuration declares |
@@ -554,18 +553,16 @@ The profile fields determine which of three architecture groups the runtime inst
 
 ### 1. Plain HID (~200 ms create, ~80 ms dispose)
 
-Profiles on HIDMaestro's UMDF2 driver with no XInput presentation. As of v2.0.0 that includes the nine Microsoft profiles that are no XInput device, the SideWinder Force Feedback 2 and eight keyboards and mice, which carry no `IG_` and no XUSB compatible IDs, so SDL now lists them. A USB profile's parent is `ROOT\HIDClass\<token>`. As of v2.4.2 a Bluetooth profile's has the name a real Bluetooth device has in place of `HIDClass`: `ROOT\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\<token>` for `dualsense-bt`. As of v2.4.3 a mouse's parent is a software device in a container of its own, `SWD\VID_vvvv&PID_pppp\<token>` for a USB mouse and `SWD\` with the Bluetooth name for a Bluetooth one. See [SwDevice and PnP](../reference/swdevice-and-pnp.md#what-moved-to-swd-vs-what-stayed) and [Keyboards and Mice](../sdk/keyboards-and-mice.md#what-windows-sees).
+Profiles on HIDMaestro's UMDF2 driver with no XInput presentation. The parent is `ROOT\HIDClass\<token>`. As of v2.0.0 that includes the nine Microsoft profiles that are no XInput device, the SideWinder Force Feedback 2 and eight keyboards and mice, which carry no `IG_` and no XUSB compatible IDs, so SDL now lists them.
 
-Includes DualSense, DualShock 4, all Logitech wheels, Thrustmaster HOTAS, flight sticks, pedals, arcade sticks, every keyboard and mouse, and most of the 344-profile catalog (311 profiles).
+Includes DualSense, DualShock 4, all Logitech wheels, Thrustmaster HOTAS, flight sticks, pedals, arcade sticks, every keyboard and mouse, and most of the 344-profile catalog (307 profiles).
 
 ```
 ROOT\HIDClass\<token>               ← UMDF2 driver (mshidumdf host)
-  └─ HID\HIDCLASS\1&<hash>&0&0000   ← raw HID PDO, no upper filter
+  └─ HID\VID_054C&PID_0CE6\...       ← raw HID PDO, no upper filter
 ```
 
-The child has its parent's name in its path, with `&ColNN` after the name when the descriptor has several top-level collections.
-
-Lightest stack. One `DIF_REMOVE` on the ROOT parent tears down the entire tree, and for a mouse the close of its software device does (v2.4.3). No XUSB companion device, no Microsoft upper filter.
+Lightest stack. One `DIF_REMOVE` on the ROOT parent tears down the entire tree. No XUSB companion device, no Microsoft upper filter.
 
 ### 2. Non-xinputhid Xbox (~200-700 ms create, ~135 ms dispose)
 
@@ -574,15 +571,14 @@ Profiles whose `xinput` block names `"via": "xusbCompanion"`, the Xbox 360 famil
 Includes Xbox 360 Wired (`xbox-360-wired`), Xbox 360 Type 2, Xbox 360 Wireless, Xbox 360 dance pad, Xbox 360 Arcade Stick, Xbox 360 Wheel V1/V2, Xbox 360 Guitar V1/V2 and the Xbox 360 flight stick: a 10-profile group. Xbox Adaptive is not in it. It sets `driverMode: xinputhid` and belongs to the group below.
 
 ```
-ROOT\VID_045E&PID_028E&IG_00\<token> ← UMDF2 driver (main HID device)
+ROOT\VID_045E&PID_028E&IG_00\NNNN    ← UMDF2 driver (main HID device)
   │                                    UpperFilters += "xinputhid" per-instance
   │                                    (SDK-written; blocks WGI from synthesizing
   │                                    a duplicate HID-backed Gamepad)
   └─ HID\VID_045E&PID_028E&IG_00\... ← HID child (raw PDO, input.inf)
-SWD\HIDMAESTRO\<token>               ← XUSB companion (HMXInput.dll)
+SWD\HIDMAESTRO\<sid>_NNNN            ← XUSB companion (HMXInput.dll)
   │                                    SwDeviceCreate, System class, explicit
-  │                                    per-controller ContainerID. The main HID
-  │                                    device stays in the computer's container.
+  │                                    per-controller ContainerID (shared with main HID).
   │                                    UpperFilters = "xinputhid" from INF
   │                                    (admits the companion to WGI's XUSB
   │                                    dispatch; xinputhid.sys does not actually
@@ -599,23 +595,21 @@ Profiles with `driverMode: "xinputhid"`. These match `xinputhid.inf [GIP_Hid]` b
 Includes the whole Xbox One / Series / Elite family, wired and Bluetooth: `xbox-series-xs`, `xbox-series-xs-bt`, `xbox-one-s`, `xbox-one-s-bt`, `xbox-one-s-bt-full`, `xbox-one-original`, `xbox-one-rev1`, `xbox-elite-v1`, `xbox-elite-v2`, `xbox-elite-v2-bt`, `xbox-elite-v2-bt-v2` and `xbox-adaptive`. Twelve profiles using Microsoft's GIP-over-HID protocol.
 
 ```
-SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\<token>
+SWD\HIDMAESTRO_VID_045E_PID_0B13&IG_00\<sid>_NNNN
   │                                  ← UMDF2 driver via SwDeviceCreate
   │                                    (mshidumdf host). Explicit non-sentinel
   │                                    ContainerID closes the slot-1-skip
   │                                    bit-2 path in xinput1_4!FUN_18000de2c.
   │                                    Underscore between VID and PID avoids
-  │                                    the `VID_xxxx&PID_yyyy&IG_zz` PnP edge case.
+  │                                    the `VID_*&PID_*&IG_*` PnP edge case;
   │                                    `&IG_00` retained for HIDAPI/SDL3/Chromium.
-  └─ HID\HIDMAESTRO_VID_045E_PID_02FF&IG_00\...
+  └─ HID\HIDMAESTRO_VID_045E_PID_0B13&IG_00\...
         │                            ← HID child (xinputhid.inf, xinputhid
         │                              upper filter)
         ├─ xinputhid.sys              ← Microsoft inbox kernel filter
         ├─ XInput delivery (internal)
         └─ 16-button HID synthesis
 ```
-
-This is the wired Xbox Series pad, `xbox-series-xs`. As of v2.4.2 a Bluetooth pad has the name of a real one: the parent of `xbox-series-xs-bt` is `SWD\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\<token>`.
 
 Both sides fast post-v1.3.2. xinputhid is a Microsoft inbox kernel filter driver; we don't ship it. The SwD-first removal ordering in v1.3.1 closes the SwD parent first, and the children cascade automatically.
 
@@ -630,15 +624,15 @@ Both sides fast post-v1.3.2. xinputhid is a Microsoft inbox kernel filter driver
    - no XInput &rarr; plain HID
    - `"via": "xusbCompanion"` &rarr; non-xinputhid Xbox (XUSB companion)
    - `"via": "xinputhid"`, or `driverMode: "xinputhid"` &rarr; xinputhid Xbox
-3. **Container ID assignment.** Per-controller GUID, `{48494430-4D41-4553-5452-4F000000<idx>}` for a controller without an identity key (ASCII `HID0MAESTRO`, three zero bytes and the 16-bit index). It goes to each device made with `SwDeviceCreate`: an xinputhid pad's parent, an XUSB companion and, as of v2.4.3, a mouse's parent. A device under `ROOT\` stays in the computer's own container. See [SwDevice and PnP](../reference/swdevice-and-pnp.md).
+3. **Container ID assignment.** Per-controller GUID `{48494430-4D41-4553-5452-4F00...<idx>}` (ASCII "HIDMAESTRO" + 16-bit index). Shared by the main HID and any companion so xinput1_4 and Settings dedupe them. See [SwDevice and PnP](../reference/swdevice-and-pnp.md).
 4. **Per-instance registry write.** Writes `ControllerIndex`, `Vid`, `Pid`, `ProductString`, `ManufacturerString`, `DeviceDescription`, `ReportDescriptor` (REG_BINARY), the compiled feature and XUSB answers, etc. to `HKLM\SOFTWARE\HIDMaestro\Controller<index>` and the device's HW key. The driver reads these at `EvtDeviceAdd`.
-5. **Device creation.** Plain HID via `SetupDiCreateDeviceInfoW`; SWD profiles, mice among them as of v2.4.3, via `SwDeviceCreate` (called through `hmswd.exe` to bypass a .NET P/Invoke incompat).
+5. **Device creation.** Plain HID via `SetupDiCreateDeviceInfoW`; SWD profiles via `SwDeviceCreate` (called through `hmswd.exe` to bypass a .NET P/Invoke incompat).
 6. **PnP wait.** Polls the HID child for `DN_STARTED`. Up to 10 s on slow machines; typically <100 ms.
 7. **XInput slot-claim wait** for Xbox profiles. Capped at 500 ms post-v1.3.2 to avoid 13-14 s freezes when xinputhid's allocator is in a stuck state.
 8. **UpperFilter writes** for non-xinputhid Xbox profiles. INF carries it on the companion; SDK writes per-instance on the main HID device.
 9. **Friendly-name application.** Best-effort; finalize via `HMContext.FinalizeNames` after all controllers are created.
 
-The full per-archetype sequence lives in `DeviceOrchestrator.cs`'s `SetupController`. See [Lifecycle and Teardown](../reference/lifecycle-and-teardown.md) for the disposal counterpart.
+The full per-archetype sequence lives in `DeviceOrchestrator.cs`'s `SetupController` (~390 lines). See [Lifecycle and Teardown](../reference/lifecycle-and-teardown.md) for the disposal counterpart.
 
 ---
 

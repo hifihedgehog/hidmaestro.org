@@ -2441,56 +2441,49 @@
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   owner-record entry for the controller
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   identity: token, ContainerID, ParentIdPrefix, serial, all from the identity key,
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   or from the transport index when the caller passed none
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   {48494430-4D41-4553-5452-4F000000 + 16-bit index} for the index identity
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>   then the devices a closed program left under the identity are removed, an XUSB
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>   companion among them, except a prior life of this create&#39;s own main device, which
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>   the steps below replace (v2.4.3)
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>4. Per-instance owner pipe, shared sections and events, N = transport index
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>   (HMController.SectionNames lists them), in this order:
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>   \\.\pipe\HIDMaestroOwner&lt;N&gt; first: a v1.12.0 program that took the index
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>     meanwhile holds it, and the create is refused before any section is written
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>   Global\HIDMaestroInput&lt;N&gt;, CompanionInputEvent&lt;N&gt;, InputAck&lt;N&gt;,
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>   InputAckEvent&lt;N&gt;, Version&lt;N&gt;, then InputEvent&lt;N&gt;, then Output&lt;N&gt;
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>   PID state section is lazy: only created on first PublishPidPool
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>   Global\HIDMaestroStopEvent&lt;N&gt; and OutputEvent&lt;N&gt; are the driver&#39;s, created
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>     in EvtDeviceAdd (a USB/IP persona&#39;s OutputEvent&lt;N&gt; is the SDK&#39;s)
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>5. Per-instance registry write
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>   HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;:
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>     ReportDescriptor (REG_BINARY)
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>     VendorId / ProductId / VersionNumber (REG_DWORD)
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>     ProductString (REG_SZ)
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>     InputReportByteLength (REG_DWORD)
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>     InputReportId (REG_BINARY, v2.0.0): report ID, 32-bit length, descriptor
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>     FeatureAnswers (REG_BINARY, v2.0.0): the compiled feature answer table
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>   HKLM\SOFTWARE\HIDMaestro\Identity\&lt;token&gt; (v2.0.0): the controller&#39;s index,
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>     which the driver reads before its first start
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>     [profile-specific extras]
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>     VendorId and ProductId are written first. DeviceInstanceId, which no
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>     driver read, is no longer written (v2.0.0)
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>6. Driver-store check (UMDF2 creates): a missing driver package deploys under
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>   the deploy lock, HIDMaestro.Admin\Deploy
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>7. Registration gate (v2.0.0), per devnode: rivals for the ParentIdPrefix and a
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>   prior life of the id removed, each removal under the PnP lock and its removal
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>   test, up to 30 s for Windows&#39; pending installs (CMP_WaitNoPendingInstallEvents),
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>   then HIDMaestro.Admin\Pnp taken and one more look, up to three rounds
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>8. Device registration under the PnP lock, instance name = the identity token:
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>   plain HID profiles:    SetupDiCreateDeviceInfoW ROOT\HIDClass\&lt;token&gt;, ParentIdPrefix written before DIF_REGISTERDEVICE
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>   xinputhid profiles:    hmswd.exe create SWD\HIDMAESTRO_VID_*_PID_*&amp;IG_00\&lt;token&gt;, ParentIdPrefix written right after.
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>                          When the HID child arrived before the write, under a prefix of Windows&#39; own, the
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>                          device is removed and created again on its record, which has the prefix by then
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>   mice (v2.4.3):         hmswd.exe create SWD\VID_*&amp;PID_*\&lt;token&gt;, then as for xinputhid
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>   non-xinputhid Xbox:    SetupDiCreateDeviceInfoW (main HID) + hmswd.exe create SWD\HIDMAESTRO\&lt;token&gt; (XUSB companion)
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>   Bluetooth (v2.4.2):    a real Bluetooth device&#39;s name in place of HIDClass, VID_*&amp;PID_* or HIDMAESTRO_VID_*_PID_*
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>   the lock is let go after each registration, and the driver goes onto the new
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>   devnode alone with DiInstallDevice (v2.0.0)
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>9. WaitForHidChild       (10 s budget)
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>10. WaitForDeviceStarted  (5 s budget)
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>11. WaitForXInputSlotClaim (500 ms budget post-v1.3.2)
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>12. Per-instance UpperFilter writes (xinputhid-companion-XOR-tripwire profiles only)
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>13. Friendly-name application (best-effort, FinalizeNames runs the polled re-apply)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   {48494430-4D41-4553-5452-4F00 + 16-bit index} for the index identity
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>4. Per-instance owner pipe, shared sections and events, N = transport index
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>   (HMController.SectionNames lists them), in this order:
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>   \\.\pipe\HIDMaestroOwner&lt;N&gt; first: a v1.12.0 program that took the index
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>     meanwhile holds it, and the create is refused before any section is written
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>   Global\HIDMaestroInput&lt;N&gt;, CompanionInputEvent&lt;N&gt;, InputAck&lt;N&gt;,
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>   InputAckEvent&lt;N&gt;, Version&lt;N&gt;, then InputEvent&lt;N&gt;, then Output&lt;N&gt;
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>   PID state section is lazy: only created on first PublishPidPool
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>   Global\HIDMaestroStopEvent&lt;N&gt; and OutputEvent&lt;N&gt; are the driver&#39;s, created
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>     in EvtDeviceAdd (a USB/IP persona&#39;s OutputEvent&lt;N&gt; is the SDK&#39;s)
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>5. Per-instance registry write
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>   HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;:
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>     ReportDescriptor (REG_BINARY)
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>     VendorId / ProductId / VersionNumber (REG_DWORD)
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>     ProductString (REG_SZ)
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>     InputReportByteLength (REG_DWORD)
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>     InputReportId (REG_BINARY, v2.0.0): report ID, 32-bit length, descriptor
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>     FeatureAnswers (REG_BINARY, v2.0.0): the compiled feature answer table
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>   HKLM\SOFTWARE\HIDMaestro\Identity\&lt;token&gt; (v2.0.0): the controller&#39;s index,
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>     which the driver reads before its first start
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>     [profile-specific extras]
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>     VendorId and ProductId are written first. DeviceInstanceId, which no
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>     driver read, is no longer written (v2.0.0)
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>6. Driver-store check (UMDF2 creates): a missing driver package deploys under
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>   the deploy lock, HIDMaestro.Admin\Deploy
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>7. Registration gate (v2.0.0), per devnode: rivals for the ParentIdPrefix and a
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>   prior life of the id removed, each removal under the PnP lock and its removal
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>   test, up to 30 s for Windows&#39; pending installs (CMP_WaitNoPendingInstallEvents),
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>   then HIDMaestro.Admin\Pnp taken and one more look, up to three rounds
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>8. Device registration under the PnP lock, instance name = the identity token:
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>   plain HID profiles:    SetupDiCreateDeviceInfoW ROOT\HIDClass\&lt;token&gt;, ParentIdPrefix written before DIF_REGISTERDEVICE
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>   xinputhid profiles:    hmswd.exe create SWD\HIDMAESTRO_VID_*_PID_*&amp;IG_00\&lt;token&gt;, ParentIdPrefix reconciled, then the restart
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>   non-xinputhid Xbox:    SetupDiCreateDeviceInfoW (main HID) + hmswd.exe create SWD\HIDMAESTRO\&lt;token&gt; (XUSB companion)
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>   the lock is let go after each registration, and the driver goes onto the new
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>   devnode alone with DiInstallDevice (v2.0.0)
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>9. WaitForHidChild       (10 s budget)
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>10. WaitForDeviceStarted  (5 s budget)
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>11. WaitForXInputSlotClaim (500 ms budget post-v1.3.2)
+<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>12. Per-instance UpperFilter writes (xinputhid-companion-XOR-tripwire profiles only)
+<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>13. Friendly-name application (best-effort, FinalizeNames runs the polled re-apply)
 </code></pre></div>
 <p>The driver wakes on PnP binding and reads its configuration from the registry written in step 5. The shared sections from step 4 are opened lazily by the driver (LocalService can't <code>CreateFileMapping(Global\)</code>, only <code>OpenFileMapping</code> what the SDK already created).</p>
-<p>If any step fails after the lease, <code>TeardownController</code> is run as a best-effort cleanup, then the lease is released, so the transport index and identity go back to the machine only once the devices are gone, and the exception reaches the consumer. A create refused with <code>HMResourceInUseException</code>, because a v1.12.0 program took its index, a running program's device holds its ParentIdPrefix or a device a closed program left under its key cannot be removed (v2.4.3), has made no device yet. It releases only what it made, its sections, ledger holds and configuration key, and leaves the index's devices to the program that owns them. Since v2.0.0 a create also throws <code>InvalidOperationException</code> when its device's prior life is still there after its removal, when a gamepad or XUSB companion is not made, and when another program holds the PnP lock for ten minutes. See <a href="../../sdk/programs-side-by-side/#creates-that-now-fail">Creates that now fail</a>.</p>
+<p>If any step fails after the lease, <code>TeardownController</code> is run as a best-effort cleanup, then the lease is released, so the transport index and identity go back to the machine only once the devices are gone, and the exception reaches the consumer. A create refused with <code>HMResourceInUseException</code>, because a v1.12.0 program took its index or a running program's device holds its ParentIdPrefix, has made no device yet. It releases only what it made, its sections, ledger holds and configuration key, and leaves the index's devices to the program that owns them. Since v2.0.0 a create also throws <code>InvalidOperationException</code> when its device's prior life is still there after its removal, when a gamepad or XUSB companion is not made, and when another program holds the PnP lock for ten minutes. See <a href="../../sdk/programs-side-by-side/#creates-that-now-fail">Creates that now fail</a>.</p>
 <hr />
 <h2 id="three-wait-gates">Three wait gates<a class="headerlink" href="#three-wait-gates" title="Permanent link">&para;</a></h2>
 <p>After <code>SwDeviceCreate</code> (or <code>SetupDiCreateDeviceInfoW</code>) returns success, the device isn't fully usable yet. Three wait gates ensure we only return to the consumer when downstream APIs can read the device.</p>
@@ -2639,27 +2632,26 @@
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>   removal
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>4. Per-archetype removal:
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>   plain HID:           DIF_REMOVE on the ROOT\ device
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>   mice (v2.4.3):       hmswd.exe remove (SwD parent)
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   non-xinputhid Xbox:  hmswd.exe remove (XUSB companion) + DIF_REMOVE (main HID)
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>   xinputhid Xbox:      hmswd.exe remove (SwD parent) + cascade waits
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>5. Removal test per device (v2.0.0): out of the tree, the record gone for an
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>   uninstall, then CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED within 2 s more.
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>   A HID child removed with its parent counts on the parent&#39;s notification.
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>   Each removal holds HIDMaestro.Admin\Pnp from its call through its test
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>6. Close shared memory mappings
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>7. Free per-controller registry path
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>8. Release the index back to the context&#39;s free pool
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>   non-xinputhid Xbox:  hmswd.exe remove (XUSB companion) + DIF_REMOVE (main HID)
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   xinputhid Xbox:      hmswd.exe remove (SwD parent) + cascade waits
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>5. Removal test per device (v2.0.0): out of the tree, the record gone for an
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>   uninstall, then CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED within 2 s more.
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>   A HID child removed with its parent counts on the parent&#39;s notification.
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>   Each removal holds HIDMaestro.Admin\Pnp from its call through its test
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>6. Close shared memory mappings
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>7. Free per-controller registry path
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>8. Release the index back to the context&#39;s free pool
 </code></pre></div>
 <p>For SwD-enumerated devices, step 4 uses the SwD-first ordering (see below). For plain HID devices, <code>DIF_REMOVE</code> and the per-device removal test are sufficient.</p>
 <p>Since v2.0.0 each removal holds the machine-wide PnP lock from its call through its removal test, so removals run one at a time, in a program and across programs, and no program of this release registers a device while another removes one. The test ends <code>Removed</code>, <code>GoneWithoutRemoved</code> (logged, never refused) or <code>NotGone</code> (the next registration of that id is refused). A parent removed with <code>SetupDiRemoveDevice</code> or <code>SwDeviceClose</code> gets its caller's budget, and every removal whose call finishes its work before it returns gets 2 s. See <a href="../../sdk/programs-side-by-side/#registrations-and-removals">Registrations and removals</a>.</p>
 <h3 id="a-removal-no-program-can-refuse-v200">A removal no program can refuse (v2.0.0)<a class="headerlink" href="#a-removal-no-program-can-refuse-v200" title="Permanent link">&para;</a></h3>
 <p>A queried removal asks every program that has the device open, and one refusal stops it. Steam holds the PlayStation pads' HID children open, and through v1.12.0 its refusal (<code>PNP_VetoOutstandingOpen</code>) stopped a <code>Dispose</code> halfway: the class installer had already deleted the HID child's driver and service, Windows marked the record as needing a reboot, and every later HID child on that path failed its start with problem code 19.</p>
-<p>Since v2.0.0 a <code>Dispose</code> of a ROOT device first makes that query itself, as Safely Remove Hardware does (<code>CM_Query_And_Remove_SubTreeW</code>), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the <code>Dispose</code> ask the driver to fail the device, through the remove events of driver protocol 5 (<a href="../umdf2-driver-internals/#failing-the-device-on-request-v200-protocol-5">UMDF2 Driver Internals</a>). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the <code>Dispose</code> returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under <code>SWD\</code>, the xinputhid parents and as of v2.4.3 a mouse's, get neither the query nor the request. <code>SwDeviceClose</code> removes them, and no program can refuse that. A USB/IP persona is not asked.</p>
+<p>Since v2.0.0 a <code>Dispose</code> of a ROOT device first makes that query itself, as Safely Remove Hardware does (<code>CM_Query_And_Remove_SubTreeW</code>), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard or mouse, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the <code>Dispose</code> ask the driver to fail the device, through the remove events of driver protocol 5 (<a href="../umdf2-driver-internals/#failing-the-device-on-request-v200-protocol-5">UMDF2 Driver Internals</a>). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the <code>Dispose</code> returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under <code>SWD\</code>, the xinputhid parents, keep the queried removal, and a USB/IP persona is not asked.</p>
 <p>A create at an identity whose previous device a program still holds open gets that devnode back, marked for removal and never started (<code>DN_WILL_BE_REMOVED</code>). The create stops waiting on that flag and fails within about 2 s, saying that a program still holds the device, and a create after the program lets go starts normally.</p>
 <p>A ROOT create also reads the HID child records under its identity's prefix. When one is out of the tree, names HIDMaestro and has no driver, as the refusal above left records through v1.12.0, the parent takes the next prefix of the identity, <code>1&amp;hash&amp;1</code> to <code>1&amp;hash&amp;3</code>, the counter Windows raises when it mints one, and its HID child starts on a path with no such record. The rival guard and the ParentIdPrefix written to the parent use the prefix taken, and sweeps count every identity's alternates as HIDMaestro's.</p>
 <hr />
 <h2 id="swd-first-removal-ordering-v131">SwD-first removal ordering (v1.3.1)<a class="headerlink" href="#swd-first-removal-ordering-v131" title="Permanent link">&para;</a></h2>
-<p>Two of the three architecture groups own a SwDevice-enumerated parent: Xbox 360 Wired (XUSB companion is SwD) and Xbox Series BT (main HID is SwD). As of v2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the <code>HSWDEVICE</code> handle, <strong>not</strong> the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.</p>
+<p>Two of the three architecture groups own a SwDevice-enumerated parent: Xbox 360 Wired (XUSB companion is SwD) and Xbox Series BT (main HID is SwD). SwDevice lifetimes are anchored to the <code>HSWDEVICE</code> handle, <strong>not</strong> the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.</p>
 <h3 id="pre-v131-hid-children-first-broken">Pre-v1.3.1: HID-children-first (broken)<a class="headerlink" href="#pre-v131-hid-children-first-broken" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>1. DIF_REMOVE on every HID child first
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2. WaitForDeviceRemoval per child (2,000 ms timeout each: always times out
@@ -2832,7 +2824,7 @@
 <p><code>InstallDriver</code> is <strong>idempotent across version bumps</strong>: manual uninstall before reinstall is almost never the right move.</p>
 <p>The cleanup command does the right thing because:</p>
 <ul>
-<li>It walks every HIDMaestro PnP entry by enumerator name (<code>SWD\HIDMAESTRO*</code>, <code>ROOT\HIDClass</code>, <code>ROOT\VID_*&amp;PID_*&amp;IG_00</code>, a Bluetooth profile's segment under either, and as of v2.4.3 a mouse's <code>SWD\VID_*&amp;PID_*</code>).</li>
+<li>It walks every HIDMaestro PnP entry by enumerator name (<code>SWD\HIDMAESTRO*</code>, <code>ROOT\VID_*&amp;PID_*&amp;IG_00</code>).</li>
 <li>It calls <code>hmswd.exe remove</code> for SWD entries (the only documented teardown for <code>SWDeviceLifetimeParentPresent</code>).</li>
 <li>It calls <code>DIF_REMOVE</code> for ROOT entries.</li>
 <li>After the sweep, if a driver-package delete is desired, it runs <code>pnputil /delete-driver</code> (no force flags).</li>

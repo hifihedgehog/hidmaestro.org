@@ -2322,7 +2322,7 @@
 <li>The shared memory section names (<code>Global\HIDMaestroInput&lt;N&gt;</code>, etc.), listed by <code>HMController.SectionNames</code>.</li>
 <li>The per-instance registry path (<code>HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;</code>).</li>
 <li>The <code>ControllerIndex</code> the driver reads from its device key, and the serial number string (<code>HM-CTL-&lt;N&gt;</code> zero-padded to 4 digits).</li>
-<li>The default identity of a controller created without an identity key, and with it the ContainerID GUID's last 16 bits (<code>{48494430-...-4F00&lt;idx:X4&gt;}</code>).</li>
+<li>The default identity of a controller created without an identity key, and with it the ContainerID GUID's last 16 bits (<code>{48494430-...-4F000000&lt;idx:X4&gt;}</code>).</li>
 </ul>
 <p>The devnode instance names and the ContainerID derive from the identity key when the caller passes one, and from the transport index otherwise, so a controller created with a key comes back at the same paths across processes. A keyless controller can land on another transport index, and so another identity, when another program holds its slot's index. See <a href="../swdevice-and-pnp/#stable-device-identity">SwDevice and PnP</a> and <a href="../../sdk/programs-side-by-side/#transport-index">Programs Side by Side</a>.</p>
 <hr />

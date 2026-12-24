@@ -2439,7 +2439,7 @@
 <p>Writing only HKLM <code>DirectInput</code> was the v1.x.0 implementation. Real-world bug reports came in for clone-PID controllers showing pre-populated names like "PC TWIN SHOCK Gamepad" even after Set was called. The fix is the three-target write under a global mutex, captured before mutation. Issue #7.</p>
 <hr />
 <h2 id="implementation">Implementation<a class="headerlink" href="#implementation" title="Permanent link">&para;</a></h2>
-<p>The full sequence lives in <code>OemNameOverrideStore.cs</code> (~325 lines). The API surface is <code>HMOemNameOverride.cs</code> (~150 lines). Three named registry-key constants, three target descriptors, a global mutex, and the pending-hive layout. Read those files for the byte-level details.</p>
+<p>The full sequence lives in <code>OemNameOverrideStore.cs</code>. The API surface is <code>HMOemNameOverride.cs</code>. Three named registry-key constants, three target descriptors, a global mutex, and the pending-hive layout. Read those files for the byte-level details.</p>
 <hr />
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>

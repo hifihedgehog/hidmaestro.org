@@ -2520,9 +2520,11 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">           </span><span class="n">DataSize</span><span class="p">;</span><span class="w">        </span><span class="c1">//  4 bytes: HID input report data size (excluding Report ID)</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">UCHAR</span><span class="w">           </span><span class="n">Data</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w">       </span><span class="c1">// 256 bytes: HID input report data (native descriptor format)</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">UCHAR</span><span class="w">           </span><span class="n">GipData</span><span class="p">[</span><span class="mi">14</span><span class="p">];</span><span class="w">     </span><span class="c1">//  14 bytes: GIP-format data for XUSB GET_STATE</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span><span class="w"> </span><span class="n">HIDMAESTRO_SHARED_INPUT</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">PHIDMAESTRO_SHARED_INPUT</span><span class="p">;</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="cp">#pragma pack(pop)</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1">// Total: 362 bytes</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">           </span><span class="n">ExtendedReportSize</span><span class="p">;</span><span class="w">     </span><span class="c1">//  4 bytes: 0, or the length of a whole report (v1.3.5)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">UCHAR</span><span class="w">           </span><span class="n">ExtendedReportData</span><span class="p">[</span><span class="mi">80</span><span class="p">];</span><span class="w"> </span><span class="c1">// 80 bytes: that report when it fits, its Report ID included</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span><span class="w"> </span><span class="n">HIDMAESTRO_SHARED_INPUT</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">PHIDMAESTRO_SHARED_INPUT</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="cp">#pragma pack(pop)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1">// Total: 362 bytes</span>
 </code></pre></div>
 <p>Single-producer (the SDK consumer's <code>SubmitState</code> call), multi-reader (the main driver's worker thread, the XUSB companion's <code>IOCTL_XUSB_GET_STATE</code> handler).</p>
 <h3 id="why-256-bytes-for-data">Why 256 bytes for <code>Data</code>?<a class="headerlink" href="#why-256-bytes-for-data" title="Permanent link">&para;</a></h3>
@@ -2694,7 +2696,7 @@
 </code></pre></div>
 <p>If <code>slotSeqBefore != nextSeq</code>, the reader has fallen behind by at least 64 writes: the slot we were going to read has been overwritten. The reader skips ahead to current Head and resumes; the consumer would see a SeqNo gap if it tracks them.</p>
 <h3 id="reader-stall-threshold">Reader-stall threshold<a class="headerlink" href="#reader-stall-threshold" title="Permanent link">&para;</a></h3>
-<p>64 slots give the reader 512 ms of handler-stall headroom before the oldest packet would be overwritten (the reader itself is event-driven since issue #34, so drain latency is dispatch cost, not poll cadence). If the consumer's <code>OutputReceived</code> handler stalls past that threshold while the producer is bursting, the oldest packets get overwritten.</p>
+<p>The reader is event-driven since issue #34, so it drains each packet as it comes. If the consumer's <code>OutputReceived</code> handler stalls while the producers write more than 64, the oldest get overwritten.</p>
 <p>Pre-1.1.40 the channel was single-slot, latest-write-wins. <code>pid.dll</code> writes Set Effect → Set Constant Force → Effect Operation Start within 1-3 ms; the middle (magnitude) packet got coalesced. Issue #16. The 64-slot ring is the fix.</p>
 <h3 id="periodic-mapping-refresh">Periodic mapping refresh<a class="headerlink" href="#periodic-mapping-refresh" title="Permanent link">&para;</a></h3>
 <p>The driver and companion both close and re-open the output mapping every 500 writes (~2 s at typical XInput polling rate) for stale-handle recovery. If the SDK tears down and recreates the section between sessions, the cached handle points at the old destroyed kernel object: writes go nowhere. Periodic re-open picks up the fresh section.</p>
@@ -2764,10 +2766,10 @@
 <p>Mirrors vJoy's <code>Ffb_GetNextFreeEffect</code>. <code>pid.dll</code>'s follow-up <code>GetFeature(0x12 Block Load)</code> reads from the same shared section; the handshake completes within <code>pid.dll</code>'s synchronous IOCTL pair.</p>
 <p>The bitmap is <strong>outside</strong> the seqlock'd block intentionally so EBI alloc/free never has to synchronize with <code>PublishPid*</code> writers. <code>BL_*</code> fields ARE inside the seqlock and the driver writes them atomically with SeqNo increment after a successful allocation.</p>
 <p>The consumer reads the assigned EBI via <code>HMController.GetCurrentPidBlockLoad()</code>. See <a href="../../sdk/force-feedback/">Force Feedback</a> for the consumer-side pattern.</p>
-<p><code>PID Block Free</code> (Output 0x1B) writes are captured to the output ring as <code>HidOutput</code> so the consumer's handler can clear the bit if it wants to track. The driver does <strong>not</strong> auto-clear: deliberate; the consumer is responsible for that bookkeeping.</p>
+<p><code>PID Block Free</code> (0x1B) clears the effect's bit and a <code>PID Device Control</code> reset (0x1C, value 4) clears the bitmap. The driver does both when the report arrives by <code>HidD_SetOutputReport</code> or <code>HidD_SetFeature</code>, then captures it to the output ring. A Block Free sent with <code>WriteFile</code> is captured and leaves the bitmap as it was.</p>
 <hr />
 <h2 id="version-section-v200">Version section (v2.0.0)<a class="headerlink" href="#version-section-v200" title="Permanent link">&para;</a></h2>
-<p><code>Global\HIDMaestroVersion&lt;N&gt;</code>, 64 bytes, <code>HIDMAESTRO_VERSION_INFO</code> in <code>driver/driver.h</code>. The SDK creates it beside the input section before the devnode exists and writes its half, the identity tag included. It also writes the controller's index under <code>HKLM\SOFTWARE\HIDMaestro\Identity\&lt;token&gt;</code> before any PnP work. No existing layout changed.</p>
+<p><code>Global\HIDMaestroVersion&lt;N&gt;</code>, 64 bytes, <code>HIDMAESTRO_VERSION_INFO</code> in <code>driver/hm_contract.h</code>. The SDK creates it beside the input section before the devnode exists and writes its half, the identity tag included. It also writes the controller's index under <code>HKLM\SOFTWARE\HIDMaestro\Identity\&lt;token&gt;</code> before any PnP work. No existing layout changed.</p>
 <table>
 <thead>
 <tr>
@@ -2799,7 +2801,7 @@
 </tr>
 <tr>
 <td>20</td>
-<td>Driver protocol, 4, and 0 until written</td>
+<td>Driver protocol, 5, and 0 until written</td>
 <td>driver</td>
 </tr>
 <tr>
@@ -2809,7 +2811,7 @@
 </tr>
 <tr>
 <td>32</td>
-<td>Driver capabilities: 0x3, the input acknowledgement's delivered bit (0x1) and release bit (0x2)</td>
+<td>Driver capabilities: 0x7, the input acknowledgement's delivered bit (0x1), release bit (0x2) and, as of v2.4.0, wide frame bit (0x4)</td>
 <td>driver</td>
 </tr>
 <tr>
@@ -2900,7 +2902,7 @@
 </code></pre></div>
 <p>The owner pipe's first instance is created with <code>FILE_FLAG_FIRST_PIPE_INSTANCE</code>. If a program built on v1.12.0 took the same index in the meantime, the create stops with <code>HMResourceInUseException</code> rather than share its sections.</p>
 <p>The driver and companion both <code>OpenFileMapping</code> (not <code>Create</code>): LocalService doesn't have permission to create.</p>
-<p>Beside the sections, the SDK writes each index's configuration under <code>HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;</code>. As of v2.0.0 that configuration gains <code>InputReportId</code> (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the <code>InputReportByteLength</code> beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds <code>FeatureAnswers</code>, its compiled feature answer table. The driver reads both only under the version contract (see <a href="#version-section-v200">Version section</a>), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds <code>DeviceInstanceId</code>, which no driver read, and a create writes <code>VendorId</code> and <code>ProductId</code> first. See <a href="../umdf2-driver-internals/">UMDF2 Driver Internals</a>.</p>
+<p>Beside the sections, the SDK writes each index's configuration under <code>HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;</code>. As of v2.0.0 that configuration gains <code>InputReportId</code> (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the <code>InputReportByteLength</code> beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds <code>FeatureAnswers</code>, its compiled feature answer table. The driver reads that table only under the version contract (see <a href="#version-section-v200">Version section</a>), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds <code>DeviceInstanceId</code>, which no driver read, and a create writes <code>VendorId</code> and <code>ProductId</code> first. See <a href="../umdf2-driver-internals/">UMDF2 Driver Internals</a>.</p>
 <p>The SDK closes (<code>CloseHandle</code>) all sections in <code>HMController.Dispose</code> after the device removal IOCTL completes. The kernel reclaims the <code>Global\</code> namespace entry once the last handle drops. If the SDK process crashes without closing, the kernel reclaims when the process exits.</p>
 <p>The driver's stale-handle recovery loop (close + re-open every 500 reads / writes) handles the cross-session case where the SDK creates a fresh section after a previous one was closed.</p>
 <hr />

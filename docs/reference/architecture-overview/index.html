@@ -2221,85 +2221,41 @@
 
 <h1 id="architecture-overview">Architecture Overview<a class="headerlink" href="#architecture-overview" title="Permanent link">&para;</a></h1>
 <p>The 30,000-foot view of HIDMaestro: every component, what it owns, and how data flows from a consumer's <code>SubmitState</code> call to a game seeing input. Use this page as the starting point for the architecture chapter; the deep-dive subpages cover one component each.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>graph TB
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    subgraph &quot;Consumer process (PadForge, your app, ...)&quot;
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        APP[Consumer code&lt;br/&gt;SubmitState / OutputReceived]
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        SDK[HIDMaestro.Core.dll&lt;br/&gt;HMContext / HMController]
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        OUT[OutputReader thread&lt;br/&gt;~125 Hz poll]
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    end
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    subgraph &quot;Helper process&quot;
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        HMSWD[hmswd.exe&lt;br/&gt;SwDeviceCreate, instance-id, container]
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    end
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    subgraph &quot;Per-controller WUDFHost: main HID&quot;
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        DRV[HIDMaestro.dll&lt;br/&gt;UMDF2 lower filter&lt;br/&gt;EvtIoDeviceControl]
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        WORKER[Worker thread&lt;br/&gt;Event-driven shared-mem reader]
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    end
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    subgraph &quot;Per-controller WUDFHost: XUSB companion (Xbox 360 family only)&quot;
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        COMP[HMXInput.dll&lt;br/&gt;UMDF2 function driver&lt;br/&gt;IOCTL_XUSB_*]
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        PUMP[8 ms WAIT_FOR_INPUT pump]
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    end
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    subgraph &quot;Kernel HID stack&quot;
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        HIDCLASS[HidClass.sys]
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        MSHID[mshidumdf.sys&lt;br/&gt;HID minidriver proxy]
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        WUDFRD[WUDFRd.sys&lt;br/&gt;UMDF reflector]
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        XINPUTHID[xinputhid.sys&lt;br/&gt;HID upper filter&lt;br/&gt;Xbox Series BT only]
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    end
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    subgraph &quot;Pagefile-backed shared memory&quot;
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>        SHIN[Global\HIDMaestroInput&lt;N&gt;&lt;br/&gt;362 bytes]
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        SHOUT[Global\HIDMaestroOutput&lt;N&gt;&lt;br/&gt;~16.5 KB ring]
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>        SHPID[Global\HIDMaestroPidState&lt;N&gt;&lt;br/&gt;HID PID 1.0 mirror]
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    end
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    subgraph &quot;Downstream consumers&quot;
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        DI[DirectInput / dinput8.dll]
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        XI[XInput / xinput1_4.dll]
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        WGI[Microsoft GameInput / WGI]
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>        SDL[SDL3 / HIDAPI]
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>        BR[Browser Gamepad]
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>    end
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    APP --&gt; SDK
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>    SDK --&gt; SHIN
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    SDK --&gt; SHOUT
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>    SDK --&gt; SHPID
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>    SDK -.-&gt; HMSWD
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    HMSWD --&gt; WUDFRD
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>    SHIN --&gt; WORKER
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>    WORKER --&gt; DRV
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>    DRV --&gt; MSHID
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>    MSHID --&gt; HIDCLASS
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>    SHIN --&gt; COMP
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>    COMP --&gt; WUDFRD
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>    SHOUT --&gt; COMP
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>    HIDCLASS --&gt; XINPUTHID
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>    XINPUTHID --&gt; DI
-<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>    XINPUTHID --&gt; XI
-<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>    XINPUTHID --&gt; WGI
-<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>    HIDCLASS --&gt; SDL
-<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>    HIDCLASS --&gt; BR
-<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>    WGI --&gt; XI
-<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>
-<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>    DRV --&gt; SHOUT
-<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>    COMP --&gt; SHOUT
-<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>    SHOUT --&gt; OUT
-<a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>    OUT --&gt; APP
-<a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>
-<a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>    style SDK fill:#fff3e0
-<a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>    style DRV fill:#f3e5f5
-<a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a>    style COMP fill:#f3e5f5
-<a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a>    style HMSWD fill:#fff3e0
-<a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a>    style SHIN fill:#e8f5e9
-<a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a>    style SHOUT fill:#e8f5e9
-<a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a>    style SHPID fill:#e8f5e9
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>┌──────────────────────────────────────────────────────────────────────────┐
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│ Consumer process (PadForge, your app, ...)                               │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>│  Your code: SubmitState, OutputReceived                                  │
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│  HIDMaestro.Core.dll: HMContext, HMController, output reader thread      │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>└──────────────────────────────────────────────────────────────────────────┘
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>      ↓ input   ↑ output                              ↓ create, remove
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>┌────────────────────────────────────────────┐  ┌──────────────────────────┐
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│ Shared memory, one set per controller      │  │ hmswd.exe                │
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│  Global\HIDMaestroInput&lt;N&gt;, 362 bytes      │  │  SwDeviceCreate for an   │
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│  Global\HIDMaestroOutput&lt;N&gt;, ~16.5 KB ring │  │  xinputhid pad, an XUSB  │
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│  Global\HIDMaestroPidState&lt;N&gt;, HID PID 1.0 │  │  companion or a mouse    │
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>└────────────────────────────────────────────┘  └──────────────────────────┘
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>      ↓ input   ↑ output                     ↓ input   ↑ output
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>┌───────────────────────────────────┐  ┌───────────────────────────────────┐
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│ WUDFHost.exe: main HID            │  │ WUDFHost.exe: XUSB companion      │
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│  HIDMaestro.dll                   │  │  HMXInput.dll                     │
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│  UMDF2 lower filter               │  │  UMDF2 function driver            │
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│  Event-driven worker thread       │  │  Xbox 360 family only             │
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>└───────────────────────────────────┘  └───────────────────────────────────┘
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>      ↓ input   ↑ output                     ↓ input   ↑ output
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>┌───────────────────────────────────┐  ┌───────────────────────────────────┐
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│ Kernel HID stack                  │  │ Kernel                            │
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│  WUDFRd.sys, mshidumdf.sys        │  │  WUDFRd.sys                       │
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│  HidClass.sys                     │  │  XUSB device interface            │
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│  xinputhid.sys, for Xbox One,     │  │                                   │
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│  Series, Elite and Adaptive pads  │  │                                   │
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>└───────────────────────────────────┘  └───────────────────────────────────┘
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>      ↓ input   ↑ output                     ↓ input   ↑ output
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>┌───────────────────────────────────┐  ┌───────────────────────────────────┐
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│ DirectInput, SDL3 / HIDAPI,       │  │ XInput                            │
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│ browsers, GameInput / WGI,        │  │ GameInput / WGI                   │
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>│ XInput through xinputhid.sys      │  │                                   │
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>└───────────────────────────────────┘  └───────────────────────────────────┘
 </code></pre></div>
+<p>This is a controller on the UMDF2 driver. On the USB/IP driver the SDK serves the device itself, from the same shared memory and through usbip-win2's host controller, and neither <code>HIDMaestro.dll</code> nor <code>HMXInput.dll</code> runs.</p>
 <hr />
 <h2 id="the-five-components">The five components<a class="headerlink" href="#the-five-components" title="Permanent link">&para;</a></h2>
 <h3 id="1-hidmaestrocoredll-the-sdk">1. <code>HIDMaestro.Core.dll</code>: the SDK<a class="headerlink" href="#1-hidmaestrocoredll-the-sdk" title="Permanent link">&para;</a></h3>
@@ -2312,14 +2268,14 @@
 <li>Allocate per-context slots and machine-wide transport indices, and orchestrate <code>SetupController</code> (registry write &rarr; <code>SwDeviceCreate</code> or <code>SetupDiCreateDeviceInfoW</code> &rarr; PnP wait &rarr; XInput slot-claim wait).</li>
 <li>Compile a profile's device model at create (v2.0.0): ports, the USB/IP device protocol and the WinUSB binding are JSON, and the SDK refuses a profile that declares them wrongly before it takes anything machine-wide.</li>
 <li>Provide the abstract <code>HMGamepadState</code> &rarr; HID descriptor encoding.</li>
-<li>Run the per-controller output-reader background thread that drains the shared output ring at ~125 Hz.</li>
+<li>Run the per-controller output-reader background thread, which the driver wakes for each packet in the shared output ring.</li>
 <li>Manage HID PID 1.0 force-feedback shared state.</li>
 <li>Manage <code>joy.cpl</code> OEM-name overrides with crash-safe restore.</li>
 <li>Embed and load the 344-profile catalog, through source-generated JSON, so the SDK also runs in NativeAOT and trimmed single-file apps (v2.0.0).</li>
 </ul>
-<p>Lines of code: ~5,300 in public surface (<code>HMContext</code> / <code>HMController</code> / <code>HidDescriptorBuilder</code> / <code>HMProfileBuilder</code> / <code>HMDeviceExtractor</code> / <code>HMOemNameOverride</code> / value types) plus ~16,600 in <code>Internal/</code> (<code>DeviceOrchestrator</code>, <code>DeviceManager</code>, <code>SwdDeviceFactory</code>, <code>DriverBuilder</code>, <code>HidDescriptorReconstructor</code>, <code>HidReportBuilder</code>, <code>SharedMemoryIO</code>, <code>OemNameOverrideStore</code>, <code>PnputilHelper</code>, etc.).</p>
+<p>The public surface includes <code>HMContext</code>, <code>HMController</code>, <code>HidDescriptorBuilder</code>, <code>HMProfileBuilder</code>, <code>HMDeviceExtractor</code>, <code>HMOemNameOverride</code> and value types. <code>Internal/</code> includes <code>DeviceOrchestrator</code>, <code>DeviceManager</code>, <code>SwdDeviceFactory</code>, <code>DriverBuilder</code>, <code>HidDescriptorReconstructor</code>, <code>HidReportBuilder</code>, <code>SharedMemoryIO</code>, <code>OemNameOverrideStore</code> and <code>PnputilHelper</code>.</p>
 <h3 id="2-hidmaestrodll-the-umdf2-driver">2. <code>HIDMaestro.dll</code>: the UMDF2 driver<a class="headerlink" href="#2-hidmaestrodll-the-umdf2-driver" title="Permanent link">&para;</a></h3>
-<p>Lives in a per-controller <code>WUDFHost.exe</code> instance. Compiled from <code>driver/driver.c</code> (2,782 lines). Acts as a UMDF2 lower filter under <code>mshidumdf.sys</code>: the standard pattern from Microsoft's <a href="https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2"><code>vhidmini2</code> sample</a>. The HID class stack sees a real HID device; HIDMaestro is the user-mode component that:</p>
+<p>Lives in a per-controller <code>WUDFHost.exe</code> instance. Compiled from <code>driver/driver.c</code>. Acts as a UMDF2 lower filter under <code>mshidumdf.sys</code>: the standard pattern from Microsoft's <a href="https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2"><code>vhidmini2</code> sample</a>. The HID class stack sees a real HID device; HIDMaestro is the user-mode component that:</p>
 <ul>
 <li>Synthesizes the descriptor from the per-controller registry key written by the SDK at create time.</li>
 <li>Owns a worker thread (<code>WorkerThread</code>) that opens the per-controller shared input section and signals on <code>Global\HIDMaestroInputEvent&lt;N&gt;</code> to wake on each new frame.</li>
@@ -2331,19 +2287,19 @@
 <p>INF: <code>hidmaestro.inf</code>. Class GUID: <code>{745a17a0-74d3-11d0-b6fe-00a0c90f57da}</code> (HIDClass). <code>LowerFilters = WUDFRd</code>. <code>UmdfHostProcessSharing = ProcessSharingDisabled</code> so each instance gets its own host process.</p>
 <p>Detail: <a href="../umdf2-driver-internals/">UMDF2 Driver Internals</a>.</p>
 <h3 id="3-hmxinputdll-the-xusb-companion">3. <code>HMXInput.dll</code>: the XUSB companion<a class="headerlink" href="#3-hmxinputdll-the-xusb-companion" title="Permanent link">&para;</a></h3>
-<p>Lives in a separate per-controller <code>WUDFHost.exe</code>. Compiled from <code>driver/companion.c</code> (957 lines). Acts as a UMDF2 function driver under the System setup class. Created <strong>only for non-xinputhid Xbox profiles</strong> (Xbox 360 Wired family). Responsibilities:</p>
+<p>Lives in a separate per-controller <code>WUDFHost.exe</code>. Compiled from <code>driver/companion.c</code>. Acts as a UMDF2 function driver under the System setup class. Created <strong>only for non-xinputhid Xbox profiles</strong> (Xbox 360 Wired family). Responsibilities:</p>
 <ul>
 <li>Register the XUSB device interface (<code>{EC87F1E3-...}</code>) for <code>xinput1_4.dll</code> discovery.</li>
-<li>Run an 8 ms <code>WAIT_FOR_INPUT</code> pump that drains pended <code>IOCTL_XUSB_WAIT_FOR_INPUT</code> requests with 29-byte XUSB-state replies. Required for WGI's async input pump (<code>XusbDevice::QueueInputBuffer</code>).</li>
+<li>Hold each <code>IOCTL_XUSB_WAIT_FOR_INPUT</code> request and complete it with the 29-byte XUSB state when a frame changes the pad's state. Required for WGI's async input pump (<code>XusbDevice::QueueInputBuffer</code>).</li>
 <li>Translate the 14-byte GIP-format buffer the SDK packs in shared memory into XINPUT_GAMEPAD wire format on <code>IOCTL_XUSB_GET_STATE</code>.</li>
 <li>Capture <code>IOCTL_XUSB_SET_STATE</code> 5-byte vibration packets and publish them into the output ring as <code>HMOutputSource.XInput</code>.</li>
 <li>Answer <code>IOCTL_XUSB_GET_BATTERY_INFO</code> and <code>IOCTL_XUSB_GET_LED_STATE</code>. Both replies carry a two-byte version word before the payload, and the battery reply is <code>00 00 01 03</code>, wired and full.</li>
 <li>Carry a registry-string <code>UpperFilters = "xinputhid"</code>. This does <strong>not</strong> load the kernel filter, because the System class is not a filter target. It passes WGI's <code>IsDeviceOrAncestorFilteredBy</code> <code>wcsncmp</code> check, which admits the device to WGI's XUSB dispatch path.</li>
 </ul>
-<p>INF: <code>hidmaestro_xusb.inf</code>. Class GUID: <code>{4D36E97D-...}</code> (System). Created via <code>SwDeviceCreate</code> with explicit per-controller ContainerID (shared with the main HID device).</p>
+<p>INF: <code>hidmaestro_xusb.inf</code>. Class GUID: <code>{4D36E97D-...}</code> (System). Created via <code>SwDeviceCreate</code> with the controller's own ContainerID. The main HID device stays in the computer's container.</p>
 <p>Detail: <a href="../xusb-companion/">XUSB Companion</a>.</p>
 <h3 id="4-hmswdexe-the-swdevice-helper">4. <code>hmswd.exe</code>: the SwDevice helper<a class="headerlink" href="#4-hmswdexe-the-swdevice-helper" title="Permanent link">&para;</a></h3>
-<p>Standalone native executable (~299 lines C). Created <strong>only because</strong> <code>.NET 10</code>'s P/Invoke to <code>cfgmgr32!SwDeviceCreate</code> returns <code>0x8007007E ERROR_MOD_NOT_FOUND</code> on Win11 26200, while the identical C call succeeds. Neither <code>CoInitializeEx</code>, preloaded DLLs, <code>UnmanagedCallersOnly</code> function pointers, nor explicit function-ptr marshaling fix it. Rather than ship a broken managed migration path, the SDK invokes this small helper via <code>Process.Start</code>.</p>
+<p>Standalone native executable, written in C. Created <strong>only because</strong> <code>.NET 10</code>'s P/Invoke to <code>cfgmgr32!SwDeviceCreate</code> returns <code>0x8007007E ERROR_MOD_NOT_FOUND</code> on Win11 26200, while the identical C call succeeds. Neither <code>CoInitializeEx</code>, preloaded DLLs, <code>UnmanagedCallersOnly</code> function pointers, nor explicit function-ptr marshaling fix it. Rather than ship a broken managed migration path, the SDK invokes this small helper via <code>Process.Start</code>.</p>
 <p>Args: <code>create | remove &lt;enumerator&gt; &lt;suffix&gt; &lt;container-guid&gt; &lt;hw-ids&gt; &lt;compat-ids&gt; &lt;description&gt;</code>. Returns the resulting instance ID on stdout for the SDK to record.</p>
 <p>Lifetime: <code>SWDeviceLifetimeParentPresent</code> so the device persists past process exit. <code>remove</code> reconnects to the previously-created device by re-<code>SwDeviceCreate</code>-ing with identical args (the docs guarantee this returns a fresh handle to the existing device), downgrades lifetime to <code>Handle</code>, then <code>SwDeviceClose</code>.</p>
 <p>Detail: <a href="../swdevice-and-pnp/">SwDevice and PnP</a>.</p>
@@ -2423,13 +2379,14 @@
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Driver / companion captures bytes
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  ↓ takes OutputLock
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  ↓ increments Head, writes Slots[(Head-1) % 64]
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>─────── shared memory boundary ────────
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>SDK output reader thread on next poll (~8 ms cadence)
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  ↓ TryReadOutputFrame: Head moved, drain new slots in seqlock-safe order
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>Raises HMController.OutputReceived(packet) on poll thread
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  ↓ Consumer handler decodes per (Source, ReportId)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  ↓ signals Global\HIDMaestroOutputEvent&lt;N&gt;
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>─────── shared memory boundary ────────
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>SDK output reader thread wakes on the event
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  ↓ TryReadOutputFrame: Head moved, drain new slots in seqlock-safe order
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>Raises HMController.OutputReceived(packet) on that thread
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>  ↓ Consumer handler decodes per (Source, ReportId)
 </code></pre></div>
-<p>Multiple <code>OutputReceived</code> invocations per poll iteration are normal: PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three drain on the next poll.</p>
+<p>Multiple <code>OutputReceived</code> invocations per wake are normal: PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms, and the reader drains every new slot before it waits again.</p>
 <hr />
 <h2 id="the-three-architecture-groups-recap">The three architecture groups (recap)<a class="headerlink" href="#the-three-architecture-groups-recap" title="Permanent link">&para;</a></h2>
 <table>
@@ -2444,36 +2401,36 @@
 <tbody>
 <tr>
 <td><strong>Plain HID</strong></td>
-<td>DualSense, Logitech wheels, Thrustmaster HOTAS, and everything outside the Xbox families</td>
-<td><code>ROOT\HIDClass\&lt;token&gt;</code></td>
+<td>311: DualSense, Logitech wheels, Thrustmaster HOTAS, and everything outside the Xbox families</td>
+<td><code>ROOT\HIDClass\&lt;token&gt;</code>, <code>ROOT\&lt;Bluetooth name&gt;\&lt;token&gt;</code> over Bluetooth (v2.4.2), or for a mouse <code>SWD\VID_vvvv&amp;PID_pppp\&lt;token&gt;</code> or <code>SWD\&lt;Bluetooth name&gt;\&lt;token&gt;</code> (v2.4.3)</td>
 <td>Lightest stack. No companion.</td>
 </tr>
 <tr>
 <td><strong>Non-xinputhid Xbox</strong></td>
-<td>Xbox 360 Wired family (~6)</td>
+<td>10: the Xbox 360 family</td>
 <td><code>ROOT\VID_045E&amp;PID_*&amp;IG_00\&lt;token&gt;</code> + <code>SWD\HIDMAESTRO\&lt;token&gt;</code></td>
 <td>Two device trees. XUSB companion.</td>
 </tr>
 <tr>
 <td><strong>xinputhid Xbox</strong></td>
-<td>Xbox Series BT, Xbox One BT, Xbox Elite v2 BT (~4)</td>
-<td><code>SWD\HIDMAESTRO_VID_045E_PID_*&amp;IG_00\&lt;token&gt;</code></td>
+<td>12: Xbox One, Series, Elite and Adaptive, wired and Bluetooth</td>
+<td><code>SWD\HIDMAESTRO_VID_045E_PID_*&amp;IG_00\&lt;token&gt;</code>, or over Bluetooth <code>SWD\&lt;Bluetooth name&gt;&amp;IG_00\&lt;token&gt;</code> (v2.4.2)</td>
 <td>xinputhid kernel filter binds upstream. SwD-enumerated parent.</td>
 </tr>
 </tbody>
 </table>
-<p><code>&lt;token&gt;</code> is the controller's identity token, the same on every life of that controller: see <a href="../swdevice-and-pnp/#stable-device-identity">SwDevice and PnP</a>.</p>
+<p><code>&lt;token&gt;</code> is the controller's identity token, the same on every life of that controller: see <a href="../swdevice-and-pnp/#stable-device-identity">SwDevice and PnP</a>. <code>&lt;Bluetooth name&gt;</code> is what a real Bluetooth device has there: see <a href="../swdevice-and-pnp/#what-moved-to-swd-vs-what-stayed">What moved to SWD</a>. The other 11 profiles run on the USB/IP driver and are in none of the three groups.</p>
 <p>See <a href="../../profiles/profile-system/">Profile System</a> for the runtime classification and <a href="../lifecycle-and-teardown/">Lifecycle and Teardown</a> for per-group create/dispose latencies.</p>
 <hr />
 <h2 id="file-source-layout">File / source layout<a class="headerlink" href="#file-source-layout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>HIDMaestro/
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>├── driver/                        ; native UMDF2 sources
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>│   ├── driver.c                   ; main HID driver (2,782 lines)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>│   ├── driver.c                   ; main HID driver
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>│   ├── driver.h                   ; device context, IOCTL constants, shared-section types
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>│   ├── companion.c                ; XUSB companion (957 lines)
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>│   ├── companion.c                ; XUSB companion
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>│   ├── hidmaestro.inf             ; main HID INF
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>│   ├── hidmaestro_xusb.inf        ; XUSB companion INF
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>│   └── hmswd/hmswd.c              ; SwDevice helper (299 lines)
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>│   └── hmswd/hmswd.c              ; SwDevice helper
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>│
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>├── sdk/HIDMaestro.Core/           ; the C# SDK
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>│   ├── HMContext.cs               ; entry point, profile catalog, controller alloc
@@ -2488,20 +2445,20 @@
 <a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>│   ├── HMPidState.cs              ; PID FFB enums + structs
 <a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>│   ├── HMHidDeviceInfo.cs         ; HID device info from extractor
 <a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>│   ├── Internal/
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>│   │   ├── DeviceOrchestrator.cs  ; SetupController / TeardownController (2,700 lines)
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>│   │   ├── DeviceManager.cs       ; PnP device tree management (1,093 lines)
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>│   │   ├── SwdDeviceFactory.cs    ; hmswd.exe wrapping (397 lines)
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>│   │   ├── DriverBuilder.cs       ; embedded payload extract + sign (521 lines)
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>│   │   ├── HidReportBuilder.cs    ; HID descriptor parse + report encode (1,050 lines)
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>│   │   ├── HidDescriptorReconstructor.cs  ; preparsed → descriptor (1,002 lines)
-<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>│   │   ├── SharedMemoryIO.cs      ; shared section wire format (927 lines)
-<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>│   │   ├── OemNameOverrideStore.cs ; crash-safe OEM name registry writes (325 lines)
-<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>│   │   ├── PnputilHelper.cs       ; pnputil + devcon shell-out helpers (280 lines)
-<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>│   │   ├── ControllerProfile.cs   ; internal profile model (719 lines)
-<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>│   │   ├── HidDeviceEnumerator.cs ; SetupDi enumerate connected HIDs (233 lines)
-<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>│   │   ├── HidPreparsedData.cs    ; HidD_GetPreparsedData wrapper (150 lines)
-<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>│   │   ├── DeviceProperties.cs    ; DEVPKEY_* read/write (298 lines)
-<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>│   │   ├── DeviceNodeCreator.cs   ; SetupDiCreateDeviceInfoW path (440 lines)
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>│   │   ├── DeviceOrchestrator.cs  ; SetupController / TeardownController
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>│   │   ├── DeviceManager.cs       ; PnP device tree management
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>│   │   ├── SwdDeviceFactory.cs    ; hmswd.exe wrapping
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>│   │   ├── DriverBuilder.cs       ; embedded payload extract + sign
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>│   │   ├── HidReportBuilder.cs    ; HID descriptor parse + report encode
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>│   │   ├── HidDescriptorReconstructor.cs  ; preparsed → descriptor
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>│   │   ├── SharedMemoryIO.cs      ; shared section wire format
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>│   │   ├── OemNameOverrideStore.cs ; crash-safe OEM name registry writes
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>│   │   ├── PnputilHelper.cs       ; pnputil + devcon shell-out helpers
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>│   │   ├── ControllerProfile.cs   ; internal profile model
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>│   │   ├── HidDeviceEnumerator.cs ; SetupDi enumerate connected HIDs
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>│   │   ├── HidPreparsedData.cs    ; HidD_GetPreparsedData wrapper
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>│   │   ├── DeviceProperties.cs    ; DEVPKEY_* read/write
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>│   │   ├── DeviceNodeCreator.cs   ; SetupDiCreateDeviceInfoW path
 <a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>│   │   ├── EmbeddedManifest.cs    ; SHA-256 of embedded payload
 <a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>│   │   └── TimeoutScale.cs        ; HIDMAESTRO_TIMEOUT_SCALE env var
 <a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>│   └── Resources/                 ; embedded driver payload

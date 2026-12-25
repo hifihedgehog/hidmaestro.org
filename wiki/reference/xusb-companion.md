@@ -2,9 +2,9 @@
 
 `HMXInput.dll` is a UMDF2 function driver that registers the XUSB device interface for profiles whose `xinput` block names `"via": "xusbCompanion"`: the ten Xbox 360 profiles, and a profile made outside the catalog that takes `xbox-360-wired`'s presentation from the identity defaults (VID 045E with "xbox" in its id, name or product string).
 
-The companion is a **separate device node** at `SWD\HIDMAESTRO\<token>`, paired with the main HID device (`ROOT\VID_045E&PID_028E&IG_00\<token>`) via shared ContainerID. Real Xbox controllers have XUSB and HID on the same PDO; HIDMaestro uses two device nodes because `mshidumdf.sys` suppresses XUSB IOCTLs on devices it hosts.
+The companion is a **separate device node** at `SWD\HIDMAESTRO\<token>`, paired with the main HID device (`ROOT\VID_045E&PID_028E&IG_00\<token>`) by the controller's identity token. Real Xbox controllers have XUSB and HID on the same PDO; HIDMaestro uses two device nodes because `mshidumdf.sys` suppresses XUSB IOCTLs on devices it hosts.
 
-Source: [`driver/companion.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/companion.c) (1,165 lines), [`driver/hm_contract.h`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hm_contract.h), [`driver/hidmaestro_xusb.inf`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hidmaestro_xusb.inf).
+Source: [`driver/companion.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/companion.c), [`driver/hm_contract.h`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hm_contract.h), [`driver/hidmaestro_xusb.inf`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hidmaestro_xusb.inf).
 
 For the main HID driver, see [UMDF2 Driver Internals](umdf2-driver-internals.md). For why this exists at all (and not as a child PDO of the main HID), see [SwDevice and PnP](swdevice-and-pnp.md).
 
@@ -14,9 +14,9 @@ For the main HID driver, see [UMDF2 Driver Internals](umdf2-driver-internals.md)
 
 UMDF2 drivers cannot publish PDOs as children of a bus. The WDF child-list / PDO-init APIs are KMDF-only; UMDF2 linker errors confirm. Real Xbox controllers expose XUSB and HID on a single physical device because the kernel-mode `xusb22.sys` is a bus driver that publishes both interfaces; we can't replicate that in user mode.
 
-The workaround is two peer device nodes that share a ContainerID. From the user's perspective (Settings, Device Manager, `xinput1_4`), they're one logical controller. From the OS's perspective they're two devnodes: one HIDClass, one System.
+The workaround is two peer device nodes, one HIDClass and one System, with the same identity token and the same shared sections.
 
-The shared ContainerID (`{48494430-4D41-4553-5452-4F00...<idx>}`) is what makes Settings group them into one entry and what makes `xinput1_4!FUN_18000c728` dedupe them into a single XInput slot. See [SwDevice and PnP](swdevice-and-pnp.md).
+They are in two containers. The companion is a software device with the controller's own ContainerID, and the main HID device is under `ROOT\`, which Windows keeps in the computer's container. XInput still gives the pad one slot, because only the companion registers the XUSB interface. Windows.Gaming.Input lists it once because of the [tripwire](#the-xinputhid-upperfilter-tripwire) on the main HID device. See [SwDevice and PnP](swdevice-and-pnp.md#which-devices-get-the-controllers-containerid).
 
 ---
 
@@ -233,18 +233,15 @@ The Guide button (`HMButton.Guide` &rarr; bit 0x40 of `btnHigh`) is translated t
 
 WGI's `XusbDevice::QueueInputBuffer` (`Windows.Gaming.Input.dll @ 0x18006af0c`) issues `IOCTL_XUSB_WAIT_FOR_INPUT` async via `InputOutputIoctlAsync` and waits for the 29-byte XUSB state to arrive. Completing it synchronously, or with an error, **kills the pump** (verified empirically), and `Gamepad::SendControllerVibration` silently bails at the `flag_0x184` gate because `OnInputResumed` never fires on the WGI Gamepad's `IGameControllerInputSink`.
 
-So the companion has a manual-dispatch queue (`WaitForInputQueue`) and an 8 ms periodic timer (`CompanionPumpTimer`) that drains it:
+So the companion parks each request in a manual-dispatch queue (`WaitForInputQueue`) and completes it when a frame changes the pad's state. `CompanionInputEvent` wakes the pump thread on a new frame (v1.3.19), and as of v2.1.0 the 8 ms timer (`CompanionPumpTimer`) takes a turn only while that event cannot be opened. Shortened from `CompanionReportLocked`:
 
 ```c
-VOID CompanionPumpTimer(WDFTIMER Timer)
-{
-    PCOMPANION_CTX ctx = ...;
-    WDFREQUEST req;
-    while (WdfIoQueueRetrieveNextRequest(ctx->WaitForInputQueue, &req) == STATUS_SUCCESS) {
-        UCHAR state[29];
-        FormatWaitForInputResponse(ctx, state);
-        CopyToRequest(req, state, 29);
-    }
+if (!stateChanged) return;              // the decoded pad equals the last one sent
+BuildXusbState(ctx, state);             // the same 29 bytes for every request
+while (NT_SUCCESS(WdfIoQueueRetrieveNextRequest(ctx->WaitForInputQueue, &req))) {
+    WdfRequestRetrieveOutputBuffer(req, 29, &out, &outLen);
+    RtlCopyMemory(out, state, 29);
+    WdfRequestCompleteWithInformation(req, STATUS_SUCCESS, 29);
 }
 ```
 
@@ -276,7 +273,7 @@ case IOCTL_XUSB_SET_STATE: {
 }
 ```
 
-Whatever bytes the host wrote (typically 5: command, size, lo motor, hi motor, reserved) get published to the output ring as `HMOutputSource.XInput`. The SDK reader picks them up on the next 8 ms poll and raises `HMController.OutputReceived` to the consumer. See [Output Passthrough](../sdk/output-passthrough.md).
+Whatever bytes the host wrote (typically 5: command, size, lo motor, hi motor, reserved) get published to the output ring as `HMOutputSource.XInput`. The companion then signals `Global\HIDMaestroOutputEvent<N>`, and the SDK's reader thread wakes and raises `HMController.OutputReceived` to the consumer. See [Output Passthrough](../sdk/output-passthrough.md).
 
 ---
 
@@ -345,6 +342,6 @@ For 6 controllers (any mix), expect 6-12 `WUDFHost.exe` processes: one per main 
 - [`docs/investigations/wgi-silent-sink-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04): full Ghidra decomp of `Windows.Gaming.Input.dll`'s `OnPnpDeviceAdded`, `IsDeviceOrAncestorFilteredBy`, and the `IOCTL_XUSB_WAIT_FOR_INPUT` 29-byte response format that backs every reverse-engineered claim on this page.
 - [`docs/investigations/issue3-dual-xinputhid-saturation-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04): the per-instance WUDFHost CPU-saturation investigation.
 - [HIDMaestro issue #19](https://github.com/hifihedgehog/HIDMaestro/issues/19): Xbox 360 d-pad XInput regression and v1.3.3 fix that motivated the current GIP `btnHigh` packing.
-- [`driver/companion.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/companion.c): the companion source itself, all 957 lines.
+- [`driver/companion.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/companion.c): the companion source itself.
 - [`driver/hidmaestro_xusb.inf`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hidmaestro_xusb.inf): the INF that registers the System-class device with the `xinputhid` UpperFilter tripwire.
 - [References](references.md): full source bibliography.

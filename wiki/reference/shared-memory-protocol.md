@@ -58,6 +58,8 @@ typedef struct _HIDMAESTRO_SHARED_INPUT {
     ULONG           DataSize;        //  4 bytes: HID input report data size (excluding Report ID)
     UCHAR           Data[256];       // 256 bytes: HID input report data (native descriptor format)
     UCHAR           GipData[14];     //  14 bytes: GIP-format data for XUSB GET_STATE
+    ULONG           ExtendedReportSize;     //  4 bytes: 0, or the length of a whole report (v1.3.5)
+    UCHAR           ExtendedReportData[80]; // 80 bytes: that report when it fits, its Report ID included
 } HIDMAESTRO_SHARED_INPUT, *PHIDMAESTRO_SHARED_INPUT;
 #pragma pack(pop)
 // Total: 362 bytes
@@ -232,7 +234,7 @@ If `slotSeqBefore != nextSeq`, the reader has fallen behind by at least 64 write
 
 ### Reader-stall threshold
 
-64 slots give the reader 512 ms of handler-stall headroom before the oldest packet would be overwritten (the reader itself is event-driven since issue #34, so drain latency is dispatch cost, not poll cadence). If the consumer's `OutputReceived` handler stalls past that threshold while the producer is bursting, the oldest packets get overwritten.
+The reader is event-driven since issue #34, so it drains each packet as it comes. If the consumer's `OutputReceived` handler stalls while the producers write more than 64, the oldest get overwritten.
 
 Pre-1.1.40 the channel was single-slot, latest-write-wins. `pid.dll` writes Set Effect → Set Constant Force → Effect Operation Start within 1-3 ms; the middle (magnitude) packet got coalesced. Issue #16. The 64-slot ring is the fix.
 
@@ -322,13 +324,13 @@ The bitmap is **outside** the seqlock'd block intentionally so EBI alloc/free ne
 
 The consumer reads the assigned EBI via `HMController.GetCurrentPidBlockLoad()`. See [Force Feedback](../sdk/force-feedback.md) for the consumer-side pattern.
 
-`PID Block Free` (Output 0x1B) writes are captured to the output ring as `HidOutput` so the consumer's handler can clear the bit if it wants to track. The driver does **not** auto-clear: deliberate; the consumer is responsible for that bookkeeping.
+`PID Block Free` (0x1B) clears the effect's bit and a `PID Device Control` reset (0x1C, value 4) clears the bitmap. The driver does both when the report arrives by `HidD_SetOutputReport` or `HidD_SetFeature`, then captures it to the output ring. A Block Free sent with `WriteFile` is captured and leaves the bitmap as it was.
 
 ---
 
 ## Version section (v2.0.0)
 
-`Global\HIDMaestroVersion<N>`, 64 bytes, `HIDMAESTRO_VERSION_INFO` in `driver/driver.h`. The SDK creates it beside the input section before the devnode exists and writes its half, the identity tag included. It also writes the controller's index under `HKLM\SOFTWARE\HIDMaestro\Identity\<token>` before any PnP work. No existing layout changed.
+`Global\HIDMaestroVersion<N>`, 64 bytes, `HIDMAESTRO_VERSION_INFO` in `driver/hm_contract.h`. The SDK creates it beside the input section before the devnode exists and writes its half, the identity tag included. It also writes the controller's index under `HKLM\SOFTWARE\HIDMaestro\Identity\<token>` before any PnP work. No existing layout changed.
 
 | Offset | Field | Written by |
 |---|---|---|
@@ -336,9 +338,9 @@ The consumer reads the assigned EBI via `HMController.GetCurrentPidBlockLoad()`.
 | 4 | Oldest driver protocol the SDK runs on, 4 | SDK |
 | 8 | Protocol the SDK speaks, 4 | SDK |
 | 12 | SDK version: major, minor, patch, 0, four 16-bit fields | SDK |
-| 20 | Driver protocol, 4, and 0 until written | driver |
+| 20 | Driver protocol, 5, and 0 until written | driver |
 | 24 | Driver version: major, minor, patch, 0, four 16-bit fields | driver |
-| 32 | Driver capabilities: 0x3, the input acknowledgement's delivered bit (0x1) and release bit (0x2) | driver |
+| 32 | Driver capabilities: 0x7, the input acknowledgement's delivered bit (0x1), release bit (0x2) and, as of v2.4.0, wide frame bit (0x4) | driver |
 | 36 | Oldest SDK protocol the driver serves, 4 | driver |
 | 40, 44 | The XUSB companion's protocol and the oldest SDK protocol it serves | companion |
 | 48 | Identity tag: the 64-bit FNV-1a hash of the controller's identity token in UTF-16LE, no terminator (`HM_0000` gives 0x1FD048916B8D461F) | SDK |
@@ -391,7 +393,7 @@ The owner pipe's first instance is created with `FILE_FLAG_FIRST_PIPE_INSTANCE`.
 
 The driver and companion both `OpenFileMapping` (not `Create`): LocalService doesn't have permission to create.
 
-Beside the sections, the SDK writes each index's configuration under `HKLM\SOFTWARE\HIDMaestro\Controller<N>`. As of v2.0.0 that configuration gains `InputReportId` (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the `InputReportByteLength` beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds `FeatureAnswers`, its compiled feature answer table. The driver reads both only under the version contract (see [Version section](#version-section-v200)), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds `DeviceInstanceId`, which no driver read, and a create writes `VendorId` and `ProductId` first. See [UMDF2 Driver Internals](umdf2-driver-internals.md).
+Beside the sections, the SDK writes each index's configuration under `HKLM\SOFTWARE\HIDMaestro\Controller<N>`. As of v2.0.0 that configuration gains `InputReportId` (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the `InputReportByteLength` beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds `FeatureAnswers`, its compiled feature answer table. The driver reads that table only under the version contract (see [Version section](#version-section-v200)), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds `DeviceInstanceId`, which no driver read, and a create writes `VendorId` and `ProductId` first. See [UMDF2 Driver Internals](umdf2-driver-internals.md).
 
 The SDK closes (`CloseHandle`) all sections in `HMController.Dispose` after the device removal IOCTL completes. The kernel reclaims the `Global\` namespace entry once the last handle drops. If the SDK process crashes without closing, the kernel reclaims when the process exits.
 

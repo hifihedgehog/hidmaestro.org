@@ -245,7 +245,7 @@ This was discovered by Ghidra-decompiling `Windows.Gaming.Input.dll` and seeing 
 
 ### `IOCTL_XUSB_WAIT_FOR_INPUT`: the async input pump
 
-WGI's `XusbDevice::QueueInputBuffer` issues `IOCTL_XUSB_WAIT_FOR_INPUT` async. **Completing it synchronously kills the WGI input pump**: verified empirically. The XUSB companion has a manual-dispatch queue and an 8 ms periodic timer that drains pended requests with the right 29-byte response format. See [XUSB Companion](xusb-companion.md).
+WGI's `XusbDevice::QueueInputBuffer` issues `IOCTL_XUSB_WAIT_FOR_INPUT` async. **Completing it synchronously kills the WGI input pump**: verified empirically. The XUSB companion parks each request in a manual-dispatch queue and completes it with the 29-byte response when a frame changes the pad's state. See [XUSB Companion](xusb-companion.md).
 
 ### XUSB `IOCTL_XUSB_WAIT_FOR_INPUT` 29-byte response format
 

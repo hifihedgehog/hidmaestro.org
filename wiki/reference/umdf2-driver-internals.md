@@ -2,7 +2,7 @@
 
 `HIDMaestro.dll` is a UMDF2 lower filter driver under `mshidumdf.sys`. This page documents the driver's responsibilities, the IOCTL dispatch table, the device context, the worker thread, the seqno-gated `READ_REPORT` path, and the empirical reasons each design choice exists. UMDF2 framework reference: search Microsoft Learn for "User-Mode Driver Framework version 2".
 
-Source: [`driver/driver.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.c) (2,782 lines), [`driver/driver.h`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.h) (526 lines).
+Source: [`driver/driver.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.c), [`driver/driver.h`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.h).
 
 For the XUSB companion driver, see [XUSB Companion](xusb-companion.md). For the SDK side that talks to this driver, see [SDK Reference](../sdk/sdk-reference.md) and [Shared Memory Protocol](shared-memory-protocol.md).
 
@@ -118,7 +118,7 @@ typedef struct _DEVICE_CONTEXT {
 } DEVICE_CONTEXT;
 ```
 
-The full struct is in [`driver/driver.h`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.h#L74).
+The full struct is in [`driver/driver.h`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.h).
 
 ---
 
@@ -145,16 +145,16 @@ Called by the framework when PnP binds the driver to a device. Sequence:
    - `ProductString` (REG_SZ)
    - `InputReportByteLength` (REG_DWORD) for buffer sizing.
    - `FeatureAnswers` (REG_BINARY, v2.0.0): the controller's compiled feature answer table, read only under the version contract (see [Version announcement](#version-announcement-v200)). Without it the driver serves no feature answers.
-   - `InputReportId` (REG_BINARY, v2.0.0, read only under the version contract): the input report a data-only frame fills, in byte 0, its length as a 32-bit little-endian value in bytes 1-4, then the report descriptor the SDK read both from. The driver takes the ID only when that length equals the `InputReportByteLength` it has just read and the descriptor is the one in use, so a value a killed program left never pairs its ID with the length a v1.12.0 program writes for the same index. Without a value that passes, `EvtDeviceAdd` takes the first Report ID item of the descriptor's first Application Collection, as every earlier driver did.
+   - `InputReportId` (REG_BINARY, v2.0.0): the input report a data-only frame fills, in byte 0, its length as a 32-bit little-endian value in bytes 1-4, then the report descriptor the SDK read both from. The driver takes the ID only when that length equals the `InputReportByteLength` it has just read and the descriptor is the one in use, so a value a killed program left never pairs its ID with the length a v1.12.0 program writes for the same index. Without a value that passes, `EvtDeviceAdd` takes the first Report ID item of the descriptor's first Application Collection, as every earlier driver did.
 4. **Set HID device attributes** from the values just read.
 5. **Create the parallel default queue** with `EvtIoDeviceControl` for HID IOCTLs.
 6. **Create the manual queue** for pended `READ_REPORT` requests.
 7. **The locks need no create.** From 2.1.0 the input, output and feature locks are SRW locks in the zeroed device context. Through 2.0.3 the driver created UMDF wait locks here, which UMDF builds on an event, so each acquire and release took a system call.
-8. **Open the input event and create the stop event** (`InputDataEvent`, which the SDK creates, and `StopEvent`). As of v2.0.0 the driver creates `StopEvent` and the output event with `D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)`, so a program that is not elevated cannot open them. A `StopEvent` name another program made first is not used, and the worker gets an unnamed stop event. See [Shared Memory Protocol](shared-memory-protocol.md#section-names).
-9. **Open the shared input mapping** if it exists, **open the output mapping**, **open the PID state mapping** lazily.
+8. **Create the stop event and the output event.** The worker opens `InputDataEvent`, which the SDK creates. As of v2.0.0 the driver creates `StopEvent` and the output event with `D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)`, so a program that is not elevated cannot open them. A `StopEvent` name another program made first is not used, and the worker gets an unnamed stop event. See [Shared Memory Protocol](shared-memory-protocol.md#section-names).
+9. **No section opens here.** The worker opens the input section and those beside it once it has the input event. The output section opens at the first output report, and the PID state section at the first PID request.
 10. **Spawn the worker thread.**
 
-If any of the optional steps fails (e.g. the SDK hasn't created the shared sections yet because we're racing PnP binding against `SetupController`'s registry-then-create-mapping sequence), the driver continues. Subsequent `IOCTL_HID_READ_REPORT` calls retry the open, so PnP order races resolve themselves on the next call.
+The input event may not exist yet when the device starts. The worker looks for it every 200 ms until it opens, and opens the input section with it.
 
 ---
 
@@ -166,7 +166,7 @@ As of v2.0.0 the drivers keep no default device. A devnode with no index, neithe
 
 ## EvtIoDeviceControl: the dispatch table
 
-Every HID class request marshals through here as one of the `IOCTL_UMDF_HID_*` codes from `<hidport.h>`:
+Every HID class request marshals through here as one of the `IOCTL_HID_*` or `IOCTL_UMDF_HID_*` codes from `<hidport.h>`:
 
 | IOCTL | Handler |
 |-------|---------|
@@ -175,12 +175,14 @@ Every HID class request marshals through here as one of the `IOCTL_UMDF_HID_*` c
 | `IOCTL_HID_GET_REPORT_DESCRIPTOR` | Copy `ctx->ReportDescriptor` to the output buffer. |
 | `IOCTL_HID_READ_REPORT` | Seqno-gated cache hit OR pend in `ManualQueue`. See below. |
 | `IOCTL_HID_WRITE_REPORT` | Capture as `HidOutput` source &rarr; output ring. |
-| `IOCTL_UMDF_HID_GET_FEATURE` | Serve PID Pool / Block Load / State from PID state shared section. |
-| `IOCTL_UMDF_HID_SET_FEATURE` | Capture as `HidFeature` source &rarr; output ring. Auto-allocate EBI on PID Create New Effect (Report ID 0x11). |
-| `IOCTL_UMDF_HID_GET_INPUT_REPORT` | Synchronous read from the input cache (rare path; mostly used by HIDAPI). |
-| `IOCTL_UMDF_HID_SET_OUTPUT_REPORT` | Capture as `HidOutput` source &rarr; output ring. |
-| `IOCTL_HID_GET_STRING` | Return product / manufacturer / serial string per `HID_STRING_ID_*`. |
-| (anything else) | Pass through with `STATUS_NOT_IMPLEMENTED`. |
+| `IOCTL_UMDF_HID_GET_FEATURE` | Serve the controller's feature answers (v2.0.0), then PID Pool / Block Load / State from the PID state shared section. |
+| `IOCTL_UMDF_HID_SET_FEATURE` | On a PID report, first allocate an EBI (Create New Effect, 0x11), free one (Block Free, 0x1B) or free all (Device Control, 0x1C, with the reset value 4). Then capture as `HidFeature` source &rarr; output ring. |
+| `IOCTL_UMDF_HID_GET_INPUT_REPORT` | `HidD_GetInputReport`. As of v2.4.3 the latest report of the ID asked for, at its declared length, and `STATUS_NOT_SUPPORTED` for one that has not been sent. Through v2.4.2 the last report sent, whatever its ID. |
+| `IOCTL_UMDF_HID_SET_OUTPUT_REPORT` | Free EBIs on Block Free and a Device Control reset as `SET_FEATURE` does, then capture as `HidOutput` source &rarr; output ring. |
+| `IOCTL_HID_GET_STRING` | Return the serial string for the serial number's ID and the product string for every other, the manufacturer's included. |
+| `IOCTL_HID_GET_INDEXED_STRING` | Return the product string. |
+| `IOCTL_HID_ACTIVATE_DEVICE`, `IOCTL_HID_DEACTIVATE_DEVICE`, `IOCTL_HID_SEND_IDLE_NOTIFICATION_REQUEST` | Complete with `STATUS_SUCCESS`. |
+| (anything else) | Complete with `STATUS_NOT_IMPLEMENTED`. |
 
 ### IOCTL constants: the v1.1.39 fix
 
@@ -219,72 +221,90 @@ The fix is a **seqno gate**:
 ```c
 NTSTATUS HandleReadReport(WDFREQUEST Request, PDEVICE_CONTEXT ctx)
 {
-    /* New data since last delivery? Complete synchronously. */
-    if (ctx->SharedMemSeqNo > ctx->LastDeliveredInputSeqNo) {
+    /* A frame no read has carried yet? Complete synchronously. */
+    if (ctx->InputReportPending && CachedAfterDeliveredLocked(ctx)) {
         CompleteRequestWithCachedReport(Request, ctx);
+        ctx->InputReportPending = FALSE;
         ctx->LastDeliveredInputSeqNo = ctx->SharedMemSeqNo;
         return STATUS_SUCCESS;
     }
 
-    /* No new data: pend in ManualQueue. The worker thread completes us
-       on the next ProcessSharedInput tick. */
+    /* No new data: pend in ManualQueue. The worker thread completes one
+       parked read per frame. The driver looks once more after the park,
+       for a frame the worker cached in between. */
     return WdfRequestForwardToIoQueue(Request, ctx->ManualQueue);
 }
 ```
+
+`CachedAfterDeliveredLocked` compares the two SeqNos by serial number arithmetic, so the frame after the counter wraps counts as new. Through v2.0.3 the test was `>`, which left that read parked until the next frame.
 
 `ProcessSharedInput` (called by the worker thread on each `InputDataEvent` signal):
 
 ```c
 VOID ProcessSharedInput(PDEVICE_CONTEXT ctx)
 {
-    ReadInputFrameSeqlocked(ctx);    // updates ctx->InputReport, ctx->SharedMemSeqNo
+    /* Updates ctx->InputReport and ctx->SharedMemSeqNo. A frame already
+       read ends here. */
+    if (!ReadNewFrameSeqlocked(ctx)) return;
+    ctx->InputReportPending = TRUE;
 
-    /* Drain ManualQueue: every pended READ_REPORT gets the new bytes. */
+    /* One frame completes one parked READ_REPORT. The others stay parked
+       for the next frame. */
     WDFREQUEST req;
-    while (WdfIoQueueRetrieveNextRequest(ctx->ManualQueue, &req) == STATUS_SUCCESS) {
+    if (WdfIoQueueRetrieveNextRequest(ctx->ManualQueue, &req) == STATUS_SUCCESS) {
         CompleteRequestWithCachedReport(req, ctx);
+        ctx->InputReportPending = FALSE;
+        ctx->LastDeliveredInputSeqNo = ctx->SharedMemSeqNo;
     }
-    ctx->LastDeliveredInputSeqNo = ctx->SharedMemSeqNo;
 }
 ```
 
-Idle CPU per-controller: ~0.04% (was ~3% per controller pre-fix). The worker thread sleeps on `WaitForMultipleObjects(StopEvent, InputDataEvent, 500ms)`: the 500 ms safety timeout ensures progress if a signal is ever dropped. Every input frame wakes a waiting worker. From 2.1.0 the worker counts itself in the signal section's `InputWaiters` before each wait and takes a frame handed over in `InputHandoff`, and a 2.1.0 SDK sets `InputDataEvent` only while a worker waits (see [Shared Memory Protocol](shared-memory-protocol.md#signal-section-v210)).
+With no read parked, the frame waits for the next `READ_REPORT`. Before v1.1.20 a frame completed every parked read. HidClass parks several, so a Raw Input reader got one press as several `WM_INPUT` messages ([issue #8](https://github.com/hifihedgehog/HIDMaestro/issues/8)).
+
+Idle CPU per-controller: ~0.04% (was ~3% per controller pre-fix). The worker thread sleeps on `WaitForMultipleObjects(StopEvent, InputDataEvent, 500ms)`: the 500 ms timeout is a safety net. The worker then checks its exit flag, and after eight timeouts in a row it opens its handles again. Every input frame wakes a waiting worker. From 2.1.0 the worker counts itself in the signal section's `InputWaiters` before each wait and takes a frame handed over in `InputHandoff`, and a 2.1.0 SDK sets `InputDataEvent` only while a worker waits (see [Shared Memory Protocol](shared-memory-protocol.md#signal-section-v210)).
 
 ---
 
 ## Worker thread
 
 ```c
-DWORD WINAPI WorkerThread(LPVOID lpParam)
+DWORD WINAPI SharedInputWorkerProc(LPVOID lpParam)
 {
     PDEVICE_CONTEXT ctx = (PDEVICE_CONTEXT)lpParam;
-    HANDLE waits[2] = { ctx->StopEvent, ctx->InputDataEvent };
 
     for (;;) {
-        DWORD rc = WaitForMultipleObjects(2, waits, FALSE, 500);
+        /* Try the SDK's input event every 200 ms until it opens, then open
+           the input section. FALSE at teardown. */
+        if (!OpenInputObjects(ctx)) return 0;
+        HANDLE waits[2] = { ctx->StopEvent, ctx->InputDataEvent };
+        ULONG idleTimeouts = 0;
 
-        /* issue #38: the flag is the exit condition, not the signal. */
-        if (ctx->TearingDown) return 0;
+        for (;;) {
+            DWORD rc = WaitForMultipleObjects(2, waits, FALSE, 500);
 
-        if (rc == WAIT_OBJECT_0) {          /* foreign signal: absorb, recycle */
-            ResetEvent(ctx->StopEvent);
+            /* issue #38: the flag is the exit condition, not the signal. */
             if (ctx->TearingDown) return 0;
+
+            if (rc == WAIT_OBJECT_0) {      /* foreign signal: absorb, recycle */
+                ResetEvent(ctx->StopEvent);
+                if (ctx->TearingDown) return 0;
+                break;
+            }
+            if (rc == WAIT_OBJECT_0 + 1) { idleTimeouts = 0; ProcessSharedInput(ctx); continue; }
+            if (rc == WAIT_TIMEOUT && ++idleTimeouts < 8) continue;
             break;
         }
-        if (rc == WAIT_OBJECT_0 + 1) { ProcessSharedInput(ctx); continue; }
-        if (rc == WAIT_TIMEOUT && ++idleTimeouts < 8) continue;
-        break;                              /* recycle handles */
+        CloseInputObjects(ctx);             /* recycle handles, then open them again */
     }
-    return 0;
 }
 ```
 
 - **TearingDown flag**: checked on every wake, including timeouts. It is the only exit condition. The `StopEvent` signal cannot be trusted in either direction, because a foreign sweep signals without teardown and a same-index sibling's device-start `ResetEvent` can eat our own cleanup's `SetEvent` on the shared named object. Worst-case exit latency is one 500 ms wait, inside cleanup's 2 s join.
 - **WAIT_OBJECT_0**: a foreign StopEvent signal. Absorbed with `ResetEvent`, then the handles recycle.
-- **WAIT_OBJECT_0 + 1**: InputDataEvent fired; new frame; process and complete pended requests.
+- **WAIT_OBJECT_0 + 1**: `InputDataEvent` fired. Read the new frame and complete one pended request.
 - **WAIT_TIMEOUT**: 500 ms safety tick. A single timeout is the normal idle state, and handles recycle only after 8 consecutive ones.
 
-Created in `EvtDeviceAdd` and joined on stop. Cancellation via `SetEvent(StopEvent)` plus the `TearingDown` flag, then `WaitForSingleObject(WorkerThread, 2000)`.
+Created in `EvtDeviceAdd` and joined when the device goes. Cancellation via `SetEvent(StopEvent)` plus the `TearingDown` flag, then `WaitForSingleObject(WorkerThread, 2000)`.
 
 ---
 
@@ -332,9 +352,9 @@ roll-`. Readers that take absolute values, SDL's PS4 driver and
 `hid-playstation.c`, read one payload the same under both orders.
 DS4Windows subtracts the minus reference from the plus one as it stands,
 so the USB order served over Bluetooth gave it a negative yaw denominator
-and an inverted yaw. The driver serves report `0x05` in the Bluetooth
-order when the product id is a DualShock 4 (0x05C4, 0x09CC or 0x0BA0) and
-in the DualSense order otherwise. Over Bluetooth, reports `0x05`, `0x09`
+and an inverted yaw. As of v2.0.0 the order is in the data: the two
+DualShock 4 models hold report `0x05` in the Bluetooth order and the four
+DualSense models in the DualSense order. Over Bluetooth, reports `0x05`, `0x09`
 and `0x20` end with a CRC-32 seeded with `0xA3`. `hid-playstation.c`
 checks it, and RPCS3 closes a Bluetooth DualShock 4 whose calibration fails
 the check three times.
@@ -352,10 +372,9 @@ Two sizing details worth keeping:
   CRC32 only when `hdev->bus == BUS_BLUETOOTH`, so USB paths, including
   every composite persona, never reach it.
 
-`UsbipEmulatedDevice` reproduces this table for composite personas, and the
-two payload copies are asserted byte-identical. A consumer reading
-calibration from a composite must see exactly what the plain profile
-serves. `sony_feature_gate_check` (battery scenario S46) drives the real
+On USB/IP, `UsbipEmulatedDevice` answers from the same model (v2.0.0), so a
+consumer that reads calibration from a composite sees exactly what the plain
+profile serves. `sony_feature_gate_check` (battery scenario S46) drives the real
 UMDF2 path and computes the denominators the way SDL and Linux do.
 
 ### Firmware info (`0x20`) is validated too, not just read (v1.4.6)
@@ -392,8 +411,8 @@ Worth stating because it is the kind of coupling that turns one fix into
 one fix and one regression. dualsense-tester runs a traceability branch
 when `hwInfo & 0xFFFF >= 777` and `mainFwVersion >= 65655`. Both are true
 of the real blob and both were false of the zeros, so that branch was
-previously unreachable. It opens by reading feature `0x22`, and every
-report ID outside the Sony gate falls through to `STATUS_NOT_SUPPORTED`.
+previously unreachable. It opens by reading feature `0x22`, and a
+report ID without an answer gets `STATUS_NOT_SUPPORTED`.
 
 Shipping `0x20` alone would therefore have fixed the game by breaking the
 Factory Info panel that already worked. `0x22` is now served on both
@@ -405,8 +424,8 @@ patch". The report ID itself must be present, because that function bails
 when byte 0 is not `0x22`.
 
 Both lanes assert the 64 bytes against a literal spelled out in each probe
-(S43 for the composite backend, S46 for UMDF2), so the two copies cannot
-drift apart silently.
+(S43 for the composite backend, S46 for UMDF2), so neither backend can
+drift from it silently.
 
 ### The DualShock 4's pairing read, `0x12` (v1.4.7)
 
@@ -429,7 +448,7 @@ a real `dualshock-4-v2-bt` descriptor does not declare `0x12`.
 
 ### Why the Edge needs its own firmware line (v1.4.7)
 
-The `0x20` capture came from a base DualSense, and the gate keys on
+The `0x20` capture came from a base DualSense, and the gate then keyed on
 VendorID with no PID branch, so Edge personas served it verbatim and
 claimed the base pad's identity.
 
@@ -498,8 +517,9 @@ When an output IOCTL arrives (`SET_OUTPUT_REPORT`, `SET_FEATURE`, `WRITE_REPORT`
 4. Write `Slots[(Head - 1) % 64]` with `Source`, `ReportId`, `DataSize`, `Data`.
 5. Write `SeqNo` last (memory barrier).
 6. Release `OutputLock`.
+7. Signal `Global\HIDMaestroOutputEvent<N>`, which wakes the SDK's reader thread (v1.3.19).
 
-The 8 ms SDK-side polling interval has 64 × 8 = 512 ms of headroom before the oldest packet would be overwritten. See [Output Passthrough](../sdk/output-passthrough.md).
+The ring holds 64 packets, so a reader that falls further behind loses the oldest. See [Output Passthrough](../sdk/output-passthrough.md).
 
 ---
 
@@ -508,19 +528,19 @@ The 8 ms SDK-side polling interval has 64 × 8 = 512 ms of headroom before the o
 When `IOCTL_UMDF_HID_SET_FEATURE` arrives with Report ID 0x11 (PID Create New Effect), the driver:
 
 1. `EnsurePidStateMapping`: opens the PID state section R/W (the v1.1.39 fix; pre-v1.1.39 it was opened FILE_MAP_READ which AV'd inside the driver-side write).
-2. Reads `EbiAllocBitmap` atomically. Picks the lowest free bit.
-3. `InterlockedOr(&bitmap, 1u << freeBit)` to claim the EBI.
+2. Reads `EbiAllocBitmap` atomically. Picks the lowest free bit of the first `Pool_MaxSimultaneousEffects`, or of all 32 with no pool published.
+3. `InterlockedOr(&bitmap, 1u << freeBit)` to claim the EBI, then increments `EbiAllocatedCount`.
 4. Acquires PID state's seqlock (increment SeqNo; +1 = mid-write, +2 = stable).
 5. Writes `BL_EffectBlockIndex = freeBit + 1`, `BL_LoadStatus = Success`, `BL_RAMPoolAvailable`.
 6. Releases seqlock (SeqNo += 1 to even).
-7. Increments `EbiAllocatedCount` atomically.
+7. Captures the report to the output ring.
 8. Returns `STATUS_SUCCESS`.
 
 `pid.dll`'s follow-up `GetFeature(0x12 BlockLoad)` reads from the same shared section, which the driver's IOCTL handler also sources from. The handshake completes within `pid.dll`'s synchronous IOCTL pair without waiting on user-mode. Mirrors vJoy's `Ffb_GetNextFreeEffect`. See [Force Feedback](../sdk/force-feedback.md) for the SDK side.
 
-If the bitmap is full when an allocation request arrives, the driver writes `BL_LoadStatus = Full`, `BL_EffectBlockIndex = 0`, and returns success. `pid.dll` propagates this to the game.
+If no EBI is free when an allocation request arrives, the driver writes `BL_LoadStatus = Full`, `BL_EffectBlockIndex = 0`, and returns success. `pid.dll` propagates this to the game.
 
-`PID Block Free` (Output 0x1B) writes are captured to the output ring as `HidOutput` so the consumer's `OutputReceived` handler gets a chance to wire the EBI back to its own tracking. The driver does **not** auto-clear the bitmap on Block Free: deliberate; the consumer is responsible for that bookkeeping. Trusting `pid.dll` to send Block Free for every allocation it released and ignoring the driver-side bitmap maintenance is the canonical pattern.
+`PID Block Free` (0x1B) clears the effect's bit and lowers `EbiAllocatedCount`, and a `PID Device Control` reset (0x1C, value 4) clears them all. The driver does both when the report arrives as `SET_OUTPUT_REPORT` or `SET_FEATURE`, then captures it to the output ring. The consumer's `OutputReceived` handler frees only its own copy of the effect. A Block Free sent with `WriteFile` arrives as `IOCTL_HID_WRITE_REPORT`, which is captured and leaves the bitmap as it was.
 
 ---
 
@@ -563,7 +583,7 @@ If `PidEnabled == 0` (consumer hasn't called `PublishPidPool` yet), the driver r
 The SDK creates the shared sections with the SDDL `O:BAD:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)(A;;GR;;;WD)`. Administrators own them. SYSTEM, BUILTIN\Administrators and LocalService get `GENERIC_ALL`, and Everyone gets `GENERIC_READ`. This is required because:
 
 - The SDK consumer process (admin) writes input frames.
-- WUDFHost runs as LocalService (which lacks `SeCreateGlobalPrivilege`, so the driver can NOT create the section) and must `OpenFileMapping` to read and, for the output, PID state, version and acknowledgement sections, to write.
+- WUDFHost runs as LocalService (which lacks `SeCreateGlobalPrivilege`, so the driver can NOT create the section) and must `OpenFileMapping` to read and, for every section but the input one, to write.
 - Everyone's read access is for diagnostic tools that are not elevated.
 
 The section content is one virtual controller's HID state: not security-sensitive. The boundary is the IOCTL surface, which is mediated by the kernel HID stack and not by the shared section permissions.
@@ -572,7 +592,7 @@ The section content is one virtual controller's HID state: not security-sensitiv
 
 ## Version announcement (v2.0.0)
 
-At add, and each time the driver opens the input section, `AnnounceVersion` opens `Global\HIDMaestroVersion<N>`, the 64-byte section the SDK creates beside the input section, and writes its half: its version from the build's generated version header, its capabilities (0x3, the input acknowledgement's delivered and release bits), the oldest SDK protocol it serves, `HIDMAESTRO_DRIVER_PROTOCOL_MIN`, 4, a memory barrier, and last its protocol, `HIDMAESTRO_DRIVER_PROTOCOL`, 5. A reader that sees a nonzero protocol therefore sees the version that goes with it. The driver reads a controller's 2.0.0 values, `FeatureAnswers` and the cached input report IDs, only when the section holds protocol 4 and the identity tag of the devnode's own token. A devnode whose index's section carries another token's tag fails its start with STATUS_DEVICE_CONFIGURATION_ERROR, and a value the driver cannot read fails the start and is named in the section's error word. `HMController.DriverVersion` reads the result. The layout is in [Shared Memory Protocol](shared-memory-protocol.md#version-section-v200).
+At add, and each time the driver opens the input section, `AnnounceVersion` opens `Global\HIDMaestroVersion<N>`, the 64-byte section the SDK creates beside the input section, and writes its half: its version from the build's generated version header, its capabilities (0x7, the input acknowledgement's delivered and release bits and, as of v2.4.0, its wide frame bit), the oldest SDK protocol it serves, `HIDMAESTRO_DRIVER_PROTOCOL_MIN`, 4, a memory barrier, and last its protocol, `HIDMAESTRO_DRIVER_PROTOCOL`, 5. A reader that sees a nonzero protocol therefore sees the version that goes with it. The driver reads a controller's 2.0.0 values, `FeatureAnswers` and the cached input report IDs, only when the section holds protocol 4 and the identity tag of the devnode's own token. A devnode whose index's section carries another token's tag fails its start with STATUS_DEVICE_CONFIGURATION_ERROR, and a value the driver cannot read fails the start and is named in the section's error word. `HMController.DriverVersion` reads the result. The layout is in [Shared Memory Protocol](shared-memory-protocol.md#version-section-v200).
 
 ---
 
@@ -583,12 +603,12 @@ When the device is removed (via `DIF_REMOVE` from the SDK or PnP), `EvtDeviceCon
 1. `SetEvent(StopEvent)` to wake the worker.
 2. `WaitForSingleObject(WorkerThread, 2000)`. Join.
 3. `CloseHandle(WorkerThread)`.
-4. Unmap and close all three shared sections.
-5. Close the named events.
+4. Close the named events.
+5. Unmap and close the shared sections.
 
 The framework calls `EvtDeviceContextCleanup` on the final reference release. WUDFHost may exit shortly after if no other devices are left in the host (per-instance host model).
 
-As of v2.0.0 both drivers let go of their index earlier, at `EvtDeviceSelfManagedIoFlush`, which the framework calls on a surprise removal and on a removal, never on a stop for a rebalance. The flush releases the sections and their views, both events, the owner pipe, and the companion's pump thread and 8 ms timer. Through v1.12.0 they let go only in the context cleanup, which runs on `IRP_MN_REMOVE_DEVICE`. Windows sends that only once every handle to a surprise-removed device has closed, so a driver host whose device was surprise removed and never removed kept the index's output event and the companion's timer. The release clears each field it closes, so the cleanup after a flush finds nothing left. The HID driver purges its two queues first, since neither is power managed when it runs as a filter, so no I/O callback reads a view the release unmapped. A HID request to a surprise-removed device then fails in the framework with STATUS_INVALID_DEVICE_STATE instead of reaching the output ring.
+As of v2.0.0 both drivers let go of their index earlier, at `EvtDeviceSelfManagedIoFlush`, which the framework calls on a surprise removal and on a removal, never on a stop for a rebalance. The flush releases the sections and their views, the named events, the owner pipe, and the companion's pump thread and 8 ms timer. Through v1.12.0 they let go only in the context cleanup, which runs on `IRP_MN_REMOVE_DEVICE`. Windows sends that only once every handle to a surprise-removed device has closed, so a driver host whose device was surprise removed and never removed kept the index's output event and the companion's timer. The release clears each field it closes, so the cleanup after a flush finds nothing left. The HID driver purges its two queues first, since neither is power managed when it runs as a filter, so no I/O callback reads a view the release unmapped. A HID request to a surprise-removed device then fails in the framework with STATUS_INVALID_DEVICE_STATE instead of reaching the output ring.
 
 ### Failing the device on request (v2.0.0, protocol 5)
 
@@ -598,7 +618,7 @@ The input worker opens `Global\HIDMaestroRemoveEvent<N>` and `Global\HIDMaestroR
 
 ## INF: `hidmaestro.inf`
 
-Class `HIDClass`, ClassGuid `{745a17a0-...}`. PnP install matches `root\HIDMaestro`. The SDK creates devices via `SetupDiCreateDeviceInfoW` (plain HID profiles) or `SwDeviceCreate` (xinputhid profiles); both paths produce devnodes that match this INF.
+Class `HIDClass`, ClassGuid `{745a17a0-...}`. PnP install matches `root\HIDMaestro`. The SDK creates devices via `SetupDiCreateDeviceInfoW` (plain HID profiles) or `SwDeviceCreate` (xinputhid profiles, and mice as of v2.4.3); both paths produce devnodes that match this INF.
 
 Key sections:
 
@@ -634,21 +654,23 @@ The driver doesn't link against MSVCRT. `swprintf` / `wsprintf` aren't available
 
 ## Source layout summary
 
-| Function | Lines (approx) | Purpose |
-|----------|----------------|---------|
-| `DriverEntry` | 30 | Framework entry, register `EvtDeviceAdd` |
-| `EvtDeviceAdd` | 250 | Parse registry, create queues/locks/events, spawn worker |
-| `InitInstancePaths` | 80 | Build per-instance section/registry path strings |
-| `LoadConfigurationFromRegistry` | 100 | Read descriptor, VID/PID, version, strings |
-| `EvtIoDeviceControl` | 200 | IOCTL dispatch table |
-| `HandleReadReport` | 80 | Seqno gate, sync complete or pend in ManualQueue |
-| `HandleGetFeature` | 200 | PID FFB state queries from shared section |
-| `HandleSetFeature` | 150 | EBI auto-alloc on Report ID 0x11; output ring publish |
-| `HandleSetOutputReport` | 80 | Output ring publish |
-| `WorkerThread` + `ProcessSharedInput` | 80 | Event-driven shared-mem read, manual queue drain |
-| `EnsureOutputMapping` / `EnsurePidStateMapping` / etc. | 100 | Lazy mapping helpers |
+| Function in `driver.c` | Purpose |
+|----------|---------|
+| `DriverEntry` | Framework entry, register `EvtDeviceAdd` |
+| `EvtDeviceAdd` | Parse registry, create queues/locks/events, spawn worker |
+| `InitInstancePaths` | Build per-instance section/registry path strings |
+| `ReadConfigFromRegistry` | Read descriptor, VID/PID, version, strings |
+| `EvtIoDeviceControl` | IOCTL dispatch, with the report and feature requests in its cases, the `HandleReadReport` above among them |
+| `ServeFeature` | Answer a feature read from the profile's table |
+| `EnsurePidStateMapping` / `ReadPidState` | PID FFB state from the shared section |
+| `AllocateEbiInBlockLoad` / `FreeEbi` / `ResetPidState` | EBI auto-alloc on Report ID 0x11, and its release |
+| `EnsureOutputMapping` / `PublishOutput` | Output ring publish and its signal |
+| `SharedInputWorkerProc` + `ProcessSharedInput` | The worker thread above: event-driven shared-mem read |
+| `DeliverParked` | Give a frame to one parked `READ_REPORT` |
+| `OwnerGone` | Release frames once the owning program has ended |
+| `EvtDeviceSelfManagedIoFlush` / `ReleaseIndexObjects` | Let go of the transport index when the device is removed |
 
-Total: 2,954 lines (driver.c) + 620 lines (driver.h) + 129 lines (hm_contract.h, the version contract both drivers read) + 1,165 lines (companion.c) + 266 lines (hmswd.c).
+The version contract both drivers read is in `hm_contract.h`.
 
 ---
 

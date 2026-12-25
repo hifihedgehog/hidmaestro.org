@@ -15,7 +15,7 @@ Windows offers two paths to create a software-only device node:
 | API | Header | Constraint | Used by |
 |-----|--------|-----------|---------|
 | `SetupDiCreateDeviceInfoW` | `SetupAPI.h` | Cannot specify `pContainerId`; assigned the null-sentinel automatically. | Plain HID profiles (DualSense, etc.) |
-| `SwDeviceCreate` | `swdevice.h` (via `cfgmgr32.dll`) | Can specify `pContainerId`. Modern device-creation API (Win10+). | xinputhid Xbox profiles, XUSB companion |
+| `SwDeviceCreate` | `swdevice.h` (via `cfgmgr32.dll`) | Can specify `pContainerId`. Modern device-creation API (Win10+). | xinputhid Xbox profiles, XUSB companion, mice (v2.4.3) |
 
 Search Microsoft Learn for the exact symbol name to find the contract docs for either API.
 
@@ -78,10 +78,10 @@ Use `SwDeviceCreate` with an explicit non-sentinel `pContainerId`. We pass:
 
 ```
 {48494430-4D41-4553-5452-4F0000000000}    // base
-                              ^^^^ ← 16-bit controller index appended
+                                 ^^^^ ← 16-bit controller index appended
 ```
 
-Decoded as ASCII: `H I D M A E S T R O \0 \0` + a 16-bit big-endian index. So controller 0 gets `{48494430-4D41-4553-5452-4F0000000000}`, controller 1 gets `{48494430-4D41-4553-5452-4F0000000001}`, etc.
+Decoded as ASCII: `H I D 0 M A E S T R O`, three zero bytes and the 16-bit index. So controller 0 gets `{48494430-4D41-4553-5452-4F0000000000}`, controller 1 gets `{48494430-4D41-4553-5452-4F0000000001}`, etc. A consumer's identity key puts its own sixteen hex digits after `48494430-4D41-4553-`.
 
 `FUN_18000de2c` returns 0 (not the null sentinel; no `XINPUT_EMBEDDED_DEVICE` in HardwareIDs), bit 2 stays clear, the slot allocator fills 0..3 contiguously. Verified empirically across 5 back-to-back runs.
 
@@ -93,13 +93,18 @@ Not every profile needs SWD. The architecture group determines:
 
 | Group | Main HID enumerator | XUSB companion enumerator |
 |-------|--------------------|--------------------------|
-| **Plain HID** | `ROOT\HIDClass\<token>` (SetupAPI) | (no companion) |
+| **Plain HID**, USB | `ROOT\HIDClass\<token>` (SetupAPI) | (no companion) |
+| **Plain HID**, Bluetooth (v2.4.2) | `ROOT\<Bluetooth name>\<token>` (SetupAPI) | (no companion) |
+| **Plain HID**, a mouse (v2.4.3) | `SWD\VID_vvvv&PID_pppp\<token>`, or `SWD\<Bluetooth name>\<token>` for a Bluetooth one (SwDevice) | (no companion) |
 | **Non-xinputhid Xbox** | `ROOT\VID_045E&PID_*&IG_00\<token>` (SetupAPI) | `SWD\HIDMAESTRO\<token>` (SwDevice) |
-| **xinputhid Xbox** | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>` (SwDevice) | (no companion) |
+| **xinputhid Xbox**, USB | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>` (SwDevice) | (no companion) |
+| **xinputhid Xbox**, Bluetooth (v2.4.2) | `SWD\<Bluetooth name>&IG_00\<token>` (SwDevice) | (no companion) |
 
 `<token>` is the controller's identity token: `HM_0000` for the default key of index 0, `HM_` plus sixteen hex digits for a consumer key. See [Stable device identity](#stable-device-identity) below.
 
-**Plain HID** profiles (DualSense, wheels, HOTAS, etc.) don't go through XInput, so the slot-1-skip bug doesn't apply: staying on the simpler SetupAPI path is fine.
+`<Bluetooth name>` is what a real Bluetooth device of the same transport has at that place in its HID path ([issue #80](https://github.com/hifihedgehog/HIDMaestro/issues/80)). For classic Bluetooth it is `{00001124-0000-1000-8000-00805f9b34fb}_VID&ssssvvvv_PID&pppp`, where `ssss` is 0002 for a vendor ID from the USB-IF and 0001 for one from the Bluetooth SIG. For Bluetooth LE it is `{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_vvvv&PID_pppp&REV_rrrr&000000000000`, with the version number of the profile and zeros for the address.
+
+**Plain HID** profiles (DualSense, wheels, HOTAS, etc.) don't go through XInput, so the slot-1-skip bug doesn't apply: staying on the simpler SetupAPI path is fine. A mouse is the exception as of v2.4.3 ([issue #81](https://github.com/hifihedgehog/HIDMaestro/issues/81)). On the laptop it was measured on, which has a precision touchpad, Windows 11 drops the left clicks of a mouse in the null-sentinel container for about 0.7 s after a typed letter or Space, so a mouse's parent is a software device with the controller's own ContainerID.
 
 **Non-xinputhid Xbox** profiles do go through XInput, but only via the XUSB **companion**. The main HID device on the ROOT\ path doesn't carry the XInput device interface; the companion does. So only the companion needs SWD's explicit ContainerID. The main HID stays on SetupAPI.
 
@@ -109,30 +114,32 @@ Not every profile needs SWD. The architecture group determines:
 
 ## Why the underscore between VID and PID
 
-Look closely at the xinputhid Xbox enumerator name:
+Look closely at the enumerator name of a wired xinputhid pad, here the Xbox Series one:
 
 ```
-SWD\HIDMAESTRO_VID_045E_PID_0B13&IG_00\HM_0000
-              ^^^^                ^
-              underscore between VID and PID, NOT &
+SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0000
+                       ^
+                       underscore between VID and PID, NOT &
 ```
 
 The conventional Windows hardware-ID format is `VID_xxxx&PID_yyyy` with `&`. We use `_PID_` instead.
 
-Reason: any SWD enumerator name matching the substring `VID_*&PID_*&IG_*` triggers a Windows PnP edge case where the registry record exists but the devnode never enumerates as a live PnP object. Empirically observed on Win11 26200; not documented anywhere; presumably a heuristic in PnP that recognizes that pattern as "hardware ID-shaped" and treats it specially.
+Reason: `VID_xxxx&PID_yyyy&IG_zz` in a SWD enumerator name triggers a Windows PnP edge case where the registry record exists but the devnode never enumerates as a live PnP object. Empirically observed on Win11 26200; not documented anywhere; presumably a heuristic in PnP that recognizes that pattern as "hardware ID-shaped" and treats it specially.
 
 Replacing `&` with `_` between VID and PID avoids the heuristic. The `&IG_00` suffix is **preserved** because:
 
 - The HID child inherits its parent's enumerator name as the first segment of its instance path.
 - HIDAPI / SDL3 / Chromium all blocklist `&IG_` substrings to avoid duplicating XInput-claimed devices: we want the suffix in the instance path so those skip the device.
 
-So we get the best of both: PnP enumerates the SWD parent (no `&` in `VID_*&PID_*`), and the HID-class libraries skip the inherited `&IG_00` substring on the children.
+So we get the best of both: PnP enumerates the SWD parent (no `&` between VID and PID), and the HID-class libraries skip the inherited `&IG_00` substring on the children.
+
+A Bluetooth pad has no such name as of v2.4.2. The parent of `xbox-series-xs-bt` is `SWD\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\HM_0000`, which keeps every `&` a real pad's path has. It enumerates, because the revision and the address stand between the PID and `&IG_00`. A classic name has `_VID&` and `_PID&`, so it does not match either.
 
 ---
 
 ## Stable device identity
 
-Since v1.8.0 every virtual controller has a durable identity, and every id a consumer keys on comes back the same on each life of that controller: the same process recreating it, a process restart, a reboot, and a driver upgrade. The identity is the key passed to `CreateController(profile, identityKey)`. A caller that passes none gets the controller index as its key.
+Since v1.8.0 every virtual controller has a durable identity, and every id a consumer keys on comes back the same on each life of that controller: the same process recreating it, a process restart, a reboot, and a driver upgrade. A release that moves a parent to another enumerator gives its HID child a new path once, as v2.4.2 did for Bluetooth profiles and v2.4.3 for USB mice. v2.4.3 also gave every mouse a new ContainerID. The identity is the key passed to `CreateController(profile, identityKey)`. A caller that passes none gets the controller index as its key.
 
 What consumers key on, measured on Windows 11 26200:
 
@@ -150,9 +157,10 @@ Every derived value is a pure function of the key, nothing is stored, and the me
 
 | Family | Parent | How the child path stays put |
 |--------|--------|------------------------------|
-| Plain HID | `ROOT\HIDClass\<token>`, SetupAPI with an explicit instance id | The identity's `ParentIdPrefix` is written into the instance key between `SetupDiCreateDeviceInfo` and `DIF_REGISTERDEVICE`, before the HID child exists. |
+| Plain HID | `ROOT\HIDClass\<token>`, or `ROOT\<Bluetooth name>\<token>` (v2.4.2), SetupAPI with an explicit instance id | The identity's `ParentIdPrefix` is written into the instance key between `SetupDiCreateDeviceInfo` and `DIF_REGISTERDEVICE`, before the HID child exists. |
 | Non-xinputhid Xbox | `ROOT\VID_045E&PID_*&IG_00\<token>` plus `SWD\HIDMAESTRO\<token>` | Main devnode as above. The XUSB companion has no HID child, so a fixed SwDevice tuple is the whole fix. |
-| xinputhid Xbox | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>` | Fixed SwDevice tuple. `SwDeviceCreate` starts the driver inside the call, so the child has already enumerated by the time the SDK can write anything after it. As of v2.0.0 the create rewrites the retained record's prefix to the identity's first, so the child starts under it. |
+| xinputhid Xbox | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>`, or `SWD\<Bluetooth name>&IG_00\<token>` (v2.4.2) | Fixed SwDevice tuple. Windows names the child after the prefix in the parent's record when the child arrives. A record from an earlier life has the identity's prefix already. On a first life the SDK writes it as soon as `SwDeviceCreate` returns, and Windows starts the parent 30 to 70 ms after that call. When the child was there first, under a prefix of Windows' own, the SDK removes the software device and creates it again on the same record, which has the identity's prefix by then. |
+| A mouse (v2.4.3) | `SWD\VID_vvvv&PID_pppp\<token>`, or `SWD\<Bluetooth name>\<token>` | As for xinputhid Xbox. |
 | USB/IP composite personas | `USB\VID_054C&PID_0CE6\<serial>` | A profile without a captured serial serves the identity's synthetic serial at a string index the descriptor did not use, so Windows keys the USB instance on the serial instead of the vhci port. Profiles with a captured serial keep it, varied by identity. |
 
 `<token>` is `HM_0000` for the default key of index 0, and `HM_` plus sixteen hex digits for a consumer key. A consumer key also derives a container GUID in the `HIDMAESTRO` family, a `1&hash&0` prefix and a `HM` plus twelve hex digit serial, all from one SHA-256 of the key.
@@ -194,7 +202,7 @@ The last row is the one hazard: a `SWD` instance key that exists before the soft
 6. **`UnmanagedCallersOnly` with `CallConvCdecl` / `CallConvStdcall` variations.** No effect.
 7. **Wrapping the call in `CallerMustBeAdmin` checks just in case.** No effect.
 
-Nothing managed worked. Rather than ship a broken managed migration path, we wrote a small native executable (`driver/hmswd/hmswd.c`, 299 lines) that does the call from C and prints the result to stdout. The SDK's `SwdDeviceFactory` invokes `hmswd.exe` via `Process.Start` and parses the stdout.
+Nothing managed worked. Rather than ship a broken managed migration path, we wrote a small native executable (`driver/hmswd/hmswd.c`) that does the call from C and prints the result to stdout. The SDK's `SwdDeviceFactory` invokes `hmswd.exe` via `Process.Start` and parses the stdout.
 
 ```
 hmswd.exe create <enumerator> <instance-id-suffix> <container-guid>
@@ -233,7 +241,7 @@ Same args as `create`; the helper does the reconnect-then-downgrade-then-close d
 
 ## SwD-first removal ordering (v1.3.1)
 
-Two of the three architecture groups (Xbox 360 Wired and Xbox Series BT) own a SwDevice-enumerated parent. SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
+Two of the three architecture groups (Xbox 360 Wired and Xbox Series BT) own a SwDevice-enumerated parent. As of v2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
 
 Pre-v1.3.1 disposal:
 
@@ -255,16 +263,16 @@ A second optimization in the same change: when a HIDMAESTRO sweep walks registry
 
 ---
 
-## ContainerID sharing
+## Which devices get the controller's ContainerID
 
-For non-xinputhid Xbox profiles, the main HID device (ROOT\) and the XUSB companion (SWD\HIDMAESTRO\) **must share** the same per-controller ContainerID. Why:
+Only a device made with `SwDeviceCreate` gets it: an xinputhid pad's parent, an XUSB companion and, as of v2.4.3, a mouse's parent. A device under `ROOT\` stays in the computer's own container, the null sentinel. On Windows 11 26200, PnP refused or ignored every other ContainerID set from user mode for such a device, through the CM API, the registry and the INF.
 
-- `xinput1_4.dll` reads ContainerID to dedupe. If main HID has ContainerID A and companion has ContainerID B, `xinput1_4` sees two separate devices and may double-count slots.
-- Settings groups by ContainerID for the "Xbox 360 Wired" entry. Without shared ContainerID, two devices appear in Settings.
+So the two devices of an Xbox 360 pad are in two containers, the main HID device in the computer's and the XUSB companion in the controller's. A game still finds one pad:
 
-The main HID gets ContainerID via `SetupDiSetDeviceProperty(DEVPKEY_Device_ContainerId)`. The XUSB companion gets the same value via `SwDeviceCreate`'s `pContainerId` parameter. Both writes happen in the SDK's `SetupController` orchestration before the devices fully start.
+- XInput gives it one slot, because only the companion registers the XUSB interface.
+- Windows.Gaming.Input lists it once, because the main HID device carries `UpperFilters = "xinputhid"`, which keeps WGI from making a second gamepad of the HID child. See [The `xinputhid` UpperFilter tripwire](xusb-companion.md#the-xinputhid-upperfilter-tripwire).
 
-For xinputhid Xbox profiles there's only one device (no companion), but the same per-controller ContainerID `{48494430-4D41-4553-5452-4F00...<idx>}` is still used so the bit-2 path stays closed.
+An xinputhid pad has one device and no companion. Its ContainerID keeps the bit-2 path closed.
 
 ---
 
@@ -275,7 +283,7 @@ For 6 controllers running in one process:
 ```
 SWD\HIDMAESTRO\HM_0000   ← controller 0 (Xbox 360 Wired companion)
 SWD\HIDMAESTRO\HM_0001   ← controller 1's companion, if it has one
-SWD\HIDMAESTRO_VID_045E_PID_0B13&IG_00\HM_0001   ← xinputhid path, different enumerator
+SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0001   ← xinputhid path, different enumerator
 ...
 ```
 
@@ -283,7 +291,7 @@ The token is `HM_` plus the four-digit index for the default key, or `HM_` plus 
 
 `FindExistingCompanion` walks `HKLM\SYSTEM\CurrentControlSet\Enum\SWD\HIDMAESTRO\` and matches devices whose `Device Parameters\ControllerIndex` value matches the controller we're operating on, so cleanup and teardown reach instances created by any session.
 
-For across-process matching (e.g. `RemoveAllVirtualControllers` from a fresh process sweeping orphans from a prior crashed session), the `HIDMAESTRO` enumerator name is the stable identifier. The sweep walks every `SWD\HIDMAESTRO*\*` entry regardless of token.
+For across-process matching (e.g. `RemoveAllVirtualControllers` from a fresh process sweeping orphans from a prior crashed session), the `HIDMAESTRO` enumerator name is the stable identifier. The sweep walks every `SWD\HIDMAESTRO*\*` entry regardless of token. The other enumerators are not HIDMaestro's alone: `ROOT\HIDClass`, `ROOT\VID_*&PID_*&IG_00`, the Bluetooth names (v2.4.2) and a mouse's `SWD\VID_vvvv&PID_pppp` (v2.4.3). There the sweep takes a device only when its hardware IDs name HIDMaestro.
 
 ---
 

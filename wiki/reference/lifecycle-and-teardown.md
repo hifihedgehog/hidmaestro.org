@@ -26,7 +26,10 @@ For the SDK-side API, see [SDK Reference](../sdk/sdk-reference.md). For the unde
    owner-record entry for the controller
    identity: token, ContainerID, ParentIdPrefix, serial, all from the identity key,
    or from the transport index when the caller passed none
-   {48494430-4D41-4553-5452-4F00 + 16-bit index} for the index identity
+   {48494430-4D41-4553-5452-4F000000 + 16-bit index} for the index identity
+   then the devices a closed program left under the identity are removed, an XUSB
+   companion among them, except a prior life of this create's own main device, which
+   the steps below replace (v2.4.3)
 4. Per-instance owner pipe, shared sections and events, N = transport index
    (HMController.SectionNames lists them), in this order:
    \\.\pipe\HIDMaestroOwner<N> first: a v1.12.0 program that took the index
@@ -57,8 +60,12 @@ For the SDK-side API, see [SDK Reference](../sdk/sdk-reference.md). For the unde
    then HIDMaestro.Admin\Pnp taken and one more look, up to three rounds
 8. Device registration under the PnP lock, instance name = the identity token:
    plain HID profiles:    SetupDiCreateDeviceInfoW ROOT\HIDClass\<token>, ParentIdPrefix written before DIF_REGISTERDEVICE
-   xinputhid profiles:    hmswd.exe create SWD\HIDMAESTRO_VID_*_PID_*&IG_00\<token>, ParentIdPrefix reconciled, then the restart
+   xinputhid profiles:    hmswd.exe create SWD\HIDMAESTRO_VID_*_PID_*&IG_00\<token>, ParentIdPrefix written right after.
+                          When the HID child arrived before the write, under a prefix of Windows' own, the
+                          device is removed and created again on its record, which has the prefix by then
+   mice (v2.4.3):         hmswd.exe create SWD\VID_*&PID_*\<token>, then as for xinputhid
    non-xinputhid Xbox:    SetupDiCreateDeviceInfoW (main HID) + hmswd.exe create SWD\HIDMAESTRO\<token> (XUSB companion)
+   Bluetooth (v2.4.2):    a real Bluetooth device's name in place of HIDClass, VID_*&PID_* or HIDMAESTRO_VID_*_PID_*
    the lock is let go after each registration, and the driver goes onto the new
    devnode alone with DiInstallDevice (v2.0.0)
 9. WaitForHidChild       (10 s budget)
@@ -70,7 +77,7 @@ For the SDK-side API, see [SDK Reference](../sdk/sdk-reference.md). For the unde
 
 The driver wakes on PnP binding and reads its configuration from the registry written in step 5. The shared sections from step 4 are opened lazily by the driver (LocalService can't `CreateFileMapping(Global\)`, only `OpenFileMapping` what the SDK already created).
 
-If any step fails after the lease, `TeardownController` is run as a best-effort cleanup, then the lease is released, so the transport index and identity go back to the machine only once the devices are gone, and the exception reaches the consumer. A create refused with `HMResourceInUseException`, because a v1.12.0 program took its index or a running program's device holds its ParentIdPrefix, has made no device yet. It releases only what it made, its sections, ledger holds and configuration key, and leaves the index's devices to the program that owns them. Since v2.0.0 a create also throws `InvalidOperationException` when its device's prior life is still there after its removal, when a gamepad or XUSB companion is not made, and when another program holds the PnP lock for ten minutes. See [Creates that now fail](../sdk/programs-side-by-side.md#creates-that-now-fail).
+If any step fails after the lease, `TeardownController` is run as a best-effort cleanup, then the lease is released, so the transport index and identity go back to the machine only once the devices are gone, and the exception reaches the consumer. A create refused with `HMResourceInUseException`, because a v1.12.0 program took its index, a running program's device holds its ParentIdPrefix or a device a closed program left under its key cannot be removed (v2.4.3), has made no device yet. It releases only what it made, its sections, ledger holds and configuration key, and leaves the index's devices to the program that owns them. Since v2.0.0 a create also throws `InvalidOperationException` when its device's prior life is still there after its removal, when a gamepad or XUSB companion is not made, and when another program holds the PnP lock for ten minutes. See [Creates that now fail](../sdk/programs-side-by-side.md#creates-that-now-fail).
 
 ---
 
@@ -191,6 +198,7 @@ The same removal is exposed publicly as `HMContext.RemoveAllVirtualControllers()
    removal
 4. Per-archetype removal:
    plain HID:           DIF_REMOVE on the ROOT\ device
+   mice (v2.4.3):       hmswd.exe remove (SwD parent)
    non-xinputhid Xbox:  hmswd.exe remove (XUSB companion) + DIF_REMOVE (main HID)
    xinputhid Xbox:      hmswd.exe remove (SwD parent) + cascade waits
 5. Removal test per device (v2.0.0): out of the tree, the record gone for an
@@ -210,7 +218,7 @@ Since v2.0.0 each removal holds the machine-wide PnP lock from its call through 
 
 A queried removal asks every program that has the device open, and one refusal stops it. Steam holds the PlayStation pads' HID children open, and through v1.12.0 its refusal (`PNP_VetoOutstandingOpen`) stopped a `Dispose` halfway: the class installer had already deleted the HID child's driver and service, Windows marked the record as needing a reboot, and every later HID child on that path failed its start with problem code 19.
 
-Since v2.0.0 a `Dispose` of a ROOT device first makes that query itself, as Safely Remove Hardware does (`CM_Query_And_Remove_SubTreeW`), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard or mouse, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the `Dispose` ask the driver to fail the device, through the remove events of driver protocol 5 ([UMDF2 Driver Internals](umdf2-driver-internals.md#failing-the-device-on-request-v200-protocol-5)). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the `Dispose` returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under `SWD\`, the xinputhid parents, keep the queried removal, and a USB/IP persona is not asked.
+Since v2.0.0 a `Dispose` of a ROOT device first makes that query itself, as Safely Remove Hardware does (`CM_Query_And_Remove_SubTreeW`), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the `Dispose` ask the driver to fail the device, through the remove events of driver protocol 5 ([UMDF2 Driver Internals](umdf2-driver-internals.md#failing-the-device-on-request-v200-protocol-5)). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the `Dispose` returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under `SWD\`, the xinputhid parents and as of v2.4.3 a mouse's, get neither the query nor the request. `SwDeviceClose` removes them, and no program can refuse that. A USB/IP persona is not asked.
 
 A create at an identity whose previous device a program still holds open gets that devnode back, marked for removal and never started (`DN_WILL_BE_REMOVED`). The create stops waiting on that flag and fails within about 2 s, saying that a program still holds the device, and a create after the program lets go starts normally.
 
@@ -220,7 +228,7 @@ A ROOT create also reads the HID child records under its identity's prefix. When
 
 ## SwD-first removal ordering (v1.3.1)
 
-Two of the three architecture groups own a SwDevice-enumerated parent: Xbox 360 Wired (XUSB companion is SwD) and Xbox Series BT (main HID is SwD). SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
+Two of the three architecture groups own a SwDevice-enumerated parent: Xbox 360 Wired (XUSB companion is SwD) and Xbox Series BT (main HID is SwD). As of v2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
 
 ### Pre-v1.3.1: HID-children-first (broken)
 
@@ -417,7 +425,7 @@ Which calls `RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInst
 
 The cleanup command does the right thing because:
 
-- It walks every HIDMaestro PnP entry by enumerator name (`SWD\HIDMAESTRO*`, `ROOT\VID_*&PID_*&IG_00`).
+- It walks every HIDMaestro PnP entry by enumerator name (`SWD\HIDMAESTRO*`, `ROOT\HIDClass`, `ROOT\VID_*&PID_*&IG_00`, a Bluetooth profile's segment under either, and as of v2.4.3 a mouse's `SWD\VID_*&PID_*`).
 - It calls `hmswd.exe remove` for SWD entries (the only documented teardown for `SWDeviceLifetimeParentPresent`).
 - It calls `DIF_REMOVE` for ROOT entries.
 - After the sweep, if a driver-package delete is desired, it runs `pnputil /delete-driver` (no force flags).

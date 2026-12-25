@@ -195,7 +195,7 @@ Writing only HKLM `DirectInput` was the v1.x.0 implementation. Real-world bug re
 
 ## Implementation
 
-The full sequence lives in `OemNameOverrideStore.cs` (~325 lines). The API surface is `HMOemNameOverride.cs` (~150 lines). Three named registry-key constants, three target descriptors, a global mutex, and the pending-hive layout. Read those files for the byte-level details.
+The full sequence lives in `OemNameOverrideStore.cs`. The API surface is `HMOemNameOverride.cs`. Three named registry-key constants, three target descriptors, a global mutex, and the pending-hive layout. Read those files for the byte-level details.
 
 ---
 

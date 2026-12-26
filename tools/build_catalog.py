@@ -169,16 +169,16 @@ def reading(lines, product, bus):
         m = re.match(r"chrome \w+: (.*?) \((.*)\)$", c)
         rows.append(("Chrome", m.group(1), m.group(2)))
     else:
-        rows.append(("Chrome", None, "Not listed"))
+        rows.append(("Chrome", None, "Nor is the real one"))
     g = of("wgi")
     if g:
         b, a, w = (int(re.search(k + r" (\d+)", g).group(1)) for k in ("buttons", "axes", "switches"))
         # Its name for a pad is Windows' own on one driver and the profile's on the other, so the page shows what it counts.
         rows.append(("Windows.Gaming.Input", "%d buttons, %d axes%s" % (b, a, ", %d hat" % w if w else ""), re.search(r"[0-9A-F]{4}:[0-9A-F]{4}", g).group(0)))
     else:
-        rows.append(("Windows.Gaming.Input", None, "Not listed"))
+        rows.append(("Windows.Gaming.Input", None, "Nor is the real one"))
     x = of("xinput")
-    rows.append(("XInput", "Gamepad", re.search(r"[0-9A-F]{4}:[0-9A-F]{4}", x).group(0)) if x else ("XInput", None, "Not listed. XInput knows Xbox controllers only"))
+    rows.append(("XInput", "Gamepad", re.search(r"[0-9A-F]{4}:[0-9A-F]{4}", x).group(0)) if x else ("XInput", None, "XInput knows Xbox controllers only"))
     return rows
 
 
@@ -192,7 +192,7 @@ def readings(items, repo):
     first = data[0]
     out = ['<dl class="reads-list" id="readsList">']
     for i, (who, name, more) in enumerate(first["rows"]):
-        out.append('  <div style="--i:%d"><dt>%s</dt><dd><b>%s</b><span>%s</span></dd></div>' % (i, html.escape(who), html.escape(name or "–"), html.escape(more)))
+        out.append('  <div%s style="--i:%d"><dt>%s</dt><dd><b>%s</b><span>%s</span></dd></div>' % ("" if name else ' class="not"', i, html.escape(who), html.escape(name or "Not listed"), html.escape(more)))
     out.append("</dl>")
     out.append('<script type="application/json" id="readsData">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
     return "\n".join(out), data

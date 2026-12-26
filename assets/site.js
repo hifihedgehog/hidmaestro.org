@@ -54,7 +54,9 @@
        from 0 to 1 that the style sheet uses. The value follows the scroll
        with a little weight, so a wheel's steps do not show. data-lead is the
        part of the window's height by which the way starts before the stage
-       is in its place.
+       is in its place. An element that does not stick has data-pass=".95-.45"
+       in its place: its way starts when its top edge stands at the first
+       part of the window's height and ends when it stands at the second.
 
        The class "live" is there while somebody scrolls through the scene.
        Before the first scroll and away from the window the style sheet lays
@@ -67,11 +69,12 @@
             var m = s.match(/^([\w-]+):([\d.]+)-([\d.]+)$/);
             return { name: "--" + m[1], from: +m[2], to: +m[3], was: -1 };
         });
-        var lead = +track.getAttribute("data-lead") || 0;
+        var lead = +track.getAttribute("data-lead") || 0, pass = (track.getAttribute("data-pass") || "").match(/^([\d.]+)-([\d.]+)$/);
         var at = null, frame = 0, before = 0, near = false, live = null;
 
         function goal() {
             var r = track.getBoundingClientRect(), from = lead * innerHeight, way = r.height - innerHeight + from;
+            if (pass) { from = pass[1] * innerHeight; way = from - pass[2] * innerHeight; }
             return way <= 0 ? 1 : clamp((from - r.top) / way, 0, 1);
         }
         function lay() {

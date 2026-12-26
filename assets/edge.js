@@ -24,8 +24,8 @@
 
         "float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }\n" +
         "float noise(float x) { float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(hash(i), hash(i + 1.), f); }\n" +
-        "vec3 linear(vec3 c) { return c * c * (c * .305306 + .682171) + c * .012522; }\n" +
-        "vec3 screenly(vec3 c) { return max(1.055 * pow(c, vec3(.41667)) - .055, 0.); }\n" +
+        "vec3 linear(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }\n" +
+        "vec3 screenly(vec3 c) { c = max(c, 0.); return mix(c * 12.92, 1.055 * pow(c, vec3(.4166667)) - .055, step(.0031308, c)); }\n" +
 
         /* A seam is ragged by a pixel or two and never quite still. */
         "float ragged(float y, float k) { return (noise(y * 34. + k + t * .5) - .5) * .0028 + (noise(y * 128. - k - t * .75) - .5) * .0014; }\n" +

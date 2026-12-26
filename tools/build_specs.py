@@ -1,230 +1,309 @@
-# -*- coding: utf-8 -*-
-"""Generate hidmaestro.org/specs.html.
+#!/usr/bin/env python3
+"""Write specs.html, 404.html, and on the home page the project list, the
+comparison and the questions.
 
-The padforge.org split, applied here: the product page sells, the
-specifications page proves. Every capability lives in _features.json and
-is emitted here by construction, so the landing page can stay bold and
-simple without a single capability going missing. Edit the data or this
-generator, then re-run. Hand edits to specs.html get overwritten.
+    python tools/build_specs.py
+
+tools/data/specs.md holds the text of the specifications:
+
+    # Section {id}
+    ## Feature
+    Paragraphs, with [links](/docs/...) and figures such as {profiles}.
+
+A figure takes its value from _facts.json and stays marked in the page, so
+tools/stamp_facts.py can change it later without this script.
+tools/data/compare.md holds the comparison, tools/data/questions.md the
+questions and _adopters.json the projects. A star puts a row or a question on
+the home page too. The header and the footer are the home page's.
+
+The run stops when a figure is unknown, when two features carry the same
+name, or when two of them say the same thing in other words.
 """
-import io, json, html, os
-from html import unescape
+import html, itertools, json, os, re
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-feats = json.load(io.open(os.path.join(ROOT, "_features.json"), encoding="utf-8-sig"))
+from shell import DATA, DOWNLOAD, FACTS, HOME, ROOT, V, between, head, inline, read, shell, write
 
-pool = {f["t"]: f["d"] for f in feats}
+PROJECTS = json.loads(read(ROOT, "_adopters.json"))["projects"]
 
-CATS = [
- ("identity", "Identity and fidelity", [
-   "Exact hardware identity", "Valve personas Steam recognizes",
-   "A Switch Pro that answers back", "A Switch 2 Pro with motion",
-   "Pressure-sensitive DualShock 3",
-   "Controller audio and haptics", "Wii U GameCube adapter",
-   "Capture a controller you own"]),
- ("catalog", "The catalog", [
-   "344 device profiles", "Keyboards and mice", "Touchscreens, touchpads and pens",
-   "Devices are JSON"]),
- ("latency", "Latency and transport", [
-   "~35 µs measured input latency", "Event-driven output at 0.15 ms",
-   "No socket, no batching cap", "The comparison, honestly",
-   "Networking at the right layer", "Fast to start, fast to recover"]),
- ("apis", "APIs and consumers", [
-   "Every gaming API at once", "Multi-controller", "Programs side by side",
-   "Hot-plug", "Force feedback answered"]),
- ("vr", "VR", [
-   "Virtual VR controllers"]),
- ("sdk", "The SDK", [
-   "One DLL", "NativeAOT and single-file apps", "Self-bootstrapping install",
-   "Removing HIDMaestro", "A UI instead of code"]),
- ("validation", "Validation", [
-   "Regression coverage", "Judged by the real consumers"]),
- ("platform", "Platform and licensing", [
-   "Every profile on ARM64 Windows", "Windows 10 and 11",
-   "UMDF2 standard profiles", "The USB/IP transport, stated",
-   "MIT licensed"]),
+
+def plain(text):
+    return re.sub(r"<[^>]+>", " ", text)
+
+
+def slug(title):
+    s = re.sub(r"\{[a-z-]+\}", "", title).replace("\u2019", "").replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def entries(text):
+    out = []
+    for part in re.split(r"(?m)^## ", text)[1:]:
+        title, body = part.split("\n", 1)
+        out.append((title.strip(), [" ".join(p.split("\n")) for p in body.strip().split("\n\n")]))
+    return out
+
+
+def sections():
+    out = []
+    for block in re.split(r"(?m)^# ", read(DATA, "specs.md"))[1:]:
+        name, body = block.split("\n", 1)
+        m = re.match(r"(.+?) \{([a-z-]+)\}$", name)
+        out.append((m.group(1), m.group(2), entries(body)))
+    return out
+
+
+def check(secs):
+    rows = [(t, " ".join(p)) for _, _, rs in secs for t, p in rs]
+    ids = [slug(t) for t, _ in rows] + [i for _, i, _ in secs]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        raise SystemExit("the same name twice: " + ", ".join(twice))
+    words = lambda s: set(re.findall(r"[a-z0-9]{4,}", s.lower()))
+    for (t1, d1), (t2, d2) in itertools.combinations(rows, 2):
+        a, b = words(d1), words(d2)
+        if a and b and len(a & b) / len(a | b) > 0.32:
+            raise SystemExit("two features say the same thing: %r and %r" % (t1, t2))
+
+
+def paragraphs(paras):
+    return "".join("<p>%s</p>" % inline(p) for p in paras)
+
+
+def row(title, paras):
+    return '<article class="sp-row" id="%s"><h3>%s</h3>%s</article>' % (slug(title), inline(title), paragraphs(paras))
+
+
+def fold(title, paras, where=""):
+    return '<details class="fold%s"><summary>%s</summary><div>%s</div></details>' % (where, inline(title), paragraphs(paras))
+
+
+def project(p):
+    return '<article class="sp-row"><h3><a href="%s">%s</a></h3><p>%s.</p></article>' % (
+        html.escape(p["url"]), html.escape(p["name"], quote=False), inline(p["d"]))
+
+
+# ── The comparison ─────────────────────────────────────────────────
+
+def comparison():
+    text = read(DATA, "compare.md")
+    lines = [l for l in text.split("\n") if l.startswith("|")]
+    cells = [[c.strip() for c in l.strip("|").split("|")] for l in lines]
+    if len({len(r) for r in cells}) != 1:
+        raise SystemExit("the rows of the comparison have different lengths")
+    return cells[0], cells[2:], text[text.rindex("|") + 1:].strip()
+
+
+def table(names, rows):
+    columns = range(1, len(names))
+
+    def cell(i, c):
+        us, name = ' class="us"' if i == 1 else "", ' data-l="%s"' % names[i]
+        if c == "-":
+            return '<td class="no"%s><span aria-hidden="true">\u2013</span><span class="vh">Not listed</span></td>' % name
+        return "<td%s%s>%s</td>" % (us, name, inline(c))
+    out = ['<table class="cmp">', "  <thead><tr><td></td>" + "".join(
+        '<th scope="col"%s>%s</th>' % (' class="us"' if i == 1 else "", inline(names[i])) for i in columns) + "</tr></thead>", "  <tbody>"]
+    for r in rows:
+        out.append('    <tr><th scope="row">%s</th>%s</tr>' % (inline(r[0].lstrip("* ")), "".join(cell(i, r[i]) for i in columns)))
+    return "\n".join(out + ["  </tbody>", "</table>"])
+
+
+# ── At a glance: the two drivers side by side ──────────────────────
+
+GLANCE = [
+    ("Where it is used", "Most profiles on x64", "Every profile on ARM64 and in S mode, devices with sound everywhere, and any controller you put on it"),
+    ("What Windows sees", "A HID device", "A USB device, bound by Windows' own class drivers"),
+    ("Where it runs", "In user mode", "HIDMaestro's part in user mode, behind usbip-win2's signed kernel-mode host controller"),
+    ("How it is signed", "With a certificate HIDMaestro makes on the PC", "As the usbip-win2 project ships it, unchanged"),
+    ("How it is installed", "InstallDriver()", "InstallDriver() on ARM64, and the first controller that needs it on x64"),
+    ("A Bluetooth pad", "On the bus of the real pad", "On a USB port, with the mark by which SDL reads it as Bluetooth"),
+    ("Speaker and microphone", "Not on this driver", "DualSense, DualSense Edge and DualShock 4 v2"),
+    ("Controllers at once", "No fixed limit", "30 ports, shared by all programs on the PC"),
+    ("When a program ends with a key down", "The driver lets go of it", "The device leaves, and Windows holds the key until it is pressed again"),
 ]
 
-used = set()
-sections = []
-for cid, title, keys in CATS:
-    items = []
-    for k in keys:
-        assert k in pool, "unknown feature key: " + k
-        used.add(k)
-        items.append((k, pool[k]))
-    sections.append((cid, title, items))
 
-leftovers = [(t, d) for t, d in pool.items() if t not in used]
-if leftovers:
-    sections.append(("more", "Also included", leftovers))
+def glance():
+    out = ['<table class="glance">',
+           '  <thead><tr><td></td><th scope="col">The UMDF2 driver</th><th scope="col">The USB/IP driver</th></tr></thead>', "  <tbody>"]
+    for name, a, b in GLANCE:
+        out.append('    <tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (inline(name), inline(a), inline(b)))
+    return "\n".join(out + ["  </tbody>", "</table>"])
 
 
-def esc(x):
-    return html.escape(unescape(x), quote=False)
+# ── The pages ──────────────────────────────────────────────────────
 
+PAGE = """%(head)s
+<body class="specs">
 
-rows = []
-for cid, title, items in sections:
-    body = "\n".join(
-        '                <div class="spec-row">\n'
-        '                    <dt>%s</dt>\n'
-        '                    <dd>%s</dd>\n'
-        '                </div>' % (esc(t), esc(d)) for t, d in items)
-    rows.append(
-'''        <section class="spec-block" id="%s">
-            <h2 class="display-s spec-h reveal">%s</h2>
-            <dl class="spec-list reveal" data-d="1">
-%s
-            </dl>
-        </section>''' % (cid, esc(title), body))
+<!-- tools/build_specs.py writes this page. The text is in tools/data/specs.md,
+     the comparison in compare.md and the questions in questions.md beside it,
+     the projects in _adopters.json. -->
 
-adopters = json.load(io.open(os.path.join(ROOT, "_adopters.json"), encoding="utf-8-sig"))["projects"]
-adopt_rows = "\n".join(
-    '                <div class="spec-row">\n'
-    '                    <dt><a href="%s">%s</a></dt>\n'
-    '                    <dd>%s.</dd>\n'
-    '                </div>' % (html.escape(p["url"]), esc(p["name"]), esc(p["d"])) for p in adopters)
-rows.append(
-'        <section class="spec-block" id="adopters">\n'
-'            <h2 class="display-s spec-h reveal">Who ships it</h2>\n'
-'            <p class="spec-note reveal">Public projects that use, ship or build on HIDMaestro, each checked '
-'against its own source, README or site. Where a project\'s newest release includes HIDMaestro, it carries '
-'HIDMaestro\'s license notice.</p>\n'
-'            <dl class="spec-list reveal" data-d="1">\n'
-+ adopt_rows + '\n'
-'            </dl>\n'
-'        </section>')
+<a class="sh-skip" href="#main">Skip to the content</a>
 
-CMP = io.open(os.path.join(ROOT, "_cmp_full.html"), encoding="utf-8").read().strip()
-rows.append(
-'        <section class="spec-block" id="comparison">\n'
-'            <h2 class="display-s spec-h reveal">Full comparison</h2>\n'
-'            <p class="spec-note reveal">Every capability, against the tools people '
-'usually reach for. The product page carries a shortened version of this table.</p>\n'
-'            <div class="cmp-wrap reveal" data-d="1">\n'
-'                <div class="cmp-scroll">\n'
-'                    ' + CMP + '\n'
-'                </div>\n'
-'            </div>\n'
-'        </section>')
+%(header)s
 
-faq = json.load(io.open(os.path.join(ROOT, "_faq.json"), encoding="utf-8-sig"))
-faq_rows = "\n".join(
-    '                <details class="detail">\n'
-    '                    <summary>%s</summary>\n'
-    '                    <div class="detail-body">%s</div>\n'
-    '                </details>' % (esc(f["q"]), esc(f["a"])) for f in faq)
-rows.append(
-'        <section class="spec-block" id="faq">\n'
-'            <h2 class="display-s spec-h reveal">Questions, answered plainly</h2>\n'
-'            <div class="details reveal" data-d="1">\n'
-+ faq_rows + '\n'
-'            </div>\n'
-'        </section>')
+<main id="main">
 
-nav_links = "\n".join(
-    '                <a href="#%s">%s</a>' % (cid, esc(title)) for cid, title, _ in sections)
-nav_links += '\n                <a href="#adopters">Who ships it</a>'
-nav_links += '\n                <a href="#comparison">Full comparison</a>'
-nav_links += '\n                <a href="#faq">Questions</a>'
+<div class="sp-top wrap">
+  <h1 class="t-hero">Everything, in full.</h1>
+  <p class="t-lede">What HIDMaestro does, with the numbers and the limits.</p>
+</div>
 
-page = '''<!DOCTYPE html>
+<section class="wrap" id="glance" aria-label="The two drivers side by side">
+%(glance)s
+</section>
+
+<div class="sp-mark" id="spMark"></div>
+<div class="sp-bar" id="spBar">
+  <div class="wrap">
+    <div class="sp-find">
+      <label class="vh" for="spFind">Find a feature</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="spFind" placeholder="Find a feature" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span class="sp-hits" id="spHits" role="status"></span>
+    </div>
+    <nav class="sp-nav" id="spNav" aria-label="Sections">%(nav)s</nav>
+  </div>
+</div>
+
+%(sections)s
+
+<section class="sp" id="comparison" aria-labelledby="comparison-h">
+  <div class="wrap">
+    <h2 class="sp-h" id="comparison-h">Beside other tools</h2>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-labelledby="comparison-h">
+%(table)s
+    </div>
+    <p class="cmp-note">%(note)s A dash means that the project\u2019s documentation does not list the feature.</p>
+  </div>
+</section>
+
+%(questions)s
+
+<section class="sp-end wrap" aria-label="Download">
+  <p class="actions"><a class="btn btn-ember" href="%(download)s">Download the SDK</a><a class="btn btn-steel" href="/docs/start/quickstart/">Quickstart</a></p>
+  <p class="fine">Version <span data-fact="version">%(version)s</span>, a ZIP of <span data-fact="size">%(size)s</span> for x64 and one for ARM64. Every class and every call is in the <a href="/docs/sdk/sdk-reference/">SDK reference</a>.</p>
+</section>
+
+</main>
+
+%(footer)s
+
+</body>
+</html>
+"""
+
+SECTION = """<section class="sp" id="%s" aria-labelledby="%s-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="%s-h">%s</h2>
+    <div class="%s">
+      %s
+    </div>
+  </div>
+</section>"""
+
+# What GitHub Pages answers with for every address that has no page.
+LOST = """<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HIDMaestro specifications: every capability, in full</title>
-    <meta name="description" content="The complete HIDMaestro capability list: identity, the profile catalog, latency, APIs, VR, the SDK surface, validation, and platform details.">
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="stylesheet" href="style.css?v=13">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | HIDMaestro</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e15">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=%(v)s">
+<link rel="stylesheet" href="/assets/site.css?v=%(v)s">
+<style>
+/* The two halves of the first picture, apart: lines on one side, the
+   controller on the other. */
+.lost { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(560px, calc(100svh - var(--sh-h))); padding-bottom: clamp(36px, 6svh, 64px); overflow: clip; }
+.lost-art { position: absolute; left: 50%%; top: 42%%; width: min(118vw, 128svh, 1500px); aspect-ratio: 16 / 9; transform: translate(-50%%, -56%%); }
+.lost-art img { position: absolute; inset: 0; width: 100%%; height: 100%%; object-fit: cover; }
+.lost-art img:first-child { clip-path: inset(0 50%% 0 0); transform: translateX(-8%%) rotate(-5deg); }
+.lost-art img:last-child { clip-path: inset(0 0 0 50%%); transform: translateX(8%%) rotate(5deg); }
+.lost-copy { position: relative; display: grid; gap: 18px; justify-items: start; }
+.lost-copy .actions { margin-top: 8px; }
+</style>
+<script src="/assets/site.js?v=%(v)s" defer></script>
 </head>
 <body>
 
-<nav class="nav" id="nav">
-    <div class="container-wide nav-in">
-        <a class="nav-brand" href="index.html"><img src="assets/logo-light.png" alt="" width="27" height="27">HIDMaestro</a>
-        <div class="nav-links">
-            <a href="index.html#identity">Identity</a>
-            <a href="index.html#latency">Latency</a>
-            <a href="index.html#compare">Compare</a>
-            <a href="performance.html">Performance</a>
-            <a href="specs.html">Specifications</a>
-            <a href="/docs/">Docs</a>
-        </div>
-        <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download</a>
-    </div>
-</nav>
+<!-- tools/build_specs.py writes this page. -->
 
-<header class="spec-hero">
-    <div class="container">
-        <p class="kicker reveal">Specifications</p>
-        <h1 class="display-l reveal" data-d="1">Everything, in full.</h1>
-        <p class="lede reveal" data-d="2">
-            The complete capability list. The <a href="index.html">product page</a> shows
-            what HIDMaestro is; this page proves what it does. Each entry is covered at
-            length in the <a href="/docs/">documentation</a>.
-        </p>
-    </div>
-</header>
+<a class="sh-skip" href="#main">Skip to the content</a>
 
-<div class="container spec-wrap">
-    <aside class="spec-nav">
-        <div class="spec-nav-in">
-            <p class="list-label">Contents</p>
-%s
-        </div>
-    </aside>
-    <main class="spec-main">
-%s
-    </main>
-</div>
+%(header)s
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <a class="footer-brand" href="index.html"><img src="assets/logo-light.png" alt="" width="26" height="26">HIDMaestro</a>
-            <div class="footer-links"><a href="/">Home</a><a href="/press/">Press</a><a href="/performance.html">Performance</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a><a href="https://github.com/hifihedgehog/HIDMaestro" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-        <div class="footer-note">
-            <span>Licensed under <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" style="color:var(--text-2)">MIT License</a></span>
-            <span>The engine inside PadForge</span>
-        </div>
-    </div>
-</footer>
+<main id="main">
+<section class="lost" aria-labelledby="lost-h">
+  <div class="lost-art" aria-hidden="true">%(halves)s</div>
+  <div class="wrap lost-copy">
+    <h1 class="t-hero" id="lost-h">No page here.</h1>
+    <p class="t-lede">The address may be mistyped, or the page has moved.</p>
+    <p class="actions"><a class="btn btn-ember" href="/">Go to the home page</a><a class="btn btn-steel" href="/docs/">Open the documentation</a></p>
+  </div>
+</section>
+</main>
 
-<script>
-(function () {
-    "use strict";
-    var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8%% 0px", threshold: 0.04 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+%(footer)s
 
-    var nav = document.getElementById("nav");
-    addEventListener("scroll", function () { nav.classList.toggle("stuck", scrollY > 40); }, { passive: true });
-
-    /* Mark the section currently in view in the contents rail. */
-    var links = [].slice.call(document.querySelectorAll(".spec-nav a"));
-    var blocks = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-    blocks.forEach(function (b) {
-        new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var i = blocks.indexOf(e.target);
-                links.forEach(function (l, n) { l.classList.toggle("on", n === i); });
-            });
-        }, { rootMargin: "-20%% 0px -70%% 0px" }).observe(b);
-    });
-})();
-</script>
 </body>
 </html>
-''' % (nav_links, "\n\n".join(rows))
+"""
 
-io.open(os.path.join(ROOT, "specs.html"), "w", encoding="utf-8", newline="\n").write(page)
-total = sum(len(i) for _, _, i in sections)
-print("specs.html written: %d entries across %d sections" % (total, len(sections)))
-for cid, title, items in sections:
-    print("  %-26s %d" % (title, len(items)))
+
+HALF = '<img src="/assets/hero/dualsense-half.jpg" srcset="/assets/hero/dualsense-half-900.avif 900w, /assets/hero/dualsense-half-1400.avif 1400w, /assets/hero/dualsense-half-2200.avif 2200w" sizes="min(118vw, 128svh, 1500px)" width="1400" height="788" alt="">'
+
+
+def main():
+    secs = sections()
+    questions = entries(read(DATA, "questions.md"))
+    check(secs)
+    names, rows, note = comparison()
+
+    # ── The home page ──
+    home = was = read(HOME)
+    first, rest = PROJECTS[0], PROJECTS[1:]
+    assert first["name"] == "PadForge" and str(len(PROJECTS)) == FACTS["projects"], "projects: %d" % len(PROJECTS)
+    home = between(home, "ADOPT", '  <ul class="ship-names">\n%s\n  </ul>' % "\n".join(
+        '    <li><a href="%s" data-say="%s">%s</a></li>' % (html.escape(p["url"]), html.escape(p["d"], quote=True).replace("&#x27;", "\u2019"), html.escape(p["name"], quote=False)) for p in rest))
+    short = [r for r in rows if r[0].startswith("*")]
+    home = between(home, "CMP", "\n".join("      " + l for l in table(names, short).split("\n")))
+    home = between(home, "FAQ", "\n".join("    " + fold(t.lstrip("* "), p) for t, p in questions if t.startswith("*")))
+    if home != was:
+        write(HOME, home)
+
+    # ── The specifications ──
+    header, footer = shell('<a href="/specs.html">Specifications</a>')
+    out = [SECTION % (sid, sid, sid, inline(title), "sp-rows", "\n      ".join(row(t, p) for t, p in items)) for title, sid, items in secs]
+    out.append(SECTION % ("adopters", "adopters", "adopters", "Projects", "sp-rows",
+                          "\n      ".join(project(p) for p in PROJECTS)))
+    nav = [(sid, title) for title, sid, _ in secs] + [("adopters", "Projects"), ("comparison", "Beside other tools"), ("faq", "Questions")]
+    page = PAGE % {
+        "head": head("HIDMaestro specifications",
+                     "Every feature of HIDMaestro with the numbers and the limits, its two drivers side by side, the projects that use it, and HIDMaestro beside libvirtualhid, VIIPER, ViGEmBus, vJoy and WinUHid.",
+                     "/specs.html", ("specs.css",), ("specs.js",)),
+        "header": header, "footer": footer, "glance": glance(),
+        "nav": "".join('<a href="#%s">%s</a>' % (i, inline(t)) for i, t in nav),
+        "sections": "\n\n".join(out),
+        "questions": SECTION % ("faq", "faq", "faq", "Questions", "folds", "\n      ".join(fold(t.lstrip("* "), p, " sp-row") for t, p in questions)),
+        "table": table(names, rows), "note": inline(note),
+        "download": DOWNLOAD, "version": FACTS["version"], "size": FACTS["size"],
+    }
+    write(os.path.join(ROOT, "specs.html"), page)
+
+    # ── The page for a lost address ──
+    header, footer = shell(renders=True)
+    write(os.path.join(ROOT, "404.html"), LOST % {"header": header, "footer": footer, "v": V, "halves": HALF * 2})
+
+    print("specs.html: %d features in %d sections, %d projects, %d questions" % (sum(len(r) for _, _, r in secs), len(secs), len(PROJECTS), len(questions)))
+    print("comparison: %d rows, %d of them on the home page" % (len(rows), len(short)))
+    print("words: %d" % len(plain(page[page.index("<main"):]).split()))
+
+
+if __name__ == "__main__":
+    main()

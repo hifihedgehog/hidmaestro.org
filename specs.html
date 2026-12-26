@@ -1,641 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HIDMaestro specifications: every capability, in full</title>
-    <meta name="description" content="The complete HIDMaestro capability list: identity, the profile catalog, latency, APIs, VR, the SDK surface, validation, and platform details.">
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="stylesheet" href="style.css?v=13">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIDMaestro specifications</title>
+<meta name="description" content="Every feature of HIDMaestro with the numbers and the limits, its two drivers side by side, the projects that use it, and HIDMaestro beside libvirtualhid, VIIPER, ViGEmBus, vJoy and WinUHid.">
+<link rel="canonical" href="https://hidmaestro.org/specs.html">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/specs.html">
+<meta property="og:title" content="HIDMaestro specifications">
+<meta property="og:description" content="Every feature of HIDMaestro with the numbers and the limits, its two drivers side by side, the projects that use it, and HIDMaestro beside libvirtualhid, VIIPER, ViGEmBus, vJoy and WinUHid.">
+<meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIDMaestro specifications">
+<meta name="twitter:description" content="Every feature of HIDMaestro with the numbers and the limits, its two drivers side by side, the projects that use it, and HIDMaestro beside libvirtualhid, VIIPER, ViGEmBus, vJoy and WinUHid.">
+<meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+<meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/specs.css?v=1">
+<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>
+<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/specs.js?v=1" defer></script>
 </head>
-<body>
+<body class="specs">
 
-<nav class="nav" id="nav">
-    <div class="container-wide nav-in">
-        <a class="nav-brand" href="index.html"><img src="assets/logo-light.png" alt="" width="27" height="27">HIDMaestro</a>
-        <div class="nav-links">
-            <a href="index.html#identity">Identity</a>
-            <a href="index.html#latency">Latency</a>
-            <a href="index.html#compare">Compare</a>
-            <a href="performance.html">Performance</a>
-            <a href="specs.html">Specifications</a>
-            <a href="/docs/">Docs</a>
-        </div>
-        <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download</a>
-    </div>
-</nav>
+<!-- tools/build_specs.py writes this page. The text is in tools/data/specs.md,
+     the comparison in compare.md and the questions in questions.md beside it,
+     the projects in _adopters.json. -->
 
-<header class="spec-hero">
-    <div class="container">
-        <p class="kicker reveal">Specifications</p>
-        <h1 class="display-l reveal" data-d="1">Everything, in full.</h1>
-        <p class="lede reveal" data-d="2">
-            The complete capability list. The <a href="index.html">product page</a> shows
-            what HIDMaestro is; this page proves what it does. Each entry is covered at
-            length in the <a href="/docs/">documentation</a>.
-        </p>
-    </div>
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html" aria-current="page">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html" aria-current="page">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
 </header>
 
-<div class="container spec-wrap">
-    <aside class="spec-nav">
-        <div class="spec-nav-in">
-            <p class="list-label">Contents</p>
-                <a href="#identity">Identity and fidelity</a>
-                <a href="#catalog">The catalog</a>
-                <a href="#latency">Latency and transport</a>
-                <a href="#apis">APIs and consumers</a>
-                <a href="#vr">VR</a>
-                <a href="#sdk">The SDK</a>
-                <a href="#validation">Validation</a>
-                <a href="#platform">Platform and licensing</a>
-                <a href="#more">Also included</a>
-                <a href="#adopters">Who ships it</a>
-                <a href="#comparison">Full comparison</a>
-                <a href="#faq">Questions</a>
-        </div>
-    </aside>
-    <main class="spec-main">
-        <section class="spec-block" id="identity">
-            <h2 class="display-s spec-h reveal">Identity and fidelity</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>Exact hardware identity</dt>
-                    <dd>Profile-driven VID/PID, product strings, HID descriptors, axis and button layout, and bus type. A Bluetooth controller carries the hardware and compatible IDs a real device of its transport carries, classic BTHENUM or LE BTHLEDevice, so it reports as Bluetooth, not as a USB device wearing its name. On the USB/IP driver, which runs every controller on ARM64, a Bluetooth profile presents the device it is on UMDF2, and its node carries a Bluetooth marker where hidapi reads the bus, so SDL reads the pad as Bluetooth and drives it in its Bluetooth protocol. SDL3's controller database matches it, Steam recognizes it, Chrome identifies it, joy.cpl shows the right name.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Valve personas Steam recognizes</dt>
-                    <dd>Three composite personas present the whole USB device a real Valve controller presents: the Steam Deck's controller (five interfaces, reproduced from a real unit's lsusb dump), the wired 2015 Steam Controller (every descriptor verbatim from a real unit), and the 2026 Steam Controller. Steam files them under its own hardware rather than Generic DirectInput, answers arrive for the GET_REPORT interrogation Steam performs before claiming a device, and each packs its own wire format cross-checked against SDL's decoders. As of v2.0.2 each reports on its own clock, every 4 ms on the Deck and the 2026 controller and every 9 ms on the 2015 controller, so SDL integrates the true rotation whatever rate a program submits at. Motion arrives in each device's own axes and units, each unit answers its own serial so Steam keeps separate settings for it, the trackpads report pressure, and the Deck's and 2026 controller's trigger bits set at 90 percent of travel, their firmware's default.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>A Switch Pro that answers back</dt>
-                    <dd>The Switch Pro Controller is not a passive device: hosts drive a Nintendo subcommand handshake and stall without a device that answers. HIDMaestro answers it from the profile's data over the real Bluetooth wire, with a descriptor extracted byte-exact from a live Pro's SDP cache: SPI calibration reads, input-mode switch, and full-mode reports with gyro and accel every 15 ms on the device's own clock. switch-pro-usb is the same pad on its USB descriptor. SDL3 and Steam Input bind it as a real Bluetooth Pro Controller with motion and rumble.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>A Switch 2 Pro with motion</dt>
-                    <dd>switch2-pro-controller-composite presents a Switch 2 Pro Controller the way the pad appears over USB: HID on one interface and a vendor bulk pair on the other, with a real pad's descriptors byte for byte. Windows binds WinUSB to the second interface from the persona's own descriptors, with no driver install. Steam and SDL start it with the pad's own commands and then read its gyro and accelerometer, which the consumer submits in g and degrees per second. SDL reads 1 g and 100 degrees per second back within 1 percent on every axis. Rumble comes back decoded. DirectInput, WGI and browsers see a gamepad that never reports, as with a real pad, and switch2-pro-controller stays the profile for them.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Pressure-sensitive DualShock 3</dt>
-                    <dd>dualshock-3-full presents a DualShock 3 the way Sony's sixaxis.sys driver and DsHidMini's SXS mode do on Windows, the form PCSX2 and RPCS3 read button pressure from. Cross, circle, square, triangle, L1, R1 and each d-pad direction take a pressure from 0 to 255, and L2 and R2 take theirs from the triggers. Motion, battery, rumble and the player LEDs come through as well. Stock SDL3 configured the way PCSX2 configures it reads every pressure axis. PCSX2 and RPCS3 themselves have not been run against it.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Controller audio and haptics</dt>
-                    <dd>A real USB DualSense is a four-interface composite, and three profiles present all four. Windows gets the pad's own Speakers and Headset Microphone endpoints, and the 4-channel stream behind them carries the speaker on channels 1 and 2 and the voice-coil actuators on 3 and 4. That stream is the only path on Windows by which a game hands a controller its authored haptic waveforms. It reaches your code as UsbAudio.Output with each channel's role named. Nothing extra to install: the USB transport ships inside the DLL and deploys itself the first time you create one.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Wii U GameCube adapter</dt>
-                    <dd>gamecube-adapter is Nintendo's WUP-028, the four-port adapter Melee players use, on the USB/IP transport. Its descriptors match 57 public dumps of the real adapter. Dolphin's and Slippi's own adapter code, compiled unmodified, reads all four ports, and so does SDL 3.4.18 built with libusb. The official SDL3 build for Windows has no libusb and lists no adapter, real or virtual. BindWinUsb() binds WinUSB to this one virtual adapter, so libusb hosts open it with no Zadig step. A restore never changes the driver of a devnode that is present. A real adapter that takes the instance after the virtual one is gone opens on WinUSB too, and after a kill it can open on WinUSB again at its next plug-in until a teardown, cleanup, reclaim, re-bind or follow-up finds the devnode gone and marks it to install Windows' HID driver. Each port has its own connection, input and rumble, and a controller connected to an empty port reports itself at rest. The adapter is a profile and no code: its ports, command protocol and WinUSB binding are JSON run by mechanisms any profile can use. A host poll interval can be set faster than the descriptor's 8 ms, as Melee players overclock the adapter.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Capture a controller you own</dt>
-                    <dd>Point HMDeviceExtractor at any controller you have plugged in and get a ready-to-deploy profile back. Clone a DualSense and ship a 16-button variant that Windows, Steam, and games still see as a DualSense. Build a flight stick, racing wheel, or arcade panel from scratch with arbitrary VID/PID, axis count, button count, and resolution.</dd>
-                </div>
-            </dl>
-        </section>
+<main id="main">
 
-        <section class="spec-block" id="catalog">
-            <h2 class="display-s spec-h reveal">The catalog</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>344 device profiles</dt>
-                    <dd>Embedded profiles across 74 vendors: Xbox 360, Xbox Series, DualSense, Thrustmaster, Logitech, flight sticks, racing wheels, keyboards, mice, and more. Every device is a JSON file. Adding support for a new one means writing JSON, not modifying code.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Keyboards and mice</dt>
-                    <dd>A profile can be a keyboard or a mouse. The catalog holds 51 keyboards and 52 mice from 32 vendors, each the report descriptor of a real device's keyboard or mouse interface. Raw Input lists each one as its kind, a Scroll Lock pressed on a virtual keyboard turns Scroll Lock on, and the mouse moves the cursor. SubmitKeyboard, SubmitMouse and SubmitConsumer pack into whatever reports the profile declares. Every report arrives: the driver confirms each one Windows takes, and a burst of 600 one-count moves lost nothing. If the consumer dies with a key held, the driver lets go of it, and the next session's cleanup removes the devices it left.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Touchscreens, touchpads and pens</dt>
-                    <dd>A profile can be a touchscreen, a precision touchpad or a pen, on both drivers. SubmitTouch and SubmitPen pack into the reports the profile's descriptor declares, and Windows reads the device as it reads hardware: it writes Device Mode 2 to a touchscreen, and Input Mode 3 to a touchpad once its capabilities and certification reports pass, the step that makes it a precision touchpad. HidDescriptorBuilder builds a touchscreen of up to 20 contacts, a precision touchpad in the layout mac-precision-touchpad gives Windows, and Microsoft's sample pen, and a descriptor of your own works the same way. Every report arrives in order, and if the program ends with contacts down, the UMDF2 driver lifts each one. On the Surface Pro, a pen in range moved the cursor to its place within 16 ms of each submit.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Devices are JSON</dt>
-                    <dd>Add a controller by writing a data-only JSON profile or by capturing one you already own, with no recompile. The SDK and the drivers hold no per-device code: battery scenario S88 fails on a device name, a vendor or product ID compared or switched on, or a profile field only one device sets, and the Sony feature answers, the Switch Pro's and Switch 2 Pro's protocols, the DualShock 3's sixaxis form and the XUSB companion's answers are all profile data. A report field's wire form is parameters: min and max, invert, a center for offset binary, a scale for motion counts, a battery level table, bit groups packed across frames, and a sensor clock that counts elapsed time. Profiles load strictly: a mistake refuses the file, and HMContext.ProfileLoadIssues lists it with the JSON path and the reason. A profile built in code meets the same checks at create, which throws HMProfileException before it touches the machine. A profile takes the feature answers, protocol and presentation it does not carry from a model it names with deviceModelFrom, or from identity defaults that keep a profile made outside the catalog behaving as its VID and PID did in 1.x. A device that builds its reports from its own state, as the Switch Pro, the Switch 2 Pro and the DualShock 3 do, carries a state block and report programs, compiled at build for the catalog and interpreted for your own profiles. HIDMaestroProfileCheck, in the release ZIP, checks a profile file as the SDK loads it and prints each problem with its JSON path. Adding a controller to a code-per-device emulator means writing and compiling a new device implementation. That difference is the whole point of the profile system. A device that carries several controllers in one report, and the commands it answers, are data too: the Wii U GameCube adapter's four ports and its command protocol are its profile, run by mechanisms any profile can use.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="latency">
-            <h2 class="display-s spec-h reveal">Latency and transport</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>~35 µs measured input latency</dt>
-                    <dd>The input number is real propagation, measured over 10,000 single-press iterations and reproducible with one command. The methodology is published in the repository at docs/testing/latency.md.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Event-driven output at 0.15 ms</dt>
-                    <dd>Rumble, force feedback, and LED packets are signaled to the consumer as the driver captures each one. In v1.3.19, the first release with this, the median from the game's write to the callback was 0.15 ms. The 8 ms poll before it took 9.4 ms. A controller at rest costs no measurable CPU unless its profile repeats its last report at rest as the real device does, as 21 profiles do: a DualSense over Bluetooth every 1.25 ms, a DualShock 4 every 4 ms.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>No socket, no batching cap</dt>
-                    <dd>Standard profiles use shared memory between the SDK and UMDF2 drivers. Input and output are signaled per frame or packet. Composite profiles use the bundled USB/IP transport over a loopback connection.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>The comparison, honestly</dt>
-                    <dd>VIIPER's published Windows figure, 168 µs, is localhost-only. Running it over an actual network, the thing the project is named for, adds roughly 1 to 5 ms on wired LAN or 10 to 50 ms over Wi-Fi on top of that figure, a caveat its docs mention only in passing. It also batches reports every millisecond, capping the update rate at 1000 Hz. HIDMaestro's input is event-driven with no fixed cap.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Networking at the right layer</dt>
-                    <dd>Standard profiles keep controller traffic in shared memory. Composite profiles use a local loopback USB/IP connection. Applications can build network sharing above the SDK, as PadForge does with Remote Link.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Fast to start, fast to recover</dt>
-                    <dd>When the installed driver already matches, InstallDriver() completes in ~40-60 ms and a consumer goes from process start to a live controller in about a second. If the consuming app is force-closed mid-session, the next launch evicts the orphaned devices and has the first controller live again in ~2.3 s, measured with an Xbox Series BT profile in the mix, the deepest teardown stack.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="apis">
-            <h2 class="display-s spec-h reveal">APIs and consumers</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>Every gaming API at once</dt>
-                    <dd>DirectInput sees correct axes and buttons. XInput sees separate triggers in one slot. SDL3/HIDAPI sees the right identity and bus type. The browser sees a STANDARD GAMEPAD with separate triggers. WGI sees one Gamepad. RawInput sees the same device as all of them, at the same time.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Multi-controller</dt>
-                    <dd>No hard limit on simultaneous virtual controllers. Tested with 6 mixed types, correct per-controller ordering across every API. XInput caps Xbox-family profiles at its own 4 slots. Non-Xbox profiles run beyond it. Controllers from several programs that embed HIDMaestro coexist on one machine, each program keeping its own.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Programs side by side</dt>
-                    <dd>Two or more programs that embed HIDMaestro run on one machine, and none removes or writes to another's controllers, driver or files unless it calls the remove-everything cleanup. Each program claims ownership before its first machine-wide write, and each controller claims a transport index and an identity, all as named pipes that Windows deletes when the program ends. Asking for an identity another live program holds throws HMResourceInUseException. Sweeps remove only what exited programs left. Driver deploys take one machine-wide lock, never downgrade, and install the 2.0.0 driver over any older one, whatever runs on it. Device registrations and removals take another, so no program on this release registers a device while another removes one. While a program built on v1.12.0 runs, controllers take transport indices from 64, out of its way. That older program still removes every HIDMaestro device at its InstallDriver and first create, so programs built on HIDMaestro 1.x must move to 2.0.0. Everything the SDK runs elevated is staged where only Administrators and SYSTEM can write, and checked against its SHA-256 first.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Hot-plug</dt>
-                    <dd>Create and remove controllers on the fly, about 200 ms for a single controller as measured before v2.0.0. Live-swap a controller's profile mid-session. No reboots, no leftover devices.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Force feedback answered</dt>
-                    <dd>HID PID 1.0 answers for DirectInput force-feedback games, plus rumble and haptic output events the consumer routes to real hardware. The driver accepts the writes and raises them to your application in real time.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="vr">
-            <h2 class="display-s spec-h reveal">VR</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>Virtual VR controllers</dt>
-                    <dd>An embedded OpenVR driver presents a left and a right hand to SteamVR. The hands hold real SteamVR hand roles, serve the modern input system through a full input profile, and serve legacy GetControllerState readers through a shipped legacy binding. Controllers exist only while a consumer is live, so an idle machine shows no phantom devices. SteamVR is the one dependency, and it installs Steam-client-free and account-free via Valve's own steamcmd.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="sdk">
-            <h2 class="display-s spec-h reveal">The SDK</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>One DLL</dt>
-                    <dd>HIDMaestro.Core.dll contains the 344-profile catalog, the UMDF2 driver and helper for x64 and ARM64, and usbip-win2's signed host controller driver for both, 4.6 MB in all as of v2.3.0. It builds the driver's catalogs and signs them in its own process, so it carries no Windows SDK or WDK tool. It picks the set matching the machine. The OpenVR plugin is x64 for its SteamVR host. A source build can leave out the ARM64 payload or the USB/IP transport, and HMBuildInfo reports what a build carries.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>NativeAOT and single-file apps</dt>
-                    <dd>HIDMaestro.Core.dll loads its catalog and runs in NativeAOT apps and in trimmed, self-contained, single-file apps, for x64 and ARM64. Profiles load through source-generated JSON and every Win32 call goes through LibraryImport. A Release build fails on any warning from the trim, single-file and AOT analyzers. At v1.12.0 both kinds of app loaded none of the 336 profiles.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Self-bootstrapping install</dt>
-                    <dd>InstallDriver() creates a locally trusted certificate, signs the driver, and installs it. No EV certificate, no test-signing mode, no reboot. When the installed driver already matches, the call completes in ~40-60 ms. Only one program deploys at a time. An older driver is upgraded whatever runs on it, and a newer one is never downgraded. On ARM64, where Windows does not install the driver, InstallDriver() installs usbip-win2's host controller instead.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Removing HIDMaestro</dt>
-                    <dd>HIDMaestroUninstall.exe, in the release ZIP as a NativeAOT build for x64 and ARM64 that needs no .NET runtime, removes HIDMaestro from a computer: every virtual controller and its device records, the driver packages, the signing certificate and its private key, HIDMaestro's registry keys, its staging and OpenVR folders, the folders older releases left in each account's %TEMP%, its OpenVR registration, its OEM name overrides and its DeviceOverrides keys. The joy.cpl and GameInput keys it shares with real controllers go back to what they held before, each only while it still holds what HIDMaestro wrote. --preview lists what would go and changes nothing, and --json writes the report as JSON. A program does the same with HMUninstall.Preview() and HMUninstall.Run(), and never blocks itself. The driver is shared by every HIDMaestro program on the machine, so a removal refuses while another one runs and names it, and a program on 2.0.1 or later that starts during a removal waits for it to end. A removal never restarts the computer and never follows a link. With usbip-win2 included it also takes usbip-win2's root-hub filter, which restarts every USB 3 root hub. The report says what stays and why, such as the GameInputSvc start type and Windows' own logs.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>A UI instead of code</dt>
-                    <dd>If you want to use HIDMaestro through a UI instead of code, install PadForge. It wraps this SDK with a full input-mapping app.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="validation">
-            <h2 class="display-s spec-h reveal">Validation</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>Regression coverage</dt>
-                    <dd>The battery has 115 scenarios covering lifecycle, encoders, consumer APIs, USB/IP, VR, the battery reply a pad gives XInput, device identity across nine lives per family, the driver catalogs for both architectures, the DualShock 3 and 4 reports against the programs that read them, the Switch 2 Pro persona against a capture of a real pad, the registry keys a virtual shares with real devices, every catalog keyboard and mouse through Raw Input, touchscreens, touchpads and pens through Windows' HID parser, programs running side by side as separate processes, NativeAOT and single-file apps, the GameCube adapter persona through Dolphin, Slippi and SDL, every raw value of every catalog conversion through the SDK's rounding, the Sony, Valve and Nintendo vendor-blob reports against golden bytes, profiles and device models loaded strictly, every report program three ways, the protocol engine and device clock, the version contract on the live driver, a Joy-Con built from the Switch Pro's mechanisms, the SDK and drivers checked for device shortcuts, and a full removal of HIDMaestro, inside Windows Sandbox or on a test machine. Production signing and the full HIDMaestro integration gate remain pending.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Judged by the real consumers</dt>
-                    <dd>The battery checks more than HIDMaestro's own decode of its own encode. A stock upstream SDL3 build reads the Valve personas and must bind each with its own Valve driver, and a scenario starts the actual Steam client and asserts it claims and classifies them, gives a second Deck and a second 2026 controller settings of their own, and drives the Deck's haptics. Another runs Steam's own firmware updater, which must see the 2026 Steam Controller persona and offer it no update. Stock SDL3 arms the Bluetooth DualShock 4 persona itself and must keep reading it, and opens the DualShock 3 persona the way PCSX2 configures it. SDL3 with libusb starts the Switch 2 Pro persona and reads its motion back on every axis, and the Steam client must add it and keep reading it. The decoders Steam Input is built on are the judges. Dolphin's and Slippi's own adapter code, compiled unmodified, reads the GameCube adapter persona, and SDL built with libusb lists one gamepad per port.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="platform">
-            <h2 class="display-s spec-h reveal">Platform and licensing</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>Every profile on ARM64 Windows</dt>
-                    <dd>HIDMaestro self-signs its UMDF2 driver on each machine, and Windows on ARM64 and Windows in S mode do not allow installing a self-signed UMDF2 driver. There every controller runs on HIDMaestro's USB/IP driver, a USB device that HIDMaestro's user-mode code serves through the usbip-win2 host controller it carries. Windows' own drivers bind it: HidUsb for the HID profiles, with xinputhid on a Bluetooth Xbox pad's node, xusb22 for the Xbox 360 profiles and Windows' GIP drivers for the wired Xbox One and Series profiles. HMBackend.Auto makes that choice before anything on the machine changes, so a program written for x64 runs on ARM64 with no code change. The release has an ARM64 ZIP with an ARM64 test app and profile extractor, and the 115-scenario battery runs on an ARM64 Microsoft Surface Pro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>Windows 10 and 11</dt>
-                    <dd>Windows 10/11 on x64 and Windows 11 on ARM64, with .NET 10 and a 64-bit consumer. Every release has a ZIP for each architecture.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>UMDF2 standard profiles</dt>
-                    <dd>On x64 standard profiles run through the Windows UMDF2 stack and a locally trusted signing certificate. Composite profiles, and every profile on ARM64, use the bundled Microsoft-signed USB/IP transport. The installation does not enable Windows test-signing mode.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>The USB/IP transport, stated</dt>
-                    <dd>Every controller on ARM64 Windows, the composite Sony, Valve and Nintendo profiles on x64, and any controller a program puts on HMBackend.Usbip use the bundled usbip-win2 0.9.8.1 kernel transport, redistributed unmodified and checked against its pinned SHA-256 at build and again before Windows installs it. As of v2.0.1 the SDK installs only its host controller, silently, on a machine that has none. It never runs usbip-win2's installer or uninstaller and never installs its root-hub filter, so no USB device drops. The install is recorded, so a removal takes HIDMaestro's install and leaves another program's. A machine HIDMaestro put on 0.9.7.7 or 0.9.7.5 is moved to 0.9.8.1 automatically, through one Windows driver update that leaves the root-hub filter alone, in a session where the controller is still unused.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt>MIT licensed</dt>
-                    <dd>Free and open source. Use it in your own projects, commercial or otherwise, with no restrictions.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="more">
-            <h2 class="display-s spec-h reveal">Also included</h2>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt>Faster than 1.12.0</dt>
-                    <dd>A DualShock 4 create takes about half the time it took on 1.12.0, because a create installs the driver the store's search chose before instead of searching again. A game reads a DualShock 4 or DualSense report about 30 percent sooner after the submit. The driver and the XInput companion are built with the WDK's release optimization, and no submit, output report or USB/IP transfer allocates memory. The release notes give each path's numbers against 1.12.0.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="adopters">
-            <h2 class="display-s spec-h reveal">Who ships it</h2>
-            <p class="spec-note reveal">Public projects that use, ship or build on HIDMaestro, each checked against its own source, README or site. Where a project's newest release includes HIDMaestro, it carries HIDMaestro's license notice.</p>
-            <dl class="spec-list reveal" data-d="1">
-                <div class="spec-row">
-                    <dt><a href="https://padforge.org/">PadForge</a></dt>
-                    <dd>The flagship. Every capability this SDK ships, in one app.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/AlkaidLab/foundation-sunshine">foundation-sunshine</a></dt>
-                    <dd>A Sunshine fork whose DualSense support is built on HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Nonary/Vibepollo">Vibepollo</a></dt>
-                    <dd>A Sunshine fork whose DualSense over USB/IP draws on HIDMaestro's composite descriptors.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/qiin2333/sunshine-control-panel">Sunshine Control Panel</a></dt>
-                    <dd>Installs Foundation Sunshine's DualSense sidecar, HIDMaestro Core included.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://kitsuneinput.com/app">Kitsune Input</a></dt>
-                    <dd>A DualSense bridge app whose virtual gamepad is derived from HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/HandHeldLegend/hhl-gamepad-link">HHL Gamepad WLAN</a></dt>
-                    <dd>HandHeld Legend's app for HOJA gamepads over WLAN, on a pinned HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/muchimi/JoystickGremlinEx">JoystickGremlinEx</a></dt>
-                    <dd>A flight-sim remapper driving the SDK from Python over pythonnet.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/RamazanKara/Rubylight">Rubylight</a></dt>
-                    <dd>A Moonlight streaming host whose DualSense haptics draw on HIDMaestro's composite descriptors.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/TheRealFame/Nearcade">Nearcade</a></dt>
-                    <dd>Pins the SDK as a submodule for its remote-play bridge.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/4zyz4/GKME">GKME</a></dt>
-                    <dd>An Android phone as a Windows gamepad, crediting HIDMaestro as its driver framework.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/x-iso/FlexInput">FlexInput</a></dt>
-                    <dd>Uses HIDMaestro as its default virtual-device backend.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/dumbie/DirectXInput">DirectXInput</a></dt>
-                    <dd>Its source drives Xbox pads, keyboards and mice through HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/shiftedx/dualsense-command">dualsense-command</a></dt>
-                    <dd>Bundles the runtime in its bridge installers.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/rodolfogallo/apex-bridge">ApexBridge</a></dt>
-                    <dd>Combines sim racing wheels, pedals and shifters into one virtual force feedback wheel.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/wlt1920/AxisNex">AxisNex</a></dt>
-                    <dd>A free stick-calibration app whose tuned input reaches games through a HIDMaestro controller.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/TenchiNeko/ControllerOS">ControllerOS</a></dt>
-                    <dd>A programmable controller platform whose virtual Xbox backend is a pinned HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Dilly2077/DK-Desktop-Essentials-Win">DK Desktop Essentials</a></dt>
-                    <dd>A local-first Windows suite whose Controller Hub outputs through HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Baga-Sekou/DS5Bridge">DS5Bridge</a></dt>
-                    <dd>Presents a GameSir pad to games as a virtual DualSense.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/matt400/dualsense-bridge">dualsense-bridge</a></dt>
-                    <dd>Forwards a DualSense over UDP to a HIDMaestro DualSense on Windows.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Sahecz/dualsense-bridge">DualSenseBridge (Sahecz)</a></dt>
-                    <dd>A DualSense or DualSense Edge as a virtual Xbox 360 controller for games without PlayStation support.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/janeblower/easyrazer">EasyRazer</a></dt>
-                    <dd>A Razer Huntsman analog keyboard tool with an experimental HIDMaestro gamepad.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/mdkdeveloper/ForzaDualSenseHaptic">ForzaDualSenseHaptic</a></dt>
-                    <dd>DualSense haptics for Forza Horizon 6, with HIDMaestro as an Xbox emulation backend.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/link007113/G7Bridge">G7 Bridge</a></dt>
-                    <dd>A GameSir G7 Pro on its 2.4 GHz receiver as a virtual Steam Controller.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/LiebheartZ/Gamepad-Input-Manager-Project">GDM</a></dt>
-                    <dd>Identifies each physical controller and gives it a virtual Xbox 360 or DualShock 4 output.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/4zyz4/GKMD">GKMD</a></dt>
-                    <dd>A virtual USB game controller engine modified from HIDMaestro 1.5.1.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/dansunmi/GlassPad">GlassPad</a></dt>
-                    <dd>Touches on a screen overlay as a virtual gamepad, through HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/janeblower/hidmaestro-client-rust">hidmaestro-client-rust</a></dt>
-                    <dd>A native Rust client for a HIDMaestro Xbox 360 controller, with no .NET.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/auron-labs/hidmaestro-rs">hidmaestro-rs</a></dt>
-                    <dd>Virtual controllers for Rust tests and MCP assistants, through a .NET bridge to HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Evimore/InputLine">InputLine</a></dt>
-                    <dd>Brings a Steam Controller from an iPad or iPhone to a PC as a wired Steam Controller.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/JuanJSAR93/j360More-Xbox_360_Controller_Emulator">j360More</a></dt>
-                    <dd>Emulates up to 12 virtual Xbox 360 controllers, with HIDMaestro bundled as a backend.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/MukiEX/joycon2-dongle">Joy-Con 2 Dongle</a></dt>
-                    <dd>ESP32-S3 firmware that presents Switch 2 controllers to a PC as one USB controller, its Steam Controller mode on HIDMaestro's descriptor.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/aslegui/JoyLinkea-2">JoyLinkea 2</a></dt>
-                    <dd>Phones as web controllers for a Windows PC over a LAN or online.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/0x3fffff/KeyParcel">KeyParcel</a></dt>
-                    <dd>A LAN text relay that can type what it receives through a HIDMaestro virtual keyboard.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Victor-Villacis/ksx">KSX</a></dt>
-                    <dd>Splits keyboards and arcade encoders into virtual controllers, with a HIDMaestro DualSense output.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/LizardByte/libvirtualhid">libvirtualhid</a></dt>
-                    <dd>LizardByte's cross-platform virtual HID library, whose Windows tools carry HIDMaestro's PID force feedback block.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Cxsmo-ai/LivePad">LivePad</a></dt>
-                    <dd>Turns live-stream chat into a shared Xbox controller.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/InVincible2016/MagicKeyboardBridge">MagicKeyboardBridge</a></dt>
-                    <dd>Fn and Control remapping for Apple's Magic Keyboard, through a HIDMaestro keyboard.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/galangtirta9/MaratronVR">MaratronVR</a></dt>
-                    <dd>A manual treadmill as VR locomotion, with a HIDMaestro gamepad output on Windows.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/alvaro-perez-mompean/mascon-bridge">mascon-bridge</a></dt>
-                    <dd>Turns an analog lever into a virtual ZUIKI mascon for JR EAST Train Simulator.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/farouk-01/mimic-tear">Mimic Tear</a></dt>
-                    <dd>A neural network that learns a player's style to fight Elden Ring bosses, with a HIDMaestro controller bridge.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/hotuns/MotionStudio">MotionStudio</a></dt>
-                    <dd>Controller mapping and gyro aiming, with HIDMaestro as its default keyboard and mouse backend.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/nafisajuliansahsaputra/natsx-controller">NATSX Controller</a></dt>
-                    <dd>Turns an Android phone into an Xbox 360 controller on Windows.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/WizardOfXerox/OmniPad">OmniPad</a></dt>
-                    <dd>A phone gamepad whose Windows HID emulation runs on HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/nautymac/OnePad">OnePad</a></dt>
-                    <dd>Makes an abxylute 3D One controller a Steam Deck controller, on HIDMaestro's Steam Deck descriptor.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Ironlion2008/OpenVR-Emulation-Driver-XboxVR">OpenVR Emulation Driver XboxVR</a></dt>
-                    <dd>Two SteamVR controllers driven by an Xbox controller, through HIDMaestro's VR controllers.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Ab0ut47Pandas/PandaPro8K">PandaPro8K</a></dt>
-                    <dd>Bridges a GameSir G7 Pro 8K's extra controls and motion into Steam Input.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/AbbieDoobie/PanguBridge">PanguBridge</a></dt>
-                    <dd>Bridges a Beitong Pangu controller to a virtual DualSense Edge or Xbox controller.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/hallowslab/PCSX2-Remote-Play-System">PCSX2 Remote Play System</a></dt>
-                    <dd>Streams PCSX2 and RPCS3 over a LAN and feeds the client's controller back through HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/joegaffey/pidal">PIDAL</a></dt>
-                    <dd>Presents a HID PID 1.0 force feedback wheel and drives the physical wheel through DirectInput.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/zfdang/remote-buddy-windows">Remote Buddy</a></dt>
-                    <dd>Turns a Bluetooth TV remote into voice input, sending its voice shortcut through a HIDMaestro virtual keyboard.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/dreamsofts34-creator/RSH">RSH</a></dt>
-                    <dd>A sim racing hub that can send its output to games through HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/TinkerNorth/satellite">Satellite</a></dt>
-                    <dd>A wireless-gamepad server that plugs matching virtual controllers into the host PC for its LAN clients.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/syrrath-creator/SCX-VPad">SCX-VPad</a></dt>
-                    <dd>A Rust virtual controller driver that carries HIDMaestro's Sony USB descriptor and firmware tables.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/trexx/rust-sunburst">Sunburst</a></dt>
-                    <dd>A Rust streaming project whose gamepad layer ports HIDMaestro's SDK and reuses its profiles.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/JeremyDeJong/switch2-native-bridge">Switch 2 Native Bridge</a></dt>
-                    <dd>Switch 2 Pro Controllers and Joy-Cons over Bluetooth, seen by Steam as wired Switch 2 Pro Controllers.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/brin666/SwitchProXInput">SwitchProXInput</a></dt>
-                    <dd>A Switch Pro to XInput bridge on HIDMaestro's xbox-360-wired profile.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/YegorVolkov/T16Bridge">T16Bridge</a></dt>
-                    <dd>Two Thrustmaster T.16000M sticks as two independent virtual controllers.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/RunTheBot/TrackPad-CAD">TrackPad CAD</a></dt>
-                    <dd>Touchpad gestures as SpaceMouse input, through a HIDMaestro SpaceMouse Pro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/MarioGoDevLike/RacingController">USB Racing Controller</a></dt>
-                    <dd>An Android phone as an Xbox racing controller over a USB cable.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/Kaushik-Sahu/virtual-gamepad">virtual-gamepad</a></dt>
-                    <dd>A phone-to-PC Xbox 360 controller over WebRTC, driven through HIDMaestro.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/grusnac/WheelBri">WheelBri</a></dt>
-                    <dd>Presents a wheel rig to games as a Logitech G25, G27, G920 or G923, on a descriptor from HIDMaestro's builder.</dd>
-                </div>
-                <div class="spec-row">
-                    <dt><a href="https://github.com/ZyphrZero/XiaojiDriver">XiaojiDriver</a></dt>
-                    <dd>A UMDF2 driver derived from HIDMaestro for a persistent virtual keyboard and mouse.</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="spec-block" id="comparison">
-            <h2 class="display-s spec-h reveal">Full comparison</h2>
-            <p class="spec-note reveal">Every capability, against the tools people usually reach for. The product page carries a shortened version of this table.</p>
-            <div class="cmp-wrap reveal" data-d="1">
-                <div class="cmp-scroll">
-                    <table class="cmp">
-    <thead>
-        <tr>
-            <th scope="col">Capability</th>
-            <th scope="col" class="us">HIDMaestro</th>
-            <th scope="col">libvirtualhid</th>
-            <th scope="col">VIIPER</th>
-            <th scope="col">ViGEmBus</th>
-            <th scope="col">vJoy</th>
-            <th scope="col">WinUHid</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr><td>Exact identity, incl. Bluetooth bus</td><td class="us">Yes, 344 profiles, the Bluetooth bus on x64</td><td>7 built in, PlayStation in USB framing on Windows</td><td>USB only</td><td>2 fixed types</td><td>Fixed identity</td><td>4 presets, USB only</td></tr>
-        <tr><td>Touchscreens, touchpads and pens</td><td class="us">HID devices on both drivers, the touchpad a precision touchpad</td><td>Touch and pen by pointer injection, no HID device, no touchpad</td><td>None</td><td>None</td><td>None</td><td>Only from a raw descriptor you write</td></tr>
-        <tr><td>DualSense speaker, haptics and microphone</td><td class="us">Yes, the composite persona</td><td>No, HID only</td><td>No, HID only</td><td>No DualSense</td><td>No DualSense</td><td>No, HID only</td></tr>
-        <tr><td>Windows on ARM64</td><td class="us">Yes, every profile</td><td>No, AMD64 only</td><td>Yes</td><td>Yes</td><td>No, x86 and x64</td><td>Yes</td></tr>
-        <tr><td>Add a new device</td><td class="us">JSON, or capture one you own</td><td>Write C++ with its descriptor</td><td>Write Go per device</td><td>N/A</td><td>N/A</td><td>Write C, or raw descriptor</td></tr>
-        <tr><td>Local single-press latency</td><td class="us">~35 &micro;s measured</td><td>Not published</td><td>168 &micro;s published</td><td>N/A</td><td>N/A</td><td>Not published</td></tr>
-        <tr><td>Price and license</td><td class="us">Free, MIT</td><td>MIT library, source-available driver, a paid machine license for driver-backed devices</td><td>Free, GPL-3.0</td><td>Free, BSD-3-Clause</td><td>Free, MIT</td><td>Free, MIT</td></tr>
-        <tr><td>Installs without test-signing</td><td class="us">Yes</td><td>Yes, a signed MSI</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-        <tr><td>Status</td><td class="us">Active</td><td>Active</td><td>Active</td><td>Retired</td><td>Stale</td><td>Active</td></tr>
-    </tbody>
-</table>
-                </div>
-            </div>
-        </section>
-
-        <section class="spec-block" id="faq">
-            <h2 class="display-s spec-h reveal">Questions, answered plainly</h2>
-            <div class="details reveal" data-d="1">
-                <details class="detail">
-                    <summary>Is it really free?</summary>
-                    <div class="detail-body">Yes. MIT licensed, free and open source, commercial use welcome with no restrictions. HIDMaestro will never become paid, freemium, or Patreon early-access paywalled.</div>
-                </details>
-                <details class="detail">
-                    <summary>Do I need to enable test-signing mode?</summary>
-                    <div class="detail-body">No. On x64 standard profiles use UMDF2 with a locally trusted certificate. The bundled USB/IP kernel packages retain their upstream Microsoft signatures. The SDK does not enable Windows test-signing mode.</div>
-                </details>
-                <details class="detail">
-                    <summary>Does anything kernel-mode get installed?</summary>
-                    <div class="detail-body">On x64, the composite Sony, Valve and Nintendo profiles install the bundled usbip-win2 0.9.8.1 transport on a machine that has none, and on ARM64 every profile uses it. As of v2.0.1 that is its host controller alone: the SDK never runs usbip-win2's installer or installs its root-hub filter, so no USB device drops. Standard profiles on x64 use the Windows UMDF2 stack. A machine HIDMaestro put on 0.9.7.7 or 0.9.7.5 is moved to 0.9.8.1 automatically, with no window and no USB device dropping, so there is nothing to do when updating.</div>
-                </details>
-                <details class="detail">
-                    <summary>Can I add a controller you don't ship?</summary>
-                    <div class="detail-body">Yes, without touching code. Write a data-only JSON profile, or point HMDeviceExtractor at a controller you have plugged in and get a ready-to-deploy profile back.</div>
-                </details>
-                <details class="detail">
-                    <summary>How is this different from ViGEmBus, vJoy, or VIIPER?</summary>
-                    <div class="detail-body">Those tools install kernel drivers and present a small set of fixed device types. HIDMaestro runs in user mode and presents the exact identity of the profile you pick, 344 of them, down to the bus type on x64, and adding a device means writing JSON rather than driver code. VIIPER additionally routes input through a network stack even for local play. The full comparison table above puts the tools side by side.</div>
-                </details>
-                <details class="detail">
-                    <summary>Does it work with Steam?</summary>
-                    <div class="detail-body">Yes. Steam recognizes the virtual controllers as the hardware their profiles declare, and the Valve personas go further: Steam files them under its own hardware, with the regression battery starting the actual Steam client to prove it claims and classifies all three.</div>
-                </details>
-                <details class="detail">
-                    <summary>Can two programs that embed HIDMaestro run on one machine?</summary>
-                    <div class="detail-body">Yes, as of v2.0.0. Each program keeps its own controllers, identities and sections, and a sweep removes only what exited programs left. The one exception is the remove-everything cleanup, RemoveAllVirtualControllers(HMCleanupScope.Everything, ...), which an uninstaller or a support tool calls. The driver is deployed by one program at a time and never downgraded, and the 2.0.0 driver is installed over any older one, whatever runs on it. A running program built on v1.12.0 or older still removes every HIDMaestro device on the machine at its InstallDriver and at its first create, and while one runs, a v2.0.0 program's controllers take transport indices from 64. Programs built on HIDMaestro 1.x must move to 2.0.0.</div>
-                </details>
-                <details class="detail">
-                    <summary>How do I remove HIDMaestro from a computer?</summary>
-                    <div class="detail-body">As of v2.0.1, run HIDMaestroUninstall.exe from the release ZIP. --preview lists what would go and changes nothing, and --yes removes without asking. A program that embeds HIDMaestro calls HMUninstall.Run() instead, from its own uninstaller or a settings button. A removal refuses while another program that embeds HIDMaestro runs, and other programs install the driver again at their next InstallDriver or create. With --include-usbip it also takes what usbip-win2's own installer left, its root-hub filter included, which restarts every USB 3 root hub. Windows' own logs and the GameInputSvc start type stay, and the report says why.</div>
-                </details>
-                <details class="detail">
-                    <summary>Does it work in NativeAOT and single-file apps?</summary>
-                    <div class="detail-body">Yes, as of v2.0.0, for NativeAOT and for trimmed, self-contained, single-file apps, on x64 and ARM64. The battery runs the two apps for the machine's architecture, the x64 apps on x64 and the ARM64 apps on an ARM64 Microsoft Surface Pro.</div>
-                </details>
-                <details class="detail">
-                    <summary>Does the GameCube adapter work with Dolphin and Slippi?</summary>
-                    <div class="detail-body">Yes. The gamecube-adapter profile is Nintendo's WUP-028 on the USB/IP transport, and BindWinUsb() binds WinUSB to the virtual adapter so Dolphin and Slippi open it through libusb with no Zadig step. Their own adapter code, compiled unmodified, reads all four ports. The official SDL3 build for Windows has no libusb and lists no adapter, real or virtual.</div>
-                </details>
-                <details class="detail">
-                    <summary>Does HIDMaestro support ARM64?</summary>
-                    <div class="detail-body">Yes, every profile as of v2.3.0. HIDMaestro self-signs its UMDF2 driver on each machine, and Windows on ARM64 does not allow installing a self-signed UMDF2 driver. So there every controller runs on HIDMaestro's USB/IP driver, the usbip-win2 host controller it carries, as a USB device that Windows' own drivers bind, and a program needs no code change. The release has an ARM64 ZIP with an ARM64 test app and profile extractor, and the 115-scenario battery runs on an ARM64 Microsoft Surface Pro.</div>
-                </details>
-            </div>
-        </section>
-    </main>
+<div class="sp-top wrap">
+  <h1 class="t-hero">Everything, in full.</h1>
+  <p class="t-lede">What HIDMaestro does, with the numbers and the limits.</p>
 </div>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <a class="footer-brand" href="index.html"><img src="assets/logo-light.png" alt="" width="26" height="26">HIDMaestro</a>
-            <div class="footer-links"><a href="/">Home</a><a href="/press/">Press</a><a href="/performance.html">Performance</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a><a href="https://github.com/hifihedgehog/HIDMaestro" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-        <div class="footer-note">
-            <span>Licensed under <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" style="color:var(--text-2)">MIT License</a></span>
-            <span>The engine inside PadForge</span>
-        </div>
+<section class="wrap" id="glance" aria-label="The two drivers side by side">
+<table class="glance">
+  <thead><tr><td></td><th scope="col">The UMDF2 driver</th><th scope="col">The USB/IP driver</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Where it is used</th><td>Most profiles on x64</td><td>Every profile on ARM64 and in S mode, devices with sound everywhere, and any controller you put on it</td></tr>
+    <tr><th scope="row">What Windows sees</th><td>A HID device</td><td>A USB device, bound by Windows’ own class drivers</td></tr>
+    <tr><th scope="row">Where it runs</th><td>In user mode</td><td>HIDMaestro’s part in user mode, behind usbip-win2’s signed kernel-mode host controller</td></tr>
+    <tr><th scope="row">How it is signed</th><td>With a certificate HIDMaestro makes on the PC</td><td>As the usbip-win2 project ships it, unchanged</td></tr>
+    <tr><th scope="row">How it is installed</th><td>InstallDriver()</td><td>InstallDriver() on ARM64, and the first controller that needs it on x64</td></tr>
+    <tr><th scope="row">A Bluetooth pad</th><td>On the bus of the real pad</td><td>On a USB port, with the mark by which SDL reads it as Bluetooth</td></tr>
+    <tr><th scope="row">Speaker and microphone</th><td>Not on this driver</td><td>DualSense, DualSense Edge and DualShock 4 v2</td></tr>
+    <tr><th scope="row">Controllers at once</th><td>No fixed limit</td><td>30 ports, shared by all programs on the PC</td></tr>
+    <tr><th scope="row">When a program ends with a key down</th><td>The driver lets go of it</td><td>The device leaves, and Windows holds the key until it is pressed again</td></tr>
+  </tbody>
+</table>
+</section>
+
+<div class="sp-mark" id="spMark"></div>
+<div class="sp-bar" id="spBar">
+  <div class="wrap">
+    <div class="sp-find">
+      <label class="vh" for="spFind">Find a feature</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="spFind" placeholder="Find a feature" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span class="sp-hits" id="spHits" role="status"></span>
     </div>
+    <nav class="sp-nav" id="spNav" aria-label="Sections"><a href="#devices">Devices</a><a href="#controllers">Controllers</a><a href="#keyboards-mice-touch">Keyboards, mice and touch</a><a href="#output">What comes back</a><a href="#vr">VR</a><a href="#speed">Speed</a><a href="#on-the-pc">On the PC</a><a href="#tested">Tested</a><a href="#limits">Limits</a><a href="#adopters">Projects</a><a href="#comparison">Beside other tools</a><a href="#faq">Questions</a></nav>
+  </div>
+</div>
+
+<section class="sp" id="devices" aria-labelledby="devices-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="devices-h">Devices</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="real-devices"><h3><span data-fact="profiles">344</span> real devices</h3><p>Gamepads, wheels, pedals, flight sticks, arcade sticks, keyboards and mice from <span data-fact="vendors">74</span> vendors. Each is a JSON file with the device’s vendor and product ID, its name and its HID descriptor. <span data-fact="ready">247</span> can be created as they are. The other <span data-fact="waits">97</span> carry the names and IDs and wait for a descriptor. <a href="/docs/profiles/catalog/">The whole list</a> names each one.</p></article>
+      <article class="sp-row" id="the-identity-of-the-real-device"><h3>The identity of the real device</h3><p>Vendor and product ID, product name, descriptor, axes, buttons, trigger behavior and bus come from the profile. SDL finds the pad in its database, Steam and Chrome recognize it, and joy.cpl shows the right name. A Bluetooth controller carries the hardware IDs of a real one, for classic Bluetooth or for Bluetooth LE.</p></article>
+      <article class="sp-row" id="one-device-in-every-api"><h3>One device in every API</h3><p>DirectInput reads the right axes and buttons. XInput reads separate triggers in one slot. SDL3, GameInput and Windows.Gaming.Input each see one controller, Raw Input lists it too, and a browser gets a standard gamepad. <a href="/docs/reference/cross-api-coverage/">What each API reads</a> is in the documentation.</p></article>
+      <article class="sp-row" id="devices-are-data"><h3>Devices are data</h3><p>Neither the SDK nor the drivers hold code for a single device. Sony’s calibration answers, the Switch Pro’s handshake and the four ports of the GameCube adapter are profile data, run by mechanisms that any profile can use. A test fails when a device name or an ID is compared anywhere in the code.</p></article>
+      <article class="sp-row" id="copy-one-you-own"><h3>Copy one you own</h3><p>HMDeviceExtractor reads the descriptor that Windows parsed from a device on your PC and returns a profile you can create at once. The <a href="/docs/profiles/profile-extractor/">Profile Extractor</a> in the ZIP does the same in a window, without a line of code.</p></article>
+      <article class="sp-row" id="build-one-from-nothing"><h3>Build one from nothing</h3><p>HidDescriptorBuilder and HMProfileBuilder make a stick, a wheel or an arcade panel with the axes, buttons and resolution you name. Or take the DualSense and ship it with a sixteenth button: Windows, Steam and games go on seeing a DualSense. <a href="/docs/profiles/custom-profiles/">Custom profiles</a> shows both.</p></article>
+      <article class="sp-row" id="a-mistake-names-its-place"><h3>A mistake names its place</h3><p>An unknown key, a key written twice or a value that cannot be right stops the file it stands in and no other. ProfileLoadIssues gives the path in the JSON and the reason. HIDMaestroProfileCheck in the ZIP prints the same at a prompt.</p></article>
+      <article class="sp-row" id="the-same-device-every-time"><h3>The same device every time</h3><p>A virtual controller keeps its device paths, its container and its serial number when you create it again, restart the program or the PC, or update the driver. A game that stored a binding finds it again. Give the controller a key of your own, or let its index be the key.</p></article>
+      <article class="sp-row" id="the-revision-on-sale-today"><h3>The revision on sale today</h3><p>A DualSense from 2020 calls itself Wireless Controller, one made today says DualSense Wireless Controller, and both report the same version number. The profile dualsense takes today’s name, and dualsense-bt keeps the first one.</p></article>
+      <article class="sp-row" id="several-at-once-changed-at-any-time"><h3>Several at once, changed at any time</h3><p>There is no fixed limit. Six different controllers at once are part of the tests, each in its right place in every API. XInput itself stops at four. Controllers come, go and change their profile while your program runs, and the PC never restarts.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="controllers" aria-labelledby="controllers-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="controllers-h">Controllers</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="the-questions-a-game-asks-first"><h3>The questions a game asks first</h3><p>Before a game with PlayStation support uses a DualSense, it asks for the firmware, the pairing and the calibration of the motion sensors. Zeros make it give up, so a pad can work in Steam and stay invisible to the game. HIDMaestro answers each question with real values, checked against Linux’s own PlayStation driver.</p></article>
+      <article class="sp-row" id="playstation-pads-with-their-sound"><h3>PlayStation pads with their sound</h3><p>Three profiles bring the whole USB device: the DualSense and the DualSense Edge with speaker, haptics and microphone, and the DualShock 4 v2 with its headset jack. Windows shows the pad’s own speaker and microphone. The haptic track that a game writes reaches your code on channels 3 and 4. <a href="/docs/sdk/usb-audio-composite/">Controller audio</a> has the details.</p></article>
+      <article class="sp-row" id="a-dualshock-3-that-feels-pressure"><h3>A DualShock 3 that feels pressure</h3><p>The form in which PCSX2 and RPCS3 read the pad on Windows. The face buttons, the shoulder buttons and the D-pad each take a pressure from 0 to 255, and motion, battery, rumble and the player lights come along. SDL, set up the way PCSX2 does it, reads every axis back. The two emulators themselves have not been tried. See <a href="/docs/sdk/dualshock-3/">DualShock 3</a>.</p></article>
+      <article class="sp-row" id="switch-pro-controller"><h3>Switch Pro Controller</h3><p>Programs talk to this pad before they read it, and they stall when nobody answers. HIDMaestro answers from the profile: calibration, modes, and motion every 15 ms, like the pad itself. Its descriptor comes from a real pad’s Bluetooth record. SDL and Steam take it for a Pro Controller over Bluetooth, with rumble.</p></article>
+      <article class="sp-row" id="switch-2-pro-controller"><h3>Switch 2 Pro Controller</h3><p>The pad as it appears over USB, with both interfaces and a real pad’s descriptors byte for byte. Steam and SDL start it with the pad’s own commands and read its gyro and accelerometer, and rumble comes back decoded. DirectInput and browsers see a pad that never moves, as they do with the real one. A plain profile is there for them. See <a href="/docs/sdk/switch2-pro/">Switch 2 Pro</a>.</p></article>
+      <article class="sp-row" id="the-gamecube-adapter"><h3>The GameCube adapter</h3><p>Nintendo’s four-port adapter for Dolphin and Slippi, each port with its own connection, input and rumble. BindWinUsb() binds Windows’ USB driver to this one virtual adapter, so nobody needs Zadig. The adapter code of both emulators, compiled unmodified, reads all four ports. See <a href="/docs/sdk/gamecube-adapter/">GameCube adapter</a>.</p></article>
+      <article class="sp-row" id="steam-deck"><h3>Steam Deck</h3><p>The Deck’s controller with all five interfaces of a real unit. Steam files it under Valve’s own hardware, with gyro, trackpads and the Deck’s button pictures. Its reports leave every 4 ms on a clock of their own, whatever rate your program submits at.</p></article>
+      <article class="sp-row" id="both-steam-controllers"><h3>Both Steam Controllers</h3><p>The wired one from 2015, with every descriptor from a real unit, and the one from 2026. Motion goes in as g and degrees per second, and each virtual unit has a serial number of its own, so Steam keeps separate settings for it. With Steam on the PC the 2026 controller reports the firmware that Steam’s updater carries, and no update is offered.</p></article>
+      <article class="sp-row" id="xbox-from-the-360-to-the-series"><h3>Xbox, from the 360 to the Series</h3><p>The wired, wireless and Bluetooth pads. Each takes one XInput slot with two separate triggers, and Windows.Gaming.Input reads one gamepad. On the USB/IP driver Windows binds its own Xbox drivers to them, the same ones a real pad gets.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="keyboards-mice-touch" aria-labelledby="keyboards-mice-touch-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="keyboards-mice-touch-h">Keyboards, mice and touch</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="keyboards-and-mice"><h3><span data-fact="keyboards">51</span> keyboards and <span data-fact="mice">52</span> mice</h3><p>From 32 vendors, each with the report descriptor of the real device’s keyboard or mouse interface. Raw Input lists each one as its kind, Scroll Lock pressed on a virtual keyboard turns Scroll Lock on, and the mouse moves the pointer. See <a href="/docs/sdk/keyboards-and-mice/">Keyboards and mice</a>.</p></article>
+      <article class="sp-row" id="every-report-arrives"><h3>Every report arrives</h3><p>A gamepad reports a state, so the newest one is enough. A mouse reports steps and a keyboard reports presses, and each one has to arrive. The driver confirms every report Windows took before the next goes out, up to 1,000 a second. A burst of 600 steps lost none, and neither did four mice sending at once.</p></article>
+      <article class="sp-row" id="clicks-while-a-key-is-down"><h3>Clicks while a key is down</h3><p>A mouse in the PC’s own container loses clicks. Measured on Windows 11, its left button was dead for as long as a letter was held. Every virtual mouse has a container of its own, so W and the left button work together.</p></article>
+      <article class="sp-row" id="nothing-stays-held"><h3>Nothing stays held</h3><p>When a program ends with a key, a button or a finger down, the driver lets go of it, however the program ended. On the USB/IP driver the device leaves together with the program, and Windows keeps a held key down until it is pressed again.</p></article>
+      <article class="sp-row" id="the-lights-of-a-keyboard"><h3>The lights of a keyboard</h3><p>Num Lock, Caps Lock and Scroll Lock reach your code as an event with each change, and their first state is there when the keyboard is.</p></article>
+      <article class="sp-row" id="pointers-that-jump-buttons-past-five"><h3>Pointers that jump, buttons past five</h3><p>An absolute pointer takes a position from 0 to 32767 where a mouse takes a step. A mouse can also carry more than the five buttons that Raw Input knows, in a second collection for the rest.</p></article>
+      <article class="sp-row" id="touchscreens"><h3>Touchscreens</h3><p>Up to 20 contacts in one report, each with its ID, position, size and pressure, and more contacts in several reports. A real screen’s descriptor works the same way. A finger that your program leaves out of a submit is lifted where it was. See <a href="/docs/sdk/touch-and-pen/">Touch and pen</a>.</p></article>
+      <article class="sp-row" id="precision-touchpads"><h3>Precision touchpads</h3><p>Windows asks a touchpad for its certification and its capabilities before it turns the gestures of a precision touchpad on. The virtual one answers both.</p></article>
+      <article class="sp-row" id="pens"><h3>Pens</h3><p>Tip, buttons, pressure and tilt, in the layout of Microsoft’s sample pen. On a Surface Pro the pointer stood where the pen was within 16 ms of each submit.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="output" aria-labelledby="output-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="output-h">What comes back</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="rumble-force-feedback-and-lights"><h3>Rumble, force feedback and lights</h3><p>What a game writes to a controller reaches your code as an event about 0.15 ms later: rumble, force feedback, trigger effects, lightbar and player lights, as raw bytes and as decoded values. Passing it on to a real controller is your program’s part. See <a href="/docs/sdk/output-passthrough/">Output</a>.</p></article>
+      <article class="sp-row" id="force-feedback-wheels"><h3>Force feedback wheels</h3><p>A DirectInput game talks to a wheel in HID PID 1.0, creates its effects there and waits for answers. HIDMaestro gives them, so the game finds a wheel with force feedback. See <a href="/docs/sdk/force-feedback/">Force feedback</a>.</p></article>
+      <article class="sp-row" id="reports-while-nothing-moves"><h3>Reports while nothing moves</h3><p>21 profiles repeat their last report at rest, because the real device does: a DualSense over Bluetooth every 1.25 ms, a DualShock 4 every 4 ms. All others cost no measurable processor time while they rest.</p></article>
+      <article class="sp-row" id="a-handler-that-fails"><h3>A handler that fails</h3><p>An exception in one of your event handlers is dropped, and the next handler runs. Set HIDMAESTRO_DIAG=1 and each one goes into a log.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="vr" aria-labelledby="vr-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="vr-h">VR</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="two-hands-for-steamvr"><h3>Two hands for SteamVR</h3><p>A left and a right controller with SteamVR’s own hand roles, for OpenVR games and for OpenXR games that run on SteamVR. They are there while your program runs. SteamVR has to be on the PC, and it needs neither the Steam client nor a headset. See <a href="/docs/sdk/vr-controllers/">VR controllers</a>.</p></article>
+      <article class="sp-row" id="haptics-and-the-head"><h3>Haptics and the head</h3><p>Each haptic pulse that a game plays reaches your code with the hand it was meant for. GetHmdPose() tells where the headset is, so a head can be an input too.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="speed" aria-labelledby="speed-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="speed-h">Speed</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="from-your-call-to-the-game"><h3><span data-fact="latency">35 µs</span> from your call to the game</h3><p>The median of 10,000 single presses, from SubmitState until XInput reads the button, with no sample over a millisecond. One command measures it on your PC: HIDMaestroTest.exe latency xbox-360-wired. <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md">How it is measured</a> is written down.</p></article>
+      <article class="sp-row" id="shared-memory"><h3>Shared memory</h3><p>On the UMDF2 driver a report goes from your program to the driver through memory that both see, and every submit wakes the driver at once. There is no socket and no fixed interval in the way. The USB/IP driver uses a connection that never leaves the PC.</p></article>
+      <article class="sp-row" id="from-start-to-first-controller"><h3>From start to first controller</h3><p>A program has its first controller about half a second after it starts, when the driver is in place. InstallDriver() sees that in 40 to 60 ms, and creating a DualShock 4 takes about 220 ms.</p></article>
+      <article class="sp-row" id="after-a-crash"><h3>After a crash</h3><p>When a program is closed by force, its next start removes what it left and has a controller again in about 2.3 seconds, measured with the kind that takes longest to remove.</p></article>
+      <article class="sp-row" id="every-release-timed"><h3>Every release, timed</h3><p>20 paths are timed against the release before, from process start to the last report. <a href="/performance.html">Performance</a> shows each of them since 1.12.0, the slower steps included.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="on-the-pc" aria-labelledby="on-the-pc-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="on-the-pc-h">On the PC</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="one-dll"><h3>One DLL</h3><p>HIDMaestro.Core.dll holds all profiles, both drivers and their helpers for x64 and ARM64, in <span data-fact="dll">4.7 MB</span>. It takes what the PC needs. No second package, no setup program, nothing for your users to find.</p></article>
+      <article class="sp-row" id="installdriver"><h3>InstallDriver()</h3><p>One call makes a certificate on the PC, signs the driver with it and installs it. No test mode, no purchased certificate, no restart. When the driver is current the call does nothing. It replaces an older one and never goes back from a newer one. See <a href="/docs/start/installation/">Installation</a>.</p></article>
+      <article class="sp-row" id="user-mode"><h3>User mode</h3><p>HIDMaestro’s own code runs in user mode, where a bug cannot crash Windows. For most profiles on x64, no kernel-mode driver is installed at all.</p></article>
+      <article class="sp-row" id="the-usb-ip-driver"><h3>The USB/IP driver</h3><p>A device with sound has to be a USB device, and Windows on ARM64 does not install a self-signed user-mode driver. For these, HIDMaestro carries the host controller of <a href="https://github.com/vadimgrn/usbip-win2">usbip-win2</a> 0.9.8.1, a signed kernel-mode driver, unchanged and checked against its hash. It goes in the first time it is needed, and no other USB device drops.</p></article>
+      <article class="sp-row" id="windows-on-arm64"><h3>Windows on ARM64</h3><p>Every profile runs there, and your program needs no change. Windows’ own drivers bind each device, and SDL still reads a Bluetooth pad as Bluetooth. See <a href="/docs/start/platform-support/">Platform support</a>.</p></article>
+      <article class="sp-row" id="programs-side-by-side"><h3>Programs side by side</h3><p>Any number of programs can use HIDMaestro at once. Each owns its controllers and leaves the others alone, the newest driver serves them all, and a cleanup removes only what a closed program left. See <a href="/docs/sdk/programs-side-by-side/">Programs side by side</a>.</p></article>
+      <article class="sp-row" id="taking-it-off-again"><h3>Taking it off again</h3><p>HIDMaestroUninstall.exe, or one call from your own uninstaller, takes the controllers, the drivers, the certificate, the files and the registry keys, and puts shared Windows keys back as they were. --preview lists everything and changes nothing. See <a href="/docs/start/removing-hidmaestro/">Removing HIDMaestro</a>.</p></article>
+      <article class="sp-row" id="nativeaot-and-single-files"><h3>NativeAOT and single files</h3><p>The SDK runs in NativeAOT, trimmed and single-file programs on x64 and ARM64. A NativeAOT program has the whole catalog loaded 17 ms after it starts.</p></article>
+      <article class="sp-row" id="what-it-runs-as-administrator"><h3>What it runs as administrator</h3><p>Everything of that kind lies in a folder that only administrators and the system can write to, and its SHA-256 is checked before each use.</p></article>
+      <article class="sp-row" id="what-it-needs"><h3>What it needs</h3><p>Windows 10 or 11 on x64, or Windows 11 on ARM64. .NET 10, a 64-bit program, and administrator rights to create a device.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="tested" aria-labelledby="tested-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="tested-h">Tested</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="scenarios"><h3><span data-fact="scenarios">115</span> scenarios</h3><p>They create, swap and remove controllers, kill programs in the middle, and read each device back through every API above. Version 2.4.3 passed all 115 on a Lenovo Legion Pro 7. On an ARM64 Surface Pro it passed 111 and skipped 4. See <a href="/docs/reference/testing-and-verification/">Testing</a>.</p></article>
+      <article class="sp-row" id="judged-by-the-programs-people-use"><h3>Judged by the programs people use</h3><p>The Steam client has to claim each of Valve’s controllers, and its firmware updater has to leave them alone. Dolphin’s and Slippi’s own code reads the GameCube adapter. A stock SDL has to bind each pad with the right one of its drivers.</p></article>
+      <article class="sp-row" id="four-systems"><h3>Four systems</h3><p>A Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D, a desktop PC with a Ryzen 9 9950X3D, a Microsoft Surface Pro with a Snapdragon X2 Plus, and a MeLE PCG02 GLE, a stick PC with a Celeron J4125 on Windows 10.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="limits" aria-labelledby="limits-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="limits-h">Limits</h2>
+    <div class="sp-rows">
+      <article class="sp-row" id="windows-only"><h3>Windows only</h3><p>There is no Linux and no macOS build.</p></article>
+      <article class="sp-row" id="consoles-own-locks"><h3>Consoles’ own locks</h3><p>Online play on a PlayStation or a Switch asks the controller for a chip that only real hardware has. HIDMaestro does not imitate it.</p></article>
+      <article class="sp-row" id="anti-cheat"><h3>Anti-cheat</h3><p>Kernel-level anti-cheat can detect a virtual device. HIDMaestro does not hide that a device is virtual.</p></article>
+      <article class="sp-row" id="one-interface-of-a-keyboard-or-mouse"><h3>One interface of a keyboard or mouse</h3><p>Its profile carries the interface that types or points. The ones that a vendor’s settings program talks to are not there.</p></article>
+      <article class="sp-row" id="reports-only-a-vendor-knows"><h3>Reports only a vendor knows</h3><p>A profile answers the feature reports in its table. Any other goes unanswered.</p></article>
+      <article class="sp-row" id="programs-built-on-1-x"><h3>Programs built on 1.x</h3><p>One of those removes every HIDMaestro device on the PC when it starts, so it has to move to 2.0 or newer. <a href="/docs/start/migration/">Moving from 1.x</a> lists every change.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="adopters" aria-labelledby="adopters-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="adopters-h">Projects</h2>
+    <div class="sp-rows">
+      <article class="sp-row"><h3><a href="https://padforge.org/">PadForge</a></h3><p>The flagship. Every capability this SDK ships, in one app.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/AlkaidLab/foundation-sunshine">foundation-sunshine</a></h3><p>A Sunshine fork whose DualSense support is built on HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Nonary/Vibepollo">Vibepollo</a></h3><p>A Sunshine fork whose DualSense over USB/IP draws on HIDMaestro’s composite descriptors.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/qiin2333/sunshine-control-panel">Sunshine Control Panel</a></h3><p>Installs Foundation Sunshine’s DualSense sidecar, HIDMaestro Core included.</p></article>
+      <article class="sp-row"><h3><a href="https://kitsuneinput.com/app">Kitsune Input</a></h3><p>A DualSense bridge app whose virtual gamepad is derived from HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/HandHeldLegend/hhl-gamepad-link">HHL Gamepad WLAN</a></h3><p>HandHeld Legend’s app for HOJA gamepads over WLAN, on a pinned HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/muchimi/JoystickGremlinEx">JoystickGremlinEx</a></h3><p>A flight-sim remapper driving the SDK from Python over pythonnet.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/RamazanKara/Rubylight">Rubylight</a></h3><p>A Moonlight streaming host whose DualSense haptics draw on HIDMaestro’s composite descriptors.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/TheRealFame/Nearcade">Nearcade</a></h3><p>Pins the SDK as a submodule for its remote-play bridge.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/4zyz4/GKME">GKME</a></h3><p>An Android phone as a Windows gamepad, crediting HIDMaestro as its driver framework.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/x-iso/FlexInput">FlexInput</a></h3><p>Uses HIDMaestro as its default virtual-device backend.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/dumbie/DirectXInput">DirectXInput</a></h3><p>Its source drives Xbox pads, keyboards and mice through HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/shiftedx/dualsense-command">dualsense-command</a></h3><p>Bundles the runtime in its bridge installers.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/rodolfogallo/apex-bridge">ApexBridge</a></h3><p>Combines sim racing wheels, pedals and shifters into one virtual force feedback wheel.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/wlt1920/AxisNex">AxisNex</a></h3><p>A free stick-calibration app whose tuned input reaches games through a HIDMaestro controller.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/TenchiNeko/ControllerOS">ControllerOS</a></h3><p>A programmable controller platform whose virtual Xbox backend is a pinned HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Dilly2077/DK-Desktop-Essentials-Win">DK Desktop Essentials</a></h3><p>A local-first Windows suite whose Controller Hub outputs through HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Baga-Sekou/DS5Bridge">DS5Bridge</a></h3><p>Presents a GameSir pad to games as a virtual DualSense.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/matt400/dualsense-bridge">dualsense-bridge</a></h3><p>Forwards a DualSense over UDP to a HIDMaestro DualSense on Windows.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Sahecz/dualsense-bridge">DualSenseBridge (Sahecz)</a></h3><p>A DualSense or DualSense Edge as a virtual Xbox 360 controller for games without PlayStation support.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/janeblower/easyrazer">EasyRazer</a></h3><p>A Razer Huntsman analog keyboard tool with an experimental HIDMaestro gamepad.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/mdkdeveloper/ForzaDualSenseHaptic">ForzaDualSenseHaptic</a></h3><p>DualSense haptics for Forza Horizon 6, with HIDMaestro as an Xbox emulation backend.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/link007113/G7Bridge">G7 Bridge</a></h3><p>A GameSir G7 Pro on its 2.4 GHz receiver as a virtual Steam Controller.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/LiebheartZ/Gamepad-Input-Manager-Project">GDM</a></h3><p>Identifies each physical controller and gives it a virtual Xbox 360 or DualShock 4 output.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/4zyz4/GKMD">GKMD</a></h3><p>A virtual USB game controller engine modified from HIDMaestro 1.5.1.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/dansunmi/GlassPad">GlassPad</a></h3><p>Touches on a screen overlay as a virtual gamepad, through HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/janeblower/hidmaestro-client-rust">hidmaestro-client-rust</a></h3><p>A native Rust client for a HIDMaestro Xbox 360 controller, with no .NET.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/auron-labs/hidmaestro-rs">hidmaestro-rs</a></h3><p>Virtual controllers for Rust tests and MCP assistants, through a .NET bridge to HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Evimore/InputLine">InputLine</a></h3><p>Brings a Steam Controller from an iPad or iPhone to a PC as a wired Steam Controller.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/JuanJSAR93/j360More-Xbox_360_Controller_Emulator">j360More</a></h3><p>Emulates up to 12 virtual Xbox 360 controllers, with HIDMaestro bundled as a backend.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/MukiEX/joycon2-dongle">Joy-Con 2 Dongle</a></h3><p>ESP32-S3 firmware that presents Switch 2 controllers to a PC as one USB controller, its Steam Controller mode on HIDMaestro’s descriptor.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/aslegui/JoyLinkea-2">JoyLinkea 2</a></h3><p>Phones as web controllers for a Windows PC over a LAN or online.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/0x3fffff/KeyParcel">KeyParcel</a></h3><p>A LAN text relay that can type what it receives through a HIDMaestro virtual keyboard.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Victor-Villacis/ksx">KSX</a></h3><p>Splits keyboards and arcade encoders into virtual controllers, with a HIDMaestro DualSense output.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/LizardByte/libvirtualhid">libvirtualhid</a></h3><p>LizardByte’s cross-platform virtual HID library, whose Windows tools carry HIDMaestro’s PID force feedback block.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Cxsmo-ai/LivePad">LivePad</a></h3><p>Turns live-stream chat into a shared Xbox controller.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/InVincible2016/MagicKeyboardBridge">MagicKeyboardBridge</a></h3><p>Fn and Control remapping for Apple’s Magic Keyboard, through a HIDMaestro keyboard.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/galangtirta9/MaratronVR">MaratronVR</a></h3><p>A manual treadmill as VR locomotion, with a HIDMaestro gamepad output on Windows.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/alvaro-perez-mompean/mascon-bridge">mascon-bridge</a></h3><p>Turns an analog lever into a virtual ZUIKI mascon for JR EAST Train Simulator.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/farouk-01/mimic-tear">Mimic Tear</a></h3><p>A neural network that learns a player’s style to fight Elden Ring bosses, with a HIDMaestro controller bridge.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/hotuns/MotionStudio">MotionStudio</a></h3><p>Controller mapping and gyro aiming, with HIDMaestro as its default keyboard and mouse backend.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/nafisajuliansahsaputra/natsx-controller">NATSX Controller</a></h3><p>Turns an Android phone into an Xbox 360 controller on Windows.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/WizardOfXerox/OmniPad">OmniPad</a></h3><p>A phone gamepad whose Windows HID emulation runs on HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/nautymac/OnePad">OnePad</a></h3><p>Makes an abxylute 3D One controller a Steam Deck controller, on HIDMaestro’s Steam Deck descriptor.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Ironlion2008/OpenVR-Emulation-Driver-XboxVR">OpenVR Emulation Driver XboxVR</a></h3><p>Two SteamVR controllers driven by an Xbox controller, through HIDMaestro’s VR controllers.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Ab0ut47Pandas/PandaPro8K">PandaPro8K</a></h3><p>Bridges a GameSir G7 Pro 8K’s extra controls and motion into Steam Input.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/AbbieDoobie/PanguBridge">PanguBridge</a></h3><p>Bridges a Beitong Pangu controller to a virtual DualSense Edge or Xbox controller.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/hallowslab/PCSX2-Remote-Play-System">PCSX2 Remote Play System</a></h3><p>Streams PCSX2 and RPCS3 over a LAN and feeds the client’s controller back through HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/joegaffey/pidal">PIDAL</a></h3><p>Presents a HID PID 1.0 force feedback wheel and drives the physical wheel through DirectInput.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/zfdang/remote-buddy-windows">Remote Buddy</a></h3><p>Turns a Bluetooth TV remote into voice input, sending its voice shortcut through a HIDMaestro virtual keyboard.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/dreamsofts34-creator/RSH">RSH</a></h3><p>A sim racing hub that can send its output to games through HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/TinkerNorth/satellite">Satellite</a></h3><p>A wireless-gamepad server that plugs matching virtual controllers into the host PC for its LAN clients.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/syrrath-creator/SCX-VPad">SCX-VPad</a></h3><p>A Rust virtual controller driver that carries HIDMaestro’s Sony USB descriptor and firmware tables.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/trexx/rust-sunburst">Sunburst</a></h3><p>A Rust streaming project whose gamepad layer ports HIDMaestro’s SDK and reuses its profiles.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/JeremyDeJong/switch2-native-bridge">Switch 2 Native Bridge</a></h3><p>Switch 2 Pro Controllers and Joy-Cons over Bluetooth, seen by Steam as wired Switch 2 Pro Controllers.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/brin666/SwitchProXInput">SwitchProXInput</a></h3><p>A Switch Pro to XInput bridge on HIDMaestro’s xbox-360-wired profile.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/YegorVolkov/T16Bridge">T16Bridge</a></h3><p>Two Thrustmaster T.16000M sticks as two independent virtual controllers.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/RunTheBot/TrackPad-CAD">TrackPad CAD</a></h3><p>Touchpad gestures as SpaceMouse input, through a HIDMaestro SpaceMouse Pro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/MarioGoDevLike/RacingController">USB Racing Controller</a></h3><p>An Android phone as an Xbox racing controller over a USB cable.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/Kaushik-Sahu/virtual-gamepad">virtual-gamepad</a></h3><p>A phone-to-PC Xbox 360 controller over WebRTC, driven through HIDMaestro.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/grusnac/WheelBri">WheelBri</a></h3><p>Presents a wheel rig to games as a Logitech G25, G27, G920 or G923, on a descriptor from HIDMaestro’s builder.</p></article>
+      <article class="sp-row"><h3><a href="https://github.com/ZyphrZero/XiaojiDriver">XiaojiDriver</a></h3><p>A UMDF2 driver derived from HIDMaestro for a persistent virtual keyboard and mouse.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="comparison" aria-labelledby="comparison-h">
+  <div class="wrap">
+    <h2 class="sp-h" id="comparison-h">Beside other tools</h2>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-labelledby="comparison-h">
+<table class="cmp">
+  <thead><tr><td></td><th scope="col" class="us">HIDMaestro</th><th scope="col">libvirtualhid</th><th scope="col">VIIPER</th><th scope="col">ViGEmBus</th><th scope="col">vJoy</th><th scope="col">WinUHid</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Devices</th><td class="us" data-l="HIDMaestro"><span data-fact="profiles">344</span> real devices by name, <span data-fact="ready">247</span> of them ready to create</td><td data-l="libvirtualhid">7 gamepads, a keyboard, a mouse</td><td data-l="VIIPER">Xbox 360, DualShock 4, DualSense and Edge, Switch 2 Pro, a keyboard, a mouse</td><td data-l="ViGEmBus">Xbox 360, DualShock 4</td><td data-l="vJoy">Joysticks named vJoy</td><td data-l="WinUHid">Xbox One, DualShock 4, DualSense, a mouse</td></tr>
+    <tr><th scope="row">Adding a device</th><td class="us" data-l="HIDMaestro">A JSON file, or a copy of one you own</td><td data-l="libvirtualhid">C++ and its descriptor</td><td data-l="VIIPER">Go code</td><td class="no" data-l="ViGEmBus"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td data-l="WinUHid">C and its descriptor</td></tr>
+    <tr><th scope="row">Bluetooth pads</th><td class="us" data-l="HIDMaestro">As Bluetooth devices on x64</td><td data-l="libvirtualhid">A PlayStation pad as USB, whatever its profile says</td><td data-l="VIIPER">As USB devices</td><td class="no" data-l="ViGEmBus"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="WinUHid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td></tr>
+    <tr><th scope="row">Steam Deck and Steam Controllers</th><td class="us" data-l="HIDMaestro">With every interface of the real device</td><td class="no" data-l="libvirtualhid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="VIIPER"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="ViGEmBus"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="WinUHid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td></tr>
+    <tr><th scope="row">DualSense speaker, haptics and microphone</th><td class="us" data-l="HIDMaestro">Yes</td><td class="no" data-l="libvirtualhid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td data-l="VIIPER">Yes</td><td class="no" data-l="ViGEmBus"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="WinUHid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td></tr>
+    <tr><th scope="row">Touchscreens, touchpads and pens</th><td class="us" data-l="HIDMaestro">All three, as HID devices</td><td data-l="libvirtualhid">Touch and pen through Windows’ pointer injection</td><td class="no" data-l="VIIPER"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="ViGEmBus"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td data-l="WinUHid">With a descriptor you write</td></tr>
+    <tr><th scope="row">VR controllers</th><td class="us" data-l="HIDMaestro">Two hands in SteamVR</td><td class="no" data-l="libvirtualhid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="VIIPER"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="ViGEmBus"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td class="no" data-l="WinUHid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td></tr>
+    <tr><th scope="row">What your users install</th><td class="us" data-l="HIDMaestro">Nothing. The drivers come out of your program</td><td data-l="libvirtualhid">An MSI</td><td data-l="VIIPER">usbip-win2, through its own installer</td><td data-l="ViGEmBus">An installer</td><td data-l="vJoy">An installer</td><td data-l="WinUHid">An MSI you build</td></tr>
+    <tr><th scope="row">Windows on ARM64</th><td class="us" data-l="HIDMaestro">Every profile</td><td class="no" data-l="libvirtualhid"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td data-l="VIIPER">Yes</td><td data-l="ViGEmBus">Yes</td><td class="no" data-l="vJoy"><span aria-hidden="true">–</span><span class="vh">Not listed</span></td><td data-l="WinUHid">Yes</td></tr>
+    <tr><th scope="row">Price</th><td class="us" data-l="HIDMaestro">Free</td><td data-l="libvirtualhid">A paid license for each PC that uses its driver</td><td data-l="VIIPER">Free</td><td data-l="ViGEmBus">Free</td><td data-l="vJoy">Free</td><td data-l="WinUHid">Free</td></tr>
+    <tr><th scope="row">License</th><td class="us" data-l="HIDMaestro">MIT</td><td data-l="libvirtualhid">MIT library, source-available driver</td><td data-l="VIIPER">GPL-3.0, clients MIT</td><td data-l="ViGEmBus">BSD-3-Clause</td><td data-l="vJoy">MIT</td><td data-l="WinUHid">MIT</td></tr>
+    <tr><th scope="row">Status</th><td class="us" data-l="HIDMaestro">Active</td><td data-l="libvirtualhid">Active</td><td data-l="VIIPER">Active</td><td data-l="ViGEmBus">Retired in 2023</td><td data-l="vJoy">Last release in 2023</td><td data-l="WinUHid">Last change in May 2025</td></tr>
+  </tbody>
+</table>
+    </div>
+    <p class="cmp-note">Each was read on December 26, 2026, in its own documentation and source: <a href="https://github.com/LizardByte/libvirtualhid">libvirtualhid</a>, <a href="https://github.com/Alia5/VIIPER">VIIPER</a> at 0.10.3, <a href="https://github.com/nefarius/ViGEmBus">ViGEmBus</a> at 1.22.0, <a href="https://github.com/BrunnerInnovation/vJoy">vJoy</a> at 2.2.2.0 and <a href="https://github.com/cgutman/WinUHid">WinUHid</a>. A dash means that the project’s documentation does not list the feature.</p>
+  </div>
+</section>
+
+<section class="sp" id="faq" aria-labelledby="faq-h">
+  <div class="wrap sp-in">
+    <h2 class="sp-h" id="faq-h">Questions</h2>
+    <div class="folds">
+      <details class="fold sp-row"><summary>Is it really free?</summary><div><p>Yes, under the MIT license, for commercial products as well. HIDMaestro will never become paid, freemium or early access behind a paywall.</p></div></details>
+      <details class="fold sp-row"><summary>Does it install a kernel driver?</summary><div><p>Most profiles on x64 run on HIDMaestro’s own driver, which stays in user mode, and nothing goes into the kernel. Composite devices, such as a DualSense with its sound, and every profile on ARM64 use the host controller of usbip-win2, a signed kernel-mode driver. HIDMaestro carries it and installs it the first time it is needed.</p></div></details>
+      <details class="fold sp-row"><summary>Does Windows have to be in test mode?</summary><div><p>No. HIDMaestro makes a certificate on the PC and signs its driver with it. Your users change no setting of Windows.</p></div></details>
+      <details class="fold sp-row"><summary>Can I add a controller that is not in the catalog?</summary><div><p>Yes, and without code. Write a JSON profile, or point the <a href="/docs/profiles/profile-extractor/">Profile Extractor</a> at a controller on your PC and get one back.</p></div></details>
+      <details class="fold sp-row"><summary>Does it work with Steam?</summary><div><p>Yes. Steam takes each controller for the hardware its profile names. The Steam Deck and both Steam Controllers are filed under Valve’s own hardware.</p></div></details>
+      <details class="fold sp-row"><summary>Can two programs use it on one PC?</summary><div><p>Yes, when both are built on 2.0 or newer. Each keeps its own controllers. A program built on 1.x removes every HIDMaestro device on the PC when it starts, so it has to move to a newer version.</p></div></details>
+      <details class="fold sp-row"><summary>Does it run on Windows on ARM?</summary><div><p>Yes, on Windows 11, with every profile. The release has an ARM64 ZIP, and your program needs no change.</p></div></details>
+      <details class="fold sp-row"><summary>Can anti-cheat see it?</summary><div><p>Yes. Kernel-level anti-cheat can detect a virtual device, and HIDMaestro does not hide one. What is allowed is up to the makers of each game.</p></div></details>
+      <details class="fold sp-row"><summary>Does the GameCube adapter work with Dolphin and Slippi?</summary><div><p>Yes. Both open it through libusb after BindWinUsb(), and no Zadig is needed. The official SDL3 build for Windows comes without libusb and lists no adapter, real or virtual.</p></div></details>
+      <details class="fold sp-row"><summary>Can I use a language other than C#?</summary><div><p>Yes, if it reaches a .NET 10 assembly. JoystickGremlinEx drives the SDK from Python, and hidmaestro-rs from Rust.</p></div></details>
+      <details class="fold sp-row"><summary>How do I remove it?</summary><div><p>Run HIDMaestroUninstall.exe from the ZIP. With --preview it lists what would go and changes nothing. While another program that uses HIDMaestro runs, it stops and names that program.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sp-end wrap" aria-label="Download">
+  <p class="actions"><a class="btn btn-ember" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download the SDK</a><a class="btn btn-steel" href="/docs/start/quickstart/">Quickstart</a></p>
+  <p class="fine">Version <span data-fact="version">2.4.3</span>, a ZIP of <span data-fact="size">31 MB</span> for x64 and one for ARM64. Every class and every call is in the <a href="/docs/sdk/sdk-reference/">SDK reference</a>.</p>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html" aria-current="page">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li><li><a href="/docs/sdk/sdk-reference/">SDK reference</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
+    </div>
+  </div>
 </footer>
 
-<script>
-(function () {
-    "use strict";
-    var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-    var nav = document.getElementById("nav");
-    addEventListener("scroll", function () { nav.classList.toggle("stuck", scrollY > 40); }, { passive: true });
-
-    /* Mark the section currently in view in the contents rail. */
-    var links = [].slice.call(document.querySelectorAll(".spec-nav a"));
-    var blocks = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-    blocks.forEach(function (b) {
-        new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var i = blocks.indexOf(e.target);
-                links.forEach(function (l, n) { l.classList.toggle("on", n === i); });
-            });
-        }, { rootMargin: "-20% 0px -70% 0px" }).observe(b);
-    });
-})();
-</script>
 </body>
 </html>

@@ -61,8 +61,8 @@ number, device version 3.00 and 150 bytes of configuration for its five interfac
 controller is interface 2, with 64-byte input and feature reports. The serial pair carries
 no controller data.
 
-Steam does not only read input from a Deck. It writes a question to the device and reads
-the answer. `ID_GET_ATTRIBUTES_VALUES` (`0x83`) asks for the product ID, the date of the
+Steam also asks a Deck questions: it writes one to the device and reads the answer.
+`ID_GET_ATTRIBUTES_VALUES` (`0x83`) asks for the product ID, the date of the
 firmware, the board revision and the time between reports. The profile's `featureStubs` hold
 the answers of a real Deck, with the time between reports set to the 4 ms this device keeps.
 The answers follow the question that was written last (`match: "lastMessage"`), because the

@@ -98,30 +98,30 @@ that other programs on the computer lose the driver until they next start.
 It reads everything first, removes in this order, reads the computer again, and reports
 each item.
 
-| Step | What | What happens to it |
-|---|---|---|
-| 1 | Devices | Every HIDMaestro device goes, plugged in or not: controllers, keyboards, mice, and the forms older releases made. USB/IP devices are unplugged, and the records Windows kept of them go too, as long as `HIDMaestroUsbRecords` shows that HIDMaestro created them. The record of a real device with the same identity stays |
-| 2 | Interface registrations | The XUSB and WinExInput entries under `DeviceClasses` go that belong to HIDMaestro, or to no device at all |
-| 3 | Shared settings | The `joy.cpl` names and GameInput tables a controller changed go back to what they were, and so does the `usbflags` entry of a USB/IP controller. A value another program changed since stays as it is |
-| 4 | Name overrides | Each name that `HMOemNameOverride.Set` wrote goes back to the earlier one |
-| 5 | DeviceOverrides keys | A `root#VID_xxxx&PID_yyyy` key goes when a catalog profile made it, it holds only HIDMaestro's value, and no other driver's device uses it |
-| 6 | SteamVR | HIDMaestro's driver folder leaves the `openvrpaths.vrpath` file of every account. The file belongs to SteamVR and stays |
-| 7 | usbip-win2 | Goes when HIDMaestro installed it and nothing else uses it ([usbip-win2](#usbip-win2)) |
-| 8 | Driver packages | `hidmaestro.inf`, `hidmaestro_xusb.inf`, the `hmwinusb_*.inf` packages, and the XUSB shim packages that releases through 1.1.21 installed go, without forcing. A package that a device still uses is reported as `Failed` |
-| 9 | Driver host keys | `HIDMaestro`, `HMXInput` and `HMXusbShim` go from `WUDF\Services`. Windows' own entries are never touched |
-| 10 | The GameInput service | HIDMaestro sets `GameInputSvc` to start automatically when it finds it stopped, and records what was set before. The removal puts that back. The service keeps running |
-| 11 | Registry keys | HIDMaestro's own keys go. One that still records something that was not put back stays, since it is the only record of it |
-| 12 | The certificate | `CN=HIDMaestroTestCert` leaves the computer's `My`, `Root` and `TrustedPublisher` stores once no HIDMaestro driver package is left. Its private key goes last |
-| 13 | Files | `%ProgramFiles%\HIDMaestro` and `%ProgramData%\HIDMaestro` go, and the folders that releases through 1.12.0 left in each account's `%TEMP%` and in `C:\Windows\Temp`, by their exact names |
+| Step | What happens |
+|---|---|
+| 1. Devices | Every HIDMaestro device goes, plugged in or not: controllers, keyboards, mice, and the forms older releases made. USB/IP devices are unplugged, and the records Windows kept of them go too, as long as `HIDMaestroUsbRecords` shows that HIDMaestro created them. The record of a real device with the same identity stays |
+| 2. Interface registrations | XUSB and WinExInput entries leave `DeviceClasses` when they belong to HIDMaestro, or to no device at all |
+| 3. Shared settings | The `joy.cpl` names and GameInput tables a controller changed go back to what they were, and so does the `usbflags` entry of a USB/IP controller. A value another program changed since stays as it is |
+| 4. Name overrides | Each name that `HMOemNameOverride.Set` wrote goes back to the earlier one |
+| 5. DeviceOverrides keys | A `root#VID_xxxx&PID_yyyy` key goes when a catalog profile made it, it holds only HIDMaestro's value, and no other driver's device uses it |
+| 6. SteamVR | HIDMaestro's driver folder leaves the `openvrpaths.vrpath` file of every account. The file belongs to SteamVR and stays |
+| 7. usbip-win2 | Goes when HIDMaestro installed it and nothing else uses it ([usbip-win2](#usbip-win2)) |
+| 8. Driver packages | `hidmaestro.inf`, `hidmaestro_xusb.inf`, the `hmwinusb_*.inf` packages, and the XUSB shim packages that releases through 1.1.21 installed go, without forcing. A package that a device still uses is reported as `Failed` |
+| 9. Driver host keys | `HIDMaestro`, `HMXInput` and `HMXusbShim` go from `WUDF\Services`. Windows' own entries are never touched |
+| 10. The GameInput service | HIDMaestro sets `GameInputSvc` to start automatically when it finds it stopped, and records what was set before. The removal puts that back. The service keeps running |
+| 11. Registry keys | HIDMaestro's own keys go. One that still records something that was not put back stays, since it is the only record of it |
+| 12. The certificate | `CN=HIDMaestroTestCert` leaves the computer's `My`, `Root` and `TrustedPublisher` stores once no HIDMaestro driver package is left. Its private key goes last |
+| 13. Files | `%ProgramFiles%\HIDMaestro` and `%ProgramData%\HIDMaestro` go, and the folders that releases through 1.12.0 left in each account's `%TEMP%` and in `C:\Windows\Temp`, by their exact names |
 
 These are the registry keys it works on, all under `HKEY_LOCAL_MACHINE`:
 
 | Step | Key |
 |---|---|
-| 2 | `SYSTEM\CurrentControlSet\Control\DeviceClasses` |
-| 5 | `SYSTEM\CurrentControlSet\Control\DeviceOverrides` |
-| 9 | `SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF\Services` |
-| 11 | `SOFTWARE\HIDMaestro` and, beginning with that name, `…Owners`, `…RegistryLedger`, `…PackagesLeft`, `…OemOverrides`, `…GameInputSvc` and `…UsbRecords` |
+| 2. Interface registrations | `SYSTEM\CurrentControlSet\Control\DeviceClasses` |
+| 5. DeviceOverrides keys | `SYSTEM\CurrentControlSet\Control\DeviceOverrides` |
+| 9. Driver host keys | `SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF\Services` |
+| 11. Registry keys | `HIDMaestro`, `HIDMaestroOwners`, `HIDMaestroRegistryLedger`, `HIDMaestroPackagesLeft`, `HIDMaestroOemOverrides`, `HIDMaestroGameInputSvc` and `HIDMaestroUsbRecords` under `SOFTWARE` |
 
 A removal looks for programs that use HIDMaestro four times: before it starts, before the
 devices, before the name overrides, and before the driver packages. It stops at the look

@@ -224,4 +224,4 @@ A real WUP-028 has not been run beside it. The probes are
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

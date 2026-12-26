@@ -120,4 +120,4 @@ the HID report descriptor. Put the bytes in the `descriptor` field of a profile,
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

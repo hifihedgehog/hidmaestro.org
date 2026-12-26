@@ -207,7 +207,7 @@ range, or an ID another profile already has. It never throws. Every refusal is i
 | `File`, `ProfileId` | Which profile it is |
 | `JsonPath` | The place in the file, such as `$.protocol.rules[3].reply[1].length` |
 | `Reason` | What is wrong, and often what to write instead |
-| `Kind` | `Refused`, `NotAProfile` for a file without an `id`, or `ModelProblem` for a profile that loaded without the [model](report-formats.md#device-models) it names |
+| `Kind` | `Refused`, `NotAProfile` for a file without an `id`, or `ModelProblem` for a profile that loaded without the [model](report-formats.md#device-models) it names. Since 2.4.4 that is also the kind of a profile whose [`extendedReport`](report-formats.md#a-report-byte-by-byte) no program can receive |
 
 A folder can hold a `models` folder of its own, with models your profiles refer to.
 
@@ -275,4 +275,4 @@ and 4 connect through a wireless receiver. [Every profile](catalog.md) lists the
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

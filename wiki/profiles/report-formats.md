@@ -58,7 +58,8 @@ that its descriptor calls vendor data. This is part of its profile:
 
 The descriptor has to declare an input report with this ID and this length, byte 0 included.
 Windows hands a program only the reports the descriptor declares. A controller whose report has
-another ID, or one byte more or less, appears and never moves.
+another ID, or one byte more or less, appears and never moves. Since 2.4.4 the load lists such a
+profile in [`ProfileLoadIssues`](profile-system.md#loading-profiles), with the place in the file.
 
 ### What a field holds
 
@@ -498,4 +499,4 @@ They need no build of the SDK.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

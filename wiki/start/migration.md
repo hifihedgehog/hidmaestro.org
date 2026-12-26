@@ -185,6 +185,10 @@ New keys: `min`, `max`, `invert`, `center` on `int16-le`, `scale` with `negate` 
 
 These change something a program built on an earlier 2.x release can see.
 
+### 2.4.4
+
+- A profile that sends its `extendedReport` under a report ID its descriptor does not declare, or at another length than the descriptor gives that ID, is listed in `ProfileLoadIssues` as a `ModelProblem`, at `$.extendedReport.reportId` or `$.extendedReport.size`. It loads as before. No program receives such a report, and earlier releases said nothing.
+
 ### 2.4.3
 
 - A `keyedHexFile` value source whose `knownFolder` root has a rooted `path`, such as `C:\Steam` or `\\server\share`, is refused with that JSON path, where 2.0.0 to 2.4.2 looked there, on another computer too. A file longer than 1 MB counts as absent, and the captured bytes answer.
@@ -224,4 +228,4 @@ These change something a program built on an earlier 2.x release can see.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

@@ -123,7 +123,7 @@ foreach (var issue in ctx.ProfileLoadIssues)
 |---|---|
 | `Refused` | The file does not follow the format, or its ID is loaded already |
 | `NotAProfile` | The file has no `id` |
-| `ModelProblem` | The profile loaded, and its device model has a problem |
+| `ModelProblem` | The profile loaded, and its device model has a problem. Since 2.4.4 also an `extendedReport` that no program can receive |
 
 ### Creating controllers
 
@@ -799,4 +799,4 @@ handler is done.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

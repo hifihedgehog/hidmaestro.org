@@ -2,446 +2,257 @@
 
 *The memory sections and events between the SDK and the drivers, byte by byte.*
 
-The wire format of the five pagefile-backed shared memory sections HIDMaestro uses for cross-process communication between the SDK (consumer process) and the driver (`HIDMaestro.dll` in WUDFHost) plus the XUSB companion (`HMXInput.dll` in another WUDFHost). All five are RAM-only: no disk I/O.
-
-This page is the byte-level reference. For the SDK-facing API that wraps these sections, see [SDK Reference](../sdk/sdk-reference.md). For the driver-side seqlock readers, see [UMDF2 Driver Internals](umdf2-driver-internals.md).
+Your program and the drivers run in different processes. For each controller, seven sections of
+shared memory connect them, with an event for each thing one side waits for. All of it is in RAM. A
+program that uses the SDK never sees this layer. The page is for native code that writes reports
+itself, and for work on the drivers.
 
 ---
 
 ## Section names
 
-For transport index `<N>`, `HMController.TransportIndex`. A program running alone gets its slot numbers, 0, 1, 2, ..., as every release before v2.0.0 did, with two exceptions: a keyed create whose identity a dead program's device still carries lands on that device's index, and an index whose names another program took first is skipped. While a program built on v1.12.0 runs, every create starts at index 64. When several programs that embed HIDMaestro run, a controller can get another free index, so native writers read the names from `HMController.SectionNames` or compute them from `TransportIndex`, never from the slot. See [Programs Side by Side](../sdk/programs-side-by-side.md).
+`<N>` is `HMController.TransportIndex`. It can differ from the controller's slot when several programs
+use HIDMaestro, so take the names from `HMController.SectionNames` or build them from
+`TransportIndex` ([Programs side by side](../sdk/programs-side-by-side.md)).
 
-| Section | Name | Size | Purpose |
-|---------|------|------|---------|
-| Input | `Global\HIDMaestroInput<N>` | 362 bytes | Consumer &rarr; driver: HID input frames + GIP buffer |
-| Output | `Global\HIDMaestroOutput<N>` | ~16.5 KB | Driver / companion &rarr; consumer: rumble / haptics / FFB capture |
-| PID State | `Global\HIDMaestroPidState<N>` | 40 bytes, of which the driver's struct uses 36 | Consumer &rarr; driver: HID PID 1.0 state mirror. The driver writes its effect-block allocation back |
-| Input acknowledgement (v1.12.0) | `Global\HIDMaestroInputAck<N>` | 688 bytes | Driver &rarr; consumer: the last delivered frame's sequence number. Consumer &rarr; driver: release frames for keyboards and mice |
-| Version (v2.0.0) | `Global\HIDMaestroVersion<N>` | 64 bytes | Both directions: the SDK's and the driver's versions and protocols, and the controller's identity tag. See [Version section](#version-section) |
-| Signal (v2.1.0) | `Global\HIDMaestroSignal<N>` | 256 bytes | Both directions: each driver's capability word, the HID driver's waiting workers, a frame the SDK hands to a busy worker instead of signaling it, and the companion's parked requests. See [Signal section](#signal-section) |
+| Section | Size in bytes | Written by | Content |
+|---|---|---|---|
+| `Global\HIDMaestroInput<N>` | 362 | SDK | The newest input report |
+| `Global\HIDMaestroOutput<N>` | 16,904 | Drivers | The last 64 output reports |
+| `Global\HIDMaestroPidState<N>` | 40 | Both | Force feedback state. Made by the first `PublishPidPool` |
+| `Global\HIDMaestroInputAck<N>` | 688 | Both | What Windows has read, and the reports that let go of held keys |
+| `Global\HIDMaestroWideFrames<N>` | 33,936 | SDK | Reports longer than 80 bytes |
+| `Global\HIDMaestroVersion<N>` | 64 | Both | Versions, protocols and the controller's identity |
+| `Global\HIDMaestroSignal<N>` | 256 | Both | Who is waiting, so that nobody signals for nothing |
 
-Plus named events for wake-up, and the owner pipe:
+| Event or pipe | Signaled by | Meaning |
+|---|---|---|
+| `Global\HIDMaestroInputEvent<N>` | SDK | A new input report, while the driver's worker waits for one |
+| `Global\HIDMaestroCompanionInputEvent<N>` | SDK | The same for the XUSB companion |
+| `Global\HIDMaestroOutputEvent<N>` | Drivers | A new output report |
+| `Global\HIDMaestroInputAckEvent<N>` | Driver | Windows has read a report, when something in the SDK waits for it |
+| `Global\HIDMaestroRemoveEvent<N>` | SDK | The driver is to give up its device, because a program refuses its removal |
+| `Global\HIDMaestroRemovedEvent<N>` | Driver | It has done so |
+| `Global\HIDMaestroStopEvent<N>` | Driver | Ends its worker thread |
+| `\\.\pipe\HIDMaestroOwner<N>` | Held by the SDK | Closes when your program ends. The driver then releases held keys and buttons |
 
-| Event | Name | Purpose |
-|-------|------|---------|
-| Input data | `Global\HIDMaestroInputEvent<N>` | Auto-reset. Signaled by the SDK after an input frame, from 2.1.0 only while the driver's worker waits (see [Signal section](#signal-section)). The driver's worker thread waits on this. |
-| Companion input | `Global\HIDMaestroCompanionInputEvent<N>` | Auto-reset. Signaled with the input event, for frames that carry GIP data, so the XUSB companion completes a parked read at frame arrival. From 2.1.0, only while the companion holds a parked WAIT_FOR_INPUT. |
-| Input acknowledgement | `Global\HIDMaestroInputAckEvent<N>` | Auto-reset. Signaled by the driver when it acknowledges a delivered frame (v1.12.0). From 2.1.0 the driver skips it when the controller's `AckSignal` value is 0, which a 2.1.0 SDK writes when nothing of the controller waits on it. |
-| Remove | `Global\HIDMaestroRemoveEvent<N>` | Created by the SDK with the input section. A `Dispose` of a ROOT device signals it when a program refuses its removal query, and the driver fails its device so Windows removes it by surprise removal (v2.0.0, driver protocol 5). |
-| Removed | `Global\HIDMaestroRemovedEvent<N>` | Created by the SDK with the input section. Signaled by the driver once it has failed its device. The SDK waits up to 2 s for it (v2.0.0, driver protocol 5). |
-| Output | `Global\HIDMaestroOutputEvent<N>` | Signaled per published output packet. The driver and the XUSB companion create or open it, and the SDK creates it for a USB/IP persona. |
-| Stop | `Global\HIDMaestroStopEvent<N>` | Manual-reset. Created and signaled by the driver to stop its worker thread on device unload. |
-| Owner pipe | `\\.\pipe\HIDMaestroOwner<N>` | Held by the SDK for the controller's life. The driver sends the release frames when it closes (v1.12.0). |
+### Who makes them, and who may open them
 
-`HMController.SectionNames` lists the names the SDK creates or opens for one controller, from `Global\HIDMaestroInput<N>` to the owner pipe. The stop event is the driver's own.
+The SDK makes the sections, its events and the pipe before the device exists. The drivers run as
+LocalService, which may not make sections under `Global\`, so they only open them. The driver makes
+the stop event, and the driver or the companion the output event.
 
-The SDK creates the sections and its events with `SDDL = O:BAD:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)(A;;GR;;;WD)`. Administrators own them. SYSTEM, BUILTIN\Administrators and LocalService get `GENERIC_ALL`, and Everyone gets `GENERIC_READ`. The owner pipe carries `O:BAD:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)`. The owner is set to Administrators so it does not depend on the machine's default-owner policy, under which an elevated program's objects can be owned by the user.
+The security descriptor of everything the SDK makes is
+`O:BAD:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)(A;;GR;;;WD)`: administrators own it, SYSTEM,
+administrators and LocalService have full access, and everyone else can read. The pipe has no access
+for everyone else.
 
-The driver creates the stop and output events, and the XUSB companion the output event, with `D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)`, so a program that is not elevated can neither signal a controller's stop event nor take its output doorbell. The companion's stop event is unnamed. Any program can create a `Global\` event first, so the driver uses an existing one only when it has a DACL and SYSTEM, Administrators or LocalService owns it. An existing NULL-DACL output event that a driver before v2.0.0 made is taken over and given the descriptor above. Otherwise the stop event is unnamed, which still stops the worker at teardown, and the output event is not used while the name stays unusable. The driver tries again each time it maps the input section, on each idle timeout and every 256 frames, and the SDK's reader falls back to its poll meanwhile.
+A name can already be taken when a create begins. The SDK opens each name of a number first and skips
+the number if one belongs to somebody else.
 
-Before it takes a transport index, the SDK opens each of the index's named sections and events. An index where one exists as another kind of object, refuses to be opened, or has an owner other than SYSTEM or Administrators, or an owner that cannot be read, is skipped. So is an index whose v1.12.0 owner pipe is held. LocalService passes as an owner only for the stop and output events, which the driver host creates as LocalService.
-
-The permissive DACL is required because:
-- The SDK consumer (admin) writes input frames.
-- WUDFHost runs as LocalService and **lacks** `SeCreateGlobalPrivilege`. The driver can `OpenFileMapping` but cannot `CreateFileMapping` in the `Global\` namespace: only the elevated SDK can.
-- Everyone's read access is for diagnostic tools that are not elevated.
-
-The boundary is the IOCTL surface, which is mediated by the kernel HID stack and not by the shared-section permissions.
+When a program ends, Windows removes its sections with the last handle. The drivers open the names
+again from time to time, so that they find the sections of the next program.
 
 ---
 
-## Input section: `HIDMAESTRO_SHARED_INPUT`
+## Input section
 
-```c
-#pragma pack(push, 1)
-typedef struct _HIDMAESTRO_SHARED_INPUT {
-    volatile ULONG  SeqNo;           //  4 bytes: incremented each write
-    ULONG           DataSize;        //  4 bytes: HID input report data size (excluding Report ID)
-    UCHAR           Data[256];       // 256 bytes: HID input report data (native descriptor format)
-    UCHAR           GipData[14];     //  14 bytes: GIP-format data for XUSB GET_STATE
-    ULONG           ExtendedReportSize;     //  4 bytes: 0, or the length of a whole report (v1.3.5)
-    UCHAR           ExtendedReportData[80]; // 80 bytes: that report when it fits, its Report ID included
-} HIDMAESTRO_SHARED_INPUT, *PHIDMAESTRO_SHARED_INPUT;
-#pragma pack(pop)
-// Total: 362 bytes
-```
+`HIDMAESTRO_SHARED_INPUT` in `driver/driver.h`, packed.
 
-Single-producer (the SDK consumer's `SubmitState` call), multi-reader (the main driver's worker thread, the XUSB companion's `IOCTL_XUSB_GET_STATE` handler).
+| Offset | Field | Content |
+|---|---|---|
+| 0 | `SeqNo` | Goes up by two with each report. Odd while the SDK writes |
+| 4 | `DataSize` | Length of `Data`, without the report ID |
+| 8 | `Data[256]` | The report as the descriptor has it, without its report ID |
+| 264 | `GipData[14]` | The same input for XInput. Zeros for a profile without the companion |
+| 278 | `ExtendedReportSize` | 0, or the length of a whole report that is sent instead of `Data` |
+| 282 | `ExtendedReportData[80]` | That report with its report ID, if it is 80 bytes or shorter. A longer one is in the wide frames section |
 
-### Why 256 bytes for `Data`?
+`GipData` has this layout, all values little-endian:
 
-Covers every HID input report size in the profile database without truncation. DualSense BT report 0x31 is **78 bytes**; Switch Pro standard input reports can run to ~64; gyro / accelerometer passthrough on these pads writes motion values **late** in the report, so the prior 64-byte pipe (pre-2026-04-23) clipped exactly the motion fields consumers (Dolphin, Cemu, yuzu/Citron, RetroArch) needed.
+| Offset | Content |
+|---|---|
+| 0, 2, 4, 6 | Left stick X and Y, right stick X and Y, 0 to 65535 |
+| 8, 10 | Left and right trigger, 0 to 1023 |
+| 12 | A 0x01, B 0x02, X 0x04, Y 0x08, LB 0x10, RB 0x20, left stick 0x40, right stick 0x80 |
+| 13 | Back 0x01, Start 0x02, the hat in bits 2 to 5, Guide 0x40 |
 
-256 matches the mirror in `SHARED_OUTPUT`'s slot data cap and gives headroom for custom profile descriptors.
+### Writing a report
 
-### Why 14 bytes for `GipData`?
-
-The XUSB companion reads ONLY this slice on `IOCTL_XUSB_GET_STATE`. The SDK packs LX/LY/RX/RY/LT/RT/buttons into the 14 bytes for profiles with an XUSB companion regardless of the descriptor declared in `Data`: so the same controller can serve DirectInput (descriptor-formatted bytes in `Data`) and XInput (GIP-formatted bytes in `GipData`) from one shared write.
-
-Layout:
-
-| Offset | Bits | Field |
-|--------|------|-------|
-| 0..1 | 16 | LX (unsigned, 0..65535) |
-| 2..3 | 16 | LY (unsigned, 0..65535) |
-| 4..5 | 16 | RX |
-| 6..7 | 16 | RY |
-| 8..9 | 10 | LT (low bits) |
-| 10..11 | 10 | RT (low bits) |
-| 12 | 8 | btnLow (A=0x01 B=0x02 X=0x04 Y=0x08 LB=0x10 RB=0x20 LS=0x40 RS=0x80) |
-| 13 | 8 | btnHigh (Back=0x01 Start=0x02 hat<<2 [bits 2-5] Guide=0x40) |
-
-For every other profile, the GIP buffer is left zeroed (no XUSB companion is bound, so the bytes are unused). The SDK's `_packsGipBuffer` flag short-circuits the packing entirely: ~60-80 instructions saved per frame on DualSense / Switch Pro / generic gamepad paths.
-
-### Seqlock write protocol (writer)
+One thread writes at a time.
 
 ```csharp
-// SDK side, in WriteInputFrame
-Volatile.Write(ref view->SeqNo, seq + 1);  // odd = mid-write
-Volatile.WriteBarrier();                   // the payload's stores after the odd number
-// ... write DataSize, Data, GipData, ExtendedReportSize and ExtendedReportData
-Volatile.Write(ref view->SeqNo, seq + 2);  // even = stable, a release store after the payload
-SetEvent(inputEventHandle);                // 2.1.0: only while the driver's worker waits
+Volatile.Write(ref view->SeqNo, seq + 1);   // odd: being written
+Volatile.WriteBarrier();
+// DataSize, Data, GipData, ExtendedReportSize, ExtendedReportData
+Volatile.Write(ref view->SeqNo, seq + 2);   // even: complete
+SetEvent(inputEvent);                       // the signal section says when this can be left out
 ```
 
-Until 2.1.0 the SDK wrote the payload between two full memory fences. The write barrier and the release store keep the order a reader needs: the odd number before the payload, and the payload before the even number. On x64 neither is a fence instruction, and on ARM64 they are `dmb ish` and `stlr`. From 2.1.0 the SetEvent depends on the signal section: see [Signal section](#signal-section).
+Calling `SetEvent` every time is correct. While the driver is busy, it is a system call that nobody
+needs.
 
-### Seqlock read protocol (reader)
+### Reading a report
 
-```c
-// Driver / companion side
-volatile SHARED_INPUT *src = ...;
-ULONG seq1, seq2;
-int retries = 4;
-do {
-    seq1 = src->SeqNo;
-    if (seq1 & 1) { seq1 = src->SeqNo; }   // mid-write: re-read once
-    MemoryBarrier();
-    /* copy fields */
-    MemoryBarrier();
-    seq2 = src->SeqNo;
-    if (seq1 == seq2 && !(seq1 & 1)) break;
-} while (--retries > 0);
-```
+A reader copies the fields between two reads of `SeqNo`. If the two differ or are odd, it tries again,
+up to four times, and otherwise waits for the next event. The driver's worker and the companion read
+at the same time and do not disturb each other.
 
-If `seq1 != seq2` after 4 retries, the read is unstable and is treated as "no new data": will retry on the next event signal.
-
-The SDK's writer is single-threaded (the consumer's input thread) so reader contention is rare. Two readers (driver worker and companion `IOCTL_XUSB_GET_STATE` handler) can read concurrently; both use the seqlock and don't interfere.
-
-### Cadence
-
-The SDK doesn't pump frames itself: the consumer drives cadence. Typical rates:
-
-- **PadForge**: 1000 Hz (consumer's polling-loop rate).
-- **SdkDemo**: 125 Hz (just enough to drive the example).
-- **A profile-switch utility**: 0 Hz between switches.
-
-The driver's worker thread wakes on `SetEvent` so its CPU cost scales with submission rate, not with a fixed polling interval. From 2.1.0 a frame written while the worker is busy carries no signal. The SDK hands it over in the signal section, and the worker reads it before it waits again. Idle CPU per controller: ~0.04% (down from ~3% pre-event-driven, when the driver had a 1ms WdfTimer busy-poll).
+The section holds only the newest report. That is enough for a gamepad, since each report has its
+whole state. Keyboards, mice and touch devices need every report, so for them the SDK waits until the
+driver has acknowledged one before it writes the next.
 
 ---
 
-## Output section: `HIDMAESTRO_SHARED_OUTPUT`
+## Output section
 
-```c
-#define HIDMAESTRO_OUTPUT_RING_SLOTS     64u
-#define HIDMAESTRO_OUTPUT_SLOT_DATA_CAP  256u
+A ring of 64 slots, `HIDMAESTRO_SHARED_OUTPUT`. It begins with `Head`, the number of reports ever
+written, and four reserved bytes. Each slot has 264 bytes:
 
-#pragma pack(push, 1)
-typedef struct _HIDMAESTRO_OUTPUT_SLOT {
-    volatile ULONG  SeqNo;           //  4 bytes: per-slot SeqNo, equal to Head value at write time
-    UCHAR           Source;          //  1 byte: HIDMAESTRO_OUTPUT_SOURCE_*
-    UCHAR           ReportId;        //  1 byte: HID Report ID (0 if no Report IDs)
-    USHORT          DataSize;        //  2 bytes: bytes valid in Data[]
-    UCHAR           Data[256];       // 256 bytes: payload
-} HIDMAESTRO_OUTPUT_SLOT;
-// Per-slot total: 264 bytes
+| Offset | Field | Content |
+|---|---|---|
+| 0 | `SeqNo` | The value of `Head` for this report |
+| 4 | `Source` | Where it came from |
+| 5 | `ReportId` | The report's first byte |
+| 6 | `DataSize` | Length of `Data` |
+| 8 | `Data[256]` | The rest of the report |
 
-typedef struct _HIDMAESTRO_SHARED_OUTPUT {
-    volatile ULONG          Head;            //  4 bytes: monotonic total writes
-    ULONG                   _Reserved;       //  4 bytes: reserved for future layout version
-    HIDMAESTRO_OUTPUT_SLOT  Slots[64];       // 64 × 264 = 16896 bytes
-} HIDMAESTRO_SHARED_OUTPUT;
-#pragma pack(pop)
-// Total: 16904 bytes
-```
+| `Source` | `HMOutputSource` | What the game did |
+|---|---|---|
+| 0 | `HidOutput` | Wrote an output report |
+| 1 | `HidFeature` | Wrote a feature report |
+| 2 | `XInput` | Called `XInputSetState`. `Data` has the 5 bytes of the XUSB packet |
+| 3 | `HidFeatureRead` | Read a feature report. `Data` is empty |
 
-Single-producer (the driver or companion, whichever IOCTL fires) → single-consumer (the SDK's per-controller `HMOutputReader` thread).
+The driver and the companion both write to the ring, from two processes. Each takes its number with
+`InterlockedIncrement` on `Head`, fills slot `(number - 1) % 64`, and writes `SeqNo` last. The reader
+checks `SeqNo` before and after its copy, so it never sees a half-written report. The SDK's reader
+thread wakes with each report. Only a handler that blocks for more than 64 reports loses the oldest.
 
-### Source values
-
-```c
-#define HIDMAESTRO_OUTPUT_SOURCE_HID_OUTPUT       0   // HidOutput
-#define HIDMAESTRO_OUTPUT_SOURCE_HID_FEATURE      1   // HidFeature
-#define HIDMAESTRO_OUTPUT_SOURCE_XINPUT           2   // XInput
-#define HIDMAESTRO_OUTPUT_SOURCE_HID_FEATURE_READ 3   // HidFeatureRead (v1.3.5)
-```
-
-Source 3 signals a feature *read*, not a write. The host issued `IOCTL_HID_GET_FEATURE` for that report id, and the Sony BT `extendedReport.armOn` watcher uses it to flip vendor-blob emission on.
-
-For `Source = HidOutput` / `HidFeature`, `ReportId` is the HID Report ID byte (0 if descriptor uses none). For `Source = XInput`, `ReportId` is reserved (0); `Data` is the 5-byte XINPUT_VIBRATION-style payload from the IOCTL_XUSB_SET_STATE input buffer.
-
-The driver does **not** classify rumble vs haptic vs adaptive trigger: that distinction is semantic and lives in the consumer. See [Output Passthrough](../sdk/output-passthrough.md).
-
-### Ring-buffer write protocol
-
-```c
-// Writer (driver or companion)
-ULONG newSeq = (ULONG)InterlockedIncrement((volatile LONG *)&dst->Head);
-ULONG slotIdx = (newSeq - 1) % 64;
-
-slot->Source = source;
-slot->ReportId = reportId;
-slot->DataSize = (USHORT)dataSize;
-memcpy(slot->Data, data, dataSize);
-MemoryBarrier();
-slot->SeqNo = newSeq;
-MemoryBarrier();
-dst->Head = newSeq;
-```
-
-Two writers (the main driver and the XUSB companion for an Xbox 360 Wired controller) publish into the same ring from separate processes. `InterlockedIncrement` on the shared `Head` reserves a unique sequence for each, and the fenced `slot->SeqNo` store is the publish gate the reader validates. A reserved but unwritten slot is retried on the reader's next wake. The earlier `max(Head, local) + 1` form could mint the same sequence from both producers and silently overwrite a slot, which the audit of #34 replaced.
-
-### Ring-buffer read protocol
-
-```csharp
-// Consumer (SDK reader thread)
-uint lastSeen = ...;     // initialized to current Head on first poll
-uint currentHead = view->Head;
-
-while (lastSeen < currentHead)
-{
-    uint nextSeq = lastSeen + 1;
-    int slotIdx = (int)((nextSeq - 1) % 64);
-    var slot = view->Slots[slotIdx];
-
-    // Torn-write detection: read SeqNo before and after the field read
-    uint slotSeqBefore = slot->SeqNo;
-    if (slotSeqBefore != nextSeq) {
-        // The slot we expected has been overwritten: reader fell behind by ≥64
-        // Skip ahead; this is the "drop" path
-        lastSeen = currentHead;
-        break;
-    }
-    // ... read Source, ReportId, DataSize, Data
-    uint slotSeqAfter = slot->SeqNo;
-    if (slotSeqAfter != slotSeqBefore) continue;   // torn: retry
-
-    OutputReceived?.Invoke(controller, packet);
-    lastSeen = nextSeq;
-}
-```
-
-If `slotSeqBefore != nextSeq`, the reader has fallen behind by at least 64 writes: the slot we were going to read has been overwritten. The reader skips ahead to current Head and resumes; the consumer would see a SeqNo gap if it tracks them.
-
-### Reader-stall threshold
-
-The reader is event-driven since issue #34, so it drains each packet as it comes. If the consumer's `OutputReceived` handler stalls while the producers write more than 64, the oldest get overwritten.
-
-Pre-1.1.40 the channel was single-slot, latest-write-wins. `pid.dll` writes Set Effect → Set Constant Force → Effect Operation Start within 1-3 ms; the middle (magnitude) packet got coalesced. Issue #16. The 64-slot ring is the fix.
-
-### Periodic mapping refresh
-
-The driver and companion both close and re-open the output mapping every 500 writes (~2 s at typical XInput polling rate) for stale-handle recovery. If the SDK tears down and recreates the section between sessions, the cached handle points at the old destroyed kernel object: writes go nowhere. Periodic re-open picks up the fresh section.
+The drivers do not interpret the bytes. [Output passthrough](../sdk/output-passthrough.md) shows how
+your program receives them.
 
 ---
 
-## PID FFB state section: `HIDMAESTRO_SHARED_PID_STATE`
+## Force feedback section
 
-```c
-#pragma pack(push, 1)
-typedef struct _HIDMAESTRO_SHARED_PID_STATE {
-    volatile ULONG  SeqNo;                   //  4 bytes: seqlock
-    UCHAR           PidEnabled;              //  1 byte: 0 until first PublishPidPool
-    UCHAR           _pad0[3];
+`HIDMAESTRO_SHARED_PID_STATE`, for wheels and sticks with force feedback. The SDK writes the pool and
+the state, the driver writes the effect blocks. [Force feedback](../sdk/force-feedback.md) has the
+methods in your program.
 
-    /* Block Load Report (0x12) */
-    UCHAR           BL_EffectBlockIndex;     //  1 byte
-    UCHAR           BL_LoadStatus;           //  1 byte (1=Success, 2=Full, 3=Error)
-    USHORT          BL_RAMPoolAvailable;     //  2 bytes
+| Offset | Field | Content |
+|---|---|---|
+| 0 | `SeqNo` | Odd while someone writes |
+| 4 | `PidEnabled` | 0 until the first `PublishPidPool` |
+| 8 | `BL_EffectBlockIndex`, `BL_LoadStatus`, `BL_RAMPoolAvailable` | The answer to the game's last new effect: its number, 1 for success, 2 for full, 3 for an error, and the memory left |
+| 12 | `Pool_RAMPoolSize`, `Pool_MaxSimultaneousEffects`, `Pool_MemoryManagement` | What `PublishPidPool` was given |
+| 16 | `State_EffectBlockIndex`, `State_Flags` | What `PublishPidState` was given |
+| 20 | `EbiAllocBitmap` | One bit for each effect in use, up to 32 |
+| 24 | `EbiAllocatedCount` | How many are in use |
+| 28 | Six report IDs | Pool, state, block load, new effect, block free and device control, from the profile's descriptor. 0 is the usual number |
 
-    /* Pool Report (0x13) */
-    USHORT          Pool_RAMPoolSize;        //  2 bytes
-    UCHAR           Pool_MaxSimultaneousEffects;  // 1 byte
-    UCHAR           Pool_MemoryManagement;   //  1 byte (bit0=DeviceManagedPool, bit1=SharedParamBlocks)
+While `PidEnabled` is 0, the driver answers a game's question for the pool with
+`STATUS_NO_SUCH_DEVICE`. DirectInput then lists the controller without force feedback.
 
-    /* PID State Report (0x14) */
-    UCHAR           State_EffectBlockIndex;  //  1 byte
-    UCHAR           State_Flags;             //  1 byte
-    UCHAR           _pad1[2];
+The driver chooses the effect's number itself. A game creates an effect with one call and asks for its
+number with the next, too soon for a round trip to your program. A Block Free report or a device reset
+frees numbers when it arrives by `HidD_SetOutputReport` or `HidD_SetFeature`. One that arrives by
+`WriteFile` is passed on to your program and frees nothing.
 
-    /* Driver-side EBI free-list */
-    volatile ULONG  EbiAllocBitmap;          //  4 bytes: bit N = EBI N+1 allocated
-    volatile ULONG  EbiAllocatedCount;       //  4 bytes: count
+---
 
-    /* Report ID overrides from the profile's descriptor, 0 = canonical (v1.3.7) */
-    UCHAR PoolReportId, StateReportId, BlockLoadReportId;
-    UCHAR CreateNewEffectReportId, BlockFreeReportId, DeviceControlReportId;
-    UCHAR _pad2[2];
-} HIDMAESTRO_SHARED_PID_STATE;
-#pragma pack(pop)
-// Total: 36 bytes. The SDK creates the section at 40 bytes.
-```
+## Acknowledgement and wide frames
 
-Both producer and consumer in this case: the SDK consumer writes Pool / State, the driver writes Block Load and EBI bitmap. **Different field groups**, partitioned to avoid contention.
+`Global\HIDMaestroInputAck<N>` tells the SDK what Windows has read:
 
-### `PidEnabled`: the FFB gate
+| Offset | Field | Content |
+|---|---|---|
+| 0 | `DeliveredSeqNo` | `SeqNo` of the last input report Windows has taken |
+| 4 | `Capabilities` | What the driver supports: acknowledgement 0x1, release reports 0x2, wide frames 0x4 |
+| 8 | `ReleaseSeq` | Odd while the SDK writes the release reports |
+| 12 | `ReleaseCount` | How many there are, up to 8 |
+| 16 | Eight slots of 84 bytes | A length and up to 80 bytes each |
 
-Zero-initialized when the SDK creates the section. First call to `HMController.PublishPidPool` flips it to 1 atomic with the Pool fields write under the same seqlock cycle. Driver checks `PidEnabled` before reading any other field. When 0:
+Release reports let go of everything: keys and buttons up, no motion, every finger lifted. The SDK
+keeps them current for each keyboard, mouse and touch device. If your program ends with a key held,
+the driver sends them, so the key does not repeat until the device is gone.
 
-- `IOCTL_UMDF_HID_GET_FEATURE` for **Pool** returns `STATUS_NO_SUCH_DEVICE` (matches vJoy's "FFB not enabled" convention so DInput cleanly concludes "device exists but no FFB").
-- `IOCTL_UMDF_HID_GET_FEATURE` for **Block Load** / **State** returns `STATUS_NOT_SUPPORTED`.
-
-This means a non-FFB consumer (PadForge with a non-FFB device, SdkDemo) can ignore the PID FFB API entirely and the driver will correctly tell DInput "no FFB" without surfacing as a half-broken FFB device.
-
-### Wire layout matches HID PID 1.0 reports
-
-The `BL_*`, `Pool_*`, `State_*` field groups are wire-format compatible with the HID PID 1.0 report layouts they correspond to. The driver can `memcpy` directly into the IOCTL output buffer with minimal packing: no field-by-field rebuilding.
-
-### EBI auto-allocation
-
-`EbiAllocBitmap` is a 32-bit field (32 simultaneous effects max). The driver atomically allocates on `SetFeature(0x11 Create New Effect)`:
-
-```c
-// Driver side, inside SetFeature handler
-ULONG bitmap = atomic_load(&pidState->EbiAllocBitmap);
-ULONG freeBit = __builtin_ctz(~bitmap);    // lowest free bit
-if (freeBit >= 32) return /* full */;
-atomic_or(&pidState->EbiAllocBitmap, 1u << freeBit);
-atomic_inc(&pidState->EbiAllocatedCount);
-
-// Update BL_* fields under seqlock
-pidState->SeqNo += 1;    // odd
-MemoryBarrier();
-pidState->BL_EffectBlockIndex = (UCHAR)(freeBit + 1);
-pidState->BL_LoadStatus = 1;   // Success
-pidState->BL_RAMPoolAvailable = ramAvailable;
-MemoryBarrier();
-pidState->SeqNo += 1;    // even
-```
-
-Mirrors vJoy's `Ffb_GetNextFreeEffect`. `pid.dll`'s follow-up `GetFeature(0x12 Block Load)` reads from the same shared section; the handshake completes within `pid.dll`'s synchronous IOCTL pair.
-
-The bitmap is **outside** the seqlock'd block intentionally so EBI alloc/free never has to synchronize with `PublishPid*` writers. `BL_*` fields ARE inside the seqlock and the driver writes them atomically with SeqNo increment after a successful allocation.
-
-The consumer reads the assigned EBI via `HMController.GetCurrentPidBlockLoad()`. See [Force Feedback](../sdk/force-feedback.md) for the consumer-side pattern.
-
-`PID Block Free` (0x1B) clears the effect's bit and a `PID Device Control` reset (0x1C, value 4) clears the bitmap. The driver does both when the report arrives by `HidD_SetOutputReport` or `HidD_SetFeature`, then captures it to the output ring. A Block Free sent with `WriteFile` is captured and leaves the bitmap as it was.
+`Global\HIDMaestroWideFrames<N>` holds the same two things for long reports, since 2.4.0. Its first
+1,024 bytes are one input report, which belongs to the `SeqNo` of the input section. The release
+reports have their own counters at 1,024 and 32 slots from offset 1,040, each with a length and up to
+1,024 bytes.
 
 ---
 
 ## Version section
 
-`Global\HIDMaestroVersion<N>`, 64 bytes, `HIDMAESTRO_VERSION_INFO` in `driver/hm_contract.h`. The SDK creates it beside the input section before the devnode exists and writes its half, the identity tag included. It also writes the controller's index under `HKLM\SOFTWARE\HIDMaestro\Identity\<token>` before any PnP work. No existing layout changed.
+`HIDMAESTRO_VERSION_INFO` in `driver/hm_contract.h`. The SDK writes its half before the device exists.
 
-| Offset | Field | Written by |
+| Offset | Content | Written by |
 |---|---|---|
 | 0 | Layout version, 1 | SDK |
-| 4 | Oldest driver protocol the SDK runs on, 4 | SDK |
-| 8 | Protocol the SDK speaks, 4 | SDK |
-| 12 | SDK version: major, minor, patch, 0, four 16-bit fields | SDK |
-| 20 | Driver protocol, 5, and 0 until written | driver |
-| 24 | Driver version: major, minor, patch, 0, four 16-bit fields | driver |
-| 32 | Driver capabilities: 0x7, the input acknowledgement's delivered bit (0x1), release bit (0x2) and, as of v2.4.0, wide frame bit (0x4) | driver |
-| 36 | Oldest SDK protocol the driver serves, 4 | driver |
-| 40, 44 | The XUSB companion's protocol and the oldest SDK protocol it serves | companion |
-| 48 | Identity tag: the 64-bit FNV-1a hash of the controller's identity token in UTF-16LE, no terminator (`HM_0000` gives 0x1FD048916B8D461F) | SDK |
-| 56 | The value the driver could not read before it failed the start | driver |
-| 60 | The same for the companion | companion |
+| 4, 8 | The oldest driver protocol the SDK works with, and its own: 4 and 4 | SDK |
+| 12 | SDK version, four 16-bit numbers | SDK |
+| 20 | Driver protocol: 5, and 0 until the driver has started | Driver |
+| 24 | Driver version, four 16-bit numbers | Driver |
+| 32 | Driver capabilities, as in the acknowledgement: 0x7 | Driver |
+| 36 | The oldest SDK protocol the driver serves: 4 | Driver |
+| 40, 44 | The companion's protocol and the oldest it serves | Companion |
+| 48 | Identity tag: the 64-bit FNV-1a hash of the controller's [token](swdevice-and-pnp.md#stable-device-identity) in UTF-16LE. `HM_0000` gives `0x1FD048916B8D461F` | SDK |
+| 56, 60 | What the driver or the companion could not read before it refused to start | Driver, companion |
 
-The driver reads its device instance ID before `WdfDeviceCreate`, takes the identity token from its last segment and reads the index from the identity key. It reads the controller's 2.0.0 values, `FeatureAnswers` and the cached input report IDs, only when the section exists, its range holds protocol 4 and its tag equals the tag of the devnode's own token. Every other devnode, a 1.x program's or one a killed program's key still names, is read as a 1.x controller: the values every version writes and nothing of 2.0.0, so it gets no feature answers. A devnode whose index's section carries another token's tag fails its start with STATUS_DEVICE_CONFIGURATION_ERROR. The driver writes its version, capabilities and oldest served protocol first and its protocol last, with a barrier between, at add and each time it opens the input section.
+The tag keeps a driver from reading another controller's settings. A device whose token does not match
+the section of its number refuses to start.
 
-Protocol 1 is the layout set through v1.11.0: the input and output sections, the events and the PID state. Protocol 2 adds the input acknowledgement and the owner pipe (v1.12.0). Protocol 3 added this section in a build that never shipped, and protocol 4 is the 2.0.0 contract. The 2.0.0 HID driver serves protocols 4 to 5 and the XUSB companion 4: driver protocol 5 adds the remove and removed events above, which the SDK uses only when the driver's half says 5, and the contract the SDK checks at create stays protocol 4. A create reads the section once its device has started. A driver whose range does not hold 4 fails the create, which removes its devnode and throws `HMDriverVersionException` with `Problem` `ProtocolNotServed`, and a set error word throws it with `ValueNotRead`. `HMController.DriverVersion` reads the driver's half. It is null until the driver has started the device, on a driver older than v2.0.0, which never writes it, and on a USB/IP persona, which has no driver.
+| Protocol | Added |
+|---|---|
+| 1 | Input, output, force feedback and their events |
+| 2, since 1.12.0 | The acknowledgement and the owner pipe |
+| 4, since 2.0.0 | This section and the identity tag |
+| 5, since 2.0.0 | The remove and removed events |
+
+A create checks the numbers once its device has started. If the two sides do not fit, it removes the
+device and throws `HMDriverVersionException`. `HMController.DriverVersion` is the driver's version, and
+null on the USB/IP driver.
 
 ---
 
 ## Signal section
 
-`Global\HIDMaestroSignal<N>`, 256 bytes, `HIDMAESTRO_SIGNAL` in `driver/hm_contract.h`. A 2.1.0 or later SDK creates it as it maps the index, after the owner pipe and after it zeroes the input section. Each HID driver host maps it once and keeps it until its device goes, and the XUSB companion holds it from its add to its release. No existing layout changed.
+`HIDMAESTRO_SIGNAL` in `driver/hm_contract.h`, since 2.1.0. Signaling an event costs a system call, so
+the SDK does it only when the other side waits.
 
-| Offset | Field | Written by |
+| Offset | Field | Content |
 |---|---|---|
-| 0 | Layout version, 1 | SDK, when it creates the section |
-| 4 | The HID driver's capabilities: 0x1, it counts its workers and takes handed-over frames | HID driver |
-| 8 | The companion's capabilities: 0x1, it counts its parked requests | companion |
-| 64 | `InputWaiters`: the HID driver's workers inside a counted wait on the input event | HID driver |
-| 68 | `InputHandoff`: a frame handed to a worker instead of signaled. Its even SeqNo once final, the SeqNo with its low bit set while provisional, or 0 | SDK and HID driver |
-| 128 | `CompanionParked`: the WAIT_FOR_INPUT requests the companion holds | companion |
+| 0 | `LayoutVersion` | 1 |
+| 4 | `DriverCaps` | 0x1: the driver counts its waiting workers |
+| 8 | `CompanionCaps` | 0x1: the companion counts its waiting requests |
+| 64 | `InputWaiters` | Workers of the driver that wait for the input event |
+| 68 | `InputHandoff` | A report handed to a busy worker without a signal: its `SeqNo`, odd while not final, or 0 |
+| 128 | `CompanionParked` | XInput requests the companion holds until something changes |
 
-`InputHandoff` shares `InputWaiters`'s cache line, and `CompanionParked` has its own.
+Before it waits, the worker counts itself in and then takes `InputHandoff`. If a report is there, it
+reads the input section at once. After a report, the SDK signals if a worker is counted. Otherwise it
+puts the report's number into `InputHandoff` and looks at the count once more. Both sides use full
+memory fences, so one of them always sees the other, and no report is left lying.
 
-Before each wait on the input event, the HID driver's worker increments `InputWaiters` and then takes `InputHandoff` with an interlocked exchange of 0. For a final SeqNo it reads the section without waiting and sends whatever new frame the section holds. A provisional SeqNo it drops. It decrements the count as its wait returns.
-
-After a frame's even SeqNo, a 2.1.0 SDK with the driver's capability reads `InputHandoff`. A final SeqNo still there is a read the worker owes, which finds this frame too, so one compare-exchange puts this frame's SeqNo in its place and no `SetEvent` runs. Otherwise, with a worker counted, it calls `SetEvent` and leaves `InputHandoff` alone. Otherwise it exchanges the provisional SeqNo in, reads the capability and the count again, and with the capability set and no worker counted makes the frame final with a compare-exchange. Otherwise it takes the frame back and calls `SetEvent`. A compare-exchange that fails found the provisional SeqNo taken, and the SDK signals. The SDK's exchange and the worker's take are full fences, so either the take sees the provisional SeqNo or the SDK's second look sees the count. A frame whose program keeps running therefore gets one read after its store: the take or the signal.
-
-The companion looks at the input section before it queues a WAIT_FOR_INPUT, counts the request in `CompanionParked` once it is queued, and then looks again. A frame written between the two looks wakes the companion's own pump, which reports it. The SDK rings the companion doorbell only while that count is not zero.
-
-Without a driver's capability the SDK signals every frame, so a 2.1.0 SDK on an older driver, and a program before 2.1.0 on this one, signal as before. The SDK never zeroes a section that already exists, since a driver host may be counting in it. The design note is [docs/design/signal-gate.md](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/design/signal-gate.md).
+The [design note](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/design/signal-gate.md)
+has the proof and the measurements.
 
 ---
 
-## Section creation lifecycle
+## Settings in the registry
 
-The SDK consumer creates the sections and its events in `SetupController` before binding the driver, under the transport index its lease claimed:
+What does not change with each report is in the registry, under `HKLM\SOFTWARE\HIDMaestro`. The SDK
+writes it before the device exists.
 
-```csharp
-// In DeviceOrchestrator.SetupController
-SharedMemoryIO.EnsureInputMapping(transportIndex);    // Input, InputAck, Version, their events, the owner pipe
-SharedMemoryIO.EnsureOutputMapping(transportIndex);   // creates Global\HIDMaestroOutput<N>
-// PID state section is lazy: only created on first HMController.PublishPidPool call
-```
+| Key | Content |
+|---|---|
+| `Controller<N>` | The descriptor, vendor and product ID, names, the first input report's ID, and the table of [answers to feature requests](../profiles/report-formats.md#answers-to-feature-requests) |
+| `Identity\<token>` | The number of the controller with this token |
 
-The owner pipe's first instance is created with `FILE_FLAG_FIRST_PIPE_INSTANCE`. If a program built on v1.12.0 took the same index in the meantime, the create stops with `HMResourceInUseException` rather than share its sections.
-
-The driver and companion both `OpenFileMapping` (not `Create`): LocalService doesn't have permission to create.
-
-Beside the sections, the SDK writes each index's configuration under `HKLM\SOFTWARE\HIDMaestro\Controller<N>`. As of v2.0.0 that configuration gains `InputReportId` (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the `InputReportByteLength` beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds `FeatureAnswers`, its compiled feature answer table. The driver reads that table only under the version contract (see [Version section](#version-section)), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds `DeviceInstanceId`, which no driver read, and a create writes `VendorId` and `ProductId` first. See [UMDF2 Driver Internals](umdf2-driver-internals.md).
-
-The SDK closes (`CloseHandle`) all sections in `HMController.Dispose` after the device removal IOCTL completes. The kernel reclaims the `Global\` namespace entry once the last handle drops. If the SDK process crashes without closing, the kernel reclaims when the process exits.
-
-The driver's stale-handle recovery loop (close + re-open every 500 reads / writes) handles the cross-session case where the SDK creates a fresh section after a previous one was closed.
-
----
-
-## Concrete example: input frame
-
-For a DualSense controller (transport index 3) submitting a state with the left stick X slightly right of center and the right trigger pressed (`HMGamepadStateHelpers.StandardAxes(profile, leftStickX: 0.75f, rightTrigger: 0.7f)`) plus `Buttons = HMButton.A | HMButton.LeftBumper`:
-
-```
-Global\HIDMaestroInput3 view (after SDK write):
-
-Offset  Bytes                          Field
-─────── ─────────────────────────────── ──────────────────────
-0       42 00 00 00                    SeqNo = 0x42 (66: even, stable)
-4       40 00 00 00                    DataSize = 64 bytes
-8       01 ff bf 00 80 00 80 ...       Data[0..63] (DualSense report 0x01 layout):
-                                         [0]   = Report ID (1)
-                                         [1]   = LX = 0xBF (192, ≈75%)
-                                         [2]   = LY = 0x80 (centered)
-                                         [3]   = RX = 0x80
-                                         [4]   = RY = 0x80
-                                         [5]   = LT = 0x00
-                                         [6]   = RT = 0xB3 (≈70%)
-                                         [9]   = buttons low byte = 0x11 (A + LB)
-                                         [10..]  = remaining DualSense state
-72      00 ...                         Data[64..255] (zero-padded)
-264     00 00 00 00 00 00 00 00 ...    GipData[0..13] (zeroed without a companion)
-```
-
-The driver's worker thread wakes on `Global\HIDMaestroInputEvent3`, reads the seqlock-stable view, copies `Data[0..63]` into its IOCTL_HID_READ_REPORT cache, and either completes a pended request or returns to wait.
-
-DirectInput, SDL3 / HIDAPI, browser RawInput-fallback, and WGI all see the new bytes within ~2 ms.
-
----
-
-## See also
-
-- [Architecture Overview](architecture-overview.md): the place of these sections in the full data flow.
-- [UMDF2 Driver Internals](umdf2-driver-internals.md): the driver-side reader and worker-thread mechanics.
-- [XUSB Companion](xusb-companion.md): the second reader of the input section and second writer of the output ring.
-- [Output Passthrough](../sdk/output-passthrough.md): the consumer-side API on top of the output ring.
-- [Force Feedback](../sdk/force-feedback.md): the consumer-side API on top of the PID state section.
-- [SDK Reference](../sdk/sdk-reference.md): the public API surface that hides all of this.
+Native code that writes reports for an SDK controller needs none of it. The SDK has written it by the
+time `CreateController` returns.
 
 ---
 

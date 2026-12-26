@@ -1,304 +1,188 @@
 # Architecture overview
 
-*Each part of HIDMaestro, what it owns, and the way of one input from `SubmitState` to the game.*
+*The parts of HIDMaestro, what each one does, and the way of one input from your program to the game.*
 
-The 30,000-foot view of HIDMaestro: every component, what it owns, and how data flows from a consumer's `SubmitState` call to a game seeing input. Use this page as the starting point for the architecture chapter; the deep-dive subpages cover one component each.
+## From your program to the game
 
-```
-┌──────────────────────────────────────────────────────────────────────────┐
-│ Consumer process (PadForge, your app, ...)                               │
-│  Your code: SubmitState, OutputReceived                                  │
-│  HIDMaestro.Core.dll: HMContext, HMController, output reader thread      │
-└──────────────────────────────────────────────────────────────────────────┘
-      ↓ input   ↑ output                              ↓ create, remove
-┌────────────────────────────────────────────┐  ┌──────────────────────────┐
-│ Shared memory, one set per controller      │  │ hmswd.exe                │
-│  Global\HIDMaestroInput<N>, 362 bytes      │  │  SwDeviceCreate for an   │
-│  Global\HIDMaestroOutput<N>, ~16.5 KB ring │  │  xinputhid pad, an XUSB  │
-│  Global\HIDMaestroPidState<N>, HID PID 1.0 │  │  companion or a mouse    │
-└────────────────────────────────────────────┘  └──────────────────────────┘
-      ↓ input   ↑ output                     ↓ input   ↑ output
-┌───────────────────────────────────┐  ┌───────────────────────────────────┐
-│ WUDFHost.exe: main HID            │  │ WUDFHost.exe: XUSB companion      │
-│  HIDMaestro.dll                   │  │  HMXInput.dll                     │
-│  UMDF2 lower filter               │  │  UMDF2 function driver            │
-│  Event-driven worker thread       │  │  Xbox 360 family only             │
-└───────────────────────────────────┘  └───────────────────────────────────┘
-      ↓ input   ↑ output                     ↓ input   ↑ output
-┌───────────────────────────────────┐  ┌───────────────────────────────────┐
-│ Kernel HID stack                  │  │ Kernel                            │
-│  WUDFRd.sys, mshidumdf.sys        │  │  WUDFRd.sys                       │
-│  HidClass.sys                     │  │  XUSB device interface            │
-│  xinputhid.sys, for Xbox One,     │  │                                   │
-│  Series, Elite and Adaptive pads  │  │                                   │
-└───────────────────────────────────┘  └───────────────────────────────────┘
-      ↓ input   ↑ output                     ↓ input   ↑ output
-┌───────────────────────────────────┐  ┌───────────────────────────────────┐
-│ DirectInput, SDL3 / HIDAPI,       │  │ XInput                            │
-│ browsers, GameInput / WGI,        │  │ GameInput / WGI                   │
-│ XInput through xinputhid.sys      │  │                                   │
-└───────────────────────────────────┘  └───────────────────────────────────┘
-```
+<div class="pf-flow" markdown>
 
-This is a controller on the UMDF2 driver. On the USB/IP driver the SDK serves the device itself, from the same shared memory and through usbip-win2's host controller, and neither `HIDMaestro.dll` nor `HMXInput.dll` runs.
+1. Your program calls `SubmitState` with sticks, triggers, buttons and motion.
+2. `HIDMaestro.Core.dll` writes the report that the controller's descriptor describes into shared memory.
+3. HIDMaestro's driver wakes, takes the report and hands it to Windows.
+4. Windows gives it to DirectInput, HIDAPI, browsers and `Windows.Gaming.Input`. An Xbox controller reaches XInput as well.
+
+</div>
+
+On a Lenovo Legion Pro 7 this takes 82 µs until XInput reads a button. That is the middle of
+twelve runs ([Performance](https://hidmaestro.org/performance/)).
+
+Rumble, lights and force feedback come back the same way. The driver puts the game's report into a
+ring in shared memory, and a thread of the SDK raises `OutputReceived` in your program.
+
+This is the UMDF2 driver, which most controllers use on an x64 computer. On the
+[USB/IP driver](../start/platform-support.md#two-drivers) the SDK is the device: it answers Windows as
+a USB controller on a virtual host controller, from the same shared memory, and neither of
+HIDMaestro's own drivers runs.
 
 ---
 
-## The five components
+## The parts
 
-### 1. `HIDMaestro.Core.dll`: the SDK
+| Part | Where it runs | What it does |
+|---|---|---|
+| `HIDMaestro.Core.dll` | In your program | The SDK. It carries everything below |
+| `HIDMaestro.dll` | In a `WUDFHost.exe` for each controller | The UMDF2 driver behind the HID device |
+| `HMXInput.dll` | In another `WUDFHost.exe`, for Xbox 360 profiles | The [XInput slot](xusb-companion.md) |
+| `hmswd.exe` | For a moment at each create and removal | Makes software devices |
+| `usbip2_ude.sys` | In the kernel, on the USB/IP driver | usbip-win2's virtual USB host controller |
+| 344 profiles | In the DLL, as JSON | What each device is |
 
-Lives in the consumer process. Exposes `HMContext`, `HMController`, `HMProfile`, etc. (see [SDK Reference](../sdk/sdk-reference.md)).
+### The SDK
 
-Responsibilities:
+`HMContext` loads the profiles, installs the driver and creates controllers. For each one it
 
-- Embed the driver payload (driver DLLs, INFs, signing toolchain, `hmswd.exe`) and stage it, as of v2.0.0, under `%ProgramFiles%\HIDMaestro\Staging` in directories only Administrators and SYSTEM can write, checking each file's SHA-256 before it runs.
-- Generate a self-signed certificate, sign the binaries, run `pnputil /add-driver`. Deploys take the machine-wide deploy lock, `HIDMaestro.Admin\Deploy`, a mutex in a namespace only elevated programs can open. They never downgrade an installed driver. They install the 2.0.0 driver over any older one, a full deploy with nothing on it or this build's packages added beside it when another program's devices hold it.
-- Claim ownership machine-wide (v2.0.0): the process, each controller's transport index and each identity are named pipes created with `FILE_FLAG_FIRST_PIPE_INSTANCE` under the pipe prefix `ProtectedPrefix\Administrators\`, where only an elevated program can create one, and a record under `HKLM\SOFTWARE\HIDMaestroOwners` names the process and its controllers. Sweeps remove only what exited programs left.
-- Allocate per-context slots and machine-wide transport indices, and orchestrate `SetupController` (registry write &rarr; `SwDeviceCreate` or `SetupDiCreateDeviceInfoW` &rarr; PnP wait &rarr; XInput slot-claim wait).
-- Compile a profile's device model at create (v2.0.0): ports, the USB/IP device protocol and the WinUSB binding are JSON, and the SDK refuses a profile that declares them wrongly before it takes anything machine-wide.
-- Provide the abstract `HMGamepadState` &rarr; HID descriptor encoding.
-- Run the per-controller output-reader background thread, which the driver wakes for each packet in the shared output ring.
-- Manage HID PID 1.0 force-feedback shared state.
-- Manage `joy.cpl` OEM-name overrides with crash-safe restore.
-- Embed and load the 344-profile catalog, through source-generated JSON, so the SDK also runs in NativeAOT and trimmed single-file apps (v2.0.0).
+1. claims a number and an identity, so that no other program takes them
+2. checks the profile, before anything is written on the computer
+3. writes the descriptor, the names and the answers to feature requests where the driver reads them
+4. creates the device and waits until Windows has started it, and for an Xbox controller until it
+   has its XInput slot
+5. starts a thread that waits for output
 
-The public surface includes `HMContext`, `HMController`, `HidDescriptorBuilder`, `HMProfileBuilder`, `HMDeviceExtractor`, `HMOemNameOverride` and value types. `Internal/` includes `DeviceOrchestrator`, `DeviceManager`, `SwdDeviceFactory`, `DriverBuilder`, `HidDescriptorReconstructor`, `HidReportBuilder`, `SharedMemoryIO`, `OemNameOverrideStore` and `PnputilHelper`.
+[Lifecycle and teardown](lifecycle-and-teardown.md) has every step and its time.
 
-### 2. `HIDMaestro.dll`: the UMDF2 driver
+`InstallDriver` signs the driver package on your computer and adds it to Windows
+([Driver install and signing](driver-install-and-signing.md)). It works from a folder that only
+administrators can write to, and checks each file before it runs.
 
-Lives in a per-controller `WUDFHost.exe` instance. Compiled from `driver/driver.c`. Acts as a UMDF2 lower filter under `mshidumdf.sys`: the standard pattern from Microsoft's [`vhidmini2` sample](https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2). The HID class stack sees a real HID device; HIDMaestro is the user-mode component that:
+The DLL also has a [descriptor builder](../sdk/hid-descriptor-builder.md), an
+[extractor](../profiles/profile-extractor.md) for real devices, and the names in
+[`joy.cpl`](../sdk/oem-name-override.md). All of it runs in NativeAOT and trimmed apps.
 
-- Synthesizes the descriptor from the per-controller registry key written by the SDK at create time.
-- Owns a worker thread (`WorkerThread`) that opens the per-controller shared input section and signals on `Global\HIDMaestroInputEvent<N>` to wake on each new frame.
-- Handles `IOCTL_HID_READ_REPORT` synchronously when there's new data (seqno gate); otherwise pends in `ManualQueue` and completes from the worker thread.
-- Handles `IOCTL_UMDF_HID_GET_FEATURE` / `_SET_FEATURE` / `_SET_OUTPUT_REPORT` for HID PID 1.0 and for vendor output reports. Output IOCTLs publish into the shared output ring with `OutputLock` serialization.
-- Handles HID string queries (`HID_STRING_ID_IPRODUCT` / `IMANUFACTURER` / `ISERIALNUMBER`) from per-instance fields.
-- Writes its half of `Global\HIDMaestroVersion<N>` each time it opens the input section (v2.0.0), so the SDK can read the driver's version and protocol.
+### The HID driver
 
-INF: `hidmaestro.inf`. Class GUID: `{745a17a0-74d3-11d0-b6fe-00a0c90f57da}` (HIDClass). `LowerFilters = WUDFRd`. `UmdfHostProcessSharing = ProcessSharingDisabled` so each instance gets its own host process.
+`HIDMaestro.dll` is a UMDF2 driver under Windows' own `mshidumdf.sys`, the arrangement of
+Microsoft's [`vhidmini2` sample](https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2).
+It gives Windows the descriptor the SDK wrote. A thread waits for frames and completes the reads that
+Windows has open. Output, feature requests and names go through it as well.
+[UMDF2 driver internals](umdf2-driver-internals.md) describes it.
 
-Detail: [UMDF2 Driver Internals](umdf2-driver-internals.md).
+### The XUSB companion
 
-### 3. `HMXInput.dll`: the XUSB companion
+An Xbox 360 profile gets a second device whose driver, `HMXInput.dll`, holds the XInput slot. It
+reads the same shared memory and answers the requests of `xinput1_4.dll`. Xbox One and newer profiles
+have no use for it, because Windows' own `xinputhid.sys` gives them their slot.
 
-Lives in a separate per-controller `WUDFHost.exe`. Compiled from `driver/companion.c`. Acts as a UMDF2 function driver under the System setup class. Created **only for non-xinputhid Xbox profiles** (Xbox 360 Wired family). Responsibilities:
+### `hmswd.exe`
 
-- Register the XUSB device interface (`{EC87F1E3-...}`) for `xinput1_4.dll` discovery.
-- Hold each `IOCTL_XUSB_WAIT_FOR_INPUT` request and complete it with the 29-byte XUSB state when a frame changes the pad's state. Required for WGI's async input pump (`XusbDevice::QueueInputBuffer`).
-- Translate the 14-byte GIP-format buffer the SDK packs in shared memory into XINPUT_GAMEPAD wire format on `IOCTL_XUSB_GET_STATE`.
-- Capture `IOCTL_XUSB_SET_STATE` 5-byte vibration packets and publish them into the output ring as `HMOutputSource.XInput`.
-- Answer `IOCTL_XUSB_GET_BATTERY_INFO` and `IOCTL_XUSB_GET_LED_STATE`. Both replies carry a two-byte version word before the payload, and the battery reply is `00 00 01 03`, wired and full.
-- Carry a registry-string `UpperFilters = "xinputhid"`. This does **not** load the kernel filter, because the System class is not a filter target. It passes WGI's `IsDeviceOrAncestorFilteredBy` `wcsncmp` check, which admits the device to WGI's XUSB dispatch path.
+A small program in C that calls `SwDeviceCreate`. The SDK starts it for three kinds of device: the
+Xbox One family, the companion, and mice. It prints each step it reaches, so the SDK can tell a slow
+create from a stuck one. [SwDevice and PnP](swdevice-and-pnp.md) says why these devices are software
+devices.
 
-INF: `hidmaestro_xusb.inf`. Class GUID: `{4D36E97D-...}` (System). Created via `SwDeviceCreate` with the controller's own ContainerID. The main HID device stays in the computer's container.
+### The profiles
 
-Detail: [XUSB Companion](xusb-companion.md).
-
-### 4. `hmswd.exe`: the SwDevice helper
-
-Standalone native executable, written in C. Created **only because** `.NET 10`'s P/Invoke to `cfgmgr32!SwDeviceCreate` returns `0x8007007E ERROR_MOD_NOT_FOUND` on Win11 26200, while the identical C call succeeds. Neither `CoInitializeEx`, preloaded DLLs, `UnmanagedCallersOnly` function pointers, nor explicit function-ptr marshaling fix it. Rather than ship a broken managed migration path, the SDK invokes this small helper via `Process.Start`.
-
-Args: `create | remove <enumerator> <suffix> <container-guid> <hw-ids> <compat-ids> <description>`. Returns the resulting instance ID on stdout for the SDK to record.
-
-Lifetime: `SWDeviceLifetimeParentPresent` so the device persists past process exit. `remove` reconnects to the previously-created device by re-`SwDeviceCreate`-ing with identical args (the docs guarantee this returns a fresh handle to the existing device), downgrades lifetime to `Handle`, then `SwDeviceClose`.
-
-Detail: [SwDevice and PnP](swdevice-and-pnp.md).
-
-### 5. The 344-profile catalog
-
-Embedded as a JSON resource inside `HIDMaestro.Core.dll`. 74 vendors across 60 folders, 1 to 46 profiles each, 103 of the profiles keyboards and mice. See [Profile System](../profiles/profile-system.md) for the schema and runtime classification.
-
-A profile can describe more than a report. As of v2.0.0 `extendedReport.ports` describes a report that carries several controllers, the top-level `protocol` describes the commands a USB/IP device answers and when it sends input, `stateBlock` and `inputReports` describe a device that builds its reports from its own state, and `usbConfiguration.winUsb` names the interface GUID a WinUSB binding registers. The SDK checks them when a file loads and compiles them once at create. The Wii U GameCube adapter and the Switch 2 Pro composite use them, and no SDK code names either device. A profile takes the feature answers, protocol and presentation it does not carry itself from a model it names with `deviceModelFrom`, or from the identity defaults. See [Device models](../profiles/profile-system.md#device-models). See [Wii U GameCube Adapter](../sdk/gamecube-adapter.md) and [Profile System](../profiles/profile-system.md#devices-with-ports-and-protocols).
+A profile is data. It can describe [reports, commands and whole USB devices](../profiles/report-formats.md),
+and the SDK has no code for a single device.
 
 ---
 
-## Process / privilege model
+## Processes and rights
 
-| Process | Privilege | Purpose |
-|---------|-----------|---------|
-| Consumer process | Admin (or non-admin for read-only operations) | Hosts `HIDMaestro.Core.dll`. Drives `SubmitState` from any thread. Several consumer processes can run on one computer (2.0.0). |
-| `WUDFHost.exe` (main HID, per-controller) | LocalService | Hosts `HIDMaestro.dll`. Spawned by `WUDFRd.sys` per device instance. |
-| `WUDFHost.exe` (XUSB companion, per-controller) | LocalService | Hosts `HMXInput.dll`. Only spawned for non-xinputhid Xbox profiles. |
-| `hmswd.exe` (helper, transient) | Inherits caller's privilege (admin) | Calls `SwDeviceCreate`, returns instance ID, exits. Lifetime <1 s per invocation. |
+| Process | Runs as | Notes |
+|---|---|---|
+| Your program | Administrator. Without those rights a program can only read the profiles | `SubmitState` can be called from any thread |
+| `WUDFHost.exe` for the HID driver | LocalService | One for each controller |
+| `WUDFHost.exe` for the companion | LocalService | One more for each Xbox 360 profile |
+| `hmswd.exe` | Administrator, like your program | Ends by itself |
 
-`UmdfHostProcessSharing = ProcessSharingDisabled` in both INFs ensures per-controller hosts. With 6 controllers running you'll see 6-12 `WUDFHost.exe` instances depending on which profiles are active. ~8 MB RSS, ~10 threads each.
-
-This was a deliberate fix. Default (`ProcessSharingEnabled`, the WDF directive defined in INF `[...NT.Wdf]` sections) funnels every instance into one shared `WUDFHost`; at 6 controllers that host accumulates 9+ minutes of CPU time vs ~2 seconds per per-instance host. The contention is between writer threads and concurrent `XInputGetState` reader threads when 2+ virtuals coexist with a real xinputhid device in the same host. See [`docs/investigations/issue3-dual-xinputhid-saturation-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04) for the full investigation.
-
----
-
-## Several programs on one machine
-
-Windows sees devices, so two programs that embed HIDMaestro share one driver, one XInput slot table and one set of machine-wide object names. As of v2.0.0 each program keeps its own part of that: an owner claim, a transport index and an identity per controller, and a record naming them. A sweep removes a device only when its program's claim is gone. The driver is deployed by one program at a time, never downgraded, and installed over any older driver whatever runs on it. A program built on v1.12.0 is judged live by its owner pipe. While such a program runs, transport indices start at 64, out of its way. It still removes every HIDMaestro device on the machine at its `InstallDriver` and its first create, so programs built on HIDMaestro 1.x must move to 2.0.0. See [Programs Side by Side](../sdk/programs-side-by-side.md).
+Each controller has a host process of its own on purpose. In one shared host, six controllers and
+the programs that read them waited for each other: that process used nine minutes of processor time
+where separate ones used about two seconds. The
+[measurements](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04)
+are in the repository.
 
 ---
 
-## Data flow: input
+## Several programs on one computer
 
-A consumer's `HMController.SubmitState(state)` call arrives at every downstream API in this order:
+Two programs with HIDMaestro share one driver and one set of XInput slots. Each program holds a
+claim for itself, for every controller's number and for every identity. The claims end with the
+process. A cleanup removes a device only when the claim on it is gone, so no program takes another
+one's controllers away. One program installs the driver at a time, and none replaces it with an
+older one.
 
-```
-Consumer thread
-  ↓ HMController.SubmitState(state)
-SDK encodes state → HID native bytes via HidReportBuilder
-  ↓
-Writes Data[] + GipData[] + SeqNo to Global\HIDMaestroInput<N>
-  ↓ SetEvent on Global\HIDMaestroInputEvent<N> (2.1.0: while the worker waits)
-─────── shared memory boundary ────────
-Driver worker thread wakes (WaitForMultipleObjects on Stop+Input events)
-  ↓ ProcessSharedInput
-Reads SeqNo, Data[], DataSize
-  ↓ WdfRequestComplete on pended IOCTL_HID_READ_REPORT (if pending)
-HidClass.sys delivers to:
-  ├─ DirectInput consumers (dinput8.dll)
-  ├─ HIDAPI consumers (Chromium RawInput, SDL3 HIDAPI fallback)
-  └─ WGI (Windows.Gaming.Input.dll)
-        └─ Browser Gamepad
+[Programs side by side](../sdk/programs-side-by-side.md) says what that means for your program, and
+[How programs share a computer](coexistence.md) how it works.
 
-For profiles with an XUSB companion, in parallel:
-GIP buffer is read by the XUSB companion on IOCTL_XUSB_GET_STATE
-  ↓ companion translates 14-byte GIP → XINPUT_GAMEPAD wire format
-XInput consumers (xinput1_4.dll → XInputGetState)
-  └─ via XUSB device interface {EC87F1E3-...}
-WGI also reads from the XUSB path (admitted via xinputhid UpperFilter tripwire)
+---
+
+## Input, step by step
+
+```text
+SubmitState(state)                      your thread
+  HidReportBuilder                      sticks, triggers and buttons become the report
+  Global\HIDMaestroInput<N>             the report, a copy for XInput, and a sequence number
+  Global\HIDMaestroInputEvent<N>        signaled when the driver is waiting
+Worker thread                           in the driver
+  Sequence number                       read again after the copy, so no half-written frame passes
+  IOCTL_HID_READ_REPORT                 completed with the report
+HidClass.sys                            Windows
+  DirectInput
+  HIDAPI and SDL
+  Raw Input and browsers
+  Windows.Gaming.Input
 ```
 
-End-to-end latency from `SubmitState` to a DirectInput `GetDeviceState` poll seeing the new bytes: typically <2 ms. The shared-memory write is ~250 ns, the event signal is ~5 µs, the worker wake is ~50 µs, the IOCTL completion is ~100 µs, the consumer's poll cycle is whatever rate they run at.
+For an Xbox 360 profile the companion reads the copy for XInput at the same moment and answers
+`XInputGetState` with it.
+
+## Output, step by step
+
+```text
+XInputSetState, DirectInput, HIDAPI     the game
+  Driver or companion                   takes the report as it came
+  Global\HIDMaestroOutput<N>            a ring of 64 packets
+  Global\HIDMaestroOutputEvent<N>       signaled for each packet
+Output thread                           in the SDK
+  OutputReceived                        the bytes
+  OutputDecoded                         the same report as named values, if the profile describes it
+```
+
+One wake can bring several packets. A force feedback effect arrives as three reports within a few
+milliseconds, and the thread reads all that are there before it waits again.
+[Shared memory protocol](shared-memory-protocol.md) has every section byte by byte.
 
 ---
 
-## Data flow: output
+## Where it is in the source
 
-```
-Game / DInput PID FFB / Browser put_Vibration / XInputSetState
-  ↓ IOCTL_UMDF_HID_SET_OUTPUT_REPORT (or IOCTL_XUSB_SET_STATE on XUSB companion)
-Driver / companion captures bytes
-  ↓ takes OutputLock
-  ↓ increments Head, writes Slots[(Head-1) % 64]
-  ↓ signals Global\HIDMaestroOutputEvent<N>
-─────── shared memory boundary ────────
-SDK output reader thread wakes on the event
-  ↓ TryReadOutputFrame: Head moved, drain new slots in seqlock-safe order
-Raises HMController.OutputReceived(packet) on that thread
-  ↓ Consumer handler decodes per (Source, ReportId)
-```
-
-Multiple `OutputReceived` invocations per wake are normal: PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms, and the reader drains every new slot before it waits again.
-
----
-
-## The three architecture groups (recap)
-
-| Group | Profiles | Device tree | Notes |
-|-------|----------|-------------|-------|
-| **Plain HID** | 311: DualSense, Logitech wheels, Thrustmaster HOTAS, and everything outside the Xbox families | `ROOT\HIDClass\<token>`, `ROOT\<Bluetooth name>\<token>` over Bluetooth (2.4.2), or for a mouse `SWD\VID_vvvv&PID_pppp\<token>` or `SWD\<Bluetooth name>\<token>` (2.4.3) | Lightest stack. No companion. |
-| **Non-xinputhid Xbox** | 10: the Xbox 360 family | `ROOT\VID_045E&PID_*&IG_00\<token>` + `SWD\HIDMAESTRO\<token>` | Two device trees. XUSB companion. |
-| **xinputhid Xbox** | 12: Xbox One, Series, Elite and Adaptive, wired and Bluetooth | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>`, or over Bluetooth `SWD\<Bluetooth name>&IG_00\<token>` (2.4.2) | xinputhid kernel filter binds upstream. SwD-enumerated parent. |
-
-`<token>` is the controller's identity token, the same on every life of that controller: see [SwDevice and PnP](swdevice-and-pnp.md#stable-device-identity). `<Bluetooth name>` is what a real Bluetooth device has there: see [What moved to SWD](swdevice-and-pnp.md#what-moved-to-swd-vs-what-stayed). The other 11 profiles run on the USB/IP driver and are in none of the three groups.
-
-See [Profile System](../profiles/profile-system.md) for the runtime classification and [Lifecycle and Teardown](lifecycle-and-teardown.md) for per-group create/dispose latencies.
-
----
-
-## File / source layout
-
-```
+```text
 HIDMaestro/
-├── driver/                        ; native UMDF2 sources
-│   ├── driver.c                   ; main HID driver
-│   ├── driver.h                   ; device context, IOCTL constants, shared-section types
-│   ├── companion.c                ; XUSB companion
-│   ├── hidmaestro.inf             ; main HID INF
-│   ├── hidmaestro_xusb.inf        ; XUSB companion INF
-│   └── hmswd/hmswd.c              ; SwDevice helper
-│
-├── sdk/HIDMaestro.Core/           ; the C# SDK
-│   ├── HMContext.cs               ; entry point, profile catalog, controller alloc
-│   ├── HMController.cs            ; live virtual, SubmitState, OutputReceived, PID FFB
-│   ├── HMProfile.cs               ; immutable profile handle
-│   ├── HMProfileBuilder.cs        ; fluent profile builder
-│   ├── HMGamepadState.cs          ; abstract input frame
-│   ├── HidDescriptorBuilder.cs    ; fluent HID descriptor builder
-│   ├── HMDeviceExtractor.cs       ; extract from physical HID
-│   ├── HMOemNameOverride.cs       ; joy.cpl label override
-│   ├── HMOutputPacket.cs          ; output packet types
-│   ├── HMPidState.cs              ; PID FFB enums + structs
-│   ├── HMHidDeviceInfo.cs         ; HID device info from extractor
-│   ├── Internal/
-│   │   ├── DeviceOrchestrator.cs  ; SetupController / TeardownController
-│   │   ├── DeviceManager.cs       ; PnP device tree management
-│   │   ├── SwdDeviceFactory.cs    ; hmswd.exe wrapping
-│   │   ├── DriverBuilder.cs       ; embedded payload extract + sign
-│   │   ├── HidReportBuilder.cs    ; HID descriptor parse + report encode
-│   │   ├── HidDescriptorReconstructor.cs  ; preparsed → descriptor
-│   │   ├── SharedMemoryIO.cs      ; shared section wire format
-│   │   ├── OemNameOverrideStore.cs ; crash-safe OEM name registry writes
-│   │   ├── PnputilHelper.cs       ; pnputil + devcon shell-out helpers
-│   │   ├── ControllerProfile.cs   ; internal profile model
-│   │   ├── HidDeviceEnumerator.cs ; SetupDi enumerate connected HIDs
-│   │   ├── HidPreparsedData.cs    ; HidD_GetPreparsedData wrapper
-│   │   ├── DeviceProperties.cs    ; DEVPKEY_* read/write
-│   │   ├── DeviceNodeCreator.cs   ; SetupDiCreateDeviceInfoW path
-│   │   ├── EmbeddedManifest.cs    ; SHA-256 of embedded payload
-│   │   └── TimeoutScale.cs        ; HIDMAESTRO_TIMEOUT_SCALE env var
-│   └── Resources/                 ; embedded driver payload
-│       ├── HIDMaestro.dll          ; main driver
-│       ├── HMXInput.dll            ; companion driver
-│       ├── hmswd.exe               ; SwDevice helper
-│       ├── hidmaestro.inf          ; main INF (stamped at build time)
-│       ├── hidmaestro_xusb.inf     ; companion INF (stamped at build time)
-│       ├── signtool.exe            ; signing
-│       ├── Inf2Cat.exe             ; catalog generation
-│       └── Microsoft.UniversalStore.HardwareWorkflow.*.dll  ; Inf2Cat dependencies
-│
-├── tools/HIDMaestroProfileExtractor/  ; standalone WPF extractor GUI
-├── example/SdkDemo/                ; minimal SDK consumer
-├── test/                           ; HIDMaestroTest CLI + regression battery + probes
-├── profiles/                       ; 344 profile JSONs
-├── scripts/                        ; build, signing, verification, multi-pad-check
-├── build/                          ; build outputs (driver DLLs, hmswd.exe, stamped INFs)
-└── docs/                           ; README screenshots, investigation notes
+  driver/                       the native parts, in C
+    driver.c                    the HID driver
+    companion.c                 the XUSB companion
+    hidmaestro.inf              its package, and hidmaestro_xusb.inf the companion's
+    hmswd/                      the program that makes software devices
+    openvr/                     the SteamVR driver for VR controllers
+  sdk/
+    HIDMaestro.Core/            the SDK: its public types
+      Internal/                 creation, removal, installing, reports
+        Usbip/                  the USB/IP driver's device side
+        Uninstall/              the complete removal
+      ProgramForm/              the steps of report programs
+    HIDMaestro.KernelGen/       compiles the catalog's report programs at build time
+  profiles/                     344 profiles, their schema and the shared models
+  tools/
+    HIDMaestroProfileExtractor/
+    HIDMaestroProfileCheck/
+    HIDMaestroUninstall/
+  test/                         the test program, 115 scenarios and their probes
+  example/SdkDemo/              a small program with one controller
+  scripts/                      building and checking
+  docs/                         design notes and investigations
 ```
 
----
-
-## What HIDMaestro is **not**
-
-For symmetry with PadForge's wiki, here's what's deliberately out of scope:
-
-- **A polling engine.** No internal pump thread for input. Consumers drive cadence.
-- **A controller mapper.** No deadzones, sensitivity curves, button remapping at runtime: that's the consumer's job. PadForge handles the mapping; HIDMaestro just creates the virtuals.
-- **A standalone app.** No UI, no settings, no config files of its own. The catalog is JSON in a DLL; the SDK is an API.
-- **A kernel driver.** Everything is user-mode. UMDF2 + self-signed cert + TrustedPublisher. No EV cert, no `bcdedit /set testsigning`, no reboot.
-- **A bus driver.** UMDF2 cannot publish PDOs. The XUSB companion is a peer device under the System class, not a child PDO of the main HID.
-- **An anti-cheat bypass.** Virtual devices are detectable. HIDMaestro doesn't try to hide.
-- **A force-feedback synthesizer.** The SDK delivers raw decoded packets. Effect mixing and condition synthesis are the consumer's job.
-
----
-
-## Where to go next
-
-| Direction | Read |
-|-----------|------|
-| **The driver code** | [UMDF2 Driver Internals](umdf2-driver-internals.md) |
-| **The XUSB companion** | [XUSB Companion](xusb-companion.md) |
-| **The PnP / SwDevice machinery** | [SwDevice and PnP](swdevice-and-pnp.md) |
-| **The shared-memory wire format** | [Shared Memory Protocol](shared-memory-protocol.md) |
-| **How each downstream API sees the device** | [Cross-API Coverage](cross-api-coverage.md) |
-| **Multi-controller** | [Multi-Controller](multi-controller.md) |
-| **Several programs on one computer** | [Programs Side by Side](../sdk/programs-side-by-side.md) |
-| **Create / dispose** | [Lifecycle and Teardown](lifecycle-and-teardown.md) |
-| **Driver install + signing** | [Driver Install and Signing](driver-install-and-signing.md) |
-| **Build + release** | [Build and Release](build-and-release.md) |
-
-## References
-
-- Microsoft Learn topics on UMDF2 framework, HID Architecture, and the WUDFRd reflector. Search by topic name on [learn.microsoft.com](https://learn.microsoft.com/).
-- [Microsoft `vhidmini2` sample](https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2): the proven UMDF2 HID minidriver pattern.
-- [DsHidMini](https://github.com/nefarius/DsHidMini): Nefarius's UMDF2 + xinputhid project; the architectural ancestor.
-- [References](references.md): full source bibliography for every claim in these pages.
+[Build and release](build-and-release.md) goes from here to a release ZIP.
 
 ---
 

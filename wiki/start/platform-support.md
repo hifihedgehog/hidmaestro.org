@@ -143,7 +143,7 @@ Three other cases:
   adds a second host controller. HIDMaestro works with two.
 
 A host controller that is present and does not answer is restarted, never joined by a
-second one. [Driver install and signing](../reference/driver-install-and-signing.md#usbip-transport)
+second one. [Driver install and signing](../reference/driver-install-and-signing.md#the-usbip-driver)
 describes each step.
 
 ## Validation

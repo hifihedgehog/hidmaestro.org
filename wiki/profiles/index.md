@@ -1,21 +1,42 @@
----
-title: Profiles
----
-
 # Profiles
 
-Every device HIDMaestro can emulate is a JSON file. 344 ship in the
-embedded catalog across 74 vendors, 103 of them keyboards and mice, and runtime-built profiles authored
-via `HMProfileBuilder` work identically.
+*Every device HIDMaestro can be is a JSON file. 344 of them come with it, from 74 vendors, and yours works the same way.*
 
-- **[Profile System](profile-system.md)**: the
-  `profiles/<vendor>/<slug>.json` schema, every field, the three runtime
-  classifications, and a verbatim Xbox 360 Wired profile dissection.
-- **[Custom Profiles](custom-profiles.md)**: clone-and-modify,
-  build-from-scratch, and spoof patterns, with concrete
-  `HMProfileBuilder` examples.
-- **[Profile Extractor](profile-extractor.md)**: the standalone tool in
-  every release ZIP that captures a connected controller into a
-  ready-to-deploy profile JSON.
-- **[Contributing Profiles](contributing-profiles.md)**: how to submit a
-  profile for a device you own, and what the review checks.
+<div class="pf-cards pf-cards--large" markdown>
+
+- ![](/assets/tiles/deck.jpg)
+
+    **[Every profile](catalog.md)**
+
+    Gamepads, wheels, flight gear, keyboards and mice by kind and maker, each with its ID.
+
+- ![](/assets/hero/steamcontroller-half.jpg)
+
+    **[Capture a device you own](profile-extractor.md)**
+
+    The profile extractor reads a controller plugged into Windows and writes its profile.
+
+- ![](/assets/hero/dualshock4-half.jpg)
+
+    **[Build your own](custom-profiles.md)**
+
+    Change a copy, start from nothing, or take the identity of another device.
+
+</div>
+
+<div class="pf-index" markdown>
+
+## The format
+
+- **[Profile system](profile-system.md)**
+  Each field of the JSON file, how it is checked, and an Xbox 360 profile read line by line.
+- **[Contributing profiles](contributing-profiles.md)**
+  How to send in the profile of a device you own, and what happens to it.
+- **[HID descriptor builder](../sdk/hid-descriptor-builder.md)**
+  A report descriptor from method calls, for a profile built in code.
+
+</div>
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

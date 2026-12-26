@@ -1,73 +1,64 @@
 # Quickstart
 
-The shortest possible path from "I just cloned this repo" to "I have a virtual Xbox 360 controller and a virtual DualSense both visible in `joy.cpl`, both responding to input, and rumble events being captured".
+*From a copy of the source to a DualSense and an Xbox 360 controller in `joy.cpl`, with input going out and rumble coming back.*
 
-The walkthrough mirrors `example/SdkDemo/Program.cs`: a minimal SDK consumer that exercises every public surface.
+![An Xbox Series controller, its left half drawn in lines of light and its right half real](/assets/hero/robot-half.jpg)
 
-## Prerequisites
-
-- HIDMaestro built (`scripts\build_all.cmd`: see [Installation](installation.md)).
-- An elevated terminal. `CreateController` and `InstallDriver` require admin.
+Build HIDMaestro once with `scripts\build_all.cmd` ([Installation](installation.md)).
+Then open a terminal as administrator and run the demo:
 
 ```cmd
 dotnet run --project example\SdkDemo
 ```
 
-That's it. Five seconds later you have two virtual controllers, the demo pulses inputs through them for a few seconds, captures any rumble the OS sends back, and disposes everything cleanly. Open `joy.cpl` while the demo runs to see them.
-
-The rest of this page walks through what just happened.
-
----
-
-## Step 0: orphan recovery
-
-```csharp
-int recovered = HMOemNameOverride.RecoverOrphans();
-```
-
-If the previous run of any HIDMaestro consumer crashed mid-execution and had set OEM-name overrides for `joy.cpl` labels, those would persist as registry entries pointing at labels for VID:PIDs that no longer have a virtual. `RecoverOrphans` reads the pending-override hive at `HKLM\SOFTWARE\HIDMaestroOemOverrides` and restores every captured pre-override value.
-
-Safe to call on every startup. Returns the number restored. See [OEM Name Override](../sdk/oem-name-override.md) for the crash-safe write protocol.
+A few seconds later the computer has two more controllers. The demo sends input to
+both, prints what games send back, and removes them again. Open `joy.cpl` while it
+runs to see them. The rest of this page goes through what it does.
 
 ---
 
-## Step 1: context + profiles
+## 1. Load the profiles
 
 ```csharp
 using var ctx = new HMContext();
 int loaded = ctx.LoadDefaultProfiles();   // returns 344
 ```
 
-`HMContext` is the SDK's process-wide entry point. The constructor is cheap: it kicks off three background prewarm tasks (staging the driver payload when a deploy is coming, profile catalog parse, GameInput service warm-up) but doesn't block.
+`HMContext` is where everything starts. A program needs one. Its constructor returns
+at once and prepares the driver files and the profiles in the background.
 
-`LoadDefaultProfiles` reads the embedded JSON catalog out of `HIDMaestro.Core.dll`. Consumers don't need to ship profile files alongside their app. To load profiles from disk instead (custom directory, modded profiles), use `LoadProfilesFromDirectory(path)`.
-
-After this call, `ctx.AllProfiles` is populated and `ctx.GetProfile("xbox-360-wired")` resolves.
+`LoadDefaultProfiles` reads the catalog out of `HIDMaestro.Core.dll`, so your program
+ships no profile files. To read profiles from a folder, call
+`LoadProfilesFromDirectory(path)`. Afterward `ctx.AllProfiles` holds them, and
+`ctx.GetProfile("xbox-360-wired")` returns one.
 
 ---
 
-## Step 2: install the driver
+## 2. Install the driver
 
 ```csharp
 ctx.InstallDriver();
 ```
 
-Idempotent. On a fresh machine this:
+On a computer without the driver, this call:
 
-1. Removes the controllers of programs that exited without removing theirs. A running program's controllers stay.
-2. Takes the machine-wide deploy lock, so two programs never deploy at once.
-3. Generates a per-machine self-signed certificate if needed.
-4. Stages the embedded driver payload under `%ProgramFiles%\HIDMaestro\Staging`, writable only by Administrators and SYSTEM, and checks each file's SHA-256.
-5. Signs `HIDMaestro.dll`, `HMXInput.dll`, and the catalog files.
-6. Calls `pnputil /add-driver` for both INFs.
+1. removes the controllers of programs that ended without removing theirs. A running program's controllers stay.
+2. takes a lock, so two programs never install at once.
+3. makes a certificate for this computer, if it has none.
+4. writes the driver files to a folder that only administrators and the system can change, and checks each against its SHA-256.
+5. signs the driver and its catalogs.
+6. adds both packages to Windows' driver store.
 
-Total: ~1.7s on a clean machine, ~50 ms on a machine where the same hash is already installed. A newer installed driver, or an older one that controllers run on, is kept, and `ctx.LastDriverInstall` says which. See [Programs Side by Side](../sdk/programs-side-by-side.md).
+When the driver is there already, the call returns after 40 to 60 ms. It keeps a
+driver that is newer, and `ctx.LastDriverInstall` says what it did.
 
-Throws `UnauthorizedAccessException` if the calling process isn't elevated and has a deploy to do. A process that is not elevated and finds this build's driver installed gets `AlreadyCurrent`. Throws `InvalidOperationException` if any signing or `pnputil` step fails.
+The call throws `UnauthorizedAccessException` when it has something to install and the
+program does not run as administrator, and `InvalidOperationException` when a step
+fails.
 
 ---
 
-## Step 3: create two virtual controllers
+## 3. Create two controllers
 
 ```csharp
 var ds = ctx.GetProfile("dualsense") ?? throw new InvalidOperationException();
@@ -77,53 +68,51 @@ using var ctrl0 = ctx.CreateController(ds);
 using var ctrl1 = ctx.CreateController(x360);
 ```
 
-`CreateController` takes the lowest free slot in the context (linear scan from 0) and a machine-wide transport index, runs the per-archetype `SetupController` orchestration, and returns once the device's HID child has reached `DN_STARTED` and any required XInput slot has been claimed (capped at 500ms post-v1.3.2).
+`CreateController` returns once Windows has started the device, and, for an Xbox
+controller, once XInput has given it a slot. A DualShock 4 takes about 220 ms on a
+laptop with a Ryzen 9 9955HX3D.
 
-Measured before v2.0.0: ~200 ms warm for a single controller, ~1 s for two mixed. Since v2.0.0 each create waits for Windows' pending device installs, the previous create's included, before it registers its devnode, and no live run has timed that.
+`ctrl0` is the DualSense in slot 0 of your context, and `ctrl1` the Xbox 360
+controller in slot 1. XInput counts Xbox controllers alone, so the Xbox 360 controller
+is XInput's number 0.
 
-`ctrl0` is the DualSense at slot 0. `ctrl1` is the Xbox 360 Wired at slot 1. In a program running alone their transport indices are 0 and 1 as well. A running program built on HIDMaestro 1.12.0 moves them to 64 and 65. The XInput slot allocator hands the Xbox 360 user-index 0 (DualSense doesn't claim an XInput slot: it's a non-Xbox-VID profile).
-
-`using var` matters: `Dispose` removes the device and frees the kernel slot. Forgetting it leaks the virtual until `HMContext.Dispose()` runs.
-
----
-
-## Step 3a: override the joy.cpl label
-
-```csharp
-HMOemNameOverride.Set(x360.VendorId, x360.ProductId, "My Custom 360");
-```
-
-`joy.cpl` and DirectInput consumers will now show "My Custom 360" instead of "Controller (XBOX 360 For Windows)" for any VID_045E:PID_028E device until you `Clear`. The label sources from three registry locations and Windows pre-populates at least one for many clone PIDs: `Set` writes all three in a single transaction under a global mutex, capturing the prior values to the pending hive first so a crash doesn't leave the override stuck. See [OEM Name Override](../sdk/oem-name-override.md) for the full mechanism.
+Write `using`. `Dispose` removes the device from Windows. A controller you forget
+stays until the context is disposed.
 
 ---
 
-## Step 4: subscribe to output events
+## 4. Listen to the game
 
 ```csharp
 ctrl0.OutputReceived += (sender, packet) =>
 {
-    Console.WriteLine($"DS rumble  src={packet.Source}  rid=0x{packet.ReportId:X2}  bytes={packet.Data.Length}");
+    Console.WriteLine($"DualSense: {packet.Source}, report 0x{packet.ReportId:X2}, {packet.Data.Length} bytes");
 };
 
 ctrl1.OutputReceived += (sender, packet) =>
 {
     if (packet.Source == HMOutputSource.XInput)
     {
-        // 5-byte XInput rumble: cmd, size, lo, hi, reserved
+        // Five bytes of XInput rumble: command, size, low motor, high motor, reserved.
         var bytes = packet.Data.Span;
         if (bytes.Length >= 4)
-            Console.WriteLine($"X360 rumble  lo={bytes[2]:X2}  hi={bytes[3]:X2}");
+            Console.WriteLine($"Xbox 360: low {bytes[2]:X2}, high {bytes[3]:X2}");
     }
 };
 ```
 
-The output channel is a 64-slot ring, and the driver wakes the SDK's reader thread for each packet. Multiple `OutputReceived` invocations in a row are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three surface here. See [Output Passthrough](../sdk/output-passthrough.md) for the wire format and decoding.
+What a game sends to the controller arrives here: rumble, lights, trigger effects and
+force feedback. Several events in a row are normal. A force feedback game writes an
+effect in three packets within 3 ms, and each raises its own event.
 
-Handlers run on that thread, **not** your UI thread. Marshal back if needed. Keep handlers cheap: when a handler stalls while a host writes more than 64 packets, the oldest get overwritten.
+The handler runs on the SDK's reader thread, not on your window's thread. Keep it
+short. The driver holds the last 64 packets, and a handler that stalls longer than that
+loses the oldest. [Output passthrough](../sdk/output-passthrough.md) explains the
+packets.
 
 ---
 
-## Step 5: submit input
+## 5. Send input
 
 ```csharp
 var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -135,9 +124,9 @@ while (sw.Elapsed < TimeSpan.FromSeconds(5))
     ctrl0.SubmitState(new HMGamepadState
     {
         Axes = HMGamepadStateHelpers.StandardAxes(ctrl0.Profile,
-            leftStickX: (MathF.Cos(angle) + 1) / 2,    // [0..1] uniform; 0.5 = center
+            leftStickX: (MathF.Cos(angle) + 1) / 2,    // 0 to 1, with 0.5 in the center
             leftStickY: (MathF.Sin(angle) + 1) / 2),
-        Buttons = HMButton.Cross,                       // Sony alias for HMButton.A
+        Buttons = HMButton.Cross,                      // the same button as HMButton.A
         Hat = HMHat.North,
     });
 
@@ -149,68 +138,83 @@ while (sw.Elapsed < TimeSpan.FromSeconds(5))
         Buttons = HMButton.A | HMButton.Start,
     });
 
-    Thread.Sleep(8);   // 125 Hz; consumers typically run at the rate of their input source
+    Thread.Sleep(8);   // 125 times a second
 }
 ```
 
-`HMGamepadState` is the abstract input frame. Analog inputs live in a single `Dictionary<HMAxis, float> Axes` keyed by HID usage; values normalize to `[0..1]` (0.5 = centered for signed axes, 0.0 = released for unsigned). Buttons stay as a flags bitmask, hat as a cardinal/diagonal enum. The SDK encodes into the active profile's HID descriptor: you don't need to know whether the target is a DualSense, Xbox 360, or arcade stick.
+`HMGamepadState` is one moment of a controller. Every stick, trigger, pedal and wheel
+has a value from 0 to 1 in `Axes`. A stick rests at 0.5 and a trigger at 0. Buttons are
+flags, and the hat is a direction. The SDK writes the state into the reports of the
+controller you created, so the same code drives a DualSense, an Xbox 360 controller or
+an arcade stick.
 
-For the common 4-stick + 2-trigger gamepad shape, `HMGamepadStateHelpers.StandardAxes(profile, ...)` resolves the canonical `(LX, LY, RX, RY, LT, RT)` slots into the right axis keys per profile (Sony's Z=right-stick, Rx=left-trigger axis map is honored). For HOTAS / wheel / pedal devices, drive any descriptor-declared usage directly: `state.Axes[HMAxis.Slider] = 0.7f`.
+`StandardAxes` puts two sticks and two triggers on the axes this profile uses. For a
+wheel, a throttle or a pedal, name the axis yourself: `state.Axes[HMAxis.Slider] = 0.7f`.
 
-The struct also carries the Sony touchpad, motion, battery and DualShock 3 button pressure. For data it doesn't model, such as vendor extensions, use `SubmitRawReport` with bytes you assembled yourself.
+The state also has the touchpad, motion, battery and the DualShock 3's button pressure.
+For anything else, build the bytes yourself and call `SubmitRawReport`.
 
-There is no SDK-managed pump thread. The consumer drives the cadence. PadForge runs at 1000 Hz; the demo runs at 125 Hz; a profile-switch utility might submit zero frames. The driver's worker thread reads from shared memory event-driven, so submit rate and idle CPU cost are independent.
+You decide how often to send. The driver wakes for each state and sleeps between them,
+so a high rate costs no more than its own calls. PadForge sends 1,000 a second.
 
 ---
 
-## Step 6: cleanup
+## 6. Name it in joy.cpl
 
 ```csharp
-HMOemNameOverride.Clear(x360.VendorId, x360.ProductId);
-// `using` disposes ctrl0, ctrl1, and ctx as the scope ends.
+int recovered = HMOemNameOverride.RecoverOrphans();   // once, when your program starts
+
+HMOemNameOverride.Set(x360.VendorId, x360.HidProductId, "My Custom 360");
+// ...
+HMOemNameOverride.Clear(x360.VendorId, x360.HidProductId);
 ```
 
-Each `HMController.Dispose()` removes its device via `DIF_REMOVE` and (for SwD-enumerated profiles) closes the `HSWDEVICE` handle so the kernel cascade fires. `HMContext.Dispose()` disposes any controllers it still owns plus the prewarm threads.
+`joy.cpl` and DirectInput games now show "My Custom 360" for every device with those
+IDs until you call `Clear`. `Set` records the old name first. If your program crashes,
+`RecoverOrphans` puts it back at the next start. See
+[OEM name override](../sdk/oem-name-override.md).
 
-For batch teardown of N controllers without N orphan-sweeps, use `DisposeControllersInParallel`:
+---
+
+## 7. Clean up
+
+The `using` lines remove both controllers at the end of their block. To remove several
+at once, let the context do it:
 
 ```csharp
 ctx.DisposeControllersInParallel(
     new[] { ctrl0, ctrl1 },
-    perControllerCallback: (c, ms) => Console.WriteLine($"  {c.Profile.Id} disposed in {ms} ms"));
+    perControllerCallback: (c, ms) => Console.WriteLine($"{c.Profile.Id} removed in {ms} ms"));
 ```
-
-The system-wide HID orphan sweep runs once at the end instead of per-controller. The removals themselves run one at a time, so the batch takes about the sum of the controllers' removals.
 
 ---
 
-## Verifying it worked
+## Check every API
 
-While the demo is running, in another terminal:
+`verify.py` asks XInput, DirectInput, HIDAPI, a browser and Windows.Gaming.Input for the
+controllers and compares the answers. Run it in a second terminal while the demo runs:
 
 ```cmd
-:: Cross-API validation: DInput axes, XInput slots, HIDAPI bus, browser, WGI
 python scripts\verify.py --controllers 2
-
-:: Pretty PnP tree
-powershell -c "Get-PnpDevice -Status OK | Where-Object FriendlyName -like '*Game*'"
-
-:: GUI verification
-joy.cpl
 ```
 
-`scripts\verify.py` is the tool every README screenshot was produced with. Returns exit 0 if every API agrees the controllers exist and report sane state. See [Testing and Verification](../reference/testing-and-verification.md) for what it actually checks per-API.
+It returns 0 when every API sees them.
+[Testing and verification](../reference/testing-and-verification.md) says what it checks.
 
 ---
 
 ## Where to go from here
 
-| You want to... | Read |
-|----------------|------|
-| Understand every method on `HMContext` / `HMController` | [SDK Reference](../sdk/sdk-reference.md) |
-| Build a custom controller (not in the catalog) | [Custom Profiles](../profiles/custom-profiles.md) + [HID Descriptor Builder](../sdk/hid-descriptor-builder.md) |
-| Capture a real device's descriptor and ship it as a profile | [Profile Extractor](../profiles/profile-extractor.md) |
-| Submit a profile back to the catalog | [Contributing Profiles](../profiles/contributing-profiles.md) |
-| Implement DirectInput PID FFB | [Force Feedback](../sdk/force-feedback.md) |
-| Understand how the driver actually works | [Architecture Overview](../reference/architecture-overview.md) &rarr; [UMDF2 Driver Internals](../reference/umdf2-driver-internals.md) |
-| Diagnose a missing virtual or a stuck install | [Troubleshooting](../troubleshooting.md) |
+| You want to | Read |
+|---|---|
+| Know every method of `HMContext` and `HMController` | [SDK reference](../sdk/sdk-reference.md) |
+| Find a device's profile | [Every profile](../profiles/catalog.md) |
+| Build a controller the catalog lacks | [Custom profiles](../profiles/custom-profiles.md) |
+| Capture a controller you own | [Profile extractor](../profiles/profile-extractor.md) |
+| Drive a wheel's force feedback | [Force feedback](../sdk/force-feedback.md) |
+| Know how the driver works | [Architecture overview](../reference/architecture-overview.md) |
+| Find out why a controller is missing | [Troubleshooting](../troubleshooting.md) |
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

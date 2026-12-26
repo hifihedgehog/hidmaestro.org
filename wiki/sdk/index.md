@@ -1,51 +1,80 @@
----
-title: SDK
----
-
 # SDK
 
-The public C# surface a consumer talks to, in `HIDMaestro.Core.dll`.
+*Everything a program can call in `HIDMaestro.Core.dll`, and a page for each kind of device that does more than buttons and sticks.*
 
-Programs built on HIDMaestro 1.x must move to 2.0.0. [Moving from 1.x](../start/migration.md)
-lists every change a 1.x program meets.
+<div class="pf-cards pf-cards--large" markdown>
 
-- **[SDK Reference](sdk-reference.md)**: `HMContext` (driver lifecycle,
-  profile catalog, controller allocation), `HMController` (input submit,
-  output events, PID FFB publish), `HMProfile` (immutable identity plus
-  parsed descriptor layout), and `HMGamepadState` (the abstract input
-  frame). Every method with thread-safety, throw conditions, and example
-  usage.
-- **[HID Descriptor Builder](hid-descriptor-builder.md)**: the
-  `HidDescriptorBuilder` fluent API for authoring gamepad and joystick
-  descriptors, and the rules it enforces.
-- **[Force Feedback](force-feedback.md)**: the HID PID 1.0 round-trip,
-  from descriptor authoring to the canonical packet ordering DirectInput
-  games expect.
-- **[Output Passthrough](output-passthrough.md)**: the output ring buffer,
-  `OutputReceived` and `OutputDecoded` events, and encoding output in the
-  other direction.
-- **[Controller Audio (Composite USB)](usb-audio-composite.md)**: the
-  four-interface Sony personas, the 4-channel stream whose channels 3 and
-  4 are the DualSense's voice-coil actuators, `HMController.UsbAudio` for
-  speaker and haptic PCM and the microphone, and the USB transport that
-  ships inside the DLL and deploys itself.
-- **[DualShock 3 and Pressure](dualshock-3.md)**: the `dualshock-3-full`
-  persona, the ten `Pressure*` fields, and how PCSX2 and RPCS3 read it.
-- **[Programs Side by Side](programs-side-by-side.md)**: two or more
-  programs that embed HIDMaestro on one machine. Ownership claims,
-  machine-wide transport indices, identity keys, sweeps of exited programs
-  only, one driver deploy at a time that never downgrades, and the
-  machine-wide locks.
-- **[Wii U GameCube Adapter](gamecube-adapter.md)**: the
-  `gamecube-adapter` persona, `HMController.Ports`, `BindWinUsb()` for
-  Dolphin, Slippi and SDL, rumble, and the host poll interval.
-- **[Touchscreens, Touchpads and Pens](touch-and-pen.md)**: profiles that
-  are a touchscreen, a precision touchpad or a pen, `SubmitTouch` and
-  `SubmitPen`, the descriptor builder's three starters, and what Windows
-  writes to each as it starts.
-- **[Switch 2 Pro with Motion](switch2-pro.md)**: the
-  `switch2-pro-controller-composite` persona, its two USB interfaces,
-  motion for Steam and SDL, and what each host needs.
-- **[OEM Name Override](oem-name-override.md)**: make `joy.cpl` and
-  DirectInput consumers show the label you want, transactionally and
-  crash-safe.
+- ![](/assets/tiles/audio.jpg)
+
+    **[Controllers with sound](usb-audio-composite.md)**
+
+    Speaker, haptics and microphone of the DualSense, the DualSense Edge and the DualShock 4.
+
+- ![](/assets/tiles/desk.jpg)
+
+    **[Keyboards and mice](keyboards-and-mice.md)**
+
+    Every key press and every count of movement arrives, and nothing stays held.
+
+- ![](/assets/tiles/touch.jpg)
+
+    **[Touchscreens, touchpads and pens](touch-and-pen.md)**
+
+    Contacts, pressure and tilt, on both drivers.
+
+- ![](/assets/tiles/hands.jpg)
+
+    **[VR controllers](vr-controllers.md)**
+
+    A pair of hands inside SteamVR, with every button, stick and pose under your control.
+
+- ![](/assets/hero/ds3-half.jpg)
+
+    **[DualShock 3 and pressure](dualshock-3.md)**
+
+    Pressure-sensitive buttons in the form PCSX2 and RPCS3 read.
+
+- ![](/assets/hero/switch2pro-half.jpg)
+
+    **[Switch 2 Pro with motion](switch2-pro.md)**
+
+    The pad as Steam and SDL see it over USB, gyro included.
+
+</div>
+
+<div class="pf-index" markdown>
+
+## The API
+
+- **[SDK reference](sdk-reference.md)**
+  Every class and method, with its threads, its exceptions and an example.
+- **[Output passthrough](output-passthrough.md)**
+  Rumble, lights and trigger effects, from the game's write to your event.
+- **[Force feedback](force-feedback.md)**
+  Effects for wheels and flight sticks over HID PID, as DirectInput games send them.
+- **[HID descriptor builder](hid-descriptor-builder.md)**
+  Sticks, buttons, triggers and force feedback as method calls, checked before Windows sees them.
+- **[OEM name override](oem-name-override.md)**
+  The name a controller has in `joy.cpl` and DirectInput, set and put back safely.
+- **[Programs side by side](programs-side-by-side.md)**
+  Several programs with HIDMaestro on one computer, each with its own controllers.
+
+</div>
+
+<div class="pf-index" markdown>
+
+## More devices
+
+- **[Wii U GameCube adapter](gamecube-adapter.md)**
+  Nintendo's four-port adapter for Dolphin, Slippi and SDL.
+- **[Every profile](../profiles/catalog.md)**
+  All 344 devices by kind and maker.
+
+</div>
+
+A program built on HIDMaestro 1.x has to move to 2.0.0 or later.
+[Moving from 1.x](../start/migration.md) lists each change it meets.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

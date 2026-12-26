@@ -86,7 +86,7 @@ Volatile.Write(ref view->SeqNo, seq + 1);   // odd: being written
 Volatile.WriteBarrier();
 // DataSize, Data, GipData, ExtendedReportSize, ExtendedReportData
 Volatile.Write(ref view->SeqNo, seq + 2);   // even: complete
-SetEvent(inputEvent);                       // the signal section says when this can be left out
+SetEvent(inputEvent);                       // can be left out, see the signal section
 ```
 
 Calling `SetEvent` every time is correct. While the driver is busy, it is a system call that nobody

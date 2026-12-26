@@ -21,8 +21,10 @@ adapter.Ports[0].SubmitState(new HMGamepadState
     },
 });
 adapter.Ports[2].Connect("wireless");             // a WaveBird on port 3, at rest
-adapter.Ports[1].Connect("wired", new HMGamepadState { Buttons = HMButton.A });   // port 2, plugged in holding A
 adapter.Ports[3].Disconnect();                    // nothing on port 4
+
+// Port 2, plugged in with A held down.
+adapter.Ports[1].Connect("wired", new HMGamepadState { Buttons = HMButton.A });
 ```
 
 ---
@@ -209,11 +211,13 @@ has every source and measurement.
 
 ## What is tested
 
-- **S79** compares the bytes with the public dumps three ways: as served, as Windows sees them, and as libusb reads them through WinUSB.
-- **S80** runs every command through WinUSB: silence before `0x13`, each port alone, a controller that arrives at rest or holding input, stalls, and both poll rates.
-- **S81** covers the binding, a second adapter beside it, and a program killed while it holds one.
-- **S82** compiles Dolphin's and Slippi's adapter code as it is, and reads all four ports, resting positions, rumble, a WaveBird, and a port that leaves and returns.
-- **S83** runs the official SDL3 build, which lists nothing, and SDL built with libusb, which reads every port.
+| Scenario | What it checks |
+|---|---|
+| S79 | The bytes against the public dumps, three ways: as served, as Windows sees them, and as libusb reads them through WinUSB |
+| S80 | Every command through WinUSB: silence before `0x13`, each port alone, a controller that arrives at rest or holding input, stalls, and both poll rates |
+| S81 | The binding, a second adapter beside it, and a program killed while it holds one |
+| S82 | Dolphin's and Slippi's adapter code, compiled as it is: all four ports, resting positions, rumble, a WaveBird, and a port that leaves and returns |
+| S83 | The official SDL 3 build, which lists nothing, and SDL built with libusb, which reads every port |
 
 A real WUP-028 has not been run beside it. The probes are
 [`test/probes/gc_*`](https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes).

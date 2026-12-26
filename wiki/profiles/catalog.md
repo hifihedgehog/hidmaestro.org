@@ -1,8 +1,10 @@
 # All 344 profiles
 
-Every profile that `HIDMaestro.Core.dll` carries, by kind and maker. Pass the ID to `ctx.GetProfile(...)`. The name links to the profile's JSON file.
+*Every device that ships with HIDMaestro, by kind and maker.*
 
-247 of them deploy as they are. The other 97, marked **no descriptor**, carry a device's names and IDs. `CreateController` throws `HMProfileException` for those until the profile has a descriptor. If you own the device, [Profile extractor](profile-extractor.md) reads it from the hardware.
+Pass the ID to `ctx.GetProfile(...)`. The name links to the profile's JSON file.
+
+247 of them can be created as they are. The other 97, marked **no descriptor**, carry a device's names and IDs. `CreateController` throws `HMProfileException` for those until the profile has a descriptor. If you own the device, the [profile extractor](profile-extractor.md) reads it from the hardware.
 
 ## Keyboards
 
@@ -377,3 +379,7 @@ Every profile that `HIDMaestro.Core.dll` carries, by kind and maker. Pass the ID
 | [VRC-2 Car/Flight Controller](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/misc/vrc2.json) | `vrc2` | `07C0:1125` | USB |
 | [Winwing Orion Throttle Base II + F16EX Handle](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/winwing/orion2-f16ex.json), **no descriptor** | `winwing-orion2-f16ex` | `4098:BE68` | USB |
 | [Winwing Orion Throttle Base II + F18 Handle](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/winwing/orion2-f18.json), **no descriptor** | `winwing-orion2-f18` | `4098:BE62` | USB |
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

@@ -118,35 +118,31 @@ older one.
 
 ## Input, step by step
 
-```text
-SubmitState(state)                      your thread
-  HidReportBuilder                      sticks, triggers and buttons become the report
-  Global\HIDMaestroInput<N>             the report, a copy for XInput, and a sequence number
-  Global\HIDMaestroInputEvent<N>        signaled when the driver is waiting
-Worker thread                           in the driver
-  Sequence number                       read again after the copy, so no half-written frame passes
-  IOCTL_HID_READ_REPORT                 completed with the report
-HidClass.sys                            Windows
-  DirectInput
-  HIDAPI and SDL
-  Raw Input and browsers
-  Windows.Gaming.Input
-```
+<div class="pf-flow" markdown>
+
+1. `SubmitState` runs on your thread and builds the report that the descriptor describes.
+2. The report goes into `Global\HIDMaestroInput<N>`, with a copy for XInput and a sequence number.
+3. `Global\HIDMaestroInputEvent<N>` wakes the driver when it is waiting.
+4. The driver's worker thread copies the report and reads the sequence number again, so no half-written frame gets through.
+5. It completes the `IOCTL_HID_READ_REPORT` that Windows holds open.
+6. `HidClass.sys` hands the report to DirectInput, HIDAPI, SDL, Raw Input, browsers and `Windows.Gaming.Input`.
+
+</div>
 
 For an Xbox 360 profile the companion reads the copy for XInput at the same moment and answers
 `XInputGetState` with it.
 
 ## Output, step by step
 
-```text
-XInputSetState, DirectInput, HIDAPI     the game
-  Driver or companion                   takes the report as it came
-  Global\HIDMaestroOutput<N>            a ring of 64 packets
-  Global\HIDMaestroOutputEvent<N>       signaled for each packet
-Output thread                           in the SDK
-  OutputReceived                        the bytes
-  OutputDecoded                         the same report as named values, if the profile describes it
-```
+<div class="pf-flow" markdown>
+
+1. A game calls `XInputSetState`, DirectInput or HIDAPI.
+2. The driver or the companion puts the report as it came into `Global\HIDMaestroOutput<N>`, a ring of 64 packets.
+3. `Global\HIDMaestroOutputEvent<N>` is signaled for each packet.
+4. A thread of the SDK raises `OutputReceived` with the bytes.
+5. When the profile describes the report, `OutputDecoded` brings the same report as named values.
+
+</div>
 
 One wake can bring several packets. A force feedback effect arrives as three reports within a few
 milliseconds, and the thread reads all that are there before it waits again.

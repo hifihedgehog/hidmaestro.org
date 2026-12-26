@@ -151,7 +151,7 @@ your program hands out numbers itself.
 
 ## What to do with the effects
 
-**Send them to a real wheel or stick** that understands HID PID as well:
+Send them on to a real wheel or stick that understands HID PID as well:
 
 ```csharp
 stick.OutputReceived += (_, packet) =>
@@ -161,7 +161,7 @@ stick.OutputReceived += (_, packet) =>
 };
 ```
 
-**Turn them into something else**, such as the rumble of a gamepad. That means keeping the
+Or turn them into something else, such as the rumble of a gamepad. That means keeping the
 list of running effects, working out the force of each at every moment, adding them up and
 splitting the result between two motors. HIDMaestro hands over the packets, and your
 program does the mixing.
@@ -172,9 +172,9 @@ program does the mixing.
 
 `AddPidFfbBlock` writes the force feedback reports into the descriptor, with these rules:
 
-- **A joystick, not a gamepad.** DirectInput's force feedback works with a Joystick collection only, so the call throws on a Gamepad one.
-- **Report IDs throughout.** The force feedback reports have IDs, so the input report needs one too. The call adds ID `0x01` when the descriptor has none yet.
-- **One feature report.** The descriptor declares feature report `0x11` alone. The other three (block load, pool and state) are answered by the driver without being declared, the arrangement that DirectInput accepts on Windows 11 ([issue #16](https://github.com/hifihedgehog/HIDMaestro/issues/16)).
+- The collection has to be a Joystick, the only kind that DirectInput's force feedback works with. On a Gamepad the call throws.
+- The force feedback reports have IDs, so the input report needs one too. The call adds ID `0x01` when the descriptor has none yet.
+- The descriptor declares feature report `0x11` alone. The driver answers the other three (block load, pool and state) without a declaration, the arrangement that DirectInput accepts on Windows 11 ([issue #16](https://github.com/hifihedgehog/HIDMaestro/issues/16)).
 
 `FromDescriptorBuilder` sets the descriptor and the length of the input report together. If
 you set them yourself, the length includes the report ID:

@@ -110,10 +110,10 @@ Handlers run on the SDK's reader thread for that controller, not on your window'
 Several events in a row are normal: the reader wakes for each packet and takes all that are
 there.
 
-**Copy what you keep.** `packet.Data` points into a buffer that the next packet reuses. Call
-`packet.Data.ToArray()` before you hand it to another thread.
+`packet.Data` points into a buffer that the next packet reuses. Call `packet.Data.ToArray()`
+before you hand it to another thread.
 
-**Return quickly.** The driver holds the last 64 packets of up to 256 bytes. A handler that
+Return quickly. The driver holds the last 64 packets of up to 256 bytes, and a handler that
 stalls while a game sends more loses the oldest. Put the packet in a queue and do the slow
 part elsewhere:
 
@@ -125,8 +125,7 @@ controller.OutputReceived += (sender, packet) =>
 };
 ```
 
-**See what you lost.** `packet.SeqNo` goes up by one with each packet, so a gap is a lost
-one:
+`packet.SeqNo` goes up by one with each packet, so a gap is a lost one:
 
 ```csharp
 uint last = 0;

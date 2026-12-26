@@ -7,8 +7,10 @@
 the same items.
 
 Every program that embeds HIDMaestro shares one driver, one certificate and one set of
-files, so a removal takes them from all of them. It does not start while another of
-these programs runs. A program that starts later installs the driver again.
+files ([Programs side by side](../sdk/programs-side-by-side.md)), so a removal takes them
+from all of them. It does not start while another of these programs runs. A program that
+starts later installs the driver again
+([Driver install and signing](../reference/driver-install-and-signing.md)).
 
 ---
 
@@ -46,9 +48,8 @@ something it uses, and the report says what was done until then.
 ## From a program
 
 ```csharp
-HMUninstallReport preview = HMUninstall.Preview();               // changes nothing
-HMUninstallReport report  = HMUninstall.Run();                   // needs administrator rights
-HMUninstallReport all     = HMUninstall.Run(new HMUninstallOptions { IncludeUsbip = true });
+HMUninstallReport preview = HMUninstall.Preview();     // changes nothing
+HMUninstallReport report = HMUninstall.Run();          // needs administrator rights
 
 switch (report.Status)
 {
@@ -57,15 +58,17 @@ switch (report.Status)
             Console.WriteLine($"Close {p.ImagePath ?? "process " + p.ProcessId} first.");
         break;
     case HMUninstallStatus.Failed:
-        foreach (var e in report.Entries.Where(e => e.Outcome == HMUninstallOutcome.Failed))
-            Console.WriteLine($"{e.Kind} {e.Location}: {e.Reason}");
+        foreach (var e in report.Entries)
+            if (e.Outcome == HMUninstallOutcome.Failed)
+                Console.WriteLine($"{e.Kind} {e.Location}: {e.Reason}");
         break;
 }
 ```
 
 `Run` works on the calling thread until it is done: 1.3 seconds in Windows Sandbox for
 four controllers, longer with more devices. It throws `UnauthorizedAccessException` when
-the program does not run as administrator.
+the program does not run as administrator. `new HMUninstallOptions { IncludeUsbip = true }`
+is the tool's `--include-usbip`.
 
 `Preview` runs without administrator rights and then reads less. A HIDMaestro folder it
 cannot open comes back as a failed item, and the status is `Failed`. Some items it
@@ -79,10 +82,9 @@ program can install the driver and create controllers again afterward.
 ### In your uninstaller
 
 Run `HIDMaestroUninstall.exe --yes --json` as administrator after your program has
-exited, and read the exit code.
-
-- **2**: another program uses HIDMaestro. Leave it in place, or ask the user to close that program and run the tool again.
-- **3**: no restart is needed now. The remaining files go at the next one.
+exited, and read the exit code. Code 2 means that another program uses HIDMaestro. Leave
+it in place, or ask the user to close that program and run the tool again. Code 3 needs no
+restart now: the remaining files go at the next one.
 
 ### Behind a settings button
 
@@ -96,19 +98,30 @@ that other programs on the computer lose the driver until they next start.
 It reads everything first, removes in this order, reads the computer again, and reports
 each item.
 
-1. **Devices.** Every HIDMaestro device goes, plugged in or not: controllers, keyboards, mice, and the forms older releases made. USB/IP devices are unplugged, and the records Windows kept of them go too, as long as `HKLM\SOFTWARE\HIDMaestroUsbRecords` shows that HIDMaestro created them. The record of a real device with the same identity stays.
-2. **Interface registrations.** XUSB and WinExInput entries under `HKLM\SYSTEM\CurrentControlSet\Control\DeviceClasses` that belong to HIDMaestro, or to no device at all.
-3. **Shared settings.** The `joy.cpl` names and GameInput tables a controller changed go back to what they were, and so does the `usbflags` entry of a USB/IP controller. A value another program changed since stays as it is.
-4. **Name overrides.** Each name that `HMOemNameOverride.Set` wrote goes back to the earlier one.
-5. **DeviceOverrides keys.** `HKLM\SYSTEM\CurrentControlSet\Control\DeviceOverrides\root#VID_xxxx&PID_yyyy` goes when a catalog profile made it, it holds only HIDMaestro's value, and no other driver's device uses it.
-6. **SteamVR.** HIDMaestro's driver folder leaves the `openvrpaths.vrpath` file of every account. The file belongs to SteamVR and stays.
-7. **usbip-win2**, as [described below](#usbip-win2).
-8. **Driver packages.** `hidmaestro.inf`, `hidmaestro_xusb.inf`, the `hmwinusb_*.inf` packages, and the XUSB shim packages that releases through 1.1.21 installed, without forcing. A package that a device still uses is reported as `Failed`.
-9. **Driver host keys.** `HIDMaestro`, `HMXInput` and `HMXusbShim` under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF\Services`. Windows' own entries are never touched.
-10. **The GameInput service.** HIDMaestro sets `GameInputSvc` to start automatically when it finds it stopped, and records what was set before. The removal puts that back. The service keeps running.
-11. **Registry keys.** `HIDMaestro`, `HIDMaestroOwners`, `HIDMaestroRegistryLedger`, `HIDMaestroPackagesLeft`, `HIDMaestroOemOverrides`, `HIDMaestroGameInputSvc` and `HIDMaestroUsbRecords` under `HKLM\SOFTWARE`. One that still records something that was not put back stays, since it is the only record of it.
-12. **The certificate.** `CN=HIDMaestroTestCert` leaves the computer's `My`, `Root` and `TrustedPublisher` stores once no HIDMaestro driver package is left. Its private key goes last.
-13. **Files.** `%ProgramFiles%\HIDMaestro`, `%ProgramData%\HIDMaestro`, and the folders that releases through 1.12.0 left in each account's `%TEMP%` and in `C:\Windows\Temp`, by their exact names.
+| Step | What | What happens to it |
+|---|---|---|
+| 1 | Devices | Every HIDMaestro device goes, plugged in or not: controllers, keyboards, mice, and the forms older releases made. USB/IP devices are unplugged, and the records Windows kept of them go too, as long as `HIDMaestroUsbRecords` shows that HIDMaestro created them. The record of a real device with the same identity stays |
+| 2 | Interface registrations | The XUSB and WinExInput entries under `DeviceClasses` go that belong to HIDMaestro, or to no device at all |
+| 3 | Shared settings | The `joy.cpl` names and GameInput tables a controller changed go back to what they were, and so does the `usbflags` entry of a USB/IP controller. A value another program changed since stays as it is |
+| 4 | Name overrides | Each name that `HMOemNameOverride.Set` wrote goes back to the earlier one |
+| 5 | DeviceOverrides keys | A `root#VID_xxxx&PID_yyyy` key goes when a catalog profile made it, it holds only HIDMaestro's value, and no other driver's device uses it |
+| 6 | SteamVR | HIDMaestro's driver folder leaves the `openvrpaths.vrpath` file of every account. The file belongs to SteamVR and stays |
+| 7 | usbip-win2 | Goes when HIDMaestro installed it and nothing else uses it ([usbip-win2](#usbip-win2)) |
+| 8 | Driver packages | `hidmaestro.inf`, `hidmaestro_xusb.inf`, the `hmwinusb_*.inf` packages, and the XUSB shim packages that releases through 1.1.21 installed go, without forcing. A package that a device still uses is reported as `Failed` |
+| 9 | Driver host keys | `HIDMaestro`, `HMXInput` and `HMXusbShim` go from `WUDF\Services`. Windows' own entries are never touched |
+| 10 | The GameInput service | HIDMaestro sets `GameInputSvc` to start automatically when it finds it stopped, and records what was set before. The removal puts that back. The service keeps running |
+| 11 | Registry keys | HIDMaestro's own keys go. One that still records something that was not put back stays, since it is the only record of it |
+| 12 | The certificate | `CN=HIDMaestroTestCert` leaves the computer's `My`, `Root` and `TrustedPublisher` stores once no HIDMaestro driver package is left. Its private key goes last |
+| 13 | Files | `%ProgramFiles%\HIDMaestro` and `%ProgramData%\HIDMaestro` go, and the folders that releases through 1.12.0 left in each account's `%TEMP%` and in `C:\Windows\Temp`, by their exact names |
+
+These are the registry keys it works on, all under `HKEY_LOCAL_MACHINE`:
+
+| Step | Key |
+|---|---|
+| 2 | `SYSTEM\CurrentControlSet\Control\DeviceClasses` |
+| 5 | `SYSTEM\CurrentControlSet\Control\DeviceOverrides` |
+| 9 | `SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF\Services` |
+| 11 | `SOFTWARE\HIDMaestro` and, beginning with that name, `…Owners`, `…RegistryLedger`, `…PackagesLeft`, `…OemOverrides`, `…GameInputSvc` and `…UsbRecords` |
 
 A removal looks for programs that use HIDMaestro four times: before it starts, before the
 devices, before the name overrides, and before the driver packages. It stops at the look
@@ -161,13 +174,13 @@ too, so a removal is careful with it.
 HIDMaestro through 2.0.0 ran usbip-win2's installer and kept no record of it. A removal
 leaves such an install alone unless you ask for `--include-usbip`.
 
-**HIDMaestro's own filter service** goes with every removal. HIDMaestro runs
+HIDMaestro's own filter service goes with every removal. HIDMaestro runs
 usbip-win2's root-hub filter as `HIDMaestroUsbipFilter`, on its own host controller's root
 hub alone ([Platform support](platform-support.md#the-usbip-driver)). The removal takes
 it out of the hub's record and restarts no hub, so Windows deletes the service and its
 file `HIDMaestroUsbipFilter_*.sys` at the next start.
 
-**usbip-win2's filter** `usbip2_filter` sits on every USB 3 root hub, and only
+usbip-win2's own filter `usbip2_filter` sits on every USB 3 root hub, and only
 `--include-usbip` takes it. Windows then installs each of these hubs again without it,
 which disconnects the devices on the hub for a moment. A hub that cannot restart now
 finishes at the next start.
@@ -260,12 +273,11 @@ The usbip-win2 part also reports `service`, `registry value`, `scheduled task`, 
 
 ---
 
-## See also
+## What is tested
 
-- [Programs side by side](../sdk/programs-side-by-side.md): how programs that embed HIDMaestro share a computer
-- [Driver install and signing](../reference/driver-install-and-signing.md): what `InstallDriver` puts there
-- [Testing and verification](../reference/testing-and-verification.md): scenarios S73 and S101, which run the removal in Windows Sandbox
-- [`docs/UNINSTALL.md`](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/UNINSTALL.md): every rule of the removal in full
+Scenarios S73 and S101 of the [regression battery](../reference/testing-and-verification.md) run the
+removal in Windows Sandbox. [`docs/UNINSTALL.md`](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/UNINSTALL.md)
+in the repository has every rule of it.
 
 ---
 

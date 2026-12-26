@@ -9,13 +9,17 @@ Build one in code, create it, and send contacts:
 ```csharp
 var screen = new HMProfileBuilder()
     .Id("example-touchscreen").Name("Example Touchscreen").Vendor("Example")
-    .Vid(0x1209).Pid(0x0001).ProductString("Example Touchscreen").ManufacturerString("Example")
+    .Vid(0x1209).Pid(0x0001)
+    .ProductString("Example Touchscreen").ManufacturerString("Example")
     .Type("touchscreen").Connection("usb")
     .FromDescriptorBuilder(new HidDescriptorBuilder().Touchscreen(contacts: 10))
     .Build();
 using var touch = ctx.CreateController(screen);
 HMTouchLayout t = screen.Touch!;
-touch.SubmitTouch(new[] { new HMTouchContact { Id = 0, X = t.X.Maximum / 2, Y = t.Y.Maximum / 2 } });
+touch.SubmitTouch(new[]
+{
+    new HMTouchContact { Id = 0, X = t.X.Maximum / 2, Y = t.Y.Maximum / 2 },
+});
 touch.SubmitTouch(ReadOnlySpan<HMTouchContact>.Empty);   // lifts the finger where it was
 
 var penProfile = new HMProfileBuilder()
@@ -26,8 +30,9 @@ var penProfile = new HMProfileBuilder()
     .Build();
 using var pen = ctx.CreateController(penProfile);
 HMPenLayout p = penProfile.Pen!;
-pen.SubmitPen(new HMPenState { InRange = true, X = p.X.Maximum / 2, Y = p.Y.Maximum / 2 });
-pen.SubmitPen(new HMPenState { Tip = true, X = p.X.Maximum / 2, Y = p.Y.Maximum / 2, Pressure = 128 });
+int x = p.X.Maximum / 2, y = p.Y.Maximum / 2;
+pen.SubmitPen(new HMPenState { InRange = true, X = x, Y = y });
+pen.SubmitPen(new HMPenState { Tip = true, X = x, Y = y, Pressure = 128 });
 pen.SubmitPen(new HMPenState());   // out of range
 ```
 

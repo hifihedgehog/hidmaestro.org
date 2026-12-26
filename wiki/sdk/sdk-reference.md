@@ -130,11 +130,14 @@ foreach (var issue in ctx.ProfileLoadIssues)
 ```csharp
 public HMController CreateController(HMProfile profile);
 public HMController CreateController(HMProfile profile, string? identityKey);
-public HMController CreateController(HMProfile profile, string? identityKey, HMBackend backend);
+public HMController CreateController(
+    HMProfile profile, string? identityKey, HMBackend backend);
 
 public HMController CreateControllerAt(int index, HMProfile profile);
-public HMController CreateControllerAt(int index, HMProfile profile, string? identityKey);
-public HMController CreateControllerAt(int index, HMProfile profile, string? identityKey, HMBackend backend);
+public HMController CreateControllerAt(
+    int index, HMProfile profile, string? identityKey);
+public HMController CreateControllerAt(
+    int index, HMProfile profile, string? identityKey, HMBackend backend);
 
 public IReadOnlyCollection<HMController> ActiveControllers { get; }
 public void FinalizeNames();
@@ -188,7 +191,8 @@ public void DisposeControllersInParallel(
 
 public static void RemoveAllVirtualControllers();
 public static void RemoveAllVirtualControllers(bool preserveInstall);
-public static void RemoveAllVirtualControllers(HMCleanupScope scope, bool preserveInstall);
+public static void RemoveAllVirtualControllers(
+    HMCleanupScope scope, bool preserveInstall);
 ```
 
 Dispose a controller to remove it, or the context to remove them all.
@@ -253,17 +257,17 @@ public void SubmitRawExtendedReport(ReadOnlySpan<byte> report);
 public Action<long>? OnSubmitLatencyMicros { get; set; }
 ```
 
-**`SubmitState`** writes one frame in the profile's own format. Every API sees it: XInput,
+`SubmitState` writes one frame in the profile's own format. Every API sees it: XInput,
 DirectInput, Raw Input, SDL, browsers and Windows.Gaming.Input. You decide how often. Many
 programs submit 250 to 1,000 times a second, and once per change is enough, because the device
 keeps its last state.
 
-**`SubmitRawReport`** sends the bytes of a report you built, without the report ID. The driver adds
+`SubmitRawReport` sends the bytes of a report you built, without the report ID. The driver adds
 it. Use it for data that `HMGamepadState` has no field for.
 [The report a data frame fills](../profiles/profile-system.md#the-report-a-data-frame-fills) says
 which report that is. The limit is 256 bytes.
 
-**`SubmitRawExtendedReport`** sends a complete report with its ID in front, up to 1,024 bytes,
+`SubmitRawExtendedReport` sends a complete report with its ID in front, up to 1,024 bytes,
 exactly as given.
 
 Four profiles build their reports themselves (`HMProfile.BuildsItsOwnReports`): `switch-pro`,
@@ -283,7 +287,8 @@ microseconds the call took.
 public void SubmitMouse(in HMMouseState state);
 public void SubmitKeyboard(HMKeyModifiers modifiers, ReadOnlySpan<HMKey> keys);
 public void SubmitConsumer(ReadOnlySpan<ushort> usages);
-public void SubmitTouch(ReadOnlySpan<HMTouchContact> contacts, HMMouseButtons buttons = HMMouseButtons.None);
+public void SubmitTouch(
+    ReadOnlySpan<HMTouchContact> contacts, HMMouseButtons buttons = HMMouseButtons.None);
 public void SubmitPen(in HMPenState state);
 
 public bool DeliversEveryReport { get; }
@@ -357,7 +362,7 @@ One frame of input. Set what changed, leave the rest.
 ```csharp
 public struct HMGamepadState
 {
-    public Dictionary<HMAxis, float>? Axes;   // sticks, triggers, pedals, sliders: 0 to 1
+    public Dictionary<HMAxis, float>? Axes;   // sticks, triggers, pedals: 0 to 1
     public HMButton Buttons;
     public HMHat Hat;                         // eight directions
 
@@ -463,7 +468,7 @@ public sealed class HMProfile
     public string Name { get; }
     public string DisplayName { get; }
     public string Vendor { get; }
-    public string Type { get; }                 // "gamepad", "wheel", "joystick", "mouse", ...
+    public string Type { get; }                 // "gamepad", "wheel", "mouse" and so on
     public ushort VendorId { get; }
     public ushort ProductId { get; }
     public ushort HidProductId { get; }         // what its HID device reports
@@ -521,18 +526,18 @@ public sealed class HMProfile
 }
 ```
 
-**`IsDeployable`** is true for 247 of the 344 profiles in the catalog. The other 97 have names and
+`IsDeployable` is true for 247 of the 344 profiles in the catalog. The other 97 have names and
 IDs and wait for a descriptor from a real device. Creating one of those throws
 `HMProfileException`.
 
-**`RequiresUsbipBackend`** marks the profiles that run on the USB/IP driver everywhere, such as the
+`RequiresUsbipBackend` marks the profiles that run on the USB/IP driver everywhere, such as the
 controllers with sound. `FormOn` gives the descriptor and reports a profile has on a driver. For most
 it returns the same profile. The Bluetooth and Xbox ones that reach games through Windows' own Xbox
 driver look different to Windows on USB/IP.
 
-**`HidProductId`** equals `ProductId` for all but the eight wired Xbox One and Xbox Series profiles.
+`HidProductId` equals `ProductId` for all but the eight wired Xbox One and Xbox Series profiles.
 
-**`Sticks` and `Triggers`** list what a mapping window needs, each with the axis to set:
+`Sticks` and `Triggers` list what a mapping window needs, each with the axis to set:
 
 | Device | Sticks | Triggers |
 |---|---|---|
@@ -541,7 +546,7 @@ driver look different to Windows on USB/IP.
 | Pedals alone | 0 | 2 or 3 |
 | Joystick | 1 | 1 when it has a throttle |
 
-**`Layout`** describes the real device where it is known, as in 113 profiles. Its type says what
+`Layout` describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: `HMGamepadLayout`, `HMWheelLayout`, `HMHotasLayout`, `HMPedalsLayout`,
 `HMArcadeStickLayout` and eleven more.
 
@@ -549,7 +554,7 @@ kind it is: `HMGamepadLayout`, `HMWheelLayout`, `HMHotasLayout`, `HMPedalsLayout
 switch (profile.Layout)
 {
     case HMWheelLayout wheel:
-        ShowWheel(wheel.RotationRangeDegrees, wheel.Pedals);
+        ShowWheel(wheel.Wheel?.RotationDegrees, wheel.Pedals);
         break;
     case HMHotasLayout hotas:
         ShowFlightStick(hotas.Stick, hotas.ThrottlePrimary);
@@ -560,11 +565,11 @@ switch (profile.Layout)
 }
 ```
 
-**`ButtonMap`** and **`AxisMap`** say where the abstract buttons and axes go, as the
+`ButtonMap` and `AxisMap` say where the abstract buttons and axes go, as the
 [profile system](../profiles/profile-system.md) describes. A `-1` in `ButtonMap` means the device has
 no such button.
 
-**`SdlMapping`** is for the few controllers that an SDL program would list without knowing their
+`SdlMapping` is for the few controllers that an SDL program would list without knowing their
 buttons. When it is not null, put the device's GUID and a name in front and give it to SDL:
 
 ```csharp
@@ -572,7 +577,7 @@ if (profile.SdlMapping != null)
     SDL_AddGamepadMapping($"{guid},{profile.Name},{profile.SdlMapping}");
 ```
 
-**`DeviceModelSource`** says where each group of answers comes from: the profile itself, a shared model
+`DeviceModelSource` says where each group of answers comes from: the profile itself, a shared model
 or the device's identity. `DeviceModelProblem` explains a model that did not load.
 
 ---

@@ -76,14 +76,14 @@ Rumble and light writes arrive on `OutputDecoded` as report `0x01`, on both prof
 
 ## In PCSX2 and RPCS3
 
-**PCSX2** reads controllers through SDL. On Windows it turns on SDL's sixaxis driver
+PCSX2 reads controllers through SDL. On Windows it turns on SDL's sixaxis driver
 (`SDL_HINT_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER`) and treats a controller as
 pressure-sensitive when SDL reports a PS3 controller with 16 axes and 11 buttons. Its
 automatic mapping then puts the ten pressure axes on Cross, Circle, Square, Triangle, L1,
 R1 and the D-pad. SDL with those settings opens `dualshock-3-full` as exactly that
 controller.
 
-**RPCS3** has a DualShock 3 handler in its pad settings. On Windows it looks for
+RPCS3 has a DualShock 3 handler in its pad settings. On Windows it looks for
 054C:0268 and polls feature report 0xF2 for buttons, sticks, the twelve pressure bytes,
 motion and the battery. Its rumble and light writes come back on `OutputDecoded`.
 
@@ -127,8 +127,8 @@ The profiles hold all of this as data, and the driver has no DualShock 3 code. T
 raw submit is that state block. The SDK then builds two things from it, as DsHidMini's SXS
 mode does:
 
-- **The input report**, 12 bytes: the buttons, the hat, the sticks and four inverted pressure bytes.
-- **The feature reply**, the native report with its first two bytes set to 0x00 and 0x3F, the motion words turned little-endian, and accelerometer X mirrored.
+- an input report of 12 bytes: the buttons, the hat, the sticks and four inverted pressure bytes.
+- a feature reply, the native report with its first two bytes set to 0x00 and 0x3F, the motion words turned little-endian, and accelerometer X mirrored.
 
 The descriptor declares no report IDs, so Windows hands every feature read to the driver
 as report 0, whatever ID the program asked for. A read of 0xF2 therefore returns the same
@@ -154,9 +154,9 @@ with 16 axes and 11 buttons, and every pressure axis at the value submitted. The
 
 PCSX2 and RPCS3 themselves have not been run with it.
 
-SDL's sixaxis driver reads the motion words of the feature reply as big-endian. DsHidMini
-and RPCS3 read them as little-endian, and HIDMaestro follows DsHidMini, so SDL reports wrong
-accelerometer values through that driver. PCSX2 uses no motion.
+The motion words of the feature reply are little-endian, as DsHidMini sends them and RPCS3
+reads them. SDL's sixaxis driver expects them big-endian, so motion does not come through
+right there. PCSX2 uses no motion.
 
 ---
 

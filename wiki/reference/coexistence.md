@@ -157,14 +157,18 @@ The `Pnp` lock covers every device a program registers or removes, one at a time
 while another is being removed. Most take a fraction of a second. When programs hold a device open, one can
 take close to four minutes before it gives up.
 
-**Before the lock.** A create first removes what stands in its way: an earlier device with its ID, and
+### Before a registration
+
+A create first removes what stands in its way: an earlier device with its ID, and
 any device whose children would get the same path as its own. Then it waits up to 30 seconds for installs
 that Windows still has to finish, takes the lock and looks once more. Windows does not allow that wait
 in a callback that has to return quickly, so a service must not create a controller in its start or
 control handler
 ([Microsoft's page on the call](https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_waitnopendinginstallevents)).
 
-**After a removal.** The device has to be out of the device tree. One that was uninstalled also has to be
+### After a removal
+
+The device has to be out of the device tree. One that was uninstalled also has to be
 gone from Windows' records. Windows' own notice of the removal has to arrive within two seconds more.
 
 | Result | When | What follows |

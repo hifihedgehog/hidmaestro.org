@@ -71,7 +71,7 @@ audio.Output.FramesReceived += (output, pcm) =>
     // channels: ["speakerLeft", "speakerRight", "hapticLeft", "hapticRight"].
     // The memory is valid only during this call, so copy what you keep.
 };
-audio.Output.StreamingChanged += (_, open) => { /* a program opened or closed the stream */ };
+audio.Output.StreamingChanged += (_, open) => { /* the stream opened or closed */ };
 
 // To the game: the microphone. It is silent when you send nothing.
 int accepted = audio.Microphone.Submit(pcmBytes);
@@ -79,7 +79,10 @@ if (accepted < pcmBytes.Length) { /* the buffer is full, and the rest was droppe
 
 // Volume and mute, as Windows sets them:
 audio.ControlChanged += (_, e) =>
-    Console.WriteLine($"{e.Function}: {(e.IsMute ? $"mute={e.MuteValue}" : $"{e.VolumeDb:F1} dB")}");
+{
+    string value = e.IsMute ? $"mute={e.MuteValue}" : $"{e.VolumeDb:F1} dB";
+    Console.WriteLine($"{e.Function}: {value}");
+};
 ```
 
 `FramesReceived` runs on the thread that keeps the device's clock and brings a few
@@ -135,11 +138,13 @@ output with the driver's own shared memory, and answers the sound transfers from
 high-priority thread every millisecond, as the device does. With the driver installed and
 no device attached, an Atom Z8350 measured no cost: 0.35% of the processor against 0.24%.
 
-- **Ports.** 18509 to 18524, then 28509 to 28524 when those are taken, then a port Windows assigns.
-- **Who may connect.** Only the host controller, whose connection belongs to Windows' System process. Any other process gets an error before the server looks at the device. The list of devices is open to all, so another program's cleanup can see what is served.
-- **Limits on connections.** A connection has 5 seconds to finish its handshake. Past 16 connections in their handshake, a new one from an ordinary process is closed.
-- **Input on request.** A program that asks for an input report gets the latest one with that ID, or the ID and zeros before the first. An ID the descriptor does not declare is refused.
-- **Cleanup.** `RemoveAllVirtualControllers` unplugs these controllers from the host controller, then removes the rest. By default it takes only those of programs that have ended ([Programs side by side](programs-side-by-side.md)).
+| The server | How it behaves |
+|---|---|
+| Ports | 18509 to 18524, then 28509 to 28524 when those are taken, then a port Windows assigns |
+| Who may connect | Only the host controller, whose connection belongs to Windows' System process. Any other process gets an error before the server looks at the device. The list of devices is open to all, so another program's cleanup can see what is served |
+| Limits on connections | A connection has 5 seconds to finish its handshake. Past 16 connections in their handshake, a new one from an ordinary process is closed |
+| Input on request | A program that asks for an input report gets the latest one with that ID, or the ID and zeros before the first. An ID the descriptor does not declare is refused |
+| Cleanup | `RemoveAllVirtualControllers` unplugs these controllers from the host controller, then removes the rest. By default it takes only those of programs that have ended ([Programs side by side](programs-side-by-side.md)) |
 
 Every descriptor byte comes from a real controller, and the volume range is the one the real
 device reports.

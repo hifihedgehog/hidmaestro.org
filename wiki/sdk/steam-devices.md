@@ -82,9 +82,9 @@ SDL accepts this controller only on interface 2, so the profile carries the real
 whole configuration: keyboard on interface 0, mouse on interface 1, and the controller on
 interface 2. Every descriptor comes from a real unit.
 
-- **One stick, no field for it.** The report sends the stick in the place of the left trackpad while no finger touches that pad. The SDK writes it there.
-- **Triggers.** SDL reads the 8-bit trigger values and takes 26000 as fully pressed. The SDK writes those.
-- **Answers.** The device gives its product ID, a zero for its capabilities, as two real Valve devices do, and 9000 microseconds between reports, from which SDL works out the rate of the gyro.
+- The report has no field for the stick. It sends the stick in the place of the left trackpad while no finger touches that pad, and the SDK writes it there.
+- SDL reads the 8-bit trigger values and takes 26000 as fully pressed. The SDK writes those.
+- The device answers with its product ID, a zero for its capabilities, as two real Valve devices do, and 9000 microseconds between reports, from which SDL works out the rate of the gyro.
 
 A real unit also answers with the dates of its firmware and its boot program and with a
 board revision. No public capture of a 2015 unit shows them, so the profile leaves them
@@ -109,16 +109,16 @@ emulation of this controller that Steam accepts, and its report IDs match SDL's.
 come from two independent readings of real hardware that agree, OpenPuck's and
 [sc2-research](https://github.com/CouchTurtle/sc2-research)'s.
 
-**The firmware date stays current.** Steam offers an update to every unit whose firmware
+Steam offers an update to every unit whose firmware
 differs from the one it ships. With Steam installed, the virtual controller answers with the
 build that Steam's `hardwareupdater.cfg` names, read at each request, so Steam finds nothing
 to update. Without Steam it answers with the build of the captured unit.
 
-**Text answers.** The question `0xAE` asks for a string by number. The profile answers the
+The question `0xAE` asks for a string by number. The profile answers the
 three that a real unit has, among them its serial number, and says "not set" to every other
 one as a real unit does.
 
-**Time.** The report's timestamp counts microseconds and stands still while Steam has the
+The report's timestamp counts microseconds and stands still while Steam has the
 motion sensor switched off.
 
 ---

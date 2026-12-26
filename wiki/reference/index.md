@@ -18,6 +18,8 @@
   How a device comes to exist in Windows, and why it keeps its identity.
 - **[Lifecycle and teardown](lifecycle-and-teardown.md)**
   The order in which a controller is created and removed, and how long each step takes.
+- **[How programs share a computer](coexistence.md)**
+  The claims, numbers, cleanup rules and locks between programs.
 - **[Driver install and signing](driver-install-and-signing.md)**
   The packages, the certificate made on each computer, and the check that skips a finished install.
 
@@ -31,8 +33,6 @@
   XInput, DirectInput, SDL, browsers and Windows.Gaming.Input on the same controller.
 - **[Several controllers](multi-controller.md)**
   Slots, order and limits when more than one controller runs.
-- **[How programs share a computer](coexistence.md)**
-  The claims, numbers, cleanup rules and locks between programs.
 
 </div>
 

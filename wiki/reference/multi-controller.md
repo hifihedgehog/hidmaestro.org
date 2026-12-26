@@ -10,7 +10,7 @@ their own:
 |---|---|---|
 | XInput | 4, Xbox controllers only | The order in which you created them |
 | Chrome and Edge | 8 since version 155, 4 before | The order in which the browser finds them |
-| DirectInput, Raw Input, HIDAPI, SDL, `Windows.Gaming.Input` | no limit | The order in which Windows lists them |
+| DirectInput, Raw Input, HIDAPI, SDL, `Windows.Gaming.Input` | No limit | The order in which Windows lists them |
 
 XInput's four slots belong to all Xbox controllers on the computer together, real ones and other
 programs' included. A fifth one works everywhere except in XInput, and takes the first slot that

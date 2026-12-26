@@ -35,18 +35,18 @@ public static class HMOemNameOverride
 }
 ```
 
-**`Set`** saves the present names and writes yours. Call it again to change the name, and the
+`Set` saves the present names and writes yours. Call it again to change the name, and the
 saved originals stay as they were. It needs administrator rights and throws
 `UnauthorizedAccessException` without them.
 
-**`Clear`** puts the saved names back. What was not there before is deleted. When you never
+`Clear` puts the saved names back. What was not there before is deleted. When you never
 set a name for these IDs, it does nothing.
 
-**`RecoverOrphans`** puts back every name on record and returns how many there were. Call it
+`RecoverOrphans` puts back every name on record and returns how many there were. Call it
 when your program starts, in case it ended without `Clear` the last time. With nothing on
 record it returns 0 at once and needs no special rights.
 
-**`ListActive`** lists the names on record, for a support page or a log. Each entry has the IDs
+`ListActive` lists the names on record, for a support page or a log. Each entry has the IDs
 (`VidPid`), the old name (`OriginalOemName`) and whether Windows knew the IDs at all
 (`OriginalKeyExisted`).
 
@@ -58,10 +58,10 @@ exception, because Windows gives the real controllers' HID device an ID of its o
 
 ## What to know before you use it
 
-- **The name belongs to the IDs.** A real controller with the same vendor and product ID shows your name too while it is set.
-- **Set the name first.** Games and `joy.cpl` read a name once. A window that was already open shows the old name until it is opened again.
-- **One of the three places is per user.** On a computer with several accounts, `joy.cpl` shows your name to the account that set it.
-- **`RecoverOrphans` takes back every name on record**, also one that another running program has set. That program's controllers show the old name until it calls `Set` again.
+- The name belongs to the IDs, so a real controller with the same vendor and product ID shows it too while it is set.
+- Games and `joy.cpl` read a name once. Set it before you create the controller. A window that was already open shows the old name until it is opened again.
+- One of the three places belongs to the user. On a computer with several accounts, `joy.cpl` shows your name to the account that set it.
+- `RecoverOrphans` takes back every name on record, also one that another running program has set. That program's controllers show the old name until it calls `Set` again.
 
 ---
 

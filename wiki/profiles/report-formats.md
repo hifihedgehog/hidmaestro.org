@@ -39,8 +39,10 @@ that its descriptor calls vendor data. This is part of its profile:
     { "byte": 2, "type": "uint8-axis", "semantic": "leftStickX", "center": 128 },
     { "byte": 3, "type": "uint8-axis", "semantic": "leftStickY", "center": 128 },
     { "byte": 6, "type": "uint8-trigger", "semantic": "leftTrigger" },
-    { "byte": 9, "bits": "0-3", "type": "hat-octant", "semantic": "hat", "neutralValue": 8 },
-    { "byte": 9, "bits": "4-7", "type": "button-mask", "buttons": ["X", "A", "B", "Y"] },
+    { "byte": 9, "bits": "0-3", "type": "hat-octant", "semantic": "hat",
+      "neutralValue": 8 },
+    { "byte": 9, "bits": "4-7", "type": "button-mask",
+      "buttons": ["X", "A", "B", "Y"] },
     { "byte": 17, "type": "int16-le", "semantic": "gyroPitch" },
     { "bytes": "74-77", "type": "crc32-le",
       "scope": { "prefix": [161, 49], "from": 1, "to": 73 } }
@@ -293,10 +295,17 @@ a read of its memory, where the stick calibration is:
 
 ```json
 "protocol": {
-  "state": [ { "name": "protocolSeen" }, { "name": "inputMode", "bits": 8, "initial": "0x30" } ],
+  "state": [
+    { "name": "protocolSeen" },
+    { "name": "inputMode", "bits": 8, "initial": "0x30" }
+  ],
   "counters": [ { "name": "timer", "bits": 8, "on": "frame" } ],
-  "memory": [ { "name": "spi", "size": "0x100000000", "fill": "FF",
-                "segments": [ { "at": "0x603D", "hex": "000660000880000660000880000660000660" } ] } ],
+  "memory": [
+    { "name": "spi", "size": "0x100000000", "fill": "FF",
+      "segments": [
+        { "at": "0x603D", "hex": "000660000880000660000880000660000660" }
+      ] }
+  ],
   "input": { "clock": { "periodMs": 15, "origin": "attach" } },
   "commands": {
     "source": "outputReport",
@@ -305,10 +314,14 @@ a read of its memory, where the stick calibration is:
     "rules": [
       { "match": "01 .. .. .. .. .. .. .. .. .. 10", "minLength": 16,
         "set": { "protocolSeen": 1 },
-        "reply": [ { "hex": "90" }, { "echo": "10" }, { "echo": "11-15" },
-                   { "memory": "spi", "address": { "le32": 11 }, "length": { "byte": 15, "max": 29 } } ],
+        "reply": [
+          { "hex": "90" }, { "echo": "10" }, { "echo": "11-15" },
+          { "memory": "spi", "address": { "le32": 11 },
+            "length": { "byte": 15, "max": 29 } }
+        ],
         "replyLength": 49 }
-    ] },
+    ]
+  },
   "replies": { "channel": "input", "pending": 4, "overflow": "dropOldest" }
 }
 ```
@@ -370,7 +383,9 @@ answer.
       "param": { "at": 3, "value": "01" },
       "size": 64,
       "data": "01ae140146584139393630323030303031",
-      "patch": [ { "at": 4, "length": 13, "encoding": "ascii", "source": "instanceSerial" } ],
+      "patch": [
+        { "at": 4, "length": 13, "encoding": "ascii", "source": "instanceSerial" }
+      ],
       "replyHead": "requestReportId" }
   ]
 }

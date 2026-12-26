@@ -25,11 +25,14 @@ tools.
 
 ## What to do in your program
 
-**Give a controller an identity key when its path has to stay the same.** Without a key its
-identity follows its number on the computer, and that number can differ when another program
+### Keep a path the same
+
+Give the controller an identity key. Without one its identity follows its number on the computer, and that number can differ when another program
 runs.
 
-**Handle an identity that is taken.** The create throws before it changes anything:
+### An identity that is taken
+
+The create throws before it changes anything:
 
 ```csharp
 try
@@ -38,23 +41,29 @@ try
 }
 catch (HMResourceInUseException e)
 {
-    Console.WriteLine($"{e.Resource} is in use by {e.OwnerImagePath ?? "another program"}.");
+    string owner = e.OwnerImagePath ?? "another program";
+    Console.WriteLine($"{e.Resource} is in use by {owner}.");
 }
 ```
 
 `OwnerProcessId`, `OwnerImagePath` and `OwnerSdkVersion` name the other program when it is
 known.
 
-**Allow for a short wait.** Windows handles one device change at a time here: creating and
-removing controllers take turns, in your program and between programs. A create or a dispose
+### Creates that wait
+
+Creating and removing controllers take turns, in your program and between programs. A create or a dispose
 waits while another program is at it. After ten minutes it throws
 `InvalidOperationException`.
 
-**Dispose your controllers.** When a program ends without that, the SDK removes them as the
+### Dispose your controllers
+
+When a program ends without that, the SDK removes them as the
 process exits, within 10 seconds. When a program is killed, the next program that starts
 removes them.
 
-**Ask for the memory names.** A helper of your own that opens the shared memory reads the
+### Names of the shared memory
+
+A helper of your own that opens the shared memory reads the
 names from `HMController.SectionNames`, because they carry the controller's number on the
 computer ([Shared memory protocol](../reference/shared-memory-protocol.md)).
 

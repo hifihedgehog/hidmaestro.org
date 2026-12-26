@@ -62,8 +62,8 @@ To let everyone have the device, [contribute the profile](contributing-profiles.
 The tool is a window around one class, `HMDeviceExtractor`, and your program can call it too:
 
 ```csharp
-foreach (var device in HMDeviceExtractor.ListDevices())
-    Console.WriteLine($"{device.VendorId:X4}:{device.ProductId:X4}  {device.ProductString}");
+foreach (var d in HMDeviceExtractor.ListDevices())
+    Console.WriteLine($"{d.VendorId:X4}:{d.ProductId:X4}  {d.ProductString}");
 
 HMProfile profile = HMDeviceExtractor.ExtractByVidPid(0x046D, 0xC216);
 string json = HMDeviceExtractor.ToJson(profile);

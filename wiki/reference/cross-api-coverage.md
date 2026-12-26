@@ -8,11 +8,11 @@ A game finds each controller once, whatever it reads it with.
 
 | Read through | PlayStation, Switch, wheels, sticks | Xbox 360 | Xbox One, Series, Elite, Adaptive |
 |---|---|---|---|
-| XInput | not visible | A slot, separate triggers, Guide button | the same |
+| XInput | Not visible | A slot, separate triggers, Guide button | The same |
 | DirectInput | The axes and buttons of the real descriptor | 5 axes with both triggers on Z, 10 buttons | 5 axes with both triggers on Z, 16 buttons |
-| SDL 3 | SDL's own driver for the model, or DirectInput | through XInput | through XInput |
+| SDL 3 | SDL's own driver for the model, or DirectInput | Through XInput | Through XInput |
 | `Windows.Gaming.Input` | `RawGameController`, and `Gamepad` where Windows has a mapping | `Gamepad` | `Gamepad` |
-| Chrome and Edge | through Raw Input | Standard layout | Standard layout |
+| Chrome and Edge | Through Raw Input | Standard layout | Standard layout |
 
 ---
 
@@ -131,7 +131,8 @@ real one. On HIDMaestro's own driver these readings differ:
 A program that needs the reading of the real device asks for the other driver:
 
 ```csharp
-var pad = ctx.CreateController(ctx.GetProfile("xbox-series-xs-bt")!, null, HMBackend.Usbip);
+var profile = ctx.GetProfile("xbox-series-xs-bt")!;
+var pad = ctx.CreateController(profile, null, HMBackend.Usbip);
 ```
 
 ---

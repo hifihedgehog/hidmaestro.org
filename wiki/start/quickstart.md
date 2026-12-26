@@ -86,7 +86,8 @@ stays until the context is disposed.
 ```csharp
 ctrl0.OutputReceived += (sender, packet) =>
 {
-    Console.WriteLine($"DualSense: {packet.Source}, report 0x{packet.ReportId:X2}, {packet.Data.Length} bytes");
+    Console.WriteLine($"DualSense: {packet.Source}, report 0x{packet.ReportId:X2}, "
+        + $"{packet.Data.Length} bytes");
 };
 
 ctrl1.OutputReceived += (sender, packet) =>
@@ -162,7 +163,7 @@ so a high rate costs no more than its own calls. PadForge sends 1,000 a second.
 ## 6. Name it in joy.cpl
 
 ```csharp
-int recovered = HMOemNameOverride.RecoverOrphans();   // once, when your program starts
+int recovered = HMOemNameOverride.RecoverOrphans();   // once, at the start
 
 HMOemNameOverride.Set(x360.VendorId, x360.HidProductId, "My Custom 360");
 // ...
@@ -184,7 +185,8 @@ at once, let the context do it:
 ```csharp
 ctx.DisposeControllersInParallel(
     new[] { ctrl0, ctrl1 },
-    perControllerCallback: (c, ms) => Console.WriteLine($"{c.Profile.Id} removed in {ms} ms"));
+    perControllerCallback: (c, ms) =>
+        Console.WriteLine($"{c.Profile.Id} removed in {ms} ms"));
 ```
 
 ---

@@ -11,7 +11,8 @@ kind. Scroll Lock pressed on a virtual keyboard turns Scroll Lock on, and a virt
 moves the cursor.
 
 ```csharp
-using var mouse = ctx.CreateController(ctx.GetProfile("logitech-g502-hero")!, "mouse-1");
+var g502 = ctx.GetProfile("logitech-g502-hero")!;
+using var mouse = ctx.CreateController(g502, "mouse-1");
 mouse.SubmitMouse(new HMMouseState { X = 25, Y = -10, Buttons = HMMouseButtons.Left });
 mouse.SubmitMouse(new HMMouseState());
 
@@ -74,15 +75,21 @@ or by `RemoveAllVirtualControllers`.
 
 ## Buttons, pointers and lights
 
-**Buttons past five.** Raw Input's `RAWMOUSE` has five buttons. A mouse built with
+### More than five buttons
+
+Raw Input's `RAWMOUSE` has five buttons. A mouse built with
 `HidDescriptorBuilder.VendorButtons` gets a second collection, and `SubmitMouse` sends
 buttons six and up there. Raw Input lists it as a HID device of its own.
 
-**Absolute pointers.** `HidDescriptorBuilder.Mouse(absolute: true)` builds a pointer that
+### Absolute pointers
+
+`HidDescriptorBuilder.Mouse(absolute: true)` builds a pointer that
 takes positions from 0 to 32767. Raw Input marks it `MOUSE_MOVE_ABSOLUTE` and scales it to
 65535.
 
-**Keyboard lights.** `KeyboardLedsChanged` raises the state of Num Lock, Caps Lock, Scroll
+### Keyboard lights
+
+`KeyboardLedsChanged` raises the state of Num Lock, Caps Lock, Scroll
 Lock, Compose and Kana each time Windows sends it, and `KeyboardLeds` holds the latest.
 Windows sends the first one while `CreateController` still runs, before you can attach a
 handler, so attach the handler and then read the property.

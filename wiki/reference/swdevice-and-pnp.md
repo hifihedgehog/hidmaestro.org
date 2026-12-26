@@ -7,23 +7,18 @@
 On HIDMaestro's UMDF2 driver a controller is one device, and an Xbox 360 controller is two. Below it is
 the HID device that programs open. These are the devices of controller number 0 for five profiles:
 
-```text
-dualsense
-  ROOT\HIDClass\HM_0000  HIDMaestro's driver
-    HID\HIDCLASS\1&74102611&0&0000  the HID device
-dualsense-bt
-  ROOT\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\HM_0000  the same, with a Bluetooth name
-logitech-g502-hero
-  SWD\VID_046D&PID_C08B\HM_0000  a software device with HIDMaestro's driver
-    HID\VID_046D&PID_C08B\1&74102611&0&0000  the HID device
-xbox-360-wired
-  ROOT\VID_045E&PID_028E&IG_00\HM_0000  HIDMaestro's driver
-    HID\VID_045E&PID_028E&IG_00\1&74102611&0&0000  the HID device
-  SWD\HIDMAESTRO\HM_0000  the XUSB companion, a software device
-xbox-series-xs
-  SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0000  a software device with HIDMaestro's driver
-    HID\HIDMAESTRO_VID_045E_PID_02FF&IG_00\1&74102611&0&0000  the HID device, with Windows' own xinputhid.sys
-```
+| Profile | Device | What it is |
+|---|---|---|
+| `dualsense` | `ROOT\HIDClass\HM_0000` | HIDMaestro's driver |
+| | `HID\HIDCLASS\1&74102611&0&0000` | The HID device |
+| `dualsense-bt` | `ROOT\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\HM_0000` | HIDMaestro's driver, under a Bluetooth name |
+| `logitech-g502-hero` | `SWD\VID_046D&PID_C08B\HM_0000` | HIDMaestro's driver on a software device |
+| | `HID\VID_046D&PID_C08B\1&74102611&0&0000` | The HID device |
+| `xbox-360-wired` | `ROOT\VID_045E&PID_028E&IG_00\HM_0000` | HIDMaestro's driver |
+| | `HID\VID_045E&PID_028E&IG_00\1&74102611&0&0000` | The HID device |
+| | `SWD\HIDMAESTRO\HM_0000` | The XUSB companion, a software device |
+| `xbox-series-xs` | `SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0000` | HIDMaestro's driver on a software device |
+| | `HID\HIDMAESTRO_VID_045E_PID_02FF&IG_00\1&74102611&0&0000` | The HID device, with Windows' own `xinputhid.sys` |
 
 A descriptor with several top-level collections gives several HID devices, each with `&ColNN` after
 the name.
@@ -56,16 +51,19 @@ the companion holds an XInput slot, and `Windows.Gaming.Input` leaves the HID de
 
 ### What the names do
 
-- **`&IG_00`** marks an Xbox controller. HIDAPI, SDL and Chrome skip a HID device with it in its path,
-  because they read that controller through XInput. Without it they would list the controller twice.
-- **The underscore** in `VID_045E_PID_02FF&IG_00` stands where hardware IDs have `&`. Windows
-  registers a software device named `VID_…&PID_…&IG_…` and never starts it.
-- **A Bluetooth name** is the one a real Bluetooth device has at that place, so programs that read the
-  path find the right IDs. For classic Bluetooth it is
-  `{00001124-0000-1000-8000-00805f9b34fb}_VID&ssssvvvv_PID&pppp`. `ssss` is `0002` for a vendor ID of
-  the USB-IF and `0001` for one of the Bluetooth SIG. For Bluetooth LE it is
-  `{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_vvvv&PID_pppp&REV_rrrr&000000000000`, with the
-  profile's version number and zeros for the address.
+`&IG_00` marks an Xbox controller. HIDAPI, SDL and Chrome skip a HID device with it in its path, because
+they read that controller through XInput. Without it they would list the controller twice.
+
+In `VID_045E_PID_02FF&IG_00` an underscore stands where hardware IDs have `&`. Windows registers a
+software device named `VID_…&PID_…&IG_…` and never starts it.
+
+A Bluetooth profile has the name that a real Bluetooth device has at that place, so programs that read
+the path find the right IDs:
+
+| Bluetooth | Name | Parts |
+|---|---|---|
+| Classic | `{00001124-0000-1000-8000-00805f9b34fb}_VID&ssssvvvv_PID&pppp` | `ssss` is `0002` for a vendor ID of the USB-IF and `0001` for one of the Bluetooth SIG |
+| Low Energy | `{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_vvvv&PID_pppp&REV_rrrr&000000000000` | The profile's version number, and zeros for the address |
 
 ---
 
@@ -119,9 +117,8 @@ takes the next free path, `1&74102611&1` to `1&74102611&3`.
 
 ## How a software device is made and removed
 
-`SwDeviceCreate` returns error `0x8007007E` when a .NET program calls it on Windows 11 build 26200,
-and works from C. So the SDK carries a small C program, `hmswd.exe`, and runs it for each create and
-removal.
+The SDK carries a small program in C, `hmswd.exe`, that calls `SwDeviceCreate`. It runs for each create
+and each removal of a software device.
 
 | Command | What it does |
 |---|---|
@@ -148,7 +145,7 @@ controller ([How programs share a computer](coexistence.md)).
 
 ## What is tested
 
-Two of the [115 scenarios](testing-and-verification.md) hold the identity. S58 checks the values that
+Four of the [115 scenarios](testing-and-verification.md) check the identity. S58 checks the values that
 come from a key. S59 takes one controller of each kind through five lives and compares its paths,
 container ID, DirectInput GUID, SDL path and serial number. S108 reads every Bluetooth profile as
 hidapi and SDL do, and S115 compares what five readers call each profile on each driver.

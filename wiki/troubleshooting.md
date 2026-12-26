@@ -9,9 +9,9 @@ people who write one.
 
 ## Start here
 
-1. **Update the program.** Each release fixes problems of the ones before, and the program brings its own copy of HIDMaestro. Developers find theirs under [Releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest).
-2. **Start it again.** A program built on HIDMaestro removes what a crashed one left when it starts.
-3. **Start clean.** Close every program that uses HIDMaestro and run `HIDMaestroUninstall.exe` from the [release ZIP](https://github.com/hifihedgehog/HIDMaestro/releases/latest). It takes the drivers and every controller off the computer. The program installs them again when it starts ([Removing HIDMaestro](start/removing-hidmaestro.md)).
+1. Update the program. Each release fixes problems of the ones before, and the program brings its own copy of HIDMaestro. Developers find theirs under [Releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest).
+2. Start it again. A program built on HIDMaestro removes what a crashed one left when it starts.
+3. Take HIDMaestro off the computer and start over. Close every program that uses HIDMaestro and run `HIDMaestroUninstall.exe` from the [release ZIP](https://github.com/hifihedgehog/HIDMaestro/releases/latest). It takes the drivers and every controller off the computer. The program installs them again when it starts ([Removing HIDMaestro](start/removing-hidmaestro.md)).
 
 To see whether HIDMaestro itself works, run this from the ZIP and open the Game Controllers window
 (`joy.cpl`):
@@ -122,11 +122,13 @@ The driver on the computer is newer than your SDK and no longer serves it. Updat
 
 ### Any other `InvalidOperationException`
 
-The message says what Windows did not do. The most common ones are:
+The message says what Windows did not do. These are the most common ones:
 
-- **The device did not start.** Another device install may be stuck. Restart the computer and try again.
-- **Windows has the old device marked for removal.** A program still has the last controller open. Close it.
-- **Another program was busy for ten minutes.** Programs take turns when they add or remove devices.
+| The message says | What to do |
+|---|---|
+| The device did not start | Another device install may be stuck. Restart the computer and try again |
+| Windows has the old device marked for removal | A program still has the last controller open. Close it |
+| Another program was busy for ten minutes | Programs take turns when they add or remove devices. Try again later |
 
 Turn on [the log](#the-log) for the details.
 
@@ -140,7 +142,8 @@ Turn on [the log](#the-log) for the details.
 - When it is there and does not move, compare what you send with what the device has:
 
 ```csharp
-Console.WriteLine($"{profile.ButtonCount} buttons, axes: {string.Join(", ", profile.AvailableAxes)}");
+Console.WriteLine($"{profile.ButtonCount} buttons");
+Console.WriteLine(string.Join(", ", profile.AvailableAxes));
 ```
 
 Axes and buttons that a device lacks are left out without an error.

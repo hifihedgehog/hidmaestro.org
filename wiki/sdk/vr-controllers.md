@@ -12,7 +12,8 @@ where the headset is, so a game without VR can follow a lean of the head.
 HMVR.EnsureDriverRegistered();          // once, as administrator
 using var hands = new HMVRController();
 
-hands.HapticReceived += (_, e) => Console.WriteLine($"{e.Hand}: {e.Amplitude} for {e.DurationSeconds} s");
+hands.HapticReceived += (_, e) =>
+    Console.WriteLine($"{e.Hand}: {e.Amplitude} for {e.DurationSeconds} s");
 
 var state = new HMVRState();
 state.Left.StickY = 1f;                 // left stick forward
@@ -35,8 +36,8 @@ SteamVR also installs without the Steam client, through Valve's own command-line
 without an account:
 
 ```
-curl -L -o steamcmd.zip https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip
-steamcmd +force_install_dir "C:\SteamVR" +login anonymous +app_update 250820 validate +quit
+curl -LO https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip
+steamcmd +force_install_dir C:\SteamVR +login anonymous +app_update 250820 validate +quit
 ```
 
 HIDMaestro finds an installation of the Steam client through the registry, and one from
@@ -75,7 +76,7 @@ public static class HMVR
 public sealed class HMVRController : IDisposable
 {
     public HMVRController();                       // claims the channel to the driver
-    public bool DriverConnected { get; }           // the driver is attached inside SteamVR
+    public bool DriverConnected { get; }           // attached inside SteamVR
     public bool ControllersLive { get; }           // both hands are registered
     public void SubmitState(in HMVRState state);   // both hands, once per frame
     public event EventHandler<HMVRHapticEventArgs> HapticReceived;
@@ -106,9 +107,9 @@ seconds.
 call does nothing. SteamVR reads the list when it starts, so a driver registered while it
 runs loads the next time.
 
-- **Which list.** The one of the account your program runs as: the signed-in user after a normal administrator prompt, the administrator's own account when a standard user typed that password, and SYSTEM for a service. `VR_PATHREG_OVERRIDE` names another file when it is set.
-- **Who can change the driver.** Only administrators and the system. Everyone else can read it, since SteamVR runs as the user. A folder that someone else owns is moved aside.
-- **When it fails.** It throws `InvalidOperationException` with the cause inside when the list cannot be updated, for example while SteamVR holds the file, or when another program holds one of the folders open. The registration is then as it was before.
+- The list belongs to the account your program runs as: the signed-in user after a normal administrator prompt, the administrator's own account when a standard user typed that password, and SYSTEM for a service. `VR_PATHREG_OVERRIDE` names another file when it is set.
+- Only administrators and the system can change the driver. Everyone else can read it, since SteamVR runs as the user. A folder that someone else owns is moved aside.
+- When the list cannot be updated, for example while SteamVR holds the file or another program holds one of the folders open, the call throws `InvalidOperationException` with the cause inside. The registration is then as it was before.
 
 ---
 
@@ -149,8 +150,8 @@ driver serves it too, with the layout that Valve's own controllers use:
 
 When such a program reads zeros while the hands move, check two things:
 
-- **Focus.** SteamVR gives this state only to the program that has its input focus. `IVRSystem::IsInputAvailable()` tells. On a computer with no VR game running nobody has the focus, and every reader gets zeros.
-- **The hand.** The layout belongs to the left and the right hand, so a device without one reads empty.
+- SteamVR gives this state only to the program that has its input focus, which `IVRSystem::IsInputAvailable()` tells. On a computer with no VR game running nobody has the focus, and every reader gets zeros.
+- The layout belongs to the left and the right hand, so a device without one reads empty.
 
 ---
 

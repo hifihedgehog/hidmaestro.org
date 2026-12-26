@@ -205,9 +205,11 @@ TYPE = {"gamepad": "Gamepad", "wheel": "Wheel", "mouse": "Mouse", "keyboard": "K
 
 def page(items):
     ready = sum(p["ready"] for p in items)
+    version = json.load(open(os.path.join(ROOT, "_facts.json"), encoding="utf-8"))["version"]
     out = ["# All %d profiles" % len(items), "",
-           "Every profile that `HIDMaestro.Core.dll` carries, by kind and maker. Pass the ID to `ctx.GetProfile(...)`. The name links to the profile's JSON file.", "",
-           "%d of them deploy as they are. The other %d, marked **no descriptor**, carry a device's names and IDs. `CreateController` throws `HMProfileException` for those until the profile has a descriptor. If you own the device, [Profile extractor](profile-extractor.md) reads it from the hardware." % (ready, len(items) - ready), ""]
+           "*Every device that ships with HIDMaestro, by kind and maker.*", "",
+           "Pass the ID to `ctx.GetProfile(...)`. The name links to the profile's JSON file.", "",
+           "%d of them can be created as they are. The other %d, marked **no descriptor**, carry a device's names and IDs. `CreateController` throws `HMProfileException` for those until the profile has a descriptor. If you own the device, the [profile extractor](profile-extractor.md) reads it from the hardware." % (ready, len(items) - ready), ""]
     base = "https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/"
     for key, name, _ in SECTIONS:
         mine = sorted((p for p in items if p["section"] == key), key=lambda p: (p["vendor"].lower(), p["name"].lower()))
@@ -215,6 +217,7 @@ def page(items):
         for p in mine:
             out.append("| [%s](%s)%s | `%s` | `%s` | %s |" % (p["name"].replace("|", "\\|"), base + p["path"].replace(" ", "%20"), "" if p["ready"] else ", **no descriptor**", p["id"], p["ids"], p["bus"]))
         out.append("")
+    out += ["---", "", "*Last updated for HIDMaestro %s.*" % version, ""]
     return "\n".join(out)
 
 

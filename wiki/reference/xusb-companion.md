@@ -20,10 +20,10 @@ the controller's [identity](swdevice-and-pnp.md#stable-device-identity) and read
 
 ## How programs find it
 
-**XInput** looks for devices with the interface `{EC87F1E3-C13B-4100-B5F7-8B84D54260CB}`. The
+XInput looks for devices with the interface `{EC87F1E3-C13B-4100-B5F7-8B84D54260CB}`. The
 companion registers it when it starts.
 
-**`Windows.Gaming.Input`** lists a device if its class is on a fixed list, or if the name `xinputhid`
+`Windows.Gaming.Input` lists a device if its class is on a fixed list, or if the name `xinputhid`
 stands in the `UpperFilters` of the device or of one above it. The companion's class is `System`,
 which is not on the list, so its INF writes that name. The filter driver itself does not load on a
 `System` device. The name is enough.

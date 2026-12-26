@@ -39,10 +39,10 @@ and every create, and it decides before anything on the computer changes. A prog
 can also name the driver, for a whole context or for one controller:
 
 ```csharp
-using var ctx = new HMContext();                          // HMBackend.Auto
-var pad = ctx.CreateController(profile);                  // UMDF2 on x64, USB/IP on ARM64
+using var ctx = new HMContext();                    // HMBackend.Auto
+var pad = ctx.CreateController(profile);            // UMDF2 on x64, USB/IP on ARM64
 
-using var usb = new HMContext(HMBackend.Usbip);           // every controller on USB/IP
+using var usb = new HMContext(HMBackend.Usbip);     // every controller on USB/IP
 var one = ctx.CreateController(profile, null, HMBackend.Usbip);
 ```
 
@@ -73,19 +73,17 @@ program names.
 
 A game reads the same controller on either driver. These differences remain:
 
-- **Wireless Xbox controllers.** XInput and Windows.Gaming.Input report the five
-  Bluetooth Xbox profiles as wireless on USB/IP and as wired on UMDF2. A program that
-  wants them wireless on x64 creates them with `HMBackend.Usbip`.
-- **Wired Xbox One and Series controllers.** Windows.Gaming.Input reads the product ID
-  of the model on USB/IP and 02FF on UMDF2.
-- **Keys held by a program that is killed.** The UMDF2 driver releases them. On USB/IP
-  the keyboard leaves with the program and a held key stays down in Windows, so
-  `ReleasesOnConsumerExit` is false there.
-- **Serial numbers.** A USB/IP controller's serial comes from its identity key. On UMDF2
-  it is `HM-CTL-` and the controller's index.
-- **How many.** The USB/IP driver has 30 ports, shared by every program on the computer.
-  A create past them throws `HMResourceInUseException`. The `NumberOfUsb20Ports`
-  parameter of the `usbip2_ude` service sets another number.
+| | UMDF2 driver | USB/IP driver |
+|---|---|---|
+| The five Bluetooth Xbox profiles in XInput and `Windows.Gaming.Input` | Wired | Wireless |
+| Wired Xbox One and Series controllers in `Windows.Gaming.Input` | Product ID 02FF | The model's own product ID |
+| A key held by a program that is killed | Released by the driver | Stays down in Windows, and `ReleasesOnConsumerExit` is false |
+| Serial number | `HM-CTL-` and the controller's index | Made from the identity key |
+| Most controllers at once | No limit | 30 on the whole computer. One more throws `HMResourceInUseException` |
+
+A program that wants the Bluetooth Xbox profiles wireless on x64 creates them with
+`HMBackend.Usbip`. The `NumberOfUsb20Ports` parameter of the `usbip2_ude` service sets another
+number of ports.
 
 ## NativeAOT, trimmed and single-file apps
 
@@ -112,7 +110,7 @@ that have those tools.
 
 HIDMaestro uses usbip-win2 0.9.8.1. The SDK's DLL holds the driver package of each
 architecture, `usbip2_ude.inf`, `.sys` and `.cat`, unpacked at build time from
-usbip-win2's own installers and unmodified, with their Microsoft signatures. The x64
+usbip-win2's own installers, unmodified and with the signatures they came with. The x64
 installer is the
 [release's](https://github.com/vadimgrn/usbip-win2/releases/tag/v.0.9.8.1). The ARM64
 one is the same tag's build, posted in
@@ -132,15 +130,14 @@ drains one 10 ms period at a time ([issue #76](https://github.com/hifihedgehog/H
 
 Three other cases:
 
-- **An older one from HIDMaestro.** A computer that HIDMaestro put on usbip-win2 0.9.7.7
-  (through 1.8.1) or 0.9.7.5 (1.9.0 and 1.9.1) moves to 0.9.8.1 with one driver update.
-  That happens in a Windows session where nothing has used the host controller yet,
+- HIDMaestro installed an older one: 0.9.7.7 (through 1.8.1) or 0.9.7.5 (1.9.0 and
+  1.9.1). The computer moves to 0.9.8.1 with one driver update. That happens in a Windows session where nothing has used the host controller yet,
   because a used one does not release its driver. Until then the older one keeps working.
   `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.
-- **One from another program.** The SDK uses it as it is. The driver's request layout
+- Another program installed one. The SDK uses it as it is. The driver's request layout
   changed in 0.9.8.0 and again in 0.9.8.1, and the SDK speaks 0.9.7.x, 0.9.8.0 and 0.9.8.1.
-- **Two of them.** Another program may run usbip-win2's installer after HIDMaestro, which
-  adds a second host controller. HIDMaestro works with two.
+- Another program ran usbip-win2's installer after HIDMaestro, which adds a second host
+  controller. HIDMaestro works with two.
 
 A host controller that is present and does not answer is restarted, never joined by a
 second one. [Driver install and signing](../reference/driver-install-and-signing.md#the-usbip-driver)

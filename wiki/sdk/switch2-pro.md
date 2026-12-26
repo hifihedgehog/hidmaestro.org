@@ -74,11 +74,11 @@ and 64, and a stop to 0 and 0. `OutputReceived` carries the whole report.
 
 ## Steam and SDL
 
-**Steam** adds it as a Nintendo Switch Pro Controller and gives it the Switch Pro
+Steam adds it as a Nintendo Switch Pro Controller and gives it the Switch Pro
 configurations. It starts the controller with the same commands as SDL, sets the player
 light and reads 250 reports a second.
 
-**SDL** needs the second interface, which on Windows means SDL built with libusb. Windows
+SDL needs the second interface, which on Windows means SDL built with libusb. Windows
 gives the interface to WinUSB by itself, from the controller's own Microsoft OS 1.0
 descriptors, with no driver to install.
 

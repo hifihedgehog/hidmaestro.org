@@ -24,8 +24,8 @@
 
 | Wait | At most | Which controllers |
 |---|---|---|
-| The HID device exists | 10 s | all |
-| Windows has started it | 5 s | all |
+| The HID device exists | 10 s | All |
+| Windows has started it | 5 s | All |
 | XInput has given it a slot | 0.5 s | Xbox controllers |
 
 These are limits, and on the USB/IP driver the second one is 10 s. On the desktop PC in the table

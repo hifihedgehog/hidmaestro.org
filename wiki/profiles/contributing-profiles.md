@@ -20,8 +20,8 @@ All you need is the device, a Windows PC and a GitHub account.
 | Field | What to write |
 |---|---|
 | Device | The name its maker uses, and the mode if it has several, such as "8BitDo SN30 Pro (USB mode)" |
-| VID:PID | The IDs from the extractor's list, such as `VID_046D:PID_C262` |
-| Connection / mode | How the controller was connected when you read it. A receiver that came with it is a wireless adapter |
+| Vendor and product ID | The IDs from the extractor's list, such as `VID_046D:PID_C262` |
+| Connection | How the controller was connected when you read it. A receiver that came with it is a wireless adapter |
 | Windows build | What `winver` shows |
 | Profile JSON | The whole text as the extractor wrote it, or the saved file as an attachment |
 | Notes | Anything unusual, such as a mode switch, a second device in the list, or the firmware version |

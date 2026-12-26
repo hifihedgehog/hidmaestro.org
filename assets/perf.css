@@ -1,0 +1,122 @@
+/* =====================================================================
+   HIDMaestro site: the performance page. Loaded after shell.css, site.css
+   and specs.css, which holds the sections.
+
+   One chart with every path, then a row for each path that opens into its
+   own chart and its measured values. Every chart has one axis, 0 to a little
+   over the largest value, with 100% for 1.12.0. The lines are drawn into a
+   stretched SVG with strokes that keep their width. Points and labels are
+   HTML, so they keep their size. Ember marks the newest release.
+   ===================================================================== */
+
+.pf-top { padding: clamp(56px, 7.4vw, 120px) 0 clamp(36px, 4vw, 64px); }
+.pf-top .t-hero { font-size: clamp(2.5rem, 6.2vw, 7.5rem); }
+.pf-top .t-lede { margin-top: 22px; max-width: 38em; }
+
+/* ── A chart ──────────────────────────────────────────────────────── */
+
+.pc { position: relative; margin-left: 54px; }
+.pc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pc line { stroke: var(--line-soft); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pc line.base { stroke: var(--line); }
+.pc polyline { fill: none; stroke: #3a4960; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pc polyline.lead { stroke: var(--text-sub); stroke-width: 2.5; }
+.pc-y, .pc-x { position: absolute; font-size: 14px; line-height: 1; color: var(--text-3); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.pc-y { right: calc(100% + 14px); transform: translateY(-50%); }
+.pc-x { top: calc(100% + 16px); transform: translateX(-50%); color: var(--text-2); }
+
+/* ── Every path in one ────────────────────────────────────────────── */
+
+.pf-river { position: relative; }
+.rv { --draw: 1; height: clamp(300px, 38vw, 620px); margin-right: clamp(270px, 27vw, 400px); }
+.rv svg { clip-path: inset(-20px calc(100% * (1 - var(--draw)) - 20px) -20px -20px); }
+.rv polyline { transition: stroke 0.15s; }
+.rv.asks polyline.lead { stroke: #566479; }
+.rv polyline.on, .rv.asks polyline.on { stroke: var(--text-1); stroke-width: 4; }
+.rv i { position: absolute; left: 100%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 3px var(--ground); opacity: clamp(0, var(--draw) * 8 - 7, 1); }
+.rv-names { position: absolute; top: 0; right: 0; width: clamp(270px, 27vw, 400px); height: clamp(300px, 38vw, 620px); }
+.rv-names li { position: absolute; left: 24px; right: 0; transform: translateY(-50%); display: grid; grid-template-columns: 3.9em minmax(0, 1fr); align-items: baseline; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.3; color: var(--text-2); }
+.rv-names b { font-family: var(--font-display); font-size: 1.35em; font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--text-1); }
+.pf-river figcaption { min-height: 1.5em; margin: 54px 0 0 54px; color: var(--text-2); }
+@media (max-width: 1100px) {
+    .rv { height: clamp(260px, 58vw, 440px); margin-right: 7px; }
+    .rv-names { position: static; width: auto; height: auto; margin: 52px 0 0; border-bottom: 1px solid var(--line-soft); }
+    .rv-names li { position: static; transform: none; grid-template-columns: 4.4em minmax(0, 1fr); padding: 11px 0; border-top: 1px solid var(--line-soft); font-size: 16px; }
+    .pf-river figcaption { margin: 20px 0 0; }
+}
+
+/* ── A row for each path ──────────────────────────────────────────── */
+
+.pf { border-top: 1px solid var(--line-soft); }
+.pf:last-child { border-bottom: 1px solid var(--line-soft); }
+.pf > summary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 176px 4.6rem 34px; gap: 22px; align-items: center; min-height: 72px; padding: 14px 0; list-style: none; cursor: pointer; }
+.pf > summary::-webkit-details-marker { display: none; }
+.pf > summary::before, .pf > summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 15px; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--text-3); transition: transform 0.35s var(--ease), background-color 0.2s; }
+.pf > summary::after { transform: rotate(90deg); }
+.pf[open] > summary::after { transform: none; }
+.pf > summary:hover::before, .pf > summary:hover::after { background: var(--text-1); }
+.pf h3 { font-family: var(--font); font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; }
+.pf h3 code { font-size: 0.89em; font-weight: 400; color: var(--text-sub); }
+.pf summary > b { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1; text-align: right; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.pf-spark { overflow: visible; }
+.pf-spark line { stroke: var(--line); stroke-width: 1; }
+.pf-spark polyline { fill: none; stroke: var(--text-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pf-spark circle { fill: var(--ember); }
+.pf > div { padding: 10px 0 34px; }
+.one { height: clamp(190px, 20vw, 290px); margin-right: 12px; margin-bottom: 58px; touch-action: pan-y; outline: none; }
+.one:focus-visible { box-shadow: 0 0 0 4px var(--ground), 0 0 0 6px var(--focus); border-radius: 2px; }
+.pc-dot { position: absolute; z-index: 2; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--text-2); box-shadow: 0 0 0 3px var(--ground); pointer-events: none; }
+.pc-dot.now { background: var(--ember); }
+.pc-dot.on { background: var(--text-1); box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--text-3); }
+.pc-hair { position: absolute; z-index: 1; top: 0; bottom: 0; width: 1px; background: var(--line); pointer-events: none; }
+.pc-tip { position: absolute; z-index: 3; width: max-content; max-width: min(310px, 78vw); padding: 10px 14px; border-radius: 12px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line), 0 14px 40px rgba(0, 0, 0, 0.55); font-size: 14px; line-height: 1.45; color: var(--text-2); font-variant-numeric: tabular-nums; pointer-events: none; }
+.pc-tip span { display: block; }
+.pc-tip b { font-weight: 600; color: var(--text-1); }
+.pc [hidden] { display: none; }
+
+.pf-table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.pf-table th, .pf-table td { padding: 10px 0 10px 16px; border-top: 1px solid var(--line-soft); text-align: right; vertical-align: top; font-weight: 400; color: var(--text-1); }
+.pf-table thead th, .pf-table thead td { border-top: 0; color: var(--text-3); }
+.pf-table tr > :first-child { padding-left: 0; text-align: left; }
+.pf-table td span { display: block; font-size: 14px; color: var(--text-3); }
+.pf-table a { color: var(--text-2); text-underline-offset: 3px; text-decoration-color: var(--text-3); text-decoration-thickness: 1px; }
+.pf-table a:hover { color: var(--text-1); text-decoration-color: var(--ember); }
+.pf .fine { margin-top: 14px; }
+
+.pf-runs { grid-column: 1 / -1; margin-top: 16px; }
+.pf-runs li { padding: 12px 0; max-width: 60em; color: var(--text-2); }
+.pf-runs li + li { border-top: 1px solid var(--line-soft); }
+.perf .sp-row code { font-size: 0.9em; color: var(--text-sub); }
+
+/* The labels of the releases need room: 9 of them, 34 px each, in the first
+   chart and in a path's own. */
+.pc { container-type: inline-size; }
+@container (width < 400px) { .pc-x.odd { display: none; } }
+@container (width < 190px) { .pc-x.mid { display: none; } }
+
+@media (max-width: 720px) {
+    .pc { margin-left: 46px; }
+    .pc-y, .pc-x { font-size: 13px; }
+    .pf > summary { grid-template-columns: minmax(0, 1fr) auto 26px; gap: 6px 14px; padding: 16px 0; }
+    .pf h3 { grid-column: 1 / -1; padding-right: 34px; }
+    .pf-spark { width: 176px; }
+    .pf summary > b { grid-column: 2; }
+    .pf-table { font-size: 14px; }
+    .pf-table th, .pf-table td { padding-left: 8px; }
+    .pf-table td span { font-size: 13px; }
+}
+@media (forced-colors: active) {
+    .pc polyline, .pf-spark polyline { stroke: GrayText; }
+    .pc polyline.lead, .pf-spark polyline { stroke: CanvasText; }
+    .pc-dot, .rv i { background: Highlight; forced-color-adjust: none; }
+}
+@media print {
+    .rv { --draw: 1 !important; height: 80mm; }
+    .rv-names { height: 80mm; }
+    .pc polyline.lead, .pf-spark polyline { stroke: #0a0e15; }
+    .pf { break-inside: avoid; }
+    .pf > summary::before, .pf > summary::after { display: none; }
+    .pf-table { font-size: 8.5pt; }
+    .pf-table th, .pf-table td { padding-block: 1mm; }
+    .one { height: 34mm; }
+}

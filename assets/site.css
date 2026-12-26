@@ -228,7 +228,9 @@ main { display: block; }
 .film-copy .t-hero span { display: block; }
 .film-side { position: relative; display: grid; gap: 18px; justify-items: start; }
 .film-side .t-lede { font-size: clamp(1.0625rem, 1.32vw, 1.375rem); max-width: 25em; }
-.film-off .film-copy { visibility: hidden; }
+/* The half that does not show keeps its place for the Tab key and for a screen
+   reader. Hidden, it would drop the focus on the way to it. */
+.film-off .film-copy, .film-off-2 .reads-copy, .film-off-2 .picks { pointer-events: none; }
 
 /* ── What each program reads ──────────────────────────────────────── */
 
@@ -297,7 +299,6 @@ main { display: block; }
 .reads .picks { position: absolute; left: calc(50% - var(--side)); bottom: clamp(18px, 5.4svh, 58px); width: max-content; max-width: min(41vw, 560px); transform: translateX(-50%); }
 .live .reads .picks { opacity: var(--say); }
 html:not(.js) .picks, .calm .rig-name { display: none; }
-.film-off-2 .reads-copy, .film-off-2 .picks { visibility: hidden; }
 
 /* ── The opening shot on a small window ───────────────────────────── */
 
@@ -344,7 +345,7 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .move .film:not(.live) .reads-copy { top: calc(var(--pic) + 84px); }
     html:not(.move) .reads { padding-top: calc(var(--pic) + 84px); min-height: 0; }
 }
-@media screen and (max-width: 599px), screen and (max-width: 900px) and (max-height: 519px) {
+@media screen and (max-width: 679px), screen and (max-width: 900px) and (max-height: 519px) {
     .reads-list > div { grid-template-columns: minmax(0, 1fr) auto; padding: clamp(5px, 0.95svh, 10px) 0; }
     .reads-list dt { grid-column: 1; font-size: 13.5px; padding: 0; }
     .reads-list dd { display: contents; }
@@ -352,16 +353,37 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .reads-list span { grid-column: 2; grid-row: 1; font-size: 13px; text-align: right; }
 }
 @media screen and (max-width: 385px) { .reads-list > div { column-gap: 8px; } .reads-list span { font-size: 12px; } }
-@media screen and (max-width: 599px) and (max-height: 760px) {
-    .film-stage { --pic: 25svh; --words: 236px; }
+/* The stage is as high as the window and has to hold every reading. With less
+   height the lede goes first, and the small line after it. */
+@media screen and (max-width: 679px) and (max-height: 919px) {
     .live .reads-copy .t-lede { display: none; }
     .live .reads-copy { top: calc(var(--sh-h) + var(--pic) + 52px); }
 }
-
-@media screen and (max-width: 599px) and (max-height: 700px) {
+@media screen and (max-width: 679px) and (max-height: 760px) { .film-stage { --pic: 25svh; --words: 236px; } }
+@media screen and (max-width: 679px) and (max-height: 739px) {
     .film-stage { --pic: 23svh; }
     .live .reads-copy .fine { display: none; }
 }
+@media screen and (max-width: 679px) and (max-height: 619px) { .film-stage { --pic: 17svh; } }
+@media screen and (max-width: 679px) and (max-height: 549px) { .film-stage { --pic: 13svh; } }
+/* A wider window has room for a reading on one line. */
+@media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 959px) {
+    .live .reads-list > div { grid-template-columns: 9.4em minmax(0, 1fr) auto; align-items: baseline; }
+    .live .reads-list dt { padding: 0; }
+    .live .reads-list dd { display: contents; }
+    .live .reads-list span { max-width: 15em; text-align: right; }
+}
+@media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 899px) {
+    .live .reads-copy .t-lede { display: none; }
+    .live .reads-copy { top: calc(var(--sh-h) + var(--pic) + 52px); }
+}
+@media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 699px) { .live .reads-copy .fine { display: none; } }
+@media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 619px) { .film-stage { --pic: 22svh; } }
+
+/* The same for a wide window with little height, such as a browser on a small
+   laptop. */
+@media screen and (min-width: 901px) and (max-height: 679px) { .live .reads-copy .t-lede { display: none; } }
+@media screen and (min-width: 901px) and (max-height: 599px) { .live .reads-copy .fine { display: none; } }
 
 /* On a phone the pause button stands beside the small line, so that the two
    buttons above keep one row. */
@@ -441,8 +463,9 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .steps p { font-size: 15px; }
     .move .code-track:not(.live) .code-stage { height: 100svh; min-height: 640px; }
 }
-/* On a low phone the words of the step that runs stand below all five lines. */
-@media screen and (max-width: 599px) and (max-height: 799px) {
+/* On a low phone, and in a low window as narrow as a tablet, the words of the
+   step that runs stand below all five lines. */
+@media screen and (max-width: 599px) and (max-height: 799px), screen and (min-width: 600px) and (max-width: 900px) and (max-height: 719px) {
     .code-stage { --pic: 21svh; }
     .move .code-stage, .move .code-track:not(.live) .code-stage { min-height: 520px; }
     .move .steps { position: relative; padding-bottom: 78px; }
@@ -451,6 +474,16 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .move .steps p { position: absolute; left: 24px; right: 0; top: calc(100% - 66px); margin: 0; opacity: var(--now); }
 }
 @media screen and (max-width: 385px) { .steps pre { font-size: 12px; } }
+/* A wide window with little height keeps every word and gives up air. */
+@media screen and (min-width: 901px) and (max-height: 599px) {
+    .move .code-stage { min-height: 520px; }
+    .code-copy { padding: 44px 0 8px; }
+    .steps { margin-top: 12px; }
+    .steps li { padding-block: 6px; }
+    .steps pre { font-size: 14px; }
+    .steps p { margin-top: 2px; font-size: 15px; }
+    .code-copy .more { margin-top: 8px; }
+}
 /* A phone on its side: the words at the left, the controller at the right. */
 @media screen and (max-width: 900px) and (max-height: 519px) and (min-width: 600px) {
     .code-stage { min-height: 540px; }

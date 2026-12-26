@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="One tool, or one call from your program, takes the controllers, the drivers, the certificate and the files off a computer, and says what stays and why.">
       
       
       
         <link rel="canonical" href="https://hidmaestro.org/docs/start/removing-hidmaestro/">
       
       
-        <link rel="prev" href="../installation/">
+        <link rel="prev" href="../platform-support/">
       
       
-        <link rel="next" href="../platform-support/">
+        <link rel="next" href="../migration/">
       
       
         
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Removing HIDMaestro - HIDMaestro Documentation</title>
-      
-    
+    <title>Removing HIDMaestro - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="Removing HIDMaestro - HIDMaestro">
+  <meta property="og:description" content="One tool, or one call from your program, takes the controllers, the drivers, the certificate and the files off a computer, and says what stays and why.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/start/removing-hidmaestro/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Removing HIDMaestro
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -416,86 +433,61 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label"  aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -503,30 +495,78 @@
       <a href="../installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -537,44 +577,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
     Removing HIDMaestro
-  
-
-    
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Removing HIDMaestro
-  
-
-    
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -583,7 +609,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -595,23 +621,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="The tool">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#json" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        JSON
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -628,10 +637,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#in-an-uninstaller-or-a-settings-button" class="md-nav__link">
+  <a href="#in-your-uninstaller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        In an uninstaller or a settings button
+        In your uninstaller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behind-a-settings-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behind a settings button
       
     </span>
   </a>
@@ -656,10 +676,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#programs-that-start-during-a-removal" class="md-nav__link">
+  <a href="#programs-that-start-in-the-middle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Programs that start during a removal
+        Programs that start in the middle
       
     </span>
   </a>
@@ -670,7 +690,7 @@
   <a href="#files-in-use-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Files in use and links
+        Files in use, and links
       
     </span>
   </a>
@@ -705,10 +725,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#report-kinds" class="md-nav__link">
+  <a href="#the-report" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Report kinds
+        The report
       
     </span>
   </a>
@@ -716,21 +736,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
+        What is tested
       
     </span>
   </a>
@@ -744,95 +753,10 @@
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../quickstart/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quickstart
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossary
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -840,27 +764,18 @@
       <a href="../migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -870,97 +785,92 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../sdk/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../sdk/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -968,111 +878,18 @@
       <a href="../../sdk/sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1080,223 +897,56 @@
       <a href="../../sdk/output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+      <a href="../../sdk/force-feedback/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
+    HID descriptor builder
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/switch2-pro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1304,27 +954,249 @@
       <a href="../../sdk/oem-name-override/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
+    OEM name override
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1334,79 +1206,77 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1414,27 +1284,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1442,27 +1322,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1470,27 +1341,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1498,34 +1360,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1533,17 +1385,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1555,95 +1399,98 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
-      
-        
-      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../reference/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0" aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" >
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1651,27 +1498,18 @@
       <a href="../../reference/architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1679,27 +1517,18 @@
       <a href="../../reference/umdf2-driver-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1707,55 +1536,18 @@
       <a href="../../reference/xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1763,83 +1555,37 @@
       <a href="../../reference/shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    SwDevice and PnP
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/multi-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1847,27 +1593,37 @@
       <a href="../../reference/lifecycle-and-teardown/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1875,27 +1631,140 @@
       <a href="../../reference/driver-install-and-signing/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Driver install and signing
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -1903,27 +1772,18 @@
       <a href="../../reference/build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1931,27 +1791,18 @@
       <a href="../../reference/testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1959,32 +1810,38 @@
       <a href="../../reference/references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -1997,7 +1854,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2006,7 +1865,7 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
@@ -2018,23 +1877,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="The tool">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#json" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        JSON
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2051,10 +1893,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#in-an-uninstaller-or-a-settings-button" class="md-nav__link">
+  <a href="#in-your-uninstaller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        In an uninstaller or a settings button
+        In your uninstaller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behind-a-settings-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behind a settings button
       
     </span>
   </a>
@@ -2079,10 +1932,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#programs-that-start-during-a-removal" class="md-nav__link">
+  <a href="#programs-that-start-in-the-middle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Programs that start during a removal
+        Programs that start in the middle
       
     </span>
   </a>
@@ -2093,7 +1946,7 @@
   <a href="#files-in-use-and-links" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Files in use and links
+        Files in use, and links
       
     </span>
   </a>
@@ -2128,10 +1981,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#report-kinds" class="md-nav__link">
+  <a href="#the-report" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Report kinds
+        The report
       
     </span>
   </a>
@@ -2139,21 +1992,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tests
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
+        What is tested
       
     </span>
   </a>
@@ -2171,50 +2013,70 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Start</a></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
-
-
-
-<h1 id="removing-hidmaestro">Removing HIDMaestro<a class="headerlink" href="#removing-hidmaestro" title="Permanent link">&para;</a></h1>
-<p>As of v2.0.1 HIDMaestro removes itself from a computer. <code>HIDMaestroUninstall.exe</code> does it from a prompt or an installer, and <code>HMUninstall</code> does it from inside a program that embeds HIDMaestro. Both run the same code and report the same items.</p>
-<p>The driver, its certificate and its staging belong to every program on the machine that embeds HIDMaestro, so a removal takes them from all of them. It refuses while another such program runs, and a program that runs later installs the driver again at its next <code>InstallDriver</code> or create. A program on 2.0.1 or later that starts while a removal runs waits for it to end first, as <a href="#programs-that-start-during-a-removal">Programs that start during a removal</a> describes.</p>
-<h2 id="the-tool">The tool<a class="headerlink" href="#the-tool" title="Permanent link">&para;</a></h2>
-<p><code>HIDMaestroUninstall.exe</code> ships in the release ZIP, in the <code>HIDMaestroUninstall</code> folder, as a NativeAOT build for x64 and for ARM64. It needs no .NET runtime. Windows asks for administrator rights when it starts.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>HIDMaestroUninstall [--preview] [--yes] [--include-usbip] [--json]
+<h1 id="removing-hidmaestro">Removing HIDMaestro<a class="headerlink" href="#removing-hidmaestro" title="Permanent link">¶</a></h1>
+<p class="pf-lede">One tool, or one call from your program, takes the controllers, the drivers, the certificate and the files off a computer, and says what stays and why.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-tool">The tool</a></li><li><a href="#from-a-program">From a program</a></li><li><a href="#what-a-removal-does">What a removal does</a></li><li><a href="#usbip-win2">usbip-win2</a></li><li><a href="#what-stays">What stays</a></li><li><a href="#the-report">The report</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<p><code>HIDMaestroUninstall.exe</code> removes HIDMaestro from a prompt or from an installer.
+<code>HMUninstall</code> does the same from inside a program. Both run the same code and report
+the same items.</p>
+<p>Every program that embeds HIDMaestro shares one driver, one certificate and one set of
+files (<a href="../../sdk/programs-side-by-side/">Programs side by side</a>), so a removal takes them
+from all of them. It does not start while another of these programs runs. A program that
+starts later installs the driver again
+(<a href="../../reference/driver-install-and-signing/">Driver install and signing</a>).</p>
+<hr/>
+<h2 id="the-tool">The tool<a class="headerlink" href="#the-tool" title="Permanent link">¶</a></h2>
+<p><code>HIDMaestroUninstall.exe</code> is in the release ZIP, in the folder <code>HIDMaestroUninstall</code>,
+for x64 and for ARM64. It needs no .NET runtime. Windows asks for administrator rights
+when it starts.</p>
+<div class="language-text highlight"><pre><span></span><code>HIDMaestroUninstall [--preview] [--yes] [--include-usbip] [--json]
 </code></pre></div>
-<table>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
 <th>Option</th>
-<th>Effect</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>none</td>
-<td>List what would be removed and kept, ask, then remove</td>
+<td>Lists what goes and what stays, asks, then removes</td>
 </tr>
 <tr>
 <td><code>--preview</code></td>
-<td>List only. Nothing on the machine changes</td>
+<td>Lists only, and changes nothing</td>
 </tr>
 <tr>
 <td><code>--yes</code></td>
-<td>Remove without asking</td>
+<td>Removes without asking</td>
 </tr>
 <tr>
 <td><code>--include-usbip</code></td>
-<td>Also remove what usbip-win2's own installer left, its root-hub filter included, as <a href="#usbip-win2">usbip-win2</a> describes</td>
+<td>Also takes what usbip-win2’s own installer left (<a href="#usbip-win2">usbip-win2</a>)</td>
 </tr>
 <tr>
 <td><code>--json</code></td>
-<td>Write the report as JSON on stdout. Needs <code>--preview</code> or <code>--yes</code>, since it asks no question</td>
+<td>Writes the report as JSON. It asks no question, so it needs <code>--preview</code> or <code>--yes</code></td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
 <th>Exit code</th>
@@ -2224,41 +2086,238 @@
 <tbody>
 <tr>
 <td>0</td>
-<td>Removed, or a preview that nothing blocks</td>
+<td>Removed. For a preview: nothing blocks the removal</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Removed, with items Windows deletes when it next starts</td>
+<td>Removed, and Windows deletes the last items when it next starts</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Blocked by another program that embeds HIDMaestro, which the report lists. Found before the removal started, nothing was changed. Found after a program started during the removal, the removal stopped before the step that would take what that program uses, and the report says what it had done</td>
+<td>Blocked by another program that uses HIDMaestro, named in the report</td>
 </tr>
 <tr>
 <td>1</td>
-<td>Failed, or did not run: an item could not be removed, part of the machine could not be read (a preview says so too), an unknown option, the question answered no, or no administrator rights</td>
+<td>Failed, or did not run: an item could not be removed or read, an unknown option, the question answered with no, or no administrator rights</td>
 </tr>
 </tbody>
-</table>
-<p>The tool checks for administrator rights before anything else, <code>--preview</code> included, and without them says so and exits with 1. With no option it shows the preview and asks. A preview that could not read part of the machine does not stop the removal, which reads the machine again and reports those items, exactly as <code>--yes</code> does.</p>
-<h3 id="json">JSON<a class="headerlink" href="#json" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;schemaVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">&quot;preview&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Removed&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">&quot;exitCode&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">&quot;runningPrograms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">&quot;entries&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;driver package&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;oem5.inf (hidmaestro.inf)&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="nt">&quot;outcome&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Removed&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span><span class="p">]</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">}</span>
+</table></div>
+<p>With code 2, nothing has changed if the program was running before the removal began. If
+it started in the middle, the removal stopped before the step that would have taken
+something it uses, and the report says what was done until then.</p>
+<hr/>
+<h2 id="from-a-program">From a program<a class="headerlink" href="#from-a-program" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">HMUninstallReport</span><span class="w"> </span><span class="n">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMUninstall</span><span class="p">.</span><span class="n">Preview</span><span class="p">();</span><span class="w">     </span><span class="c1">// changes nothing</span>
+<span class="n">HMUninstallReport</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMUninstall</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span><span class="w">          </span><span class="c1">// needs administrator rights</span>
+
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">report</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">HMUninstallStatus</span><span class="p">.</span><span class="n">Blocked</span><span class="p">:</span>
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="n">RunningPrograms</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Close {p.ImagePath ?? "</span><span class="n">process</span><span class="w"> </span><span class="s">" + p.ProcessId} first."</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">HMUninstallStatus</span><span class="p">.</span><span class="n">Failed</span><span class="p">:</span>
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="n">Entries</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Outcome</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HMUninstallOutcome</span><span class="p">.</span><span class="n">Failed</span><span class="p">)</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{e.Kind} {e.Location}: {e.Reason}"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
 </code></pre></div>
-<table>
+<p><code>Run</code> works on the calling thread until it is done: 1.3 seconds in Windows Sandbox for
+four controllers, longer with more devices. It throws <code>Unauthorized<wbr/>Access<wbr/>Exception</code> when
+the program does not run as administrator. <code>new HMUninstallOptions { IncludeUsbip = true }</code>
+is the tool’s <code>--include-usbip</code>.</p>
+<p><code>Preview</code> runs without administrator rights and then reads less. A HIDMaestro folder it
+cannot open comes back as a failed item, and the status is <code>Failed</code>. Some items it
+cannot read are left out of the list: a driver record, another account’s SteamVR
+settings, an account in the profile list, and folders set aside in <code>%ProgramData%</code>.</p>
+<p>A program never blocks its own removal. Its controllers go with the rest. Each
+<code>HMController</code> object it still holds has no device behind it and should be disposed. The
+program can install the driver and create controllers again afterward.</p>
+<h3 id="in-your-uninstaller">In your uninstaller<a class="headerlink" href="#in-your-uninstaller" title="Permanent link">¶</a></h3>
+<p>Run <code>HIDMaestroUninstall.exe --yes --json</code> as administrator after your program has
+exited, and read the exit code. Code 2 means that another program uses HIDMaestro. Leave
+it in place, or ask the user to close that program and run the tool again. Code 3 needs no
+restart now: the remaining files go at the next one.</p>
+<h3 id="behind-a-settings-button">Behind a settings button<a class="headerlink" href="#behind-a-settings-button" title="Permanent link">¶</a></h3>
+<p>Show what <code>HMUninstall.Preview()</code> returns, then call <code>HMUninstall.Run()</code>. Tell the user
+that other programs on the computer lose the driver until they next start.</p>
+<hr/>
+<h2 id="what-a-removal-does">What a removal does<a class="headerlink" href="#what-a-removal-does" title="Permanent link">¶</a></h2>
+<p>It reads everything first, removes in this order, reads the computer again, and reports
+each item.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Devices</td>
+<td>Every HIDMaestro device goes, plugged in or not: controllers, keyboards, mice, and the forms older releases made. USB/IP devices are unplugged, and the records Windows kept of them go too, as long as <code>HIDMaestro<wbr/>UsbRecords</code> shows that HIDMaestro created them. The record of a real device with the same identity stays</td>
+</tr>
+<tr>
+<td>2. Interface registrations</td>
+<td>XUSB and WinExInput entries leave <code>DeviceClasses</code> when they belong to HIDMaestro, or to no device at all</td>
+</tr>
+<tr>
+<td>3. Shared settings</td>
+<td>The <code>joy.cpl</code> names and GameInput tables a controller changed go back to what they were, and so does the <code>usbflags</code> entry of a USB/IP controller. A value another program changed since stays as it is</td>
+</tr>
+<tr>
+<td>4. Name overrides</td>
+<td>Each name that <code>HMOem<wbr/>Name<wbr/>Override.Set</code> wrote goes back to the earlier one</td>
+</tr>
+<tr>
+<td>5. DeviceOverrides keys</td>
+<td>A <code>root#VID_<wbr/>xxxx&amp;PID_yyyy</code> key goes when a catalog profile made it, it holds only HIDMaestro’s value, and no other driver’s device uses it</td>
+</tr>
+<tr>
+<td>6. SteamVR</td>
+<td>HIDMaestro’s driver folder leaves the <code>openvrpaths.<wbr/>vrpath</code> file of every account. The file belongs to SteamVR and stays</td>
+</tr>
+<tr>
+<td>7. usbip-win2</td>
+<td>Goes when HIDMaestro installed it and nothing else uses it (<a href="#usbip-win2">usbip-win2</a>)</td>
+</tr>
+<tr>
+<td>8. Driver packages</td>
+<td><code>hidmaestro.inf</code>, <code>hidmaestro_<wbr/>xusb.inf</code>, the <code>hmwinusb_*.inf</code> packages, and the XUSB shim packages that releases through 1.1.21 installed go, without forcing. A package that a device still uses is reported as <code>Failed</code></td>
+</tr>
+<tr>
+<td>9. Driver host keys</td>
+<td><code>HIDMaestro</code>, <code>HMXInput</code> and <code>HMXusbShim</code> go from <code>WUDF\Services</code>. Windows’ own entries are never touched</td>
+</tr>
+<tr>
+<td>10. The GameInput service</td>
+<td>HIDMaestro sets <code>GameInputSvc</code> to start automatically when it finds it stopped, and records what was set before. The removal puts that back. The service keeps running</td>
+</tr>
+<tr>
+<td>11. Registry keys</td>
+<td>HIDMaestro’s own keys go. One that still records something that was not put back stays, since it is the only record of it</td>
+</tr>
+<tr>
+<td>12. The certificate</td>
+<td><code>CN=HID<wbr/>Maestro<wbr/>Test<wbr/>Cert</code> leaves the computer’s <code>My</code>, <code>Root</code> and <code>TrustedPublisher</code> stores once no HIDMaestro driver package is left. Its private key goes last</td>
+</tr>
+<tr>
+<td>13. Files</td>
+<td><code class="pf-long">%ProgramFiles%\<wbr/>HIDMaestro</code> and <code>%ProgramData%\<wbr/>HIDMaestro</code> go, and the folders that releases through 1.12.0 left in each account’s <code>%TEMP%</code> and in <code>C:\Windows\Temp</code>, by their exact names</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the registry keys it works on, all under <code>HKEY_LOCAL_MACHINE</code>:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Step</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Interface registrations</td>
+<td><code class="pf-long">SYSTEM\<wbr/>Current<wbr/>Control<wbr/>Set\<wbr/>Control\<wbr/>DeviceClasses</code></td>
+</tr>
+<tr>
+<td>5. DeviceOverrides keys</td>
+<td><code class="pf-long">SYSTEM\<wbr/>Current<wbr/>Control<wbr/>Set\<wbr/>Control\<wbr/>DeviceOverrides</code></td>
+</tr>
+<tr>
+<td>9. Driver host keys</td>
+<td><code class="pf-long">SOFTWARE\<wbr/>Microsoft\<wbr/>Windows NT\CurrentVersion\<wbr/>WUDF\<wbr/>Services</code></td>
+</tr>
+<tr>
+<td>11. Registry keys</td>
+<td><code>HIDMaestro</code>, <code>HIDMaestroOwners</code>, <code>HIDMaestro<wbr/>Registry<wbr/>Ledger</code>, <code>HIDMaestro<wbr/>Packages<wbr/>Left</code>, <code>HIDMaestro<wbr/>OemOverrides</code>, <code>HIDMaestro<wbr/>Game<wbr/>InputSvc</code> and <code>HIDMaestro<wbr/>UsbRecords</code> under <code>SOFTWARE</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A removal looks for programs that use HIDMaestro four times: before it starts, before the
+devices, before the name overrides, and before the driver packages. It stops at the look
+that finds one. Steps 8 to 13 hold the lock that a driver install takes, so nothing is
+installed between the last look and the last file.</p>
+<p>It never restarts the computer and never creates a keyboard or mouse. It ends a driver
+host only when that host runs HIDMaestro’s driver alone.</p>
+<h3 id="programs-that-start-in-the-middle">Programs that start in the middle<a class="headerlink" href="#programs-that-start-in-the-middle" title="Permanent link">¶</a></h3>
+<p>A program built on 2.0.1 or later waits for the removal to end, then installs the driver
+again. The wait comes at the first call that would put HIDMaestro back:</p>
+<ul>
+<li><code>InstallDriver</code>, <code>InstallUsbipBackend</code>, every create and every cleanup</li>
+<li><code>HMOemNameOverride.Set</code>, and <code>Clear</code> and <code>RecoverOrphans</code> when a name is waiting to be put back</li>
+<li><code>HMVR.<wbr/>EnsureDriverRegistered</code> once it has found SteamVR, <code>HMVR.SetSteamVRPathHint</code> and <code>HMVR.UnregisterDriver</code></li>
+</ul>
+<p>After that call the program counts as running, and it blocks the next removal. While a
+program runs <code>HMUninstall.Run</code> itself, these calls write nothing: <code>Set</code>,
+<code>SetSteamVRPathHint</code>, <code>InstallUsbipBackend</code> and, with SteamVR present,
+<code>EnsureDriverRegistered</code> throw <code>Invalid<wbr/>Operation<wbr/>Exception</code>, and the others return.</p>
+<p>A program on 1.12.0 or 2.0.0 does not wait, and the four looks find it. One built on a
+release before 1.12.0 leaves no sign that it runs, so a removal cannot see it.</p>
+<h3 id="files-in-use-and-links">Files in use, and links<a class="headerlink" href="#files-in-use-and-links" title="Permanent link">¶</a></h3>
+<p>A file that another program holds open inside <code>%ProgramFiles%\<wbr/>HIDMaestro</code> is deleted when
+Windows next starts, as long as only administrators can change the folders above it. A
+file held open anywhere else, such as the SteamVR driver while SteamVR runs, stays and is
+reported as <code>Failed</code> with Windows’ own error. Close that program and run the removal
+again.</p>
+<p>The removal opens each folder as itself and never through a link. A link under one of
+HIDMaestro’s own names is deleted as a link, and what it points to stays.</p>
+<hr/>
+<h2 id="usbip-win2">usbip-win2<a class="headerlink" href="#usbip-win2" title="Permanent link">¶</a></h2>
+<p>USB/IP controllers use usbip-win2’s virtual host controller. Other programs install it
+too, so a removal is careful with it.</p>
+<ul>
+<li>HIDMaestro’s own USB/IP devices are unplugged every time.</li>
+<li>The host controller, its driver package and its service go when HIDMaestro installed them, which <code>HKLM\<wbr/>SOFTWARE\<wbr/>HIDMaestroUsbip</code> records, and nothing else uses them.</li>
+<li>With <code>--include-usbip</code>, what usbip-win2’s own installer left goes as well: its task, <code>C:\Program Files\USBip</code>, the Start menu entries, the entry in Apps and its root-hub filter.</li>
+<li>A host controller that has carried a device since Windows started stays, with its package. Run the removal again after a restart. The volatile key <code>HKLM\<wbr/>SOFTWARE\<wbr/>HIDMaestroUsbipSession</code> remembers this until then.</li>
+</ul>
+<p>HIDMaestro through 2.0.0 ran usbip-win2’s installer and kept no record of it. A removal
+leaves such an install alone unless you ask for <code>--include-usbip</code>.</p>
+<p>HIDMaestro’s own filter service goes with every removal. HIDMaestro runs
+usbip-win2’s root-hub filter as <code>HIDMaestroUsbipFilter</code>, on its own host controller’s root
+hub alone (<a href="../platform-support/#the-usbip-driver">Platform support</a>). The removal takes
+it out of the hub’s record and restarts no hub, so Windows deletes the service and its
+file <code>HIDMaestroUsbipFilter_<wbr/>*.sys</code> at the next start.</p>
+<p>usbip-win2’s own filter <code>usbip2_filter</code> sits on every USB 3 root hub, and only
+<code>--include-usbip</code> takes it. Windows then installs each of these hubs again without it,
+which disconnects the devices on the hub for a moment. A hub that cannot restart now
+finishes at the next start.</p>
+<hr/>
+<h2 id="what-stays">What stays<a class="headerlink" href="#what-stays" title="Permanent link">¶</a></h2>
+<ul>
+<li>A shared value, a name or a DeviceOverrides key that another program changed after HIDMaestro did.</li>
+<li>A HIDMaestro folder that also holds files HIDMaestro did not write. The report names them.</li>
+<li>The WinUSB package of a real Wii U GameCube adapter that HIDMaestro bound, with the certificate, while a device record Windows keeps still names it. Every adapter of that model has the same serial number, so HIDMaestro does not remove the record. Remove it in Device Manager with hidden devices shown, then run the removal again.</li>
+<li>The device record of a USB/IP controller made before 2.3.0, which kept no list of the records it made.</li>
+<li>The start type of <code>GameInputSvc</code> where a release through 2.2.0 changed it, since those releases did not record the earlier one.</li>
+<li>A name override set before 2.0.1, and the part of an override that belongs to another account, until that account runs the removal.</li>
+<li>Another account’s SteamVR entry in a file that its <code>VR_PATHREG_OVERRIDE</code> names.</li>
+<li>The records Windows keeps of a controller’s speaker and microphone under <code>HKLM\<wbr/>SOFTWARE\<wbr/>Microsoft\<wbr/>Windows\<wbr/>CurrentVersion\<wbr/>MMDevices</code>.</li>
+<li>The Visual C++ runtime that usbip-win2’s installer added. Other programs share it.</li>
+<li>What Windows logs about drivers and devices, such as <code>C:\Windows\<wbr/>INF\<wbr/>setupapi.<wbr/>dev.log</code>.</li>
+</ul>
+<hr/>
+<h2 id="the-report">The report<a class="headerlink" href="#the-report" title="Permanent link">¶</a></h2>
+<p><code>--json</code> writes the report in this form:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schemaVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"preview"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Removed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exitCode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"runningPrograms"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"driver package"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"oem5.inf (hidmaestro.inf)"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"outcome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Removed"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
 <th>Field</th>
@@ -2268,7 +2327,7 @@
 <tbody>
 <tr>
 <td><code>status</code></td>
-<td><code>Removed</code>, <code>RemovedRestartPending</code>, <code>Blocked</code>, <code>Failed</code> or <code>Previewed</code></td>
+<td><code>Removed</code>, <code>Removed<wbr/>Restart<wbr/>Pending</code>, <code>Blocked</code>, <code>Failed</code> or <code>Previewed</code></td>
 </tr>
 <tr>
 <td><code>exitCode</code></td>
@@ -2276,141 +2335,70 @@
 </tr>
 <tr>
 <td><code>runningPrograms</code></td>
-<td>Empty unless the status is <code>Blocked</code>, then one object per program</td>
+<td>Empty unless <code>status</code> is <code>Blocked</code>, then one object for each program</td>
 </tr>
 <tr>
-<td><code>entries[].outcome</code></td>
+<td><code>entries[].<wbr/>outcome</code></td>
 <td><code>WouldRemove</code>, <code>Removed</code>, <code>RemovedAtRestart</code>, <code>Kept</code> or <code>Failed</code></td>
 </tr>
 <tr>
 <td><code>entries[].reason</code></td>
-<td>Why an item was kept, or how it failed</td>
+<td>Why the item stays, or how it failed</td>
 </tr>
 </tbody>
-</table>
-<p>A blocked run lists each program like this:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;processId&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4528</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">&quot;imagePath&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;C:\\Program Files\\PadForge\\PadForge.exe&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">&quot;sdkVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2.0.0&quot;</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+</table></div>
+<p>A program that blocks the removal is listed like this:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"processId"</span><span class="p">:</span><span class="w"> </span><span class="mi">4528</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"imagePath"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:\\Program Files\\PadForge\\PadForge.exe"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sdkVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.4.3"</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>A program's <code>processId</code> is 0 when it is known to run but its process could not be named, and <code>imagePath</code> and <code>sdkVersion</code> are null when unknown. A run blocked before it started lists no entries. A later schema adds fields, and raises <code>schemaVersion</code> only when an existing field changes. <a href="#report-kinds">Report kinds</a> lists each <code>kind</code> and what its <code>location</code> holds.</p>
-<h2 id="from-a-program">From a program<a class="headerlink" href="#from-a-program" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">HMUninstallReport</span><span class="w"> </span><span class="n">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMUninstall</span><span class="p">.</span><span class="n">Preview</span><span class="p">();</span><span class="w">               </span><span class="c1">// changes nothing</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">HMUninstallReport</span><span class="w"> </span><span class="n">report</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">HMUninstall</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span><span class="w">                   </span><span class="c1">// needs elevation</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">HMUninstallReport</span><span class="w"> </span><span class="n">all</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">HMUninstall</span><span class="p">.</span><span class="n">Run</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMUninstallOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">IncludeUsbip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">});</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">report</span><span class="p">.</span><span class="n">Status</span><span class="p">)</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">{</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">HMUninstallStatus</span><span class="p">.</span><span class="n">Blocked</span><span class="p">:</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="n">RunningPrograms</span><span class="p">)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Close {p.ImagePath ?? &quot;</span><span class="n">process</span><span class="w"> </span><span class="s">&quot; + p.ProcessId} first.&quot;</span><span class="p">);</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">HMUninstallStatus</span><span class="p">.</span><span class="n">Failed</span><span class="p">:</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="n">Entries</span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Outcome</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HMUninstallOutcome</span><span class="p">.</span><span class="n">Failed</span><span class="p">))</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{e.Kind} {e.Location}: {e.Reason}&quot;</span><span class="p">);</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
-</code></pre></div>
-<p>The types, all in the <code>HIDMaestro</code> namespace:</p>
-<ul>
-<li><code>HMUninstall</code>: <code>Preview(HMUninstallOptions? options = null)</code> and <code>Run(HMUninstallOptions? options = null)</code>.</li>
-<li><code>HMUninstallOptions</code>: <code>IncludeUsbip</code>, which does what <code>--include-usbip</code> does.</li>
-<li><code>HMUninstallReport</code>: <code>Status</code>, <code>IsPreview</code>, <code>RunningPrograms</code> and <code>Entries</code>.</li>
-<li><code>HMUninstallStatus</code>: <code>Removed</code>, <code>RemovedRestartPending</code>, <code>Blocked</code>, <code>Failed</code> and <code>Previewed</code>.</li>
-<li><code>HMUninstallEntry</code>: <code>Kind</code>, <code>Location</code>, <code>Outcome</code> and <code>Reason</code>.</li>
-<li><code>HMUninstallOutcome</code>: <code>WouldRemove</code>, <code>Removed</code>, <code>RemovedAtRestart</code>, <code>Kept</code> and <code>Failed</code>.</li>
-<li><code>HMRunningProgram</code>: <code>ProcessId</code>, <code>ImagePath</code> and <code>SdkVersion</code>.</li>
-</ul>
-<p><code>Run</code> works on the calling thread to its end: 1.3 s in Windows Sandbox for four controllers, a composite among them, longer with more devices. It throws <code>UnauthorizedAccessException</code> in a process that is not elevated. <code>Preview</code> runs without elevation and reads less there. What it cannot read, it reports as a failed item, and its status is then <code>Failed</code>.</p>
-<p>The calling program never blocks itself. Its own controllers go with everything else, as <code>RemoveAllVirtualControllers(HMCleanupScope.Everything, false)</code> removes them. Each <code>HMController</code> it holds stays a usable object with no device behind it, and should be disposed. Its owner record goes too. The program can call <code>InstallDriver</code> and create controllers again afterward in the same process.</p>
-<h3 id="in-an-uninstaller-or-a-settings-button">In an uninstaller or a settings button<a class="headerlink" href="#in-an-uninstaller-or-a-settings-button" title="Permanent link">&para;</a></h3>
-<p>A program such as PadForge calls the removal from its own uninstaller or from a settings button. An uninstaller runs <code>HIDMaestroUninstall.exe --yes --json</code>, elevated, after the program has exited, and reads the exit code. Code 2 means another HIDMaestro program is running: the uninstaller can leave HIDMaestro in place, or ask the user to close that program and run the tool again. Code 3 needs no restart now, since the remaining files go at the next one.</p>
-<p>A settings button calls <code>HMUninstall.Preview()</code> to show what would go, then <code>HMUninstall.Run()</code>, and tells the user that other programs on the machine that use HIDMaestro lose its driver until they next start.</p>
-<h2 id="what-a-removal-does">What a removal does<a class="headerlink" href="#what-a-removal-does" title="Permanent link">&para;</a></h2>
-<p>A run reads every item first, acts in the order below, reads the machine again, and reports each item: <code>Removed</code> when it is gone, <code>RemovedAtRestart</code> when Windows deletes it at its next start, <code>Kept</code> with the reason when it stays on purpose, and <code>Failed</code> with the reason otherwise. It looks for running HIDMaestro programs before it starts, again before the devices go, again before the OEM name overrides, and once more under the driver deploy lock before the driver packages. A program found at any of those looks stops the run there.</p>
-<ol>
-<li>Every HIDMaestro device record, present or not, across every device class: the ROOT and SWD parents, the XUSB companions, keyboards and mice, the HID children, and the forms older releases made. USB/IP imports are unplugged. Records Windows keeps of removed devices, which Device Manager shows only with hidden devices, go in a complete pass before and after the devices themselves. usbip-win2's host controller records are left to the usbip-win2 part.</li>
-<li>The XUSB and WinExInput interface registrations under <code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceClasses</code> that belong to HIDMaestro devices or to no device at all.</li>
-<li>The joy.cpl <code>OEMName</code> values and GameInput mapping tables a controller changed go back to what they held before, each only while it still holds what HIDMaestro wrote. A value another program changed since stays as it is. GameInput tables that releases up to v1.11.0 wrote go.</li>
-<li>Each <code>HMOemNameOverride.Set</code> record is replayed: the DirectInput and joy.cpl labels go back to their earlier values, each only while it still holds the label the record says HIDMaestro wrote. The per-user joy.cpl label is put back only from the account whose program set it. From another account the machine-wide labels are put back, and the record stays with the per-user label for a removal run from that account. A record made before 2.0.1 does not say what label it wrote, so it stays with every label as it is, and the report says so.</li>
-<li>A DeviceOverrides key, <code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceOverrides\root#VID_xxxx&amp;PID_yyyy[&amp;IG_00]</code>, goes when its hardware ID is one the catalog's profiles create, it holds only the <code>Removable</code> value HIDMaestro writes, and no root-enumerated device of another driver carries that hardware ID.</li>
-<li>HIDMaestro's OpenVR driver folder leaves the <code>external_drivers</code> list of the <code>openvrpaths.vrpath</code> of the account running the removal, and of every other account's at its default place, <code>AppData\Local\openvr</code> in its profile, SYSTEM's included. Another account's <code>VR_PATHREG_OVERRIDE</code> is not read. The file stays, since SteamVR owns it.</li>
-<li>usbip-win2, as <a href="#usbip-win2">usbip-win2</a> describes.</li>
-<li>The driver packages <code>hidmaestro.inf</code>, <code>hidmaestro_xusb.inf</code>, the XUSB shim <code>hidmaestro_xusbshim_class.inf</code> that v1.1.19 to v1.1.21 installed and <code>hidmaestro_xusbshim.inf</code>, the shim's name in builds before v1.1.19, and the <code>hmwinusb_*.inf</code> packages, read from the driver database, which also lists a package whose <code>oemNN.inf</code> file is gone. Each goes with <code>SetupUninstallOEMInf</code> without <code>SUOI_FORCEDELETE</code>, the delete <code>pnputil /delete-driver</code> makes without <code>/uninstall</code> or <code>/force</code>, after the devices are gone and their driver hosts have exited. A package a device still uses is reported <code>Failed</code>. A package whose provider is HIDMaestro under a name no HIDMaestro release used is listed and kept.</li>
-<li>The WUDF service keys <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\WUDF\Services\HIDMaestro</code>, <code>HMXInput</code> and the shim's <code>HMXusbShim</code>, once no HIDMaestro driver package but a WinUSB one is left and the driver store folder their <code>ImagePath</code> names is gone, or when the package's removal left them holding no value. Windows' own <code>mshidumdf</code> and <code>WUDFRd</code> keys are never touched.</li>
-<li>HIDMaestro's registry keys: <code>HKLM\SOFTWARE\HIDMaestro</code>, <code>HIDMaestroOwners</code>, <code>HIDMaestroRegistryLedger</code>, <code>HIDMaestroPackagesLeft</code> and <code>HIDMaestroOemOverrides</code>. The usbip-win2 part owns <code>HKLM\SOFTWARE\HIDMaestroUsbip</code>.</li>
-<li>The signing certificate, <code>CN=HIDMaestroTestCert</code>, leaves LocalMachine <code>My</code>, <code>Root</code> and <code>TrustedPublisher</code>, once no driver package whose provider is HIDMaestro is left in the driver store, whatever its name. The copies go first, and its private key last, once the copy in <code>My</code> is gone.</li>
-<li><code>%ProgramFiles%\HIDMaestro</code> (staging, the per-process temporary folders, and folders a repair moved aside), <code>%ProgramData%\HIDMaestro</code> (the OpenVR driver, and the usbip-win2 package v1.12.0 staged) and the folders a repair moved aside beside it, and, in every account's <code>%TEMP%</code> and in <code>C:\Windows\Temp</code>, the folders HIDMaestro wrote there through v1.12.0, by their exact names: <code>HIDMaestro</code>, <code>HIDMaestro_&lt;hash&gt;</code>, <code>HIDMaestro_usbip_&lt;version&gt;</code> and the test program's <code>HIDMaestroEmulate-&lt;guid&gt;</code>.</li>
-</ol>
-<p>Steps 8 to 12 run under the driver deploy lock. A program's driver install takes that lock when it copies or installs a package, so none installs the driver between the last look for running programs and the last file deleted. An install that finds the driver already in place takes no lock.</p>
-<p>A run never restarts the computer and never creates a virtual keyboard or mouse. It restarts USB root hubs only when it takes usbip-win2's root-hub filter, as <a href="#usbip-win2">usbip-win2</a> describes. A driver host that runs only HIDMaestro's driver and outlives its devices is ended, as the <code>Everything</code> cleanup ends it, and a host that runs any other driver is never touched.</p>
-<h3 id="programs-that-start-during-a-removal">Programs that start during a removal<a class="headerlink" href="#programs-that-start-during-a-removal" title="Permanent link">&para;</a></h3>
-<p>A program on 2.0.1 or later takes its owner claim before the first thing it does that would put HIDMaestro back or take its share of it: <code>InstallDriver</code>, every create, a cleanup, the prewarm before it stages the driver, <code>HMOemNameOverride.Set</code>, <code>HMVR.EnsureDriverRegistered</code> and <code>InstallUsbipBackend</code>. While a removal runs, that first claim waits for it to end, on the removal's own machine-wide lock, and then the program installs the driver again. The wait costs one acquire and release of that lock when no removal runs, once per process, and a process never waits on a removal it runs itself.</p>
-<p>Once claimed, the program counts as running: a removal started while it runs is blocked by it, a program that only set an OEM name override or registered the OpenVR driver included. A program on v1.12.0 or 2.0.0 does not wait, and the looks for running programs find it instead. A program built on HIDMaestro older than v1.12.0 leaves no sign that it runs, so a removal cannot see it, and the program does not wait for the removal.</p>
-<h3 id="files-in-use-and-links">Files in use and links<a class="headerlink" href="#files-in-use-and-links" title="Permanent link">&para;</a></h3>
-<p>Files and folders are deleted from a fixed starting folder down: the profile folder, <code>C:\Users\Public</code>, <code>%ProgramData%</code>, <code>%SystemRoot%</code> or <code>%ProgramFiles%</code>. Each folder below it is opened as itself, never through a link, held so it cannot be renamed or replaced, and checked to resolve where it should. A folder on the way that is a link stops the walk, and the report keeps that <code>%TEMP%</code> with the reason. A link found under one of HIDMaestro's names, <code>%ProgramData%\HIDMaestro</code> among them, is removed as a link, and what it points to stays.</p>
-<p>A file or folder another program has open inside <code>%ProgramFiles%\HIDMaestro</code> is deleted when Windows next starts, when every folder from <code>%ProgramFiles%\HIDMaestro</code> down to the one holding it is one only administrators can change. Each folder is checked through its own handle. A folder that cannot be opened for delete, the one the removal starts from included, is emptied through a handle that does not delete, and then waits for the next start too. A folder that keeps an item the removal could not take stays.</p>
-<p>Anything held open anywhere else, such as the OpenVR driver while SteamVR runs, stays and is reported <code>Failed</code> with the Windows error, such as <code>in use (Win32 error 32)</code>. Close that program and run the removal again.</p>
-<h2 id="usbip-win2">usbip-win2<a class="headerlink" href="#usbip-win2" title="Permanent link">&para;</a></h2>
-<p>USB/IP composite controllers ride usbip-win2's virtual host controller, which several programs install: VIIPER, DS4Windows, Handheld Companion, and users themselves. As of 2.0.1 HIDMaestro installs the host controller from the SDK's own copy of its driver package, records the install under <code>HKLM\SOFTWARE\HIDMaestroUsbip</code>, and never runs usbip-win2's installer or installs its root-hub filter. See <a href="../../sdk/usb-audio-composite/">Composite USB personas</a> and <a href="../../reference/driver-install-and-signing/#usbip-transport">Driver Install and Signing</a>.</p>
-<p>A removal unplugs HIDMaestro's own imports. With the install record, it also takes the host controller, its driver package and its service. With <code>--include-usbip</code> (<code>IncludeUsbip</code>) it also takes what usbip-win2's own installer left, as on a machine where an SDK through 2.0.0 ran it: the detach task, <code>C:\Program Files\USBip</code>, the Start menu entries, the Apps entry and the root-hub filter. It never runs that installer's uninstaller. Either way it takes usbip-win2 only when nothing else uses it. A host controller that has carried a device since Windows started stays, and so do its package, the install record and what the installer left: run the removal again after a restart.</p>
-<p>The root-hub filter, <code>usbip2_filter</code>, is an extension driver registered on every USB 3 root hub. As of 2.0.3 the removal deletes its package with <code>pnputil /delete-driver /uninstall</code>, after the host controller, as usbip-win2's own uninstaller does. Windows reinstalls each USB 3 root hub without the filter, which restarts the hub, so the USB devices on it disconnect for a moment. A hub Windows cannot restart while a program holds a device below it finishes at the next start, and a hub that is not plugged in is reinstalled when it next arrives. Windows marks the <code>usbip2_filter</code> service for deletion and deletes it at the next start, and the report lists it as <code>RemovedAtRestart</code>. A hub record that still names the filter with no reinstall pending is reported <code>Failed</code>, and the service then stays, since that hub would not start without it.</p>
-<p>A machine where 2.0.0 installed usbip-win2 has usbip-win2's Apps entry and no HIDMaestro install record, so a removal leaves that install unless <code>--include-usbip</code> or <code>IncludeUsbip</code> is set.</p>
-<h2 id="what-stays">What stays<a class="headerlink" href="#what-stays" title="Permanent link">&para;</a></h2>
-<ul>
-<li>The GameInputSvc start type. HIDMaestro sets the service to start automatically when it finds it stopped, and never recorded what it was before, so it stays. The report lists it as <code>Kept</code>.</li>
-<li>The WinUSB package of a Wii U GameCube adapter HIDMaestro bound, while the adapter is plugged in, and while a device record Windows keeps for it names the package. Every real adapter of that model has the same instance ID, so HIDMaestro does not remove that record. Unplug the adapter and run the removal again.</li>
-<li>A shared value, an OEM label or a DeviceOverrides key that another program changed since HIDMaestro wrote it. A folder of HIDMaestro's that also holds files HIDMaestro did not write keeps those files and itself, and the report names them.</li>
-<li>An OEM override record made before 2.0.1, and the per-user label of an override another account's program set, until the removal runs from that account.</li>
-<li>Another account's OpenVR registration in a path registry its <code>VR_PATHREG_OVERRIDE</code> names.</li>
-<li>The <code>%TEMP%</code> folders of a profile reached through a junction or other link. The removal does not walk a link, and the report lists that <code>%TEMP%</code> as <code>Kept</code> with the reason.</li>
-<li>The audio endpoint records Windows keeps under <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices</code> for a composite's speaker and microphone. Windows' audio service owns them.</li>
-<li>The VC++ runtime usbip-win2's installer added, which other programs share.</li>
-<li>usbip-win2's root-hub filter, unless the removal includes usbip-win2.</li>
-<li>What Windows records about drivers and devices: <code>C:\Windows\INF\setupapi.dev.log</code>, the Kernel-PnP and DriverFrameworks-UserMode event logs, Prefetch and Amcache. HIDMaestro never edits Windows' own logs.</li>
-</ul>
-<h2 id="report-kinds">Report kinds<a class="headerlink" href="#report-kinds" title="Permanent link">&para;</a></h2>
-<table>
+<p><code>processId</code> is 0 when a program is known to run and its process has no name to give.
+<code>imagePath</code> and <code>sdkVersion</code> are null when they are unknown. Later versions of the report
+add fields, and <code>schemaVersion</code> goes up only when a field that exists changes.</p>
+<p><code>HMUninstallReport</code> holds the same things as <code>Status</code>, <code>IsPreview</code>, <code>RunningPrograms</code> (a
+list of <code>HMRunningProgram</code>) and <code>Entries</code> (a list of <code>HMUninstallEntry</code> with <code>Kind</code>,
+<code>Location</code>, <code>Outcome</code> and <code>Reason</code>).</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
 <th>Kind</th>
-<th>Location</th>
+<th>What its location holds</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>devnode</code></td>
-<td>Device instance ID</td>
+<td>The device instance ID</td>
 </tr>
 <tr>
 <td><code>interface registration</code></td>
-<td>Registry path under <code>HKLM</code></td>
+<td>The registry path under <code>HKLM</code></td>
 </tr>
 <tr>
 <td><code>shared registry key</code></td>
-<td>A GameInput mapping table</td>
+<td>A GameInput table</td>
 </tr>
 <tr>
 <td><code>shared registry value</code></td>
-<td>A joy.cpl <code>OEMName</code> value</td>
+<td>A <code>joy.cpl</code> name</td>
 </tr>
 <tr>
 <td><code>WinUSB binding</code></td>
-<td>The adapter's device instance ID</td>
+<td>The adapter’s device instance ID</td>
 </tr>
 <tr>
 <td><code>OEM name override</code></td>
-<td>The override's record under <code>HKLM\SOFTWARE\HIDMaestroOemOverrides</code></td>
+<td>The override’s record under <code class="pf-long">HKLM\<wbr/>SOFTWARE\<wbr/>HIDMaestro<wbr/>OemOverrides</code></td>
 </tr>
 <tr>
 <td><code>DeviceOverrides key</code></td>
-<td>Registry path under <code>HKLM</code></td>
+<td>The registry path under <code>HKLM</code></td>
 </tr>
 <tr>
 <td><code>OpenVR registration</code></td>
-<td>The <code>openvrpaths.vrpath</code> file</td>
+<td>The <code>openvrpaths.<wbr/>vrpath</code> file</td>
 </tr>
 <tr>
 <td><code>driver package</code></td>
@@ -2418,50 +2406,58 @@
 </tr>
 <tr>
 <td><code>WUDF service key</code></td>
-<td>Registry path under <code>HKLM</code></td>
+<td>The registry path under <code>HKLM</code></td>
 </tr>
 <tr>
 <td><code>registry key</code></td>
-<td>Registry path under <code>HKLM</code></td>
+<td>The registry path under <code>HKLM</code></td>
 </tr>
 <tr>
 <td><code>certificate</code></td>
-<td><code>LocalMachine\&lt;store&gt;\&lt;thumbprint&gt;</code></td>
+<td><code class="pf-long">LocalMachine\<wbr/>&lt;store&gt;\<wbr/>&lt;thumbprint&gt;</code></td>
 </tr>
 <tr>
 <td><code>folder</code></td>
-<td>Path</td>
+<td>The path</td>
 </tr>
 <tr>
 <td><code>service setting</code></td>
-<td>GameInputSvc's start type</td>
+<td>The start type of <code>GameInputSvc</code></td>
 </tr>
 <tr>
 <td><code>removal step</code></td>
-<td>A step that could not run or list, with the exception</td>
+<td>A step that could not run, with the error</td>
 </tr>
 </tbody>
-</table>
-<p>The usbip-win2 part reports <code>devnode</code>, <code>driver package</code>, <code>service</code>, <code>registry key</code>, <code>registry value</code>, <code>scheduled task</code>, <code>folder</code>, <code>file</code>, <code>Apps entry</code>, <code>hardware id</code> and <code>USB/IP import</code>.</p>
-<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
-<p>Battery scenario S101 checks that the tool's preview and <code>HMUninstall.Preview</code> change nothing. Where Windows Sandbox exists, it removes HIDMaestro inside the sandbox with a composite controller up, and checks that nothing but the items the report keeps is left, that planted junctions are not followed, that a file in use waits for the next start only inside <code>%ProgramFiles%\HIDMaestro</code>, and that a program started during the removal waits for it to end and then keeps its controller. S73 runs the usbip-win2 part of a removal in a sandbox of its own. See <a href="../../reference/testing-and-verification/">Testing and Verification</a>.</p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="../../sdk/programs-side-by-side/">Programs Side by Side</a>: the owner claims, the deploy lock and the <code>Everything</code> cleanup a removal builds on.</li>
-<li><a href="../../reference/driver-install-and-signing/">Driver Install and Signing</a>: what <code>InstallDriver</code> puts on the machine.</li>
-<li><a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/UNINSTALL.md"><code>docs/UNINSTALL.md</code></a>: this page's source in the repository.</li>
-</ul>
+</table></div>
+<p>The usbip-win2 part also reports <code>service</code>, <code>registry value</code>, <code>scheduled task</code>, <code>file</code>,
+<code>Apps entry</code>, <code>hardware id</code> and <code>USB/IP import</code>.</p>
+<hr/>
+<h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
+<p>Scenarios S73 and S101 of the <a href="../../reference/testing-and-verification/">regression battery</a> run the
+removal in Windows Sandbox. <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/UNINSTALL.md"><code>docs/UNINSTALL.md</code></a>
+in the repository has every rule of it.</p>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../platform-support/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Platform support</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../migration/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Moving from 1.x</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2482,61 +2478,51 @@
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../quickstart/">Quickstart</a></li>
+          <li><a href="../../sdk/sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../installation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Installation">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Installation
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../platform-support/" class="md-footer__link md-footer__link--next" aria-label="Next: Platform support">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Platform support
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -2551,10 +2537,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="From a copy of the source to a DualSense and an Xbox 360 controller in joy.cpl, with input going out and rumble coming back.">
       
       
       
         <link rel="canonical" href="https://hidmaestro.org/docs/start/quickstart/">
       
       
-        <link rel="prev" href="../platform-support/">
+        <link rel="prev" href="../installation/">
       
       
         <link rel="next" href="../glossary/">
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Quickstart - HIDMaestro Documentation</title>
-      
-    
+    <title>Quickstart - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="Quickstart - HIDMaestro">
+  <meta property="og:description" content="From a copy of the source to a DualSense and an Xbox 360 controller in joy.cpl, with input going out and rumble coming back.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/start/quickstart/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Quickstart
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -416,86 +433,61 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label"  aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -503,86 +495,21 @@
       <a href="../installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../removing-hidmaestro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Removing HIDMaestro
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -593,44 +520,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -639,15 +552,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#1-load-the-profiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        1. Load the profiles
       
     </span>
   </a>
@@ -655,10 +568,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-0-orphan-recovery" class="md-nav__link">
+  <a href="#2-install-the-driver" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 0: orphan recovery
+        2. Install the driver
       
     </span>
   </a>
@@ -666,10 +579,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-1-context-profiles" class="md-nav__link">
+  <a href="#3-create-two-controllers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1: context + profiles
+        3. Create two controllers
       
     </span>
   </a>
@@ -677,10 +590,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-2-install-the-driver" class="md-nav__link">
+  <a href="#4-listen-to-the-game" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 2: install the driver
+        4. Listen to the game
       
     </span>
   </a>
@@ -688,10 +601,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-3-create-two-virtual-controllers" class="md-nav__link">
+  <a href="#5-send-input" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3: create two virtual controllers
+        5. Send input
       
     </span>
   </a>
@@ -699,10 +612,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-3a-override-the-joycpl-label" class="md-nav__link">
+  <a href="#6-name-it-in-joycpl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3a: override the joy.cpl label
+        6. Name it in joy.cpl
       
     </span>
   </a>
@@ -710,10 +623,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-subscribe-to-output-events" class="md-nav__link">
+  <a href="#7-clean-up" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: subscribe to output events
+        7. Clean up
       
     </span>
   </a>
@@ -721,32 +634,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-5-submit-input" class="md-nav__link">
+  <a href="#check-every-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 5: submit input
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-6-cleanup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 6: cleanup
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verifying-it-worked" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verifying it worked
+        Check every API
       
     </span>
   </a>
@@ -771,11 +662,10 @@
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -783,27 +673,56 @@
       <a href="../glossary/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Glossary
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -811,27 +730,18 @@
       <a href="../migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -841,97 +751,92 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../sdk/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../sdk/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -939,111 +844,18 @@
       <a href="../../sdk/sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1051,223 +863,56 @@
       <a href="../../sdk/output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+      <a href="../../sdk/force-feedback/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
+    HID descriptor builder
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/switch2-pro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1275,27 +920,249 @@
       <a href="../../sdk/oem-name-override/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
+    OEM name override
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1305,79 +1172,77 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1385,27 +1250,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1413,27 +1288,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1441,27 +1307,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1469,34 +1326,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1504,17 +1351,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1526,95 +1365,98 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
-      
-        
-      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../reference/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0" aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" >
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1622,27 +1464,18 @@
       <a href="../../reference/architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1650,27 +1483,18 @@
       <a href="../../reference/umdf2-driver-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1678,55 +1502,18 @@
       <a href="../../reference/xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1734,83 +1521,37 @@
       <a href="../../reference/shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    SwDevice and PnP
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/multi-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1818,27 +1559,37 @@
       <a href="../../reference/lifecycle-and-teardown/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1846,27 +1597,140 @@
       <a href="../../reference/driver-install-and-signing/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Driver install and signing
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -1874,27 +1738,18 @@
       <a href="../../reference/build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1902,27 +1757,18 @@
       <a href="../../reference/testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1930,32 +1776,38 @@
       <a href="../../reference/references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -1968,7 +1820,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1977,15 +1831,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#1-load-the-profiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        1. Load the profiles
       
     </span>
   </a>
@@ -1993,10 +1847,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-0-orphan-recovery" class="md-nav__link">
+  <a href="#2-install-the-driver" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 0: orphan recovery
+        2. Install the driver
       
     </span>
   </a>
@@ -2004,10 +1858,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-1-context-profiles" class="md-nav__link">
+  <a href="#3-create-two-controllers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1: context + profiles
+        3. Create two controllers
       
     </span>
   </a>
@@ -2015,10 +1869,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-2-install-the-driver" class="md-nav__link">
+  <a href="#4-listen-to-the-game" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 2: install the driver
+        4. Listen to the game
       
     </span>
   </a>
@@ -2026,10 +1880,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-3-create-two-virtual-controllers" class="md-nav__link">
+  <a href="#5-send-input" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3: create two virtual controllers
+        5. Send input
       
     </span>
   </a>
@@ -2037,10 +1891,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-3a-override-the-joycpl-label" class="md-nav__link">
+  <a href="#6-name-it-in-joycpl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 3a: override the joy.cpl label
+        6. Name it in joy.cpl
       
     </span>
   </a>
@@ -2048,10 +1902,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-subscribe-to-output-events" class="md-nav__link">
+  <a href="#7-clean-up" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: subscribe to output events
+        7. Clean up
       
     </span>
   </a>
@@ -2059,32 +1913,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-5-submit-input" class="md-nav__link">
+  <a href="#check-every-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 5: submit input
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#step-6-cleanup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 6: cleanup
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verifying-it-worked" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verifying it worked
+        Check every API
       
     </span>
   </a>
@@ -2113,198 +1945,232 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Start</a></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
-
-
-
-<h1 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h1>
-<p>The shortest possible path from "I just cloned this repo" to "I have a virtual Xbox 360 controller and a virtual DualSense both visible in <code>joy.cpl</code>, both responding to input, and rumble events being captured".</p>
-<p>The walkthrough mirrors <code>example/SdkDemo/Program.cs</code>: a minimal SDK consumer that exercises every public surface.</p>
-<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<ul>
-<li>HIDMaestro built (<code>scripts\build_all.cmd</code>: see <a href="../installation/">Installation</a>).</li>
-<li>An elevated terminal. <code>CreateController</code> and <code>InstallDriver</code> require admin.</li>
-</ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dotnet run --project example\SdkDemo
+<h1 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">¶</a></h1>
+<p class="pf-lede">From a copy of the source to a DualSense and an Xbox 360 controller in <code>joy.cpl</code>, with input going out and rumble coming back.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#1-load-the-profiles">1. Load the profiles</a></li><li><a href="#2-install-the-driver">2. Install the driver</a></li><li><a href="#3-create-two-controllers">3. Create two controllers</a></li><li><a href="#4-listen-to-the-game">4. Listen to the game</a></li><li><a href="#5-send-input">5. Send input</a></li><li><a href="#6-name-it-in-joycpl">6. Name it in joy.cpl</a></li><li><a href="#7-clean-up">7. Clean up</a></li><li><a href="#check-every-api">Check every API</a></li><li><a href="#where-to-go-from-here">Where to go from here</a></li></ul></details>
+<figure class="pf-figure"><picture><source sizes="(min-width: 76.25em) 780px, (min-width: 60em) 70vw, 96vw" srcset="/assets/hero/xbox360-half-900.avif 900w, /assets/hero/xbox360-half-1400.avif 1400w, /assets/hero/xbox360-half-2200.avif 2200w, /assets/hero/xbox360-half-3200.avif 3200w" type="image/avif"/><img alt="An Xbox 360 controller, its left half drawn in lines of light and its right half real" decoding="async" height="788" src="/assets/hero/xbox360-half.jpg" width="1400"/></picture></figure>
+<p>Build HIDMaestro once with <code>scripts\build_all.cmd</code> (<a href="../installation/">Installation</a>).
+Then open a terminal as administrator and run the demo:</p>
+<div class="language-text highlight"><pre><span></span><code>dotnet run --project example\SdkDemo
 </code></pre></div>
-<p>That's it. Five seconds later you have two virtual controllers, the demo pulses inputs through them for a few seconds, captures any rumble the OS sends back, and disposes everything cleanly. Open <code>joy.cpl</code> while the demo runs to see them.</p>
-<p>The rest of this page walks through what just happened.</p>
-<hr />
-<h2 id="step-0-orphan-recovery">Step 0: orphan recovery<a class="headerlink" href="#step-0-orphan-recovery" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">recovered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMOemNameOverride</span><span class="p">.</span><span class="n">RecoverOrphans</span><span class="p">();</span>
+<p>A few seconds later the computer has two more controllers. The demo sends input to
+both, prints what games send back, and removes them again. Open <code>joy.cpl</code> while it
+runs to see them. The rest of this page goes through what it does.</p>
+<hr/>
+<h2 id="1-load-the-profiles">1. Load the profiles<a class="headerlink" href="#1-load-the-profiles" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMContext</span><span class="p">();</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">LoadDefaultProfiles</span><span class="p">();</span><span class="w">   </span><span class="c1">// returns 344</span>
 </code></pre></div>
-<p>If the previous run of any HIDMaestro consumer crashed mid-execution and had set OEM-name overrides for <code>joy.cpl</code> labels, those would persist as registry entries pointing at labels for VID:PIDs that no longer have a virtual. <code>RecoverOrphans</code> reads the pending-override hive at <code>HKLM\SOFTWARE\HIDMaestroOemOverrides</code> and restores every captured pre-override value.</p>
-<p>Safe to call on every startup. Returns the number restored. See <a href="../../sdk/oem-name-override/">OEM Name Override</a> for the crash-safe write protocol.</p>
-<hr />
-<h2 id="step-1-context-profiles">Step 1: context + profiles<a class="headerlink" href="#step-1-context-profiles" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMContext</span><span class="p">();</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kt">int</span><span class="w"> </span><span class="n">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">LoadDefaultProfiles</span><span class="p">();</span><span class="w">   </span><span class="c1">// returns 344</span>
+<p><code>HMContext</code> is where everything starts. A program needs one. Its constructor returns
+at once and prepares the driver files and the profiles in the background.</p>
+<p><code>LoadDefaultProfiles</code> reads the catalog out of <code>HIDMaestro.Core.dll</code>, so your program
+ships no profile files. To read profiles from a folder, call
+<code>Load<wbr/>Profiles<wbr/>From<wbr/>Directory(path)</code>. Afterward <code>ctx.AllProfiles</code> holds them, and
+<code>ctx.<wbr/>GetProfile(<wbr/>"xbox-360-wired")</code> returns one.</p>
+<hr/>
+<h2 id="2-install-the-driver">2. Install the driver<a class="headerlink" href="#2-install-the-driver" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">ctx</span><span class="p">.</span><span class="n">InstallDriver</span><span class="p">();</span>
 </code></pre></div>
-<p><code>HMContext</code> is the SDK's process-wide entry point. The constructor is cheap: it kicks off three background prewarm tasks (staging the driver payload when a deploy is coming, profile catalog parse, GameInput service warm-up) but doesn't block.</p>
-<p><code>LoadDefaultProfiles</code> reads the embedded JSON catalog out of <code>HIDMaestro.Core.dll</code>. Consumers don't need to ship profile files alongside their app. To load profiles from disk instead (custom directory, modded profiles), use <code>LoadProfilesFromDirectory(path)</code>.</p>
-<p>After this call, <code>ctx.AllProfiles</code> is populated and <code>ctx.GetProfile("xbox-360-wired")</code> resolves.</p>
-<hr />
-<h2 id="step-2-install-the-driver">Step 2: install the driver<a class="headerlink" href="#step-2-install-the-driver" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ctx</span><span class="p">.</span><span class="n">InstallDriver</span><span class="p">();</span>
-</code></pre></div>
-<p>Idempotent. On a fresh machine this:</p>
+<p>On a computer without the driver, this call:</p>
 <ol>
-<li>Removes the controllers of programs that exited without removing theirs. A running program's controllers stay.</li>
-<li>Takes the machine-wide deploy lock, so two programs never deploy at once.</li>
-<li>Generates a per-machine self-signed certificate if needed.</li>
-<li>Stages the embedded driver payload under <code>%ProgramFiles%\HIDMaestro\Staging</code>, writable only by Administrators and SYSTEM, and checks each file's SHA-256.</li>
-<li>Signs <code>HIDMaestro.dll</code>, <code>HMXInput.dll</code>, and the catalog files.</li>
-<li>Calls <code>pnputil /add-driver</code> for both INFs.</li>
+<li>removes the controllers of programs that ended without removing theirs. A running program’s controllers stay.</li>
+<li>takes a lock, so two programs never install at once.</li>
+<li>makes a certificate for this computer, if it has none.</li>
+<li>writes the driver files to a folder that only administrators and the system can change, and checks each against its SHA-256.</li>
+<li>signs the driver and its catalogs.</li>
+<li>adds both packages to Windows’ driver store.</li>
 </ol>
-<p>Total: ~1.7s on a clean machine, ~50 ms on a machine where the same hash is already installed. A newer installed driver, or an older one that controllers run on, is kept, and <code>ctx.LastDriverInstall</code> says which. See <a href="../../sdk/programs-side-by-side/">Programs Side by Side</a>.</p>
-<p>Throws <code>UnauthorizedAccessException</code> if the calling process isn't elevated and has a deploy to do. A process that is not elevated and finds this build's driver installed gets <code>AlreadyCurrent</code>. Throws <code>InvalidOperationException</code> if any signing or <code>pnputil</code> step fails.</p>
-<hr />
-<h2 id="step-3-create-two-virtual-controllers">Step 3: create two virtual controllers<a class="headerlink" href="#step-3-create-two-virtual-controllers" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">ds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">&quot;dualsense&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">();</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kt">var</span><span class="w"> </span><span class="n">x360</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">&quot;xbox-360-wired&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">();</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctrl0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ds</span><span class="p">);</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctrl1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">x360</span><span class="p">);</span>
+<p>When the driver is there already, the call returns after 40 to 60 ms. It keeps a
+driver that is newer, and <code>ctx.LastDriverInstall</code> says what it did.</p>
+<p>The call throws <code>Unauthorized<wbr/>Access<wbr/>Exception</code> when it has something to install and the
+program does not run as administrator, and <code>Invalid<wbr/>Operation<wbr/>Exception</code> when a step
+fails.</p>
+<hr/>
+<h2 id="3-create-two-controllers">3. Create two controllers<a class="headerlink" href="#3-create-two-controllers" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">ds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"dualsense"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">x360</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"xbox-360-wired"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">();</span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctrl0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ds</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctrl1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">x360</span><span class="p">);</span>
 </code></pre></div>
-<p><code>CreateController</code> takes the lowest free slot in the context (linear scan from 0) and a machine-wide transport index, runs the per-archetype <code>SetupController</code> orchestration, and returns once the device's HID child has reached <code>DN_STARTED</code> and any required XInput slot has been claimed (capped at 500ms post-v1.3.2).</p>
-<p>Measured before v2.0.0: ~200 ms warm for a single controller, ~1 s for two mixed. Since v2.0.0 each create waits for Windows' pending device installs, the previous create's included, before it registers its devnode, and no live run has timed that.</p>
-<p><code>ctrl0</code> is the DualSense at slot 0. <code>ctrl1</code> is the Xbox 360 Wired at slot 1. In a program running alone their transport indices are 0 and 1 as well. A running program built on HIDMaestro 1.12.0 moves them to 64 and 65. The XInput slot allocator hands the Xbox 360 user-index 0 (DualSense doesn't claim an XInput slot: it's a non-Xbox-VID profile).</p>
-<p><code>using var</code> matters: <code>Dispose</code> removes the device and frees the kernel slot. Forgetting it leaks the virtual until <code>HMContext.Dispose()</code> runs.</p>
-<hr />
-<h2 id="step-3a-override-the-joycpl-label">Step 3a: override the joy.cpl label<a class="headerlink" href="#step-3a-override-the-joycpl-label" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">HMOemNameOverride</span><span class="p">.</span><span class="n">Set</span><span class="p">(</span><span class="n">x360</span><span class="p">.</span><span class="n">VendorId</span><span class="p">,</span><span class="w"> </span><span class="n">x360</span><span class="p">.</span><span class="n">ProductId</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My Custom 360&quot;</span><span class="p">);</span>
+<p><code>CreateController</code> returns once Windows has started the device, and, for an Xbox
+controller, once XInput has given it a slot. A DualShock 4 takes about 0.2 seconds and an
+Xbox 360 controller about 0.4.</p>
+<p><code>ctrl0</code> is the DualSense in slot 0 of your context, and <code>ctrl1</code> the Xbox 360
+controller in slot 1. XInput counts Xbox controllers alone, so the Xbox 360 controller
+is XInput’s number 0.</p>
+<p>Write <code>using</code>. <code>Dispose</code> removes the device from Windows. A controller you forget
+stays until the context is disposed.</p>
+<hr/>
+<h2 id="4-listen-to-the-game">4. Listen to the game<a class="headerlink" href="#4-listen-to-the-game" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">ctrl0</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"DualSense: {packet.Source}, report 0x{packet.ReportId:X2}, "</span>
+<span class="w">        </span><span class="o">+</span><span class="w"> </span><span class="s">$"{packet.Data.Length} bytes"</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="n">ctrl1</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">XInput</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Five bytes of XInput rumble: command, size, low motor, high motor, reserved.</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bytes</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"Xbox 360: low {bytes[2]:X2}, high {bytes[3]:X2}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
 </code></pre></div>
-<p><code>joy.cpl</code> and DirectInput consumers will now show "My Custom 360" instead of "Controller (XBOX 360 For Windows)" for any VID_045E:PID_028E device until you <code>Clear</code>. The label sources from three registry locations and Windows pre-populates at least one for many clone PIDs: <code>Set</code> writes all three in a single transaction under a global mutex, capturing the prior values to the pending hive first so a crash doesn't leave the override stuck. See <a href="../../sdk/oem-name-override/">OEM Name Override</a> for the full mechanism.</p>
-<hr />
-<h2 id="step-4-subscribe-to-output-events">Step 4: subscribe to output events<a class="headerlink" href="#step-4-subscribe-to-output-events" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ctrl0</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">{</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;DS rumble  src={packet.Source}  rid=0x{packet.ReportId:X2}  bytes={packet.Data.Length}&quot;</span><span class="p">);</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">};</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">ctrl1</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">{</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">XInput</span><span class="p">)</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="c1">// 5-byte XInput rumble: cmd, size, lo, hi, reserved</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">;</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bytes</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;X360 rumble  lo={bytes[2]:X2}  hi={bytes[3]:X2}&quot;</span><span class="p">);</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="p">};</span>
+<p>What a game sends to the controller arrives here: rumble, lights, trigger effects and
+force feedback. Several events in a row are normal. A force feedback game writes an
+effect in three packets within 3 ms, and each raises its own event.</p>
+<p>The handler runs on the SDK’s reader thread, not on your window’s thread. Keep it
+short. The driver holds the last 64 packets, and a handler that stalls longer than that
+loses the oldest. <a href="../../sdk/output-passthrough/">Output passthrough</a> explains the
+packets.</p>
+<hr/>
+<h2 id="5-send-input">5. Send input<a class="headerlink" href="#5-send-input" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">sw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Diagnostics</span><span class="p">.</span><span class="n">Stopwatch</span><span class="p">.</span><span class="n">StartNew</span><span class="p">();</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">sw</span><span class="p">.</span><span class="n">Elapsed</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromSeconds</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">sw</span><span class="p">.</span><span class="n">Elapsed</span><span class="p">.</span><span class="n">TotalSeconds</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MathF</span><span class="p">.</span><span class="n">PI</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ctrl0</span><span class="p">.</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMGamepadStateHelpers</span><span class="p">.</span><span class="n">StandardAxes</span><span class="p">(</span><span class="n">ctrl0</span><span class="p">.</span><span class="n">Profile</span><span class="p">,</span>
+<span class="w">            </span><span class="n">leftStickX</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">MathF</span><span class="p">.</span><span class="n">Cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">// 0 to 1, with 0.5 in the center</span>
+<span class="w">            </span><span class="n">leftStickY</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">MathF</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">Cross</span><span class="p">,</span><span class="w">                      </span><span class="c1">// the same button as HMButton.A</span>
+<span class="w">        </span><span class="n">Hat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMHat</span><span class="p">.</span><span class="n">North</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">ctrl1</span><span class="p">.</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMGamepadStateHelpers</span><span class="p">.</span><span class="n">StandardAxes</span><span class="p">(</span><span class="n">ctrl1</span><span class="p">.</span><span class="n">Profile</span><span class="p">,</span>
+<span class="w">            </span><span class="n">leftTrigger</span><span class="p">:</span><span class="w"> </span><span class="n">t</span><span class="p">,</span>
+<span class="w">            </span><span class="n">rightTrigger</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">A</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">Start</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">Thread</span><span class="p">.</span><span class="n">Sleep</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span><span class="w">   </span><span class="c1">// 125 times a second</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>The output channel is a 64-slot ring, and the driver wakes the SDK's reader thread for each packet. Multiple <code>OutputReceived</code> invocations in a row are normal: DirectInput PID FFB writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms and all three surface here. See <a href="../../sdk/output-passthrough/">Output Passthrough</a> for the wire format and decoding.</p>
-<p>Handlers run on that thread, <strong>not</strong> your UI thread. Marshal back if needed. Keep handlers cheap: when a handler stalls while a host writes more than 64 packets, the oldest get overwritten.</p>
-<hr />
-<h2 id="step-5-submit-input">Step 5: submit input<a class="headerlink" href="#step-5-submit-input" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">sw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="n">Diagnostics</span><span class="p">.</span><span class="n">Stopwatch</span><span class="p">.</span><span class="n">StartNew</span><span class="p">();</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">sw</span><span class="p">.</span><span class="n">Elapsed</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromSeconds</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">sw</span><span class="p">.</span><span class="n">Elapsed</span><span class="p">.</span><span class="n">TotalSeconds</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">);</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MathF</span><span class="p">.</span><span class="n">PI</span><span class="p">;</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="n">ctrl0</span><span class="p">.</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">        </span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMGamepadStateHelpers</span><span class="p">.</span><span class="n">StandardAxes</span><span class="p">(</span><span class="n">ctrl0</span><span class="p">.</span><span class="n">Profile</span><span class="p">,</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">            </span><span class="n">leftStickX</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">MathF</span><span class="p">.</span><span class="n">Cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">    </span><span class="c1">// [0..1] uniform; 0.5 = center</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">            </span><span class="n">leftStickY</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">MathF</span><span class="p">.</span><span class="n">Sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">        </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">Cross</span><span class="p">,</span><span class="w">                       </span><span class="c1">// Sony alias for HMButton.A</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="n">Hat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMHat</span><span class="p">.</span><span class="n">North</span><span class="p">,</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">    </span><span class="p">});</span>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="n">ctrl1</span><span class="p">.</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">        </span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMGamepadStateHelpers</span><span class="p">.</span><span class="n">StandardAxes</span><span class="p">(</span><span class="n">ctrl1</span><span class="p">.</span><span class="n">Profile</span><span class="p">,</span>
-<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="w">            </span><span class="n">leftTrigger</span><span class="p">:</span><span class="w"> </span><span class="n">t</span><span class="p">,</span>
-<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">            </span><span class="n">rightTrigger</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">),</span>
-<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">        </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">A</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">Start</span><span class="p">,</span>
-<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">    </span><span class="p">});</span>
-<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
-<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="w">    </span><span class="n">Thread</span><span class="p">.</span><span class="n">Sleep</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span><span class="w">   </span><span class="c1">// 125 Hz; consumers typically run at the rate of their input source</span>
-<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="p">}</span>
+<p><code>HMGamepadState</code> is one moment of a controller. Every stick, trigger, pedal and wheel
+has a value from 0 to 1 in <code>Axes</code>. A stick rests at 0.5 and a trigger at 0. Buttons are
+flags, and the hat is a direction. The SDK writes the state into the reports of the
+controller you created, so the same code drives a DualSense, an Xbox 360 controller or
+an arcade stick.</p>
+<p><code>StandardAxes</code> puts two sticks and two triggers on the axes this profile uses. For a
+wheel, a throttle or a pedal, name the axis yourself: <code>state.<wbr/>Axes[HMAxis.<wbr/>Slider] = 0.7f</code>.</p>
+<p>The state also has the touchpad, motion, battery and the DualShock 3’s button pressure.
+For anything else, build the bytes yourself and call <code>SubmitRawReport</code>.</p>
+<p>You decide how often to send. The driver wakes for each state and sleeps between them,
+so a high rate costs no more than its own calls. PadForge sends 1,000 a second.</p>
+<hr/>
+<h2 id="6-name-it-in-joycpl">6. Name it in joy.cpl<a class="headerlink" href="#6-name-it-in-joycpl" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">recovered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMOemNameOverride</span><span class="p">.</span><span class="n">RecoverOrphans</span><span class="p">();</span><span class="w">   </span><span class="c1">// once, at the start</span>
+
+<span class="n">HMOemNameOverride</span><span class="p">.</span><span class="n">Set</span><span class="p">(</span><span class="n">x360</span><span class="p">.</span><span class="n">VendorId</span><span class="p">,</span><span class="w"> </span><span class="n">x360</span><span class="p">.</span><span class="n">HidProductId</span><span class="p">,</span><span class="w"> </span><span class="s">"My Custom 360"</span><span class="p">);</span>
+<span class="c1">// ...</span>
+<span class="n">HMOemNameOverride</span><span class="p">.</span><span class="n">Clear</span><span class="p">(</span><span class="n">x360</span><span class="p">.</span><span class="n">VendorId</span><span class="p">,</span><span class="w"> </span><span class="n">x360</span><span class="p">.</span><span class="n">HidProductId</span><span class="p">);</span>
 </code></pre></div>
-<p><code>HMGamepadState</code> is the abstract input frame. Analog inputs live in a single <code>Dictionary&lt;HMAxis, float&gt; Axes</code> keyed by HID usage; values normalize to <code>[0..1]</code> (0.5 = centered for signed axes, 0.0 = released for unsigned). Buttons stay as a flags bitmask, hat as a cardinal/diagonal enum. The SDK encodes into the active profile's HID descriptor: you don't need to know whether the target is a DualSense, Xbox 360, or arcade stick.</p>
-<p>For the common 4-stick + 2-trigger gamepad shape, <code>HMGamepadStateHelpers.StandardAxes(profile, ...)</code> resolves the canonical <code>(LX, LY, RX, RY, LT, RT)</code> slots into the right axis keys per profile (Sony's Z=right-stick, Rx=left-trigger axis map is honored). For HOTAS / wheel / pedal devices, drive any descriptor-declared usage directly: <code>state.Axes[HMAxis.Slider] = 0.7f</code>.</p>
-<p>The struct also carries the Sony touchpad, motion, battery and DualShock 3 button pressure. For data it doesn't model, such as vendor extensions, use <code>SubmitRawReport</code> with bytes you assembled yourself.</p>
-<p>There is no SDK-managed pump thread. The consumer drives the cadence. PadForge runs at 1000 Hz; the demo runs at 125 Hz; a profile-switch utility might submit zero frames. The driver's worker thread reads from shared memory event-driven, so submit rate and idle CPU cost are independent.</p>
-<hr />
-<h2 id="step-6-cleanup">Step 6: cleanup<a class="headerlink" href="#step-6-cleanup" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">HMOemNameOverride</span><span class="p">.</span><span class="n">Clear</span><span class="p">(</span><span class="n">x360</span><span class="p">.</span><span class="n">VendorId</span><span class="p">,</span><span class="w"> </span><span class="n">x360</span><span class="p">.</span><span class="n">ProductId</span><span class="p">);</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="c1">// `using` disposes ctrl0, ctrl1, and ctx as the scope ends.</span>
+<p><code>joy.cpl</code> and DirectInput games now show “My Custom 360” for every device with those
+IDs until you call <code>Clear</code>. <code>Set</code> records the old name first. If your program crashes,
+<code>RecoverOrphans</code> puts it back at the next start. See
+<a href="../../sdk/oem-name-override/">OEM name override</a>.</p>
+<hr/>
+<h2 id="7-clean-up">7. Clean up<a class="headerlink" href="#7-clean-up" title="Permanent link">¶</a></h2>
+<p>The <code>using</code> lines remove both controllers at the end of their block. To remove several
+at once, let the context do it:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">ctx</span><span class="p">.</span><span class="n">DisposeControllersInParallel</span><span class="p">(</span>
+<span class="w">    </span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ctrl0</span><span class="p">,</span><span class="w"> </span><span class="n">ctrl1</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">perControllerCallback</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{c.Profile.Id} removed in {ms} ms"</span><span class="p">));</span>
 </code></pre></div>
-<p>Each <code>HMController.Dispose()</code> removes its device via <code>DIF_REMOVE</code> and (for SwD-enumerated profiles) closes the <code>HSWDEVICE</code> handle so the kernel cascade fires. <code>HMContext.Dispose()</code> disposes any controllers it still owns plus the prewarm threads.</p>
-<p>For batch teardown of N controllers without N orphan-sweeps, use <code>DisposeControllersInParallel</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ctx</span><span class="p">.</span><span class="n">DisposeControllersInParallel</span><span class="p">(</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ctrl0</span><span class="p">,</span><span class="w"> </span><span class="n">ctrl1</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">perControllerCallback</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;  {c.Profile.Id} disposed in {ms} ms&quot;</span><span class="p">));</span>
+<hr/>
+<h2 id="check-every-api">Check every API<a class="headerlink" href="#check-every-api" title="Permanent link">¶</a></h2>
+<p><code>verify.py</code> asks XInput, DirectInput, HIDAPI, a browser and Windows.Gaming.Input for the
+controllers and compares the answers. Run it in a second terminal while the demo runs:</p>
+<div class="language-text highlight"><pre><span></span><code>python scripts\verify.py --controllers 2
 </code></pre></div>
-<p>The system-wide HID orphan sweep runs once at the end instead of per-controller. The removals themselves run one at a time, so the batch takes about the sum of the controllers' removals.</p>
-<hr />
-<h2 id="verifying-it-worked">Verifying it worked<a class="headerlink" href="#verifying-it-worked" title="Permanent link">&para;</a></h2>
-<p>While the demo is running, in another terminal:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>:: Cross-API validation: DInput axes, XInput slots, HIDAPI bus, browser, WGI
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python scripts\verify.py --controllers 2
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>:: Pretty PnP tree
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>powershell -c &quot;Get-PnpDevice -Status OK | Where-Object FriendlyName -like &#39;*Game*&#39;&quot;
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>:: GUI verification
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>joy.cpl
-</code></pre></div>
-<p><code>scripts\verify.py</code> is the tool every README screenshot was produced with. Returns exit 0 if every API agrees the controllers exist and report sane state. See <a href="../../reference/testing-and-verification/">Testing and Verification</a> for what it actually checks per-API.</p>
-<hr />
-<h2 id="where-to-go-from-here">Where to go from here<a class="headerlink" href="#where-to-go-from-here" title="Permanent link">&para;</a></h2>
-<table>
+<p>It returns 0 when every API sees them.
+<a href="../../reference/testing-and-verification/">Testing and verification</a> says what it checks.</p>
+<hr/>
+<h2 id="where-to-go-from-here">Where to go from here<a class="headerlink" href="#where-to-go-from-here" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
-<th>You want to...</th>
+<th>You want to</th>
 <th>Read</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Understand every method on <code>HMContext</code> / <code>HMController</code></td>
-<td><a href="../../sdk/sdk-reference/">SDK Reference</a></td>
+<td>Know every method of <code>HMContext</code> and <code>HMController</code></td>
+<td><a href="../../sdk/sdk-reference/">SDK reference</a></td>
 </tr>
 <tr>
-<td>Build a custom controller (not in the catalog)</td>
-<td><a href="../../profiles/custom-profiles/">Custom Profiles</a> + <a href="../../sdk/hid-descriptor-builder/">HID Descriptor Builder</a></td>
+<td>Find a device’s profile</td>
+<td><a href="../../profiles/catalog/">Every profile</a></td>
 </tr>
 <tr>
-<td>Capture a real device's descriptor and ship it as a profile</td>
-<td><a href="../../profiles/profile-extractor/">Profile Extractor</a></td>
+<td>Build a controller the catalog lacks</td>
+<td><a href="../../profiles/custom-profiles/">Custom profiles</a></td>
 </tr>
 <tr>
-<td>Submit a profile back to the catalog</td>
-<td><a href="../../profiles/contributing-profiles/">Contributing Profiles</a></td>
+<td>Capture a controller you own</td>
+<td><a href="../../profiles/profile-extractor/">Profile extractor</a></td>
 </tr>
 <tr>
-<td>Implement DirectInput PID FFB</td>
-<td><a href="../../sdk/force-feedback/">Force Feedback</a></td>
+<td>Drive a wheel’s force feedback</td>
+<td><a href="../../sdk/force-feedback/">Force feedback</a></td>
 </tr>
 <tr>
-<td>Understand how the driver actually works</td>
-<td><a href="../../reference/architecture-overview/">Architecture Overview</a> &rarr; <a href="../../reference/umdf2-driver-internals/">UMDF2 Driver Internals</a></td>
+<td>Know how the driver works</td>
+<td><a href="../../reference/architecture-overview/">Architecture overview</a></td>
 </tr>
 <tr>
-<td>Diagnose a missing virtual or a stuck install</td>
+<td>Find out why a controller is missing</td>
 <td><a href="../../troubleshooting/">Troubleshooting</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../installation/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Installation</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../glossary/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Glossary</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2325,61 +2191,51 @@
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="./">Quickstart</a></li>
+          <li><a href="../../sdk/sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../platform-support/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Platform support">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Platform support
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../glossary/" class="md-footer__link md-footer__link--next" aria-label="Next: Glossary">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Glossary
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -2394,10 +2250,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

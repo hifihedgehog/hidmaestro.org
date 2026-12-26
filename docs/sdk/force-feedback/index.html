@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="HID PID 1.0 force feedback for DirectInput games, from the descriptor to the effect packets your program receives.">
       
       
       
         <link rel="canonical" href="https://hidmaestro.org/docs/sdk/force-feedback/">
       
       
-        <link rel="prev" href="../hid-descriptor-builder/">
+        <link rel="prev" href="../output-passthrough/">
       
       
-        <link rel="next" href="../output-passthrough/">
+        <link rel="next" href="../hid-descriptor-builder/">
       
       
         
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Force Feedback - HIDMaestro Documentation</title>
-      
-    
+    <title>Force feedback - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="Force feedback - HIDMaestro">
+  <meta property="og:description" content="HID PID 1.0 force feedback for DirectInput games, from the descriptor to the effect packets your program receives.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/sdk/force-feedback/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Force Feedback
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -414,83 +431,58 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../start/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -498,83 +490,18 @@
       <a href="../../start/installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Removing HIDMaestro
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -582,27 +509,18 @@
       <a href="../../start/quickstart/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -610,27 +528,56 @@
       <a href="../../start/glossary/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Glossary
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -638,27 +585,18 @@
       <a href="../../start/migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -670,100 +608,100 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label"  aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" checked>
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" >
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -771,86 +709,40 @@
       <a href="../sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../vr-controllers/" class="md-nav__link">
+      <a href="../output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -861,44 +753,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -907,15 +785,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-force-feedback-works-means-here" class="md-nav__link">
+  <a href="#what-a-game-sends" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What "force feedback works" means here
+        What a game sends
       
     </span>
   </a>
@@ -923,22 +801,55 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#descriptor-authoring" class="md-nav__link">
+  <a href="#four-calls" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descriptor authoring
+        Four calls
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Descriptor authoring">
+    <nav class="md-nav" aria-label="Four calls">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#why-only-one-feature-report" class="md-nav__link">
+  <a href="#publishpidpool-turns-force-feedback-on" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why only one Feature report
+        PublishPidPool turns force feedback on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getcurrentpidblockload-reads-the-number-of-a-new-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GetCurrentPidBlockLoad reads the number of a new effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publishpidstate-says-what-the-device-is-doing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PublishPidState says what the device is doing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publishpidblockload-is-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PublishPidBlockLoad is optional
       
     </span>
   </a>
@@ -951,99 +862,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-four-publishread-methods" class="md-nav__link">
+  <a href="#what-to-do-with-the-effects" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The four publish/read methods
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="The four publish/read methods">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#publishpidpool-the-ffb-enable-gate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PublishPidPool: the FFB enable gate
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publishpidblockload-optional-in-v1137" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PublishPidBlockLoad: optional in v1.1.37+
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publishpidstate-current-device-state" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PublishPidState: current device state
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#getcurrentpidblockload-read-driver-allocated-ebi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GetCurrentPidBlockLoad: read driver-allocated EBI
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-canonical-packet-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The canonical packet flow
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="The canonical packet flow">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#why-the-ring-buffer-matters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why the ring buffer matters
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#driver-side-ebi-auto-allocation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Driver-side EBI auto-allocation
+        What to do with the effects
       
     </span>
   </a>
@@ -1051,49 +873,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#consumer-side-wiring-patterns" class="md-nav__link">
+  <a href="#the-descriptor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Consumer-side wiring patterns
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Consumer-side wiring patterns">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#pattern-a-route-raw-bytes-to-physical-hardware" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pattern A: route raw bytes to physical hardware
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pattern-b-decode-render-via-xinput-rumble-or-audio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pattern B: decode + render via XInput rumble or audio
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
+        The descriptor
       
     </span>
   </a>
@@ -1101,10 +884,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limitations
+        Limits
       
     </span>
   </a>
@@ -1112,21 +895,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        What is tested
       
     </span>
   </a>
@@ -1140,235 +912,29 @@
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../output-passthrough/" class="md-nav__link">
+      <a href="../hid-descriptor-builder/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    HID descriptor builder
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../usb-audio-composite/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dualshock-3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../switch2-pro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gamecube-adapter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1376,27 +942,252 @@
       <a href="../oem-name-override/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
+    OEM name override
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" >
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1406,79 +1197,77 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1486,27 +1275,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1514,27 +1313,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1542,27 +1332,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1570,34 +1351,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1605,17 +1376,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1627,95 +1390,98 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
-      
-        
-      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../reference/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0" aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" >
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1723,27 +1489,18 @@
       <a href="../../reference/architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1751,27 +1508,18 @@
       <a href="../../reference/umdf2-driver-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1779,55 +1527,18 @@
       <a href="../../reference/xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1835,83 +1546,37 @@
       <a href="../../reference/shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    SwDevice and PnP
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/multi-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1919,27 +1584,37 @@
       <a href="../../reference/lifecycle-and-teardown/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1947,27 +1622,140 @@
       <a href="../../reference/driver-install-and-signing/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Driver install and signing
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -1975,27 +1763,18 @@
       <a href="../../reference/build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2003,27 +1782,18 @@
       <a href="../../reference/testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2031,32 +1801,38 @@
       <a href="../../reference/references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -2069,7 +1845,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2078,15 +1856,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-force-feedback-works-means-here" class="md-nav__link">
+  <a href="#what-a-game-sends" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What "force feedback works" means here
+        What a game sends
       
     </span>
   </a>
@@ -2094,22 +1872,55 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#descriptor-authoring" class="md-nav__link">
+  <a href="#four-calls" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Descriptor authoring
+        Four calls
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Descriptor authoring">
+    <nav class="md-nav" aria-label="Four calls">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#why-only-one-feature-report" class="md-nav__link">
+  <a href="#publishpidpool-turns-force-feedback-on" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why only one Feature report
+        PublishPidPool turns force feedback on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getcurrentpidblockload-reads-the-number-of-a-new-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GetCurrentPidBlockLoad reads the number of a new effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publishpidstate-says-what-the-device-is-doing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PublishPidState says what the device is doing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publishpidblockload-is-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PublishPidBlockLoad is optional
       
     </span>
   </a>
@@ -2122,99 +1933,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-four-publishread-methods" class="md-nav__link">
+  <a href="#what-to-do-with-the-effects" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The four publish/read methods
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="The four publish/read methods">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#publishpidpool-the-ffb-enable-gate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PublishPidPool: the FFB enable gate
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publishpidblockload-optional-in-v1137" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PublishPidBlockLoad: optional in v1.1.37+
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publishpidstate-current-device-state" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PublishPidState: current device state
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#getcurrentpidblockload-read-driver-allocated-ebi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GetCurrentPidBlockLoad: read driver-allocated EBI
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-canonical-packet-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The canonical packet flow
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="The canonical packet flow">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#why-the-ring-buffer-matters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why the ring buffer matters
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#driver-side-ebi-auto-allocation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Driver-side EBI auto-allocation
+        What to do with the effects
       
     </span>
   </a>
@@ -2222,49 +1944,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#consumer-side-wiring-patterns" class="md-nav__link">
+  <a href="#the-descriptor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Consumer-side wiring patterns
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Consumer-side wiring patterns">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#pattern-a-route-raw-bytes-to-physical-hardware" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pattern A: route raw bytes to physical hardware
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pattern-b-decode-render-via-xinput-rumble-or-audio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pattern B: decode + render via XInput rumble or audio
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
+        The descriptor
       
     </span>
   </a>
@@ -2272,10 +1955,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limitations
+        Limits
       
     </span>
   </a>
@@ -2283,21 +1966,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        What is tested
       
     </span>
   </a>
@@ -2315,335 +1987,279 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">SDK</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">The API</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
+<h1 id="force-feedback">Force feedback<a class="headerlink" href="#force-feedback" title="Permanent link">¶</a></h1>
+<p class="pf-lede">HID PID 1.0 force feedback for DirectInput games, from the descriptor to the effect packets your program receives.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#what-a-game-sends">What a game sends</a></li><li><a href="#four-calls">Four calls</a></li><li><a href="#what-to-do-with-the-effects">What to do with the effects</a></li><li><a href="#the-descriptor">The descriptor</a></li><li><a href="#limits">Limits</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<p>A racing or flight game asks Windows for a wheel or stick with force feedback, loads its
+effects into the device, and starts and stops them. A HIDMaestro controller can be that
+device. The game sees force feedback in DirectInput, and your program receives every
+effect as the game sent it, to play on real hardware or to turn into something else.</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">descriptor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HidDescriptorBuilder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Joystick</span><span class="p">()</span><span class="w">                          </span><span class="c1">// DirectInput's force feedback needs a joystick</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddStick</span><span class="p">(</span><span class="s">"Left"</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddTrigger</span><span class="p">(</span><span class="s">"Left"</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">).</span><span class="n">AddTrigger</span><span class="p">(</span><span class="s">"Right"</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddButtons</span><span class="p">(</span><span class="mi">12</span><span class="p">).</span><span class="n">AddHat</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddPidFfbBlock</span><span class="p">();</span><span class="w">                   </span><span class="c1">// the force feedback reports</span>
 
+<span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMProfileBuilder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Id</span><span class="p">(</span><span class="s">"my-stick"</span><span class="p">).</span><span class="n">Name</span><span class="p">(</span><span class="s">"My Stick"</span><span class="p">).</span><span class="n">Vendor</span><span class="p">(</span><span class="s">"Example"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Vid</span><span class="p">(</span><span class="mh">0x1209</span><span class="p">).</span><span class="n">Pid</span><span class="p">(</span><span class="mh">0x0003</span><span class="p">).</span><span class="n">ProductString</span><span class="p">(</span><span class="s">"My Stick"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">FromDescriptorBuilder</span><span class="p">(</span><span class="n">descriptor</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
 
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">stick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">);</span>
 
-<h1 id="force-feedback">Force Feedback<a class="headerlink" href="#force-feedback" title="Permanent link">&para;</a></h1>
-<p>HID PID 1.0 force feedback for DirectInput consumers (specification at <a href="https://www.usb.org/document-library">usb.org/document-library</a>; search "HID PID 1.0"). End-to-end: descriptor authoring, the four shared-section reports, driver-side EBI auto-allocation, and the canonical packet ordering DirectInput8 / SharpDX / <code>pid.dll</code> send.</p>
-<p>This page focuses on the SDK-side architecture. For the underlying driver-side IOCTL handling and the shared-memory wire format, see <a href="../../reference/umdf2-driver-internals/">UMDF2 Driver Internals</a> and <a href="../../reference/shared-memory-protocol/">Shared Memory Protocol</a>.</p>
-<hr />
-<h2 id="what-force-feedback-works-means-here">What "force feedback works" means here<a class="headerlink" href="#what-force-feedback-works-means-here" title="Permanent link">&para;</a></h2>
-<p>A DirectInput game calls <code>IDirectInputDevice8::CreateEffect</code>. The DirectX layer (<code>dinput8.dll</code> &rarr; <code>pid.dll</code>) walks the device's HID descriptor for the PID FFB block, learns which Output report ID carries Set Effect / Set Constant Force / Effect Operation Start / Block Free, asks the device for its effect-pool capacity (<code>HidD_GetFeature</code> for the 0x13 Pool Report), allocates an effect block (<code>HidD_SetFeature</code> for the 0x11 Create New Effect Report, then <code>HidD_GetFeature</code> for the 0x12 Block Load Report to read the assigned EBI), and starts writing per-frame effect packets via <code>HidD_SetOutputReport</code>.</p>
-<p>A virtual that "passes FFB" answers each of those interrogations correctly:</p>
-<ol>
-<li>The descriptor declares the canonical PID FFB block.</li>
-<li>The Pool Report returns sane pool capacity.</li>
-<li>The Create-New-Effect &rarr; Block Load handshake assigns and returns an EBI.</li>
-<li>Set Effect / Set Constant Force / Effect Operation Start round-trip the consumer's <code>HMController.OutputReceived</code> handler with the decoded magnitude bytes.</li>
-</ol>
-<p>HIDMaestro is the only user-mode virtual-controller library on Windows that does all four. vJoy supports declaring the descriptor but doesn't surface output bytes through a clean SDK; ViGEmBus's PID FFB story stops at XInput rumble.</p>
-<hr />
-<h2 id="descriptor-authoring">Descriptor authoring<a class="headerlink" href="#descriptor-authoring" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HidDescriptorBuilder</span><span class="p">()</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="p">.</span><span class="n">Joystick</span><span class="p">()</span><span class="w">                          </span><span class="c1">// REQUIRED: Gamepad TLC AVs pid.dll</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p">.</span><span class="n">AddStick</span><span class="p">(</span><span class="s">&quot;Left&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">).</span><span class="n">AddStick</span><span class="p">(</span><span class="s">&quot;Right&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p">.</span><span class="n">AddTrigger</span><span class="p">(</span><span class="s">&quot;Left&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">).</span><span class="n">AddTrigger</span><span class="p">(</span><span class="s">&quot;Right&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="p">.</span><span class="n">AddButtons</span><span class="p">(</span><span class="n">N</span><span class="p">).</span><span class="n">AddHat</span><span class="p">()</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p">.</span><span class="n">AddPidFfbBlock</span><span class="p">();</span><span class="w">                   </span><span class="c1">// emits the canonical PID 1.0 block</span>
+<span class="n">stick</span><span class="p">.</span><span class="n">PublishPidPool</span><span class="p">(</span><span class="w">                    </span><span class="c1">// from here on, games see force feedback</span>
+<span class="w">    </span><span class="n">ramPoolSize</span><span class="p">:</span><span class="w"> </span><span class="mh">0x0400</span><span class="p">,</span>
+<span class="w">    </span><span class="n">simultaneousEffectsMax</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">deviceManagedPool</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sharedParameterBlocks</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">);</span>
+
+<span class="n">stick</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* the game's effects */</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
-<p><code>AddPidFfbBlock</code> does three things:</p>
-<ol>
-<li><strong>Throws</strong> if the current TLC is Gamepad. <code>pid.dll</code> AVs inside <code>PID_EffectOperation+0x52</code> when <code>CreateEffect</code> is called against Usage 0x05; the only safe TLC is Joystick (Usage 0x04). DirectX 8-era code, not OS-build-gated.</li>
-<li><strong>Auto-injects Report ID 0x01</strong> at the descriptor's start if no Report ID has been emitted yet. Mixing untagged input items with the FFB block's tagged Output reports fails HID validation.</li>
-<li><strong>Emits the minimum-viable PID block.</strong> All Output reports (0x11 / 0x12 / 0x13 / 0x14 / 0x15 / 0x16 / 0x17 / 0x18 / 0x1A / 0x1B / 0x1C / 0x1D / 0x1E) plus the <strong>single</strong> Feature report 0x11 (Create New Effect).</li>
-</ol>
-<h3 id="why-only-one-feature-report">Why only one Feature report<a class="headerlink" href="#why-only-one-feature-report" title="Permanent link">&para;</a></h3>
-<p>vJoy's reference descriptor declares four sibling Feature reports inside the Application Collection: 0x11 Create New Effect, 0x12 Block Load, 0x13 PID Pool, 0x14 PID State. With HIDMaestro's UMDF2 shared-section transport, the four-feature variant causes pid.dll to AV inside <code>PID_EffectOperation+0x52</code> the first time the consumer calls <code>CreateEffect</code> (issue #16). The bytes are vJoy's; the crash is <code>pid.dll</code>'s preparsed-data parser disagreeing about Feature-report dispatch.</p>
-<p>The block emitted by <code>AddPidFfbBlock</code> drops 0x12 / 0x13 / 0x14 from the Feature side and serves them via the driver's shared-section <code>HidD_GetFeature</code> path instead. This is the <strong>only configuration empirically verified not to AV</strong> on Windows 11 26100.</p>
-<p>Pair <code>AddPidFfbBlock</code> with <code>HMProfileBuilder.FromDescriptorBuilder</code> so the wire input report size derives the +1 byte for the auto-injected Report ID:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMProfileBuilder</span><span class="p">()</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="p">.</span><span class="n">Id</span><span class="p">(</span><span class="s">&quot;my-stick&quot;</span><span class="p">).</span><span class="n">Vid</span><span class="p">(</span><span class="mh">0x0483</span><span class="p">).</span><span class="n">Pid</span><span class="p">(</span><span class="mh">0x5740</span><span class="p">).</span><span class="n">ProductString</span><span class="p">(</span><span class="s">&quot;My HOTAS&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="p">.</span><span class="n">FromDescriptorBuilder</span><span class="p">(</span><span class="n">desc</span><span class="p">)</span><span class="w">         </span><span class="c1">// descriptor + InputReportSize together</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
+<p>Rumble of a gamepad is a different and simpler thing. See
+<a href="../output-passthrough/">Output passthrough</a>.</p>
+<hr/>
+<h2 id="what-a-game-sends">What a game sends<a class="headerlink" href="#what-a-game-sends" title="Permanent link">¶</a></h2>
+<p>When a game starts an effect, DirectInput sends three packets within about 3 ms: what the
+effect is, how strong it is, and the start. Each raises its own <code>OutputReceived</code>, in order.</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">stick</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">ReportId</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// The game made a new effect. The driver has given it a number.</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidFeature</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">):</span>
+<span class="w">            </span><span class="n">RememberEffect</span><span class="p">(</span><span class="n">stick</span><span class="p">.</span><span class="n">GetCurrentPidBlockLoad</span><span class="p">().</span><span class="n">EffectBlockIndex</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">):</span><span class="w"> </span><span class="n">SetEffect</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x15</span><span class="p">):</span><span class="w"> </span><span class="n">SetConstantForce</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x14</span><span class="p">):</span><span class="w"> </span><span class="n">SetPeriodic</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1A</span><span class="p">):</span><span class="w"> </span><span class="n">StartOrStop</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1B</span><span class="p">):</span><span class="w"> </span><span class="n">FreeEffect</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1C</span><span class="p">):</span><span class="w"> </span><span class="n">DeviceControl</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1D</span><span class="p">):</span><span class="w"> </span><span class="n">SetGain</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
 </code></pre></div>
-<p>Manually doing <code>.Descriptor(desc.Build()).InputReportSize(desc.InputReportByteSize + 1)</code> is correct and equivalent, but easy to get wrong: PadForge tracked this across several iterations of issue #16. The kernel sizes the input buffer wrong when the +1 is missing, HidClass preparsed data is misaligned, and <code>pid.dll</code> resolves Feature reports to Report ID 0 instead of the declared values.</p>
-<hr />
-<h2 id="the-four-publishread-methods">The four publish/read methods<a class="headerlink" href="#the-four-publishread-methods" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PublishPidPool</span><span class="p">(</span><span class="kt">ushort</span><span class="w"> </span><span class="n">ramPoolSize</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">simultaneousEffectsMax</span><span class="p">,</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">                           </span><span class="kt">bool</span><span class="w"> </span><span class="n">deviceManagedPool</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">sharedParameterBlocks</span><span class="p">);</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PublishPidBlockLoad</span><span class="p">(</span><span class="kt">byte</span><span class="w"> </span><span class="n">effectBlockIndex</span><span class="p">,</span><span class="w"> </span><span class="n">PidLoadStatus</span><span class="w"> </span><span class="n">loadStatus</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">                                </span><span class="kt">ushort</span><span class="w"> </span><span class="n">ramPoolAvailable</span><span class="p">);</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PublishPidState</span><span class="p">(</span><span class="kt">byte</span><span class="w"> </span><span class="n">effectBlockIndex</span><span class="p">,</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="w"> </span><span class="n">flags</span><span class="p">);</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">public</span><span class="w"> </span><span class="n">HMPidBlockLoad</span><span class="w"> </span><span class="nf">GetCurrentPidBlockLoad</span><span class="p">();</span>
-</code></pre></div>
-<p>The driver answers <code>HidD_GetFeature</code> for the canonical PID Report IDs (Pool 0x13, Block Load 0x12, State 0x14) directly from a per-controller shared state section the consumer fills via these methods. <strong>No IPC round trip on the GetFeature path</strong>: the driver reads from shared memory synchronously inside its IOCTL handler and completes the request.</p>
-<h3 id="publishpidpool-the-ffb-enable-gate"><code>PublishPidPool</code>: the FFB enable gate<a class="headerlink" href="#publishpidpool-the-ffb-enable-gate" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">PublishPidPool</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">ramPoolSize</span><span class="p">:</span><span class="w"> </span><span class="mh">0x0400</span><span class="p">,</span><span class="w">                </span><span class="c1">// 1 KB total RAM pool</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">simultaneousEffectsMax</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w">         </span><span class="c1">// up to 16 effects loaded at once</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">deviceManagedPool</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w">           </span><span class="c1">// host manages allocation</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">sharedParameterBlocks</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">);</span><span class="w">      </span><span class="c1">// each effect has its own params</span>
-</code></pre></div>
-<p><strong>First call enables FFB on this controller.</strong> Until called at least once, the driver returns <code>STATUS_NO_SUCH_DEVICE</code> for the Pool Report so DirectInput cleanly concludes "device exists but no FFB" and stops retrying. This matches vJoy's "FFB not enabled" convention. The shared <code>HIDMAESTRO_SHARED_PID_STATE</code> section's <code>PidEnabled</code> byte flips to 1 atomically with the Pool fields write under the seqlock.</p>
-<p>Subsequent calls update pool state. Cheap: no driver IOCTL, just a shared-section seqlock write.</p>
-<p>Choose <code>ramPoolSize</code> and <code>simultaneousEffectsMax</code> to match what your physical force-feedback hardware can handle. The driver's EBI free-list bitmap is 32-bit, capping at 32 simultaneous effects regardless of what you advertise here.</p>
-<h3 id="publishpidblockload-optional-in-v1137"><code>PublishPidBlockLoad</code>: <strong>optional in v1.1.37+</strong><a class="headerlink" href="#publishpidblockload-optional-in-v1137" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">PublishPidBlockLoad</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">effectBlockIndex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">loadStatus</span><span class="p">:</span><span class="w"> </span><span class="n">PidLoadStatus</span><span class="p">.</span><span class="n">Success</span><span class="p">,</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">ramPoolAvailable</span><span class="p">:</span><span class="w"> </span><span class="mh">0x03E0</span><span class="p">);</span>
-</code></pre></div>
-<p>The driver allocates EBIs synchronously inside its <code>SetFeature(0x11 Create New Effect)</code> IOCTL handler (mirroring vJoy's <code>Ffb_GetNextFreeEffect</code>). The canonical pattern is for the consumer to <strong>read</strong> the assigned EBI via <code>GetCurrentPidBlockLoad</code> rather than write its own. Manual writes are still supported: useful only when the consumer has a reason to mint EBIs itself (specific reservation policy, mapping back to physical-side handles).</p>
-<p><code>PidLoadStatus</code>:</p>
-<table>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
-<th>Value</th>
+<th>Report</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature <code>0x11</code></td>
+<td>A new effect. The driver has picked its number</td>
+</tr>
+<tr>
+<td><code>0x11</code></td>
+<td>The effect’s type, duration, gain and direction</td>
+</tr>
+<tr>
+<td><code>0x12</code></td>
+<td>Its envelope: attack and fade</td>
+</tr>
+<tr>
+<td><code>0x13</code></td>
+<td>A condition: spring, damper, friction or inertia</td>
+</tr>
+<tr>
+<td><code>0x14</code></td>
+<td>A periodic force: strength, offset, phase and period</td>
+</tr>
+<tr>
+<td><code>0x15</code></td>
+<td>A constant force: strength</td>
+</tr>
+<tr>
+<td><code>0x16</code></td>
+<td>A ramp: start and end strength</td>
+</tr>
+<tr>
+<td><code>0x17</code>, <code>0x18</code>, <code>0x1E</code></td>
+<td>A custom force and its samples</td>
+</tr>
+<tr>
+<td><code>0x1A</code></td>
+<td>Start, start alone, or stop</td>
+</tr>
+<tr>
+<td><code>0x1B</code></td>
+<td>The game no longer needs the effect</td>
+</tr>
+<tr>
+<td><code>0x1C</code></td>
+<td>Motors on or off, stop all, reset, pause, continue</td>
+</tr>
+<tr>
+<td><code>0x1D</code></td>
+<td>The strength of everything</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bytes follow section 5 of the
+<a href="https://www.usb.org/documents">HID PID 1.0 specification</a>. PadForge’s
+<a href="https://github.com/hifihedgehog/PadForge">decoder</a> is a complete example in C#.</p>
+<p>Keep the handler short. The driver holds the last 64 packets, and the strength of an effect
+is lost if a slow handler lets them run over.</p>
+<hr/>
+<h2 id="four-calls">Four calls<a class="headerlink" href="#four-calls" title="Permanent link">¶</a></h2>
+<div class="language-csharp highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PublishPidPool</span><span class="p">(</span><span class="kt">ushort</span><span class="w"> </span><span class="n">ramPoolSize</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">simultaneousEffectsMax</span><span class="p">,</span>
+<span class="w">                           </span><span class="kt">bool</span><span class="w"> </span><span class="n">deviceManagedPool</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">sharedParameterBlocks</span><span class="p">);</span>
+<span class="k">public</span><span class="w"> </span><span class="n">HMPidBlockLoad</span><span class="w"> </span><span class="nf">GetCurrentPidBlockLoad</span><span class="p">();</span>
+<span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PublishPidState</span><span class="p">(</span><span class="kt">byte</span><span class="w"> </span><span class="n">effectBlockIndex</span><span class="p">,</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="w"> </span><span class="n">flags</span><span class="p">);</span>
+<span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PublishPidBlockLoad</span><span class="p">(</span><span class="kt">byte</span><span class="w"> </span><span class="n">effectBlockIndex</span><span class="p">,</span><span class="w"> </span><span class="n">PidLoadStatus</span><span class="w"> </span><span class="n">loadStatus</span><span class="p">,</span>
+<span class="w">                                </span><span class="kt">ushort</span><span class="w"> </span><span class="n">ramPoolAvailable</span><span class="p">);</span>
+</code></pre></div>
+<p>Each writes to memory that the driver shares, so a call costs almost nothing, and the driver
+answers the game from it without waiting for your program.</p>
+<h3 id="publishpidpool-turns-force-feedback-on">PublishPidPool turns force feedback on<a class="headerlink" href="#publishpidpool-turns-force-feedback-on" title="Permanent link">¶</a></h3>
+<p>Until the first call the driver tells games that the device has none. Give the number of
+effects your hardware can play at once. The driver itself holds at most 32. Call it again to
+change the numbers.</p>
+<h3 id="getcurrentpidblockload-reads-the-number-of-a-new-effect">GetCurrentPidBlockLoad reads the number of a new effect<a class="headerlink" href="#getcurrentpidblockload-reads-the-number-of-a-new-effect" title="Permanent link">¶</a></h3>
+<p>When a game makes an effect, the driver picks the lowest free number, stores it and answers
+the game, all before your handler runs. Read it when feature report <code>0x11</code> arrives. With no
+number free the driver answers “full”, and DirectInput tells the game.</p>
+<p>The driver frees a number when the game frees the effect or resets the device. Your handler
+gets both packets and forgets its own copy. A <code>0x1B</code> that a program sends with <code>WriteFile</code>
+reaches your handler and leaves the driver’s list as it was.</p>
+<p>Before <code>PublishPidPool</code> the call returns zeros.</p>
+<h3 id="publishpidstate-says-what-the-device-is-doing">PublishPidState says what the device is doing<a class="headerlink" href="#publishpidstate-says-what-the-device-is-doing" title="Permanent link">¶</a></h3>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">stick</span><span class="p">.</span><span class="n">PublishPidState</span><span class="p">(</span>
+<span class="w">    </span><span class="n">effectBlockIndex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">flags</span><span class="p">:</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="p">.</span><span class="n">ActuatorsEnabled</span>
+<span class="w">         </span><span class="o">|</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="p">.</span><span class="n">ActuatorPower</span>
+<span class="w">         </span><span class="o">|</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="p">.</span><span class="n">EffectPlaying</span><span class="p">);</span>
+</code></pre></div>
+<p>Games read this. Call it when an effect starts or stops, and when the game resets, pauses or
+continues the device.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Flag</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Success = 1</code></td>
-<td>Effect block was allocated.</td>
-</tr>
-<tr>
-<td><code>Full = 2</code></td>
-<td>Pool was full. Host should fail or retry.</td>
-</tr>
-<tr>
-<td><code>Error = 3</code></td>
-<td>Allocation failed for some other reason.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Note on threading:</strong> <code>OutputReceived</code> is delivered on the SDK's reader thread, which the driver wakes once it has captured the packet. It is <strong>not</strong> synchronous with the kernel SetFeature IOCTL. The driver completes that IOCTL without waiting for the handler, so a <code>PublishPidBlockLoad</code> from inside it races dinput8's follow-up <code>GetFeature(BlockLoad)</code> and can land too late to influence that read. The driver-side allocation in v1.1.37 is what makes the handshake work.</p>
-<h3 id="publishpidstate-current-device-state"><code>PublishPidState</code>: current device state<a class="headerlink" href="#publishpidstate-current-device-state" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">PublishPidState</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">effectBlockIndex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">flags</span><span class="p">:</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="p">.</span><span class="n">ActuatorsEnabled</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">         </span><span class="o">|</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="p">.</span><span class="n">ActuatorPower</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">         </span><span class="o">|</span><span class="w"> </span><span class="n">PidStateFlags</span><span class="p">.</span><span class="n">EffectPlaying</span><span class="p">);</span>
-</code></pre></div>
-<p>Reflects current device state for the most-recently-referenced effect. Update whenever:</p>
-<ul>
-<li>Effect Operation Start fires &rarr; set <code>EffectPlaying</code>.</li>
-<li>Effect Operation Stop fires &rarr; clear <code>EffectPlaying</code>.</li>
-<li>Device Reset fires &rarr; clear all flags except <code>ActuatorsEnabled</code>.</li>
-<li>Device Pause / Continue fires &rarr; set / clear <code>DeviceIsPaused</code>.</li>
-<li>Actuators Enable / Disable fires &rarr; set / clear <code>ActuatorsEnabled</code>.</li>
-</ul>
-<p><code>PidStateFlags</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Flag</th>
-<th>Bit</th>
-<th>HID PID 1.0 §5.8</th>
-</tr>
-</thead>
-<tbody>
-<tr>
 <td><code>DeviceIsPaused</code></td>
-<td>0</td>
-<td>Device is paused; effects are suspended but not freed.</td>
+<td>Paused. Effects wait and are not freed</td>
 </tr>
 <tr>
 <td><code>ActuatorsEnabled</code></td>
-<td>1</td>
-<td>Actuators enabled; the device can render force.</td>
+<td>The motors are on</td>
 </tr>
 <tr>
 <td><code>SafetySwitch</code></td>
-<td>2</td>
-<td>Safety switch is engaged; the device must not render.</td>
+<td>The safety switch is on, and nothing may move</td>
 </tr>
 <tr>
-<td><code>ActuatorOverrideSwitch</code></td>
-<td>3</td>
-<td>Actuator override switch is engaged.</td>
+<td><code>Actuator<wbr/>Override<wbr/>Switch</code></td>
+<td>The override switch is on</td>
 </tr>
 <tr>
 <td><code>ActuatorPower</code></td>
-<td>4</td>
-<td>Actuator power is on.</td>
+<td>The motors have power</td>
 </tr>
 <tr>
 <td><code>EffectPlaying</code></td>
-<td>5</td>
-<td>Most-recently-referenced effect is playing.</td>
+<td>The effect named last is playing</td>
 </tr>
 </tbody>
-</table>
-<h3 id="getcurrentpidblockload-read-driver-allocated-ebi"><code>GetCurrentPidBlockLoad</code>: read driver-allocated EBI<a class="headerlink" href="#getcurrentpidblockload-read-driver-allocated-ebi" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">{</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidFeature</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">ReportId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x11</span><span class="p">)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="c1">// Driver has just allocated an EBI. Read it.</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">bl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctrl</span><span class="p">.</span><span class="n">GetCurrentPidBlockLoad</span><span class="p">();</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;  Allocated EBI {bl.EffectBlockIndex}, RAM left: {bl.RAMPoolAvailable}&quot;</span><span class="p">);</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="n">WireEbiToPhysicalEffectHandle</span><span class="p">(</span><span class="n">bl</span><span class="p">.</span><span class="n">EffectBlockIndex</span><span class="p">);</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">};</span>
+</table></div>
+<h3 id="publishpidblockload-is-optional">PublishPidBlockLoad is optional<a class="headerlink" href="#publishpidblockload-is-optional" title="Permanent link">¶</a></h3>
+<p>It overrides the number the driver picked. A call from inside <code>OutputReceived</code> comes too
+late for the game’s next question, because the driver has answered by then. Use it only if
+your program hands out numbers itself.</p>
+<hr/>
+<h2 id="what-to-do-with-the-effects">What to do with the effects<a class="headerlink" href="#what-to-do-with-the-effects" title="Permanent link">¶</a></h2>
+<p>Send them on to a real wheel or stick that understands HID PID as well:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">stick</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">)</span>
+<span class="w">        </span><span class="n">realDevice</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">ReportId</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
+<span class="p">};</span>
 </code></pre></div>
-<p>Returns a snapshot of the PID Block Load Report fields the driver populated synchronously inside its <code>SetFeature(0x11)</code> handler. The driver picks the next free EBI from a bitmap, updates BL fields atomically and then signals the packet to the SDK, both before it completes the IOCTL, so by the time the consumer's <code>OutputReceived</code> handler fires the BL state is already canonical.</p>
-<p>Returns a default-zero <code>HMPidBlockLoad</code> if <code>PublishPidPool</code> hasn't been called yet (FFB not enabled: the shared section doesn't exist).</p>
-<hr />
-<h2 id="the-canonical-packet-flow">The canonical packet flow<a class="headerlink" href="#the-canonical-packet-flow" title="Permanent link">&para;</a></h2>
-<p><code>pid.dll</code> writes Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start within 1-3 ms when a game calls <code>IDirectInputEffect::Start</code>. The consumer's <code>OutputReceived</code> handler fires for each:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">{</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">ReportId</span><span class="p">)</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">        </span><span class="c1">// Set Effect: defines effect type, duration, axis selection</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">):</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">            </span><span class="n">DecodeSetEffect</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">        </span><span class="c1">// Set Constant Force: magnitude for a constant-force effect</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x15</span><span class="p">):</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">            </span><span class="n">DecodeSetConstantForce</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">        </span><span class="c1">// Set Periodic: magnitude/period/phase for a periodic effect</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x14</span><span class="p">):</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">            </span><span class="n">DecodeSetPeriodic</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>
-<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">        </span><span class="c1">// Effect Operation: Start / Stop / Solo for an effect</span>
-<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1A</span><span class="p">):</span>
-<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">            </span><span class="n">DecodeEffectOperation</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
-<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>
-<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="w">        </span><span class="c1">// PID Block Free: release an EBI back to the pool</span>
-<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1B</span><span class="p">):</span>
-<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">            </span><span class="n">DecodeBlockFree</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
-<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>
-<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">        </span><span class="c1">// PID Device Control: Reset / Pause / Continue / Stop All</span>
-<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1C</span><span class="p">):</span>
-<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="w">            </span><span class="n">DecodeDeviceControl</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">);</span>
-<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>
-<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="w">        </span><span class="c1">// Device Gain: overall force gain</span>
-<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1D</span><span class="p">):</span>
-<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="w">            </span><span class="kt">byte</span><span class="w"> </span><span class="n">gain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
-<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="w">            </span><span class="n">SetGlobalGain</span><span class="p">(</span><span class="n">gain</span><span class="p">);</span>
-<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a>
-<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a><span class="w">        </span><span class="c1">// Create New Effect FEATURE report: the driver allocated an EBI</span>
-<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidFeature</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">):</span>
-<a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a><span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">bl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctrl</span><span class="p">.</span><span class="n">GetCurrentPidBlockLoad</span><span class="p">();</span>
-<a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a><span class="w">            </span><span class="n">WireEbi</span><span class="p">(</span><span class="n">bl</span><span class="p">);</span>
-<a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a><span class="p">};</span>
-</code></pre></div>
-<p>The byte layouts match HID PID 1.0 §5 exactly; consumers typically port a small chunk of vJoy's <code>vJoyInterface.cpp</code> decode logic to handle them. A complete reference implementation lives in PadForge's <code>HMaestroFfbDecoder.cs</code>.</p>
-<h3 id="why-the-ring-buffer-matters">Why the ring buffer matters<a class="headerlink" href="#why-the-ring-buffer-matters" title="Permanent link">&para;</a></h3>
-<p>Pre-1.1.40 the output channel was a single slot, latest-write-wins. That coalesced <code>pid.dll</code>'s tight three-packet bursts within 1-3 ms vs the SDK's 8 ms poll interval: middle packets dropped, magnitude never reached the consumer. Issue #16.</p>
-<p>v1.1.40+ uses a <strong>64-slot ring with monotonic seqlock per slot</strong>. Writer (driver) increments a global Head counter, writes <code>slot[(Head-1) % N]</code>, readers track LastSeen and process slots from <code>LastSeen+1</code> to <code>Head</code>. The SDK's reader drains every slot the driver has written since it last looked, in monotonic SeqNo order, so all three packets of a Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start burst surface in the right order.</p>
-<p>Ring depth is 64 slots × 256-byte payload. If the consumer's handler stalls while the driver writes more than 64 packets, the oldest get overwritten. <strong>Keep the handler cheap</strong>: no synchronous I/O, no long locks. See <a href="../output-passthrough/">Output Passthrough</a> for the wire format.</p>
-<hr />
-<h2 id="driver-side-ebi-auto-allocation">Driver-side EBI auto-allocation<a class="headerlink" href="#driver-side-ebi-auto-allocation" title="Permanent link">&para;</a></h2>
-<p>The shared <code>HIDMAESTRO_SHARED_PID_STATE</code> section carries an <code>EbiAllocBitmap</code> (32-bit) and <code>EbiAllocatedCount</code>. When <code>pid.dll</code> writes a <code>SetFeature(0x11 Create New Effect)</code>, the driver:</p>
-<ol>
-<li>Picks the lowest free bit (next free EBI). Atomic via <code>InterlockedOr</code>.</li>
-<li>Updates <code>BL_EffectBlockIndex</code>, <code>BL_LoadStatus = Success</code>, <code>BL_RAMPoolAvailable</code> inside the seqlock.</li>
-<li>Completes the IOCTL.</li>
-</ol>
-<p><code>pid.dll</code>'s follow-up <code>GetFeature(0x12 BlockLoad)</code> reads the freshly written values from the shared section: the driver's IOCTL handler reads the same memory the SDK consumer would read. The consumer then sees the SetFeature notification surface as <code>OutputReceived(HidFeature, 0x11)</code> and reads the assigned EBI via <code>GetCurrentPidBlockLoad</code>.</p>
-<p>If no EBI is free when an allocation request arrives, the driver writes <code>BL_LoadStatus = Full</code> and <code>BL_EffectBlockIndex = 0</code>. <code>pid.dll</code> propagates this to the game (the game knows the device is FFB-capable but couldn't allocate this effect).</p>
-<p>The driver clears the bit on <code>PID Block Free (0x1B)</code>, and all of them on a <code>PID Device Control</code> reset (0x1C, value 4), when the report arrives by <code>HidD_SetOutputReport</code> or <code>HidD_SetFeature</code>. Both packets then surface through <code>OutputReceived</code>, so the consumer frees only its own copy of the effect. A Block Free sent with <code>WriteFile</code> reaches the consumer and leaves the bitmap as it was.</p>
-<p>The 32-bit bitmap caps at 32 simultaneous effects, well above any consumer pool you'd realistically advertise via <code>Pool_MaxSimultaneousEffects</code>. Mirrors vJoy's <code>Ffb_GetNextFreeEffect</code>.</p>
-<hr />
-<h2 id="consumer-side-wiring-patterns">Consumer-side wiring patterns<a class="headerlink" href="#consumer-side-wiring-patterns" title="Permanent link">&para;</a></h2>
-<p>There are two consumer-side patterns depending on how rich the FFB needs to be:</p>
-<h3 id="pattern-a-route-raw-bytes-to-physical-hardware">Pattern A: route raw bytes to physical hardware<a class="headerlink" href="#pattern-a-route-raw-bytes-to-physical-hardware" title="Permanent link">&para;</a></h3>
-<p>Best when the consumer is bridging a virtual to a physical FFB device that already understands PID 1.0.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">{</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">physicalDevice</span><span class="p">.</span><span class="n">HidD_SetOutputReport</span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">ReportId</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">);</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">};</span>
-</code></pre></div>
-<p>PadForge's pass-through wheel/HOTAS pipeline does this for FFB-capable physical hardware.</p>
-<h3 id="pattern-b-decode-render-via-xinput-rumble-or-audio">Pattern B: decode + render via XInput rumble or audio<a class="headerlink" href="#pattern-b-decode-render-via-xinput-rumble-or-audio" title="Permanent link">&para;</a></h3>
-<p>Best when the consumer is mixing FFB into a non-FFB output channel (Xbox 360 rumble, audio bass detection, vibration).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ctrl</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">{</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ParseFfbPacket</span><span class="p">(</span><span class="n">packet</span><span class="p">);</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">effect</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">effects</span><span class="p">)</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">        </span><span class="c1">// Collapse vector forces, condition effects, etc. into LeftMotor/RightMotor</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="p">(</span><span class="n">leftMotor</span><span class="p">,</span><span class="w"> </span><span class="n">rightMotor</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ApplyMotorOutput</span><span class="p">(</span><span class="n">effect</span><span class="p">);</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">        </span><span class="n">physicalXInputController</span><span class="p">.</span><span class="n">SetMotors</span><span class="p">(</span><span class="n">leftMotor</span><span class="p">,</span><span class="w"> </span><span class="n">rightMotor</span><span class="p">);</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="p">};</span>
-</code></pre></div>
-<p>PadForge's <code>ApplyMotorOutput</code> collapses active effects via polar-direction-to-motor-split for vector forces and condition-effect dispatch for spring/damper/friction/inertia.</p>
-<hr />
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
-<p>The regression battery covers the FFB path in three scenarios:</p>
-<table>
-<thead>
-<tr>
-<th>Scenario</th>
-<th>Coverage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>S24_PidFfb_RoundTrip</strong></td>
-<td>DI PID FFB shared-section round-trip on a custom HOTAS profile. <code>PublishPidPool</code> / <code>PublishPidState</code> reach the driver's HID feature replies; Block Load auto-allocation lands in the shared section.</td>
-</tr>
-<tr>
-<td><strong>S25_PidFfb_AllocFree</strong></td>
-<td>Allocate-then-free under burst load with two controllers. Each controller's independent EBI table; pool exhaustion path returns the right HID error.</td>
-</tr>
-<tr>
-<td><strong>S26_PidFfb_FfbTest</strong></td>
-<td>DI PID FFB end-to-end via SharpDX / DI8 (<code>FfbTest</code>). The PID FFB invariants S24/S25 cover at the SDK boundary actually deliver to a real DI consumer.</td>
-</tr>
-</tbody>
-</table>
-<p>Run from an elevated PowerShell:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">./</span><span class="n">test</span><span class="p">/</span><span class="n">regression</span><span class="p">/</span><span class="n">regression_battery</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Filter</span> <span class="s1">&#39;S24*&#39;</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">./</span><span class="n">test</span><span class="p">/</span><span class="n">regression</span><span class="p">/</span><span class="n">regression_battery</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Filter</span> <span class="s1">&#39;S25*&#39;</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">./</span><span class="n">test</span><span class="p">/</span><span class="n">regression</span><span class="p">/</span><span class="n">regression_battery</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Filter</span> <span class="s1">&#39;S26*&#39;</span>
-</code></pre></div>
-<p>PASS exit code 0; FAIL exit code 1 with leftover instance IDs printed.</p>
-<hr />
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<p>Or turn them into something else, such as the rumble of a gamepad. That means keeping the
+list of running effects, working out the force of each at every moment, adding them up and
+splitting the result between two motors. HIDMaestro hands over the packets, and your
+program does the mixing.</p>
+<hr/>
+<h2 id="the-descriptor">The descriptor<a class="headerlink" href="#the-descriptor" title="Permanent link">¶</a></h2>
+<p><code>AddPidFfbBlock</code> writes the force feedback reports into the descriptor, with these rules:</p>
 <ul>
-<li><strong>Effect mixing is consumer-side.</strong> The SDK surfaces decoded packets but doesn't synthesize a final force value. Multi-effect mixing, condition-effect dispatch, and gain application are the consumer's job.</li>
-<li><strong>Vendor-specific FFB extensions.</strong> Logitech G HUB / Thrustmaster TARGET / SimuCUBE Bridge protocols are vendor-private. HIDMaestro carries the standard PID 1.0 reports; vendor extensions need per-controller decoder work in the consumer.</li>
-<li><strong>No haptics-only output channel.</strong> The PID 1.0 spec is rumble + force feedback; modern haptics (DualSense adaptive triggers, DualSense lightbar) ship as Output reports outside the PID block. The SDK still surfaces them via <code>OutputReceived</code> with <code>Source = HidOutput</code> and the relevant Report ID, but decoding is profile-specific.</li>
-<li><strong>Auth chips are out of scope.</strong> Some platforms (PS4/PS5 online, Switch Online) require cryptographic authentication. HIDMaestro cannot replicate authentication chips. PID FFB still works for offline games.</li>
+<li>The collection has to be a Joystick, the only kind that DirectInput’s force feedback works with. On a Gamepad the call throws.</li>
+<li>The force feedback reports have IDs, so the input report needs one too. The call adds ID <code>0x01</code> when the descriptor has none yet.</li>
+<li>The descriptor declares feature report <code>0x11</code> alone. The driver answers the other three (block load, pool and state) without a declaration, the arrangement that DirectInput accepts on Windows 11 (<a href="https://github.com/hifihedgehog/HIDMaestro/issues/16">issue #16</a>).</li>
 </ul>
-<hr />
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<p><code>FromDescriptorBuilder</code> sets the descriptor and the length of the input report together. If
+you set them yourself, the length includes the report ID:
+<code>.Descriptor(<wbr/>d.Build()).<wbr/>InputReportSize(<wbr/>d.InputReportByteSize + 1)</code>.</p>
+<p>A descriptor you write by hand has to name the PID usage page. Without it
+<code>PublishPidPool</code> and <code>PublishPidState</code> reach no report. The driver reads the report IDs from
+the descriptor, so yours can differ from the ones above.</p>
+<p>In the catalog, <code>sidewinder-force-feedback-2</code> is a complete force feedback stick, with the
+descriptor of the real one.</p>
+<hr/>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../hid-descriptor-builder/">HID Descriptor Builder</a>: <code>AddPidFfbBlock</code> reference and the four-feature pid.dll AV trap.</li>
-<li><a href="../output-passthrough/">Output Passthrough</a>: the 64-slot ring buffer the FFB packets travel through.</li>
-<li><a href="../../reference/shared-memory-protocol/">Shared Memory Protocol</a>: <code>HIDMAESTRO_SHARED_PID_STATE</code> wire format.</li>
-<li><a href="../../reference/umdf2-driver-internals/">UMDF2 Driver Internals</a>: the <code>IOCTL_UMDF_HID_GET_FEATURE</code> path that reads from shared memory.</li>
-<li><a href="../../reference/testing-and-verification/">Testing and Verification</a>: the S24-S26 regression scenarios end-to-end.</li>
+<li>Settings of the maker’s own, such as those of Logitech G HUB or a direct-drive base, are not part of HID PID. A game that writes them sends reports your program can receive and decode.</li>
+<li>A DualSense’s trigger effects and lights are not force feedback either. They arrive as ordinary output (<a href="../output-passthrough/">Output passthrough</a>).</li>
+<li>Consoles check a chip inside licensed controllers. HIDMaestro has no such chip and makes no controller for a console.</li>
 </ul>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
-<ul>
-<li>HID PID 1.0 specification (USB-IF; download from <a href="https://www.usb.org/document-library">usb.org/document-library</a>): Report ID definitions (Pool §5.7, Block Load §5.5, State §5.8), Effect Operation §5.10, Block Free §5.11, Device Control §5.12.</li>
-<li>vJoy <code>Ffb_GetNextFreeEffect</code>: in <a href="https://github.com/njz3/vJoy">github.com/njz3/vJoy</a> under <code>driver/sys/hid.c</code>. The kernel-side EBI auto-allocation pattern HIDMaestro mirrors in user mode.</li>
-<li>vJoy reference FFB descriptor: in the same repo under <code>driver/sys/hidReportDescFfb.h</code>. The four-feature variant <code>AddPidFfbBlock</code> deliberately omits.</li>
-<li><a href="https://github.com/hifihedgehog/HIDMaestro/issues/16">HIDMaestro issue #16</a>: the pid.dll <code>PID_EffectOperation+0x52</code> AV.</li>
-<li><a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/test/regression/regression_battery.ps1"><code>test/regression/regression_battery.ps1</code></a>: scenarios S24-S26 validate the FFB round-trip end-to-end.</li>
-<li><a href="../../reference/references/">References</a>: full source bibliography.</li>
-</ul>
+<hr/>
+<h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
+<p>Three battery scenarios cover it. S24 publishes the pool and the state and reads them back
+as a game does. S25 makes and frees effects on two controllers at once until none are left.
+S26 runs a DirectInput 8 program that finds the device, makes effects and starts them.</p>
+<p><a href="../../reference/umdf2-driver-internals/">UMDF2 driver internals</a> describes the driver’s side,
+and <a href="../../reference/shared-memory-protocol/">Shared memory protocol</a> the memory behind the four
+calls.</p>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../output-passthrough/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Output passthrough</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../hid-descriptor-builder/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">HID descriptor builder</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2664,61 +2280,51 @@
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../start/quickstart/">Quickstart</a></li>
+          <li><a href="../sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../hid-descriptor-builder/" class="md-footer__link md-footer__link--prev" aria-label="Previous: HID Descriptor Builder">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                HID Descriptor Builder
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../output-passthrough/" class="md-footer__link md-footer__link--next" aria-label="Next: Output Passthrough">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Output Passthrough
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -2733,10 +2339,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

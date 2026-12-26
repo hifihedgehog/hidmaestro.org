@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="What happens when a controller is created and when it goes, in which order, and how long it takes.">
       
       
       
         <link rel="canonical" href="https://hidmaestro.org/docs/reference/lifecycle-and-teardown/">
       
       
-        <link rel="prev" href="../multi-controller/">
+        <link rel="prev" href="../swdevice-and-pnp/">
       
       
-        <link rel="next" href="../driver-install-and-signing/">
+        <link rel="next" href="../coexistence/">
       
       
         
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Lifecycle and Teardown - HIDMaestro Documentation</title>
-      
-    
+    <title>Lifecycle and teardown - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="Lifecycle and teardown - HIDMaestro">
+  <meta property="og:description" content="What happens when a controller is created and when it goes, in which order, and how long it takes.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/reference/lifecycle-and-teardown/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Lifecycle and Teardown
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -414,83 +431,58 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../start/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -498,83 +490,18 @@
       <a href="../../start/installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Removing HIDMaestro
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -582,27 +509,18 @@
       <a href="../../start/quickstart/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -610,27 +528,56 @@
       <a href="../../start/glossary/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Glossary
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -638,27 +585,18 @@
       <a href="../../start/migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -668,97 +606,92 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../sdk/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../sdk/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -766,111 +699,18 @@
       <a href="../../sdk/sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -878,223 +718,56 @@
       <a href="../../sdk/output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+      <a href="../../sdk/force-feedback/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
+    HID descriptor builder
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/switch2-pro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1102,27 +775,249 @@
       <a href="../../sdk/oem-name-override/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
+    OEM name override
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1132,79 +1027,77 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1212,27 +1105,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1240,27 +1143,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1268,27 +1162,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1296,34 +1181,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1331,17 +1206,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1355,98 +1222,106 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
+    
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label"  aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" checked>
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" >
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1454,27 +1329,18 @@
       <a href="../architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1482,27 +1348,18 @@
       <a href="../umdf2-driver-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1510,55 +1367,18 @@
       <a href="../xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1566,86 +1386,40 @@
       <a href="../shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../cross-api-coverage/" class="md-nav__link">
+      <a href="../swdevice-and-pnp/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    SwDevice and PnP
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../multi-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -1656,44 +1430,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1702,38 +1462,27 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#create-setupcontroller-orchestration" class="md-nav__link">
+  <a href="#creating-a-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create: SetupController orchestration
+        Creating a controller
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#three-wait-gates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Three wait gates
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Three wait gates">
+    <nav class="md-nav" aria-label="Creating a controller">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#gate-1-waitforhidchild-10-s" class="md-nav__link">
+  <a href="#what-a-create-waits-for" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gate 1: WaitForHidChild (10 s)
+        What a create waits for
       
     </span>
   </a>
@@ -1741,21 +1490,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#gate-2-waitfordevicestarted-5-s" class="md-nav__link">
+  <a href="#when-a-create-fails" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gate 2: WaitForDeviceStarted (5 s)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gate-3-waitforxinputslotclaim-500-ms-post-v132" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gate 3: WaitForXInputSlotClaim (500 ms post-v1.3.2)
+        When a create fails
       
     </span>
   </a>
@@ -1768,55 +1506,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#per-archetype-create-latency" class="md-nav__link">
+  <a href="#removing-a-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Per-archetype create latency
+        Removing a controller
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#per-step-install-breakdown" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Per-step install breakdown
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#self-healing-on-init" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-healing on init
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dispose-teardowncontroller-orchestration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dispose: TeardownController orchestration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Dispose: TeardownController orchestration">
+    <nav class="md-nav" aria-label="Removing a controller">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#a-removal-no-program-can-refuse-v200" class="md-nav__link">
+  <a href="#a-removal-no-program-can-refuse" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A removal no program can refuse (v2.0.0)
+        A removal no program can refuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#another-profile-in-the-same-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Another profile in the same slot
       
     </span>
   </a>
@@ -1829,33 +1556,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#swd-first-removal-ordering-v131" class="md-nav__link">
+  <a href="#when-a-program-ends" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SwD-first removal ordering (v1.3.1)
+        When a program ends
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SwD-first removal ordering (v1.3.1)">
+    <nav class="md-nav" aria-label="When a program ends">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#pre-v131-hid-children-first-broken" class="md-nav__link">
+  <a href="#cleaning-up-by-hand" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pre-v1.3.1: HID-children-first (broken)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#v131-swd-parent-first-fast" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v1.3.1+: SwD-parent-first (fast)
+        Cleaning up by hand
       
     </span>
   </a>
@@ -1868,10 +1584,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#per-archetype-dispose-latency" class="md-nav__link">
+  <a href="#how-long-it-takes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Per-archetype dispose latency
+        How long it takes
       
     </span>
   </a>
@@ -1879,99 +1595,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#batch-teardown-disposecontrollersinparallel" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Batch teardown: DisposeControllersInParallel
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Batch teardown: DisposeControllersInParallel">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#single-element-empty-input" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Single-element / empty input
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#live-profile-switch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Live profile switch
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#hot-plug-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hot-plug API
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#force-kill-recovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Force-kill recovery
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Force-kill recovery">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#composite-personas-are-swept-by-a-separate-route-v145" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Composite personas are swept by a separate route (v1.4.5)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#anti-pattern-pnputil-delete-driver-uninstall-force-on-the-active-driver" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Anti-pattern: pnputil /delete-driver /uninstall /force on the active driver
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
+        What is tested
       
     </span>
   </a>
@@ -1985,11 +1612,29 @@
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1997,27 +1642,146 @@
       <a href="../driver-install-and-signing/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Driver install and signing
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" >
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" >
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -2025,27 +1789,18 @@
       <a href="../build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2053,27 +1808,18 @@
       <a href="../testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2081,32 +1827,38 @@
       <a href="../references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -2119,7 +1871,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2128,38 +1882,27 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#create-setupcontroller-orchestration" class="md-nav__link">
+  <a href="#creating-a-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create: SetupController orchestration
+        Creating a controller
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#three-wait-gates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Three wait gates
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Three wait gates">
+    <nav class="md-nav" aria-label="Creating a controller">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#gate-1-waitforhidchild-10-s" class="md-nav__link">
+  <a href="#what-a-create-waits-for" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gate 1: WaitForHidChild (10 s)
+        What a create waits for
       
     </span>
   </a>
@@ -2167,21 +1910,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#gate-2-waitfordevicestarted-5-s" class="md-nav__link">
+  <a href="#when-a-create-fails" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gate 2: WaitForDeviceStarted (5 s)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#gate-3-waitforxinputslotclaim-500-ms-post-v132" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Gate 3: WaitForXInputSlotClaim (500 ms post-v1.3.2)
+        When a create fails
       
     </span>
   </a>
@@ -2194,55 +1926,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#per-archetype-create-latency" class="md-nav__link">
+  <a href="#removing-a-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Per-archetype create latency
+        Removing a controller
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#per-step-install-breakdown" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Per-step install breakdown
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#self-healing-on-init" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-healing on init
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dispose-teardowncontroller-orchestration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dispose: TeardownController orchestration
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Dispose: TeardownController orchestration">
+    <nav class="md-nav" aria-label="Removing a controller">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#a-removal-no-program-can-refuse-v200" class="md-nav__link">
+  <a href="#a-removal-no-program-can-refuse" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A removal no program can refuse (v2.0.0)
+        A removal no program can refuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#another-profile-in-the-same-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Another profile in the same slot
       
     </span>
   </a>
@@ -2255,33 +1976,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#swd-first-removal-ordering-v131" class="md-nav__link">
+  <a href="#when-a-program-ends" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SwD-first removal ordering (v1.3.1)
+        When a program ends
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SwD-first removal ordering (v1.3.1)">
+    <nav class="md-nav" aria-label="When a program ends">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#pre-v131-hid-children-first-broken" class="md-nav__link">
+  <a href="#cleaning-up-by-hand" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pre-v1.3.1: HID-children-first (broken)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#v131-swd-parent-first-fast" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        v1.3.1+: SwD-parent-first (fast)
+        Cleaning up by hand
       
     </span>
   </a>
@@ -2294,10 +2004,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#per-archetype-dispose-latency" class="md-nav__link">
+  <a href="#how-long-it-takes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Per-archetype dispose latency
+        How long it takes
       
     </span>
   </a>
@@ -2305,99 +2015,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#batch-teardown-disposecontrollersinparallel" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Batch teardown: DisposeControllersInParallel
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Batch teardown: DisposeControllersInParallel">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#single-element-empty-input" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Single-element / empty input
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#live-profile-switch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Live profile switch
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#hot-plug-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hot-plug API
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#force-kill-recovery" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Force-kill recovery
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Force-kill recovery">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#composite-personas-are-swept-by-a-separate-route-v145" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Composite personas are swept by a separate route (v1.4.5)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#anti-pattern-pnputil-delete-driver-uninstall-force-on-the-active-driver" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Anti-pattern: pnputil /delete-driver /uninstall /force on the active driver
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
+        What is tested
       
     </span>
   </a>
@@ -2415,449 +2036,282 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">How it is built</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
-
-
-
-<h1 id="lifecycle-and-teardown">Lifecycle and Teardown<a class="headerlink" href="#lifecycle-and-teardown" title="Permanent link">&para;</a></h1>
-<p>The full create / dispose orchestration. Per-archetype create budget, the three wait gates (<code>WaitForHidChild</code>, <code>WaitForDeviceStarted</code>, <code>WaitForXInputSlotClaim</code>), the SwD-first removal ordering, the PnP lock and removal test (v2.0.0), batch teardown, and the sweep <code>InstallDriver</code> runs first, which since v2.0.0 removes only what programs that have exited left behind.</p>
-<p>The mechanics here are what make multi-controller create / dispose / live-swap responsive enough for real consumer apps. The README's "Startup and Hot-Plug Timing" table summarizes the latencies; this page is the why.</p>
-<p>For the SDK-side API, see <a href="../../sdk/sdk-reference/">SDK Reference</a>. For the underlying PnP machinery, see <a href="../swdevice-and-pnp/">SwDevice and PnP</a>. For the multi-controller scenarios, see <a href="../multi-controller/">Multi-Controller</a>.</p>
-<hr />
-<h2 id="create-setupcontroller-orchestration">Create: <code>SetupController</code> orchestration<a class="headerlink" href="#create-setupcontroller-orchestration" title="Permanent link">&para;</a></h2>
-<p><code>HMContext.CreateController(profile, identityKey)</code> takes a slot in its context, then a machine-wide lease, then runs <code>Internal.DeviceOrchestrator.SetupController(transportIndex, profile, identity)</code>. The sequence:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. Device model compiled and payload checked, before anything machine-wide
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   (ports, protocol and WinUSB blocks, and the driver or USB/IP payload this build carries)
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>2. Once-per-session sweep (first create only): devices and ledger holds
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   of programs that have exited. A running program&#39;s devices are never touched.
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>   Also starts the once-per-process phantom cleanup on a background thread
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>3. Lease (v2.0.0), holding the phantom cleanup off until the last record write:
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   census of owner records and present devices,
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   identity claim for a keyed create (waits up to 120 s while no live record
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   lists the key and another program&#39;s sweep holds it),
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   transport index claim (from 64 while a v1.12.0 program runs),
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   owner-record entry for the controller
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   identity: token, ContainerID, ParentIdPrefix, serial, all from the identity key,
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   or from the transport index when the caller passed none
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   {48494430-4D41-4553-5452-4F000000 + 16-bit index} for the index identity
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>   then the devices a closed program left under the identity are removed, an XUSB
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>   companion among them, except a prior life of this create&#39;s own main device, which
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>   the steps below replace (v2.4.3)
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>4. Per-instance owner pipe, shared sections and events, N = transport index
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>   (HMController.SectionNames lists them), in this order:
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>   \\.\pipe\HIDMaestroOwner&lt;N&gt; first: a v1.12.0 program that took the index
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>     meanwhile holds it, and the create is refused before any section is written
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>   Global\HIDMaestroInput&lt;N&gt;, CompanionInputEvent&lt;N&gt;, InputAck&lt;N&gt;,
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>   InputAckEvent&lt;N&gt;, Version&lt;N&gt;, then InputEvent&lt;N&gt;, then Output&lt;N&gt;
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>   PID state section is lazy: only created on first PublishPidPool
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>   Global\HIDMaestroStopEvent&lt;N&gt; and OutputEvent&lt;N&gt; are the driver&#39;s, created
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>     in EvtDeviceAdd (a USB/IP persona&#39;s OutputEvent&lt;N&gt; is the SDK&#39;s)
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>5. Per-instance registry write
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>   HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;:
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>     ReportDescriptor (REG_BINARY)
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>     VendorId / ProductId / VersionNumber (REG_DWORD)
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>     ProductString (REG_SZ)
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>     InputReportByteLength (REG_DWORD)
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>     InputReportId (REG_BINARY, v2.0.0): report ID, 32-bit length, descriptor
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>     FeatureAnswers (REG_BINARY, v2.0.0): the compiled feature answer table
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>   HKLM\SOFTWARE\HIDMaestro\Identity\&lt;token&gt; (v2.0.0): the controller&#39;s index,
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>     which the driver reads before its first start
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>     [profile-specific extras]
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>     VendorId and ProductId are written first. DeviceInstanceId, which no
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>     driver read, is no longer written (v2.0.0)
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>6. Driver-store check (UMDF2 creates): a missing driver package deploys under
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>   the deploy lock, HIDMaestro.Admin\Deploy
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>7. Registration gate (v2.0.0), per devnode: rivals for the ParentIdPrefix and a
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>   prior life of the id removed, each removal under the PnP lock and its removal
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>   test, up to 30 s for Windows&#39; pending installs (CMP_WaitNoPendingInstallEvents),
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>   then HIDMaestro.Admin\Pnp taken and one more look, up to three rounds
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>8. Device registration under the PnP lock, instance name = the identity token:
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>   plain HID profiles:    SetupDiCreateDeviceInfoW ROOT\HIDClass\&lt;token&gt;, ParentIdPrefix written before DIF_REGISTERDEVICE
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>   xinputhid profiles:    hmswd.exe create SWD\HIDMAESTRO_VID_*_PID_*&amp;IG_00\&lt;token&gt;, ParentIdPrefix written right after.
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>                          When the HID child arrived before the write, under a prefix of Windows&#39; own, the
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>                          device is removed and created again on its record, which has the prefix by then
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>   mice (v2.4.3):         hmswd.exe create SWD\VID_*&amp;PID_*\&lt;token&gt;, then as for xinputhid
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>   non-xinputhid Xbox:    SetupDiCreateDeviceInfoW (main HID) + hmswd.exe create SWD\HIDMAESTRO\&lt;token&gt; (XUSB companion)
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>   Bluetooth (v2.4.2):    a real Bluetooth device&#39;s name in place of HIDClass, VID_*&amp;PID_* or HIDMAESTRO_VID_*_PID_*
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>   the lock is let go after each registration, and the driver goes onto the new
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>   devnode alone with DiInstallDevice (v2.0.0)
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>9. WaitForHidChild       (10 s budget)
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>10. WaitForDeviceStarted  (5 s budget)
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>11. WaitForXInputSlotClaim (500 ms budget post-v1.3.2)
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>12. Per-instance UpperFilter writes (xinputhid-companion-XOR-tripwire profiles only)
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>13. Friendly-name application (best-effort, FinalizeNames runs the polled re-apply)
-</code></pre></div>
-<p>The driver wakes on PnP binding and reads its configuration from the registry written in step 5. The shared sections from step 4 are opened lazily by the driver (LocalService can't <code>CreateFileMapping(Global\)</code>, only <code>OpenFileMapping</code> what the SDK already created).</p>
-<p>If any step fails after the lease, <code>TeardownController</code> is run as a best-effort cleanup, then the lease is released, so the transport index and identity go back to the machine only once the devices are gone, and the exception reaches the consumer. A create refused with <code>HMResourceInUseException</code>, because a v1.12.0 program took its index, a running program's device holds its ParentIdPrefix or a device a closed program left under its key cannot be removed (v2.4.3), has made no device yet. It releases only what it made, its sections, ledger holds and configuration key, and leaves the index's devices to the program that owns them. Since v2.0.0 a create also throws <code>InvalidOperationException</code> when its device's prior life is still there after its removal, when a gamepad or XUSB companion is not made, and when another program holds the PnP lock for ten minutes. See <a href="../../sdk/programs-side-by-side/#creates-that-now-fail">Creates that now fail</a>.</p>
-<hr />
-<h2 id="three-wait-gates">Three wait gates<a class="headerlink" href="#three-wait-gates" title="Permanent link">&para;</a></h2>
-<p>After <code>SwDeviceCreate</code> (or <code>SetupDiCreateDeviceInfoW</code>) returns success, the device isn't fully usable yet. Three wait gates ensure we only return to the consumer when downstream APIs can read the device.</p>
-<h3 id="gate-1-waitforhidchild-10-s">Gate 1: <code>WaitForHidChild</code> (10 s)<a class="headerlink" href="#gate-1-waitforhidchild-10-s" title="Permanent link">&para;</a></h3>
-<p>PnP creates the HID child node under the parent we just created. Polls <code>CM_Locate_DevNodeW</code> for the expected child instance ID. Typical: &lt;100 ms warm. Slow machines (Atom Z8350): up to 2 s. Cap at 10 s.</p>
-<p>If this times out, <code>SetupController</code> throws <code>InvalidOperationException</code> and best-effort cleanup runs. Cause: usually a corrupt INF or DriverStore inconsistency: run <code>HIDMaestroTest cleanup</code> (or <code>RemoveAllVirtualControllers(HMCleanupScope.Everything, false)</code>), then <code>InstallDriver</code>, to repair.</p>
-<h3 id="gate-2-waitfordevicestarted-5-s">Gate 2: <code>WaitForDeviceStarted</code> (5 s)<a class="headerlink" href="#gate-2-waitfordevicestarted-5-s" title="Permanent link">&para;</a></h3>
-<p>Polls the HID child's <code>DEVPKEY_Device_DevNodeStatus</code> for <code>DN_STARTED</code>. The driver isn't fully bound until this status flips. Typical: &lt;50 ms warm. Cap at 5 s.</p>
-<p>Without this gate, an immediate <code>SubmitState</code> after <code>CreateController</code> returns could land before the driver has opened the shared section: the seqno never increments and no input reaches the consumer.</p>
-<p>Both gates end within one 25 ms poll when the driver sets its error word, or when the devnode reports a failed start (problem 10, 31, 37, 39 or 43) while Windows has no device installation pending, and the create fails naming the device and the code. As of v2.0.0 a failed start is held while an installation is pending: a full cleanup removes the driver package, Windows flags each record that named it for reinstall, and a software parent revived from that record reports problem 18 and then 10 until the install Windows queued restarts it. A gate whose time runs out fails the create on any problem the devnode shows, 28 for a queued install that failed and 18 for one Windows put off included. The XUSB companion gets three waits for its interface, with a restart after each one that ends without it.</p>
-<h3 id="gate-3-waitforxinputslotclaim-500-ms-post-v132">Gate 3: <code>WaitForXInputSlotClaim</code> (500 ms post-v1.3.2)<a class="headerlink" href="#gate-3-waitforxinputslotclaim-500-ms-post-v132" title="Permanent link">&para;</a></h3>
-<p>For Xbox-family profiles only. Polls <code>XInputGetState</code> to confirm the controller has been assigned an XInput slot.</p>
-<p>This gate <strong>was 15 s pre-v1.3.2</strong> and was the dominant cost. Distribution is bimodal:</p>
-<ul>
-<li><strong>Healthy claim</strong>: &lt;100 ms.</li>
-<li><strong>Stuck case</strong>: never publishes (kernel state issue, prior-session residue).</li>
-</ul>
-<p>The 15 s budget burned the full duration on every stuck case. PadForge users observed 13-14 s freezes on a single Xbox Series BT create.</p>
-<p>The 500 ms cap (post-v1.3.2) sits ~5x above the slowest observed healthy claim. Stuck cases now degrade to a near-imperceptible pause. Controller stays functional via DI / HIDAPI / Browser / WGI when XInput doesn't pick it up; XInput consumers see the slot appear lazily on their next poll cycle.</p>
-<p>For non-Xbox profiles this gate is skipped entirely.</p>
-<hr />
-<h2 id="per-archetype-create-latency">Per-archetype create latency<a class="headerlink" href="#per-archetype-create-latency" title="Permanent link">&para;</a></h2>
-<p>Warm-start (driver already in DriverStore), measured before v2.0.0. The registration gate v2.0.0 adds before each devnode registration has not been timed on a live create:</p>
-<table>
-<thead>
-<tr>
-<th>Profile group</th>
-<th>Median</th>
-<th>Worst</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Plain HID</strong></td>
-<td>~200 ms</td>
-<td>~400 ms</td>
-<td>One device, no companion, no XInput</td>
-</tr>
-<tr>
-<td><strong>Non-xinputhid Xbox</strong></td>
-<td>~300 ms</td>
-<td>~700 ms</td>
-<td>Two devices (main HID + XUSB companion). XInput slot-claim wait ≤500 ms post-v1.3.2</td>
-</tr>
-<tr>
-<td><strong>xinputhid Xbox</strong></td>
-<td>~250 ms</td>
-<td>~600 ms</td>
-<td>One SwD device; xinputhid kernel filter binds. XInput slot-claim wait ≤500 ms post-v1.3.2</td>
-</tr>
-</tbody>
-</table>
-<p>Multi-controller (sequential), measured before v2.0.0:</p>
-<table>
-<thead>
-<tr>
-<th>Configuration</th>
-<th>Total</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1 plain HID</td>
-<td>~200 ms</td>
-</tr>
-<tr>
-<td>4 mixed (2 BT + 2 wired)</td>
-<td>~2.2-2.8 s</td>
-</tr>
-<tr>
-<td>6 mixed</td>
-<td>~3.5 s</td>
-</tr>
-</tbody>
-</table>
-<p>Cold-start (first run on machine, includes cert generation + signing + install): ~18 s for the install + create-1 step, measured before v2.0.0. Subsequent creates are warm-start cost.</p>
-<hr />
-<h2 id="per-step-install-breakdown">Per-step install breakdown<a class="headerlink" href="#per-step-install-breakdown" title="Permanent link">&para;</a></h2>
-<p>Visible in stdout when <code>HMContext.InstallDriver</code> runs. The figures were measured before v2.0.0:</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Cost</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Stage the embedded payload under <code>%ProgramFiles%\HIDMaestro\Staging</code> and verify each file's SHA-256</td>
-<td>not measured for v2.0.0</td>
-</tr>
-<tr>
-<td>Remove old packages (idempotent guard)</td>
-<td>~100 ms</td>
-</tr>
-<tr>
-<td>Sign DLLs and INFs</td>
-<td>~130 ms</td>
-</tr>
-<tr>
-<td>Generate <code>.cat</code> catalogs (largest single step, AV-sensitive)</td>
-<td>~840 ms</td>
-</tr>
-<tr>
-<td><code>pnputil /add-driver</code></td>
-<td>~580 ms</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>~1.7 s</strong></td>
-</tr>
-</tbody>
-</table>
-<p>On corporate workstations with hundreds of devices in the PnP tree, total install can stretch to 5-20 s. HIDMaestro deliberately doesn't run <code>pnputil /scan-devices</code> (it's a no-op for our INFs and was the largest variable contributor in profiling).</p>
-<hr />
-<h2 id="self-healing-on-init">Self-healing on init<a class="headerlink" href="#self-healing-on-init" title="Permanent link">&para;</a></h2>
-<p><code>HMContext.InstallDriver</code> sweeps <strong>first thing</strong>, before the deploy:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">InstallDriver</span><span class="p">()</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">{</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">ThrowIfDisposed</span><span class="p">();</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">HMBuildInfo</span><span class="p">.</span><span class="n">ThrowIfMissing</span><span class="p">(</span><span class="n">HMPayload</span><span class="p">.</span><span class="n">Driver</span><span class="p">);</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">Internal</span><span class="p">.</span><span class="n">OwnerSweep</span><span class="p">.</span><span class="n">ReclaimDeadOwners</span><span class="p">();</span><span class="w">       </span><span class="c1">// what exited programs left</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">LastDriverInstall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Internal</span><span class="p">.</span><span class="n">DriverDeploy</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">}</span>
-</code></pre></div>
-<p>Since v2.0.0 the sweep removes only the devices of programs that have exited, and the deploy installs the 2.0.0 driver over any older one, beside it when another program's devices hold it, and never downgrades a newer one. The first <code>InstallDriver</code> of a process also starts the once-per-process phantom cleanup on a background thread, unless a create or <code>RemoveAllVirtualControllers()</code> started it first. See <a href="../../sdk/programs-side-by-side/">Programs Side by Side</a>.</p>
-<p>Without the sweep, when a prior process crashed or was force-killed (Dispose never ran), its virtual controllers + HIDMAESTRO PnP entries stay live and <strong>remain bound to the old INF</strong>. On the next launch:</p>
-<ul>
-<li><code>DriverBuilder.FullDeploy</code> calls <code>pnputil /delete-driver /uninstall /force</code>.</li>
-<li>That fails with "One or more devices are presently installed using the specified INF" and leaves the old INF + stale DLL bytes in DriverStore.</li>
-<li>The subsequent <code>/add-driver</code> then sees package-already-present + "Needed repairing" and <strong>restores the stale bytes from <code>pnputil</code>'s internal cache</strong> rather than installing the fresh extracted binary.</li>
-<li>Net effect: every launch since the first one serves the stale driver forever, the v1.1.5 self-heal code never actually loads, input keeps hanging, and the only escape is manual <code>devcon</code> + TrustedInstaller <code>takeown</code> of the FileRepository subdirectory (which users do not have).</li>
-</ul>
-<p>Running the sweep here FIRST removes the bound devices via <code>devcon</code> (returning "Removed on reboot" is sufficient: the INF becomes eligible for package deletion immediately), so the deploy's <code>/delete-driver</code> call actually succeeds and the fresh staged binary replaces the DriverStore contents.</p>
-<p>The same removal is exposed publicly as <code>HMContext.RemoveAllVirtualControllers()</code> for consumers who want explicit defensive cleanup. It never touches a running program's controllers, the caller's own included. In normal operation, individual <code>HMController.Dispose()</code> is sufficient, and a program that exits normally without disposing has its devices removed as it exits.</p>
-<hr />
-<h2 id="dispose-teardowncontroller-orchestration">Dispose: <code>TeardownController</code> orchestration<a class="headerlink" href="#dispose-teardowncontroller-orchestration" title="Permanent link">&para;</a></h2>
-<p><code>HMController.Dispose()</code> runs <code>Internal.DeviceOrchestrator.TeardownController(index, instanceId)</code>. Sequence:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1. Cancel the output reader thread, join (5 s timeout)
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2. Dispose the output cancellation token
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>3. Notify the context (HMContext.OnControllerDisposing)
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>   A ROOT device whose driver serves protocol 5 (v2.0.0): capture its HID
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>   children, signal Global\HIDMaestroRemoveEvent&lt;N&gt;, and wait up to 2 s for
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>   the driver to fail its device, which Windows then removes by surprise
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>   removal
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>4. Per-archetype removal:
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>   plain HID:           DIF_REMOVE on the ROOT\ device
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>   mice (v2.4.3):       hmswd.exe remove (SwD parent)
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   non-xinputhid Xbox:  hmswd.exe remove (XUSB companion) + DIF_REMOVE (main HID)
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>   xinputhid Xbox:      hmswd.exe remove (SwD parent) + cascade waits
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>5. Removal test per device (v2.0.0): out of the tree, the record gone for an
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>   uninstall, then CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED within 2 s more.
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>   A HID child removed with its parent counts on the parent&#39;s notification.
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>   Each removal holds HIDMaestro.Admin\Pnp from its call through its test
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>6. Close shared memory mappings
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>7. Free per-controller registry path
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>8. Release the index back to the context&#39;s free pool
-</code></pre></div>
-<p>For SwD-enumerated devices, step 4 uses the SwD-first ordering (see below). For plain HID devices, <code>DIF_REMOVE</code> and the per-device removal test are sufficient.</p>
-<p>Since v2.0.0 each removal holds the machine-wide PnP lock from its call through its removal test, so removals run one at a time, in a program and across programs, and no program of this release registers a device while another removes one. The test ends <code>Removed</code>, <code>GoneWithoutRemoved</code> (logged, never refused) or <code>NotGone</code> (the next registration of that id is refused). A parent removed with <code>SetupDiRemoveDevice</code> or <code>SwDeviceClose</code> gets its caller's budget, and every removal whose call finishes its work before it returns gets 2 s. See <a href="../../sdk/programs-side-by-side/#registrations-and-removals">Registrations and removals</a>.</p>
-<h3 id="a-removal-no-program-can-refuse-v200">A removal no program can refuse (v2.0.0)<a class="headerlink" href="#a-removal-no-program-can-refuse-v200" title="Permanent link">&para;</a></h3>
-<p>A queried removal asks every program that has the device open, and one refusal stops it. Steam holds the PlayStation pads' HID children open, and through v1.12.0 its refusal (<code>PNP_VetoOutstandingOpen</code>) stopped a <code>Dispose</code> halfway: the class installer had already deleted the HID child's driver and service, Windows marked the record as needing a reboot, and every later HID child on that path failed its start with problem code 19.</p>
-<p>Since v2.0.0 a <code>Dispose</code> of a ROOT device first makes that query itself, as Safely Remove Hardware does (<code>CM_Query_And_Remove_SubTreeW</code>), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the <code>Dispose</code> ask the driver to fail the device, through the remove events of driver protocol 5 (<a href="../umdf2-driver-internals/#failing-the-device-on-request-v200-protocol-5">UMDF2 Driver Internals</a>). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the <code>Dispose</code> returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under <code>SWD\</code>, the xinputhid parents and as of v2.4.3 a mouse's, get neither the query nor the request. <code>SwDeviceClose</code> removes them, and no program can refuse that. A USB/IP persona is not asked.</p>
-<p>A create at an identity whose previous device a program still holds open gets that devnode back, marked for removal and never started (<code>DN_WILL_BE_REMOVED</code>). The create stops waiting on that flag and fails within about 2 s, saying that a program still holds the device, and a create after the program lets go starts normally.</p>
-<p>A ROOT create also reads the HID child records under its identity's prefix. When one is out of the tree, names HIDMaestro and has no driver, as the refusal above left records through v1.12.0, the parent takes the next prefix of the identity, <code>1&amp;hash&amp;1</code> to <code>1&amp;hash&amp;3</code>, the counter Windows raises when it mints one, and its HID child starts on a path with no such record. The rival guard and the ParentIdPrefix written to the parent use the prefix taken, and sweeps count every identity's alternates as HIDMaestro's.</p>
-<hr />
-<h2 id="swd-first-removal-ordering-v131">SwD-first removal ordering (v1.3.1)<a class="headerlink" href="#swd-first-removal-ordering-v131" title="Permanent link">&para;</a></h2>
-<p>Two of the three architecture groups own a SwDevice-enumerated parent: Xbox 360 Wired (XUSB companion is SwD) and Xbox Series BT (main HID is SwD). As of v2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the <code>HSWDEVICE</code> handle, <strong>not</strong> the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.</p>
-<h3 id="pre-v131-hid-children-first-broken">Pre-v1.3.1: HID-children-first (broken)<a class="headerlink" href="#pre-v131-hid-children-first-broken" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>1. DIF_REMOVE on every HID child first
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2. WaitForDeviceRemoval per child (2,000 ms timeout each: always times out
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>   because the parent is still holding the lifetime lock)
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>3. Finally close the SwDevice handle
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Net cost: ~5,700 ms for Xbox 360 Wired
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>          ~11,000 ms for Xbox Series BT
-</code></pre></div>
-<p>PadForge users with Xbox Series BT virtuals saw 11+ second "Disposing controller..." pauses. Unacceptable for live profile-switching.</p>
-<h3 id="v131-swd-parent-first-fast">v1.3.1+: SwD-parent-first (fast)<a class="headerlink" href="#v131-swd-parent-first-fast" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1. Close the SwDevice handle FIRST via hmswd.exe remove
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>2. Block on CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED for the parent
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>3. Mop up any HID children that survived the cascade
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>   (usually zero: the SwD parent&#39;s release fires its children&#39;s removal in one cascade)
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Net cost, measured at v1.3.1:
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>          ~135 ms for Xbox 360 Wired
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>          ~500 ms for Xbox Series BT
-</code></pre></div>
-<p><code>CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED</code> says the cascade has propagated, where a returned close says only that the handle closed. Critical for callers that immediately follow with a recreate (live profile switch: the new controller's <code>SetupController</code> would race the old one's cleanup if we returned too early). Through v1.12.0 the wait also ended as soon as a locate no longer found the devnode, without the notification. Since v2.0.0 the removal test waits for it, up to 2 s past the devnode's leaving, and logs a removal whose notification never comes.</p>
-<p>A second optimization in the same change: when a HIDMAESTRO sweep walks registry entries that exist only as <code>PHANTOM</code> (registry residue from prior sessions, no live devnode), skip the <code>hmswd.exe</code> <code>SwDeviceCreate</code>-reconnect roundtrip entirely. Saves ~50-75 ms per stale entry and prevents creep across same-process recreation cycles.</p>
-<hr />
-<h2 id="per-archetype-dispose-latency">Per-archetype dispose latency<a class="headerlink" href="#per-archetype-dispose-latency" title="Permanent link">&para;</a></h2>
-<p>Measured at v1.3.1, before v2.0.0. The 2.0.0 release notes compare 2.0.0's create and dispose times with 1.12.0's.</p>
-<table>
-<thead>
-<tr>
-<th>Profile group</th>
-<th>Pre-v1.3.1</th>
-<th>Post-v1.3.1</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Plain HID</strong></td>
-<td>~80 ms</td>
-<td>~80 ms</td>
-</tr>
-<tr>
-<td><strong>Non-xinputhid Xbox</strong></td>
-<td>~5,700 ms</td>
-<td><strong>~135 ms</strong></td>
-</tr>
-<tr>
-<td><strong>xinputhid Xbox</strong></td>
-<td>~11,000 ms</td>
-<td><strong>~500 ms</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The plain HID path was already fast pre-v1.3.1 because there's no SwD parent. The two SwD-bearing groups got the dramatic improvement.</p>
-<p>Round-trip (dispose + recreate) latencies, measured before v2.0.0:</p>
-<table>
-<thead>
-<tr>
-<th>Profile pair</th>
-<th>Latency</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>DualSense ↔ DualShock 4</strong></td>
-<td>~280 ms</td>
-</tr>
-<tr>
-<td><strong>DualSense ↔ Xbox 360 Wired</strong></td>
-<td>~350-850 ms</td>
-</tr>
-<tr>
-<td><strong>DualSense ↔ Xbox Series BT</strong></td>
-<td>~650-1100 ms</td>
-</tr>
-<tr>
-<td><strong>Xbox Series BT ↔ Xbox 360 Wired</strong></td>
-<td>~750-1300 ms</td>
-</tr>
-</tbody>
-</table>
-<p>Down from ~6.4 s and ~11 s respectively pre-v1.3.1. PadForge users reported create and swap as instantaneous on the v1.3.1 path, before v2.0.0.</p>
-<hr />
-<h2 id="batch-teardown-disposecontrollersinparallel">Batch teardown: <code>DisposeControllersInParallel</code><a class="headerlink" href="#batch-teardown-disposecontrollersinparallel" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">DisposeControllersInParallel</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">IEnumerable</span><span class="o">&lt;</span><span class="n">HMController</span><span class="o">&gt;</span><span class="w"> </span><span class="n">controllers</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">Action</span><span class="o">&lt;</span><span class="n">HMController</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">perControllerCallback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
-</code></pre></div>
-<p>Disposes a set of controllers from parallel threads, with the per-controller HID orphan sweep <strong>suppressed</strong> and run <strong>once at the end</strong> instead of per-controller. Since v2.0.0 every devnode removal holds the machine-wide PnP lock, so the removals themselves run one after another, and the batch takes about the sum of the controllers' removals, where it took about the longest one. The time the callback reports for each controller includes the time its removals waited behind the others'.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ctx</span><span class="p">.</span><span class="n">DisposeControllersInParallel</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ctrl0</span><span class="p">,</span><span class="w"> </span><span class="n">ctrl1</span><span class="p">,</span><span class="w"> </span><span class="n">ctrl2</span><span class="p">,</span><span class="w"> </span><span class="n">ctrl3</span><span class="w"> </span><span class="p">},</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">perControllerCallback</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Logger</span><span class="p">.</span><span class="n">Info</span><span class="p">(</span><span class="s">$&quot;  {c.Profile.Id}: {ms} ms&quot;</span><span class="p">));</span>
-</code></pre></div>
-<p>Internal sequence:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1. Set _batchDisposing = true
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2. Parallel.ForEach: each controller&#39;s Dispose runs on its own thread,
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>   and their removals take HIDMaestro.Admin\Pnp one at a time
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>3. Set _batchDisposing = false
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>4. RemoveOrphanHidChildrenBatch: single sweep
-</code></pre></div>
-<p>The per-controller <code>Dispose</code> checks <code>_batchDisposing</code>; when set, it skips the per-controller orphan sweep that would otherwise run inside each <code>TeardownController</code>.</p>
-<p>A <code>perControllerCallback</code> that throws stops nothing (v2.0.0). Every controller is disposed, the orphan sweep runs, and the exceptions come out afterward in one <code>AggregateException</code>, with one controller as with many. Through v1.12.0 a set of two or more left the controllers not yet started undisposed once a callback threw, and with one controller the exception came out bare.</p>
-<p>Before v2.0.0, with the removals overlapping, 4-6 mixed controllers took 1.5-4 s end to end. No figure for v2.0.0 exists.</p>
-<p><code>HMContext.Dispose()</code> itself uses an equivalent path internally: consumers don't need to call <code>DisposeControllersInParallel</code> explicitly unless they want the per-controller wall-clock telemetry.</p>
-<h3 id="single-element-empty-input">Single-element / empty input<a class="headerlink" href="#single-element-empty-input" title="Permanent link">&para;</a></h3>
-<p>Single-element inputs degrade to a plain serial dispose on the calling thread. Empty inputs are no-ops. The implementation:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">arr</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">arr</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">{</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">sw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stopwatch</span><span class="p">.</span><span class="n">StartNew</span><span class="p">();</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">Dispose</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="c1">// Wrapped as the set path wraps it.</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">perControllerCallback</span><span class="o">?.</span><span class="n">Invoke</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">sw</span><span class="p">.</span><span class="n">ElapsedMilliseconds</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AggregateException</span><span class="p">(</span><span class="n">ex</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="k">return</span><span class="p">;</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">}</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="c1">// ... two or more: each Dispose on its own thread, removals one at a time</span>
-</code></pre></div>
-<hr />
-<h2 id="live-profile-switch">Live profile switch<a class="headerlink" href="#live-profile-switch" title="Permanent link">&para;</a></h2>
-<p>Switching a slot's profile mid-session (<code>HMController.Dispose()</code> then <code>HMContext.CreateControllerAt(index, newProfile)</code>) is <strong>synchronous</strong> by design. Slot-allocation determinism requires the old devnode fully gone before the new one is created: otherwise the new device would race the old one's removal and might land in a slot the old one hasn't released yet.</p>
-<p>Round-trip latencies are the dispose + create numbers above. PadForge's user-perceived "switch slot 1 from DualSense to Xbox 360 Wired" was ~850 ms, measured before v2.0.0.</p>
-<hr />
-<h2 id="hot-plug-api">Hot-plug API<a class="headerlink" href="#hot-plug-api" title="Permanent link">&para;</a></h2>
-<p>Each controller is independently disposable. Removing one does not disturb the others:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMContext</span><span class="p">();</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">ctx</span><span class="p">.</span><span class="n">LoadDefaultProfiles</span><span class="p">();</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">ctx</span><span class="p">.</span><span class="n">InstallDriver</span><span class="p">();</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kt">var</span><span class="w"> </span><span class="n">ctrl0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">&quot;dualsense&quot;</span><span class="p">)</span><span class="o">!</span><span class="p">);</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="kt">var</span><span class="w"> </span><span class="n">ctrl1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">&quot;xbox-360-wired&quot;</span><span class="p">)</span><span class="o">!</span><span class="p">);</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="kt">var</span><span class="w"> </span><span class="n">ctrl2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">&quot;switch-pro&quot;</span><span class="p">)</span><span class="o">!</span><span class="p">);</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">ctrl1</span><span class="p">.</span><span class="n">Dispose</span><span class="p">();</span><span class="w">    </span><span class="c1">// dispose middle one: others stay live, slots renumber</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="c1">// ctrl0 still works at index 0</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1">// ctrl2 still works at index 2</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="c1">// indices 1 is free; next CreateController fills it</span>
-</code></pre></div>
-<p>Slot indices don't compact automatically. If you want sparse-to-dense compaction (after disposing index 1, want index 2 to become index 1), you have to dispose index 2 and recreate at index 1. The XInput user-index allocator handles this on its side independently: an XInput slot-N controller becoming slot-1 means a brief disconnect/reconnect at the XInput level for slot 2 consumers.</p>
-<p>PadForge does this compaction explicitly via the "bubble-up cascade" in its Step 5 InputManager: see PadForge's wiki for the consumer-side implementation. The SDK doesn't enforce a particular scheme.</p>
-<hr />
-<h2 id="force-kill-recovery">Force-kill recovery<a class="headerlink" href="#force-kill-recovery" title="Permanent link">&para;</a></h2>
-<p>If the consumer process crashes without disposing controllers, the next sweep of any program on the machine removes them: the sweep at the start of <code>InstallDriver</code>, the one a program runs on its first create, or <code>RemoveAllVirtualControllers()</code>. The crashed program's ownership claim died with it, so its owner record proves it is gone. The sweep holds each dead group's index and identity claims until its devices, and the orphaned HID children it removes after them, are out of the device tree, so a restarted program cannot create over a device on its way out. A group whose claims another program holds is skipped, and a group the sweep cannot confirm gone keeps its configuration and its dead record for the next sweep. Typically:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// Process A creates 3 controllers, then crashes</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1">// Process B starts:</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMContext</span><span class="p">();</span><span class="w">   </span><span class="c1">// constructor doesn&#39;t sweep yet</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">ctx</span><span class="p">.</span><span class="n">InstallDriver</span><span class="p">();</span><span class="w">   </span><span class="c1">// ← the sweep runs here and removes process A&#39;s devices</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">ctrl0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(...);</span><span class="w">   </span><span class="c1">// fresh state</span>
-</code></pre></div>
-<p>A program that exits normally without disposing has its devices removed by the SDK's own exit handler, which waits at most 10 seconds for the phantom cleanup and a create in flight, then removes them to the end, as <code>Dispose</code> does. When that wait runs out, a device does not leave, or another program holds the PnP lock past what is left of the 10 seconds, the devices stay until the next sweep, as a crashed program's do. A keyless program restarted after a crash gets its old transport index, and so its old identity, back only when no other program holds that index, and while a program built on v1.12.0 runs, only when the index is 64 or more.</p>
-<p>The regression battery's S12_ForceKill_Recovery and S17_ForceKill_MidCascade scenarios validate this end-to-end. See <a href="../testing-and-verification/">Testing and Verification</a>.</p>
-<h3 id="composite-personas-are-swept-by-a-separate-route-v145">Composite personas are swept by a separate route (v1.4.5)<a class="headerlink" href="#composite-personas-are-swept-by-a-separate-route-v145" title="Permanent link">&para;</a></h3>
-<p>The sweep walks the ROOT and SWD enumerators removing devices whose hardware IDs carry the <code>HIDMAESTRO</code> token. A <a href="../../sdk/usb-audio-composite/">composite persona</a> carries no such token by design, because the USB Audio Class driver binds against an exact Sony identity, so the enumerator walk cannot reach one. Before v1.4.5 an orphaned persona survived the self-heal: a USB DualSense stayed enumerated with nothing left running to feed it.</p>
-<p><code>RemoveAllVirtualControllers</code> detaches personas from the emulated host controller first, then walks the enumerators. Two consequences worth knowing:</p>
-<ul>
-<li>As of v2.0.0 it detaches only the personas of programs that have exited, matched by the server port each program's owner record names, and any import on the SDK's port ranges whose server no longer listens, which covers a v1.12.0 program that has exited. <code>RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInstall)</code> detaches every one, another live program's included.</li>
-<li>The detach runs before the walk, and before it detaches anything it disposes this process's own emulated devices to join their input pump threads. Those pumps map the shared input sections directly and take no part in the stop-event drain, so a pump still running when the sweep unmaps its section is an access violation on a background thread, not a leak. Consumers calling the public API get this ordering for free.</li>
-</ul>
-<p><strong>Sweeping with a live controller is safe as of v1.4.6.</strong> Until then it was not: the sweep released every shared-memory mapping the process held without stopping a live <code>HMController</code>, whose output poll loop is canceled only by <code>Dispose</code>. The loop kept reading a view that had just been unmapped and the process died with <code>0xC0000005</code> on a thread unrelated to the call that was made (<a href="https://github.com/hifihedgehog/HIDMaestro/issues/45">#45</a>).</p>
-<p>Poll threads now register with the shared-memory layer, and every unmap path cancels and joins them first, so this is handled inside the SDK rather than being a rule callers have to remember. Disposing controllers before a sweep is still the tidier shape, and on older versions it is the only safe one.</p>
-<p>For deliberate cleanup (e.g. uninstalling HIDMaestro entirely), use:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>HIDMaestroTest.exe cleanup
-</code></pre></div>
-<p>Which calls <code>RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInstall: false)</code>: every HIDMaestro device and import on the machine, then the driver packages. Don't reach for raw <code>pnputil /remove-device</code> or <code>devcon</code>: the cleanup command is the right interface.</p>
-<hr />
-<h2 id="anti-pattern-pnputil-delete-driver-uninstall-force-on-the-active-driver">Anti-pattern: <code>pnputil /delete-driver /uninstall /force</code> on the active driver<a class="headerlink" href="#anti-pattern-pnputil-delete-driver-uninstall-force-on-the-active-driver" title="Permanent link">&para;</a></h2>
-<p><strong>Don't.</strong> Leaves devices in Code 14 ("restart required"). Always:</p>
+<h1 id="lifecycle-and-teardown">Lifecycle and teardown<a class="headerlink" href="#lifecycle-and-teardown" title="Permanent link">¶</a></h1>
+<p class="pf-lede">What happens when a controller is created and when it goes, in which order, and how long it takes.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#creating-a-controller">Creating a controller</a></li><li><a href="#removing-a-controller">Removing a controller</a></li><li><a href="#when-a-program-ends">When a program ends</a></li><li><a href="#how-long-it-takes">How long it takes</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<h2 id="creating-a-controller">Creating a controller<a class="headerlink" href="#creating-a-controller" title="Permanent link">¶</a></h2>
+<p><code>CreateController</code> does these steps in order and returns once other programs can use the controller.</p>
 <ol>
-<li><code>HIDMaestroTest cleanup</code> (or <code>HMContext.RemoveAllVirtualControllers(HMCleanupScope.Everything, false)</code>) FIRST to evict the devices.</li>
-<li>Plain <code>pnputil /delete-driver</code> (no <code>/uninstall</code>) if a package delete is even needed.</li>
+<li>The profile’s descriptor and layout are checked before anything on the computer changes.</li>
+<li>Controllers that other programs left behind when they ended are removed, once in each run of your
+   program. A running program’s controllers are left alone.</li>
+<li>The controller claims a number and an identity. Each belongs to one controller on the computer at a
+   time. While another program is removing old devices of the same identity, this waits for it, up to
+   120 s.</li>
+<li>The shared memory for input and output is made, and the settings that the driver reads as it starts
+   are written.</li>
+<li>The driver is installed if it is missing.</li>
+<li>The device is registered. The SDK first lets Windows finish other installations, for up to 30 s. It
+   then registers the device under a lock that all HIDMaestro programs share, and puts the driver on
+   that one device.</li>
+<li>The SDK waits until the device works, as the next section describes.</li>
 </ol>
-<p><code>InstallDriver</code> is <strong>idempotent across version bumps</strong>: manual uninstall before reinstall is almost never the right move.</p>
-<p>The cleanup command does the right thing because:</p>
-<ul>
-<li>It walks every HIDMaestro PnP entry by enumerator name (<code>SWD\HIDMAESTRO*</code>, <code>ROOT\HIDClass</code>, <code>ROOT\VID_*&amp;PID_*&amp;IG_00</code>, a Bluetooth profile's segment under either, and as of v2.4.3 a mouse's <code>SWD\VID_*&amp;PID_*</code>).</li>
-<li>It calls <code>hmswd.exe remove</code> for SWD entries (the only documented teardown for <code>SWDeviceLifetimeParentPresent</code>).</li>
-<li>It calls <code>DIF_REMOVE</code> for ROOT entries.</li>
-<li>After the sweep, if a driver-package delete is desired, it runs <code>pnputil /delete-driver</code> (no force flags).</li>
-</ul>
-<hr />
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="../../sdk/sdk-reference/">SDK Reference</a>: the public API that drives all of this.</li>
-<li><a href="../swdevice-and-pnp/">SwDevice and PnP</a>: the per-controller PnP machinery.</li>
-<li><a href="../multi-controller/">Multi-Controller</a>: multi-controller create / dispose patterns.</li>
-<li><a href="../driver-install-and-signing/">Driver Install and Signing</a>: the InstallDriver step.</li>
-<li><a href="../testing-and-verification/">Testing and Verification</a>: the regression battery that validates this end-to-end.</li>
-<li><a href="../../troubleshooting/">Troubleshooting</a>: lifecycle-related symptoms and fixes.</li>
-</ul>
+<h3 id="what-a-create-waits-for">What a create waits for<a class="headerlink" href="#what-a-create-waits-for" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"At most";--c3:"Which controllers"'>
+<thead>
+<tr>
+<th>Wait</th>
+<th>At most</th>
+<th>Which controllers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The HID device exists</td>
+<td>10 s</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Windows has started it</td>
+<td>5 s</td>
+<td>All</td>
+</tr>
+<tr>
+<td>XInput has given it a slot</td>
+<td>0.5 s</td>
+<td>Xbox controllers</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are limits, and on the USB/IP driver the second one is 10 s. On the desktop PC in the table
+<a href="#how-long-it-takes">below</a> a whole create takes less than half a second.</p>
+<p>XInput has four slots. When it gives none, the create still succeeds. The controller works in
+DirectInput, HIDAPI, <code>Windows.Gaming.Input</code> and browsers, and takes a slot when XInput has one.</p>
+<p>When Windows reports that the device cannot start, the wait ends at once and the exception names the
+device and Windows’ problem code.</p>
+<p>A profile that is a whole USB device, such as the DualSense with its speakers or the GameCube adapter,
+does not wait. The create returns as soon as the device is plugged in, and Windows sets up its parts
+after that, as it does for a cable you plug in.</p>
+<h3 id="when-a-create-fails">When a create fails<a class="headerlink" href="#when-a-create-fails" title="Permanent link">¶</a></h3>
+<p>Everything the create has made is removed, and the number and identity are free again.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Exception</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HMProfile<wbr/>Exception</code></td>
+<td>The profile has no descriptor, or its layout does not fit</td>
+</tr>
+<tr>
+<td><code>HMResource<wbr/>InUse<wbr/>Exception</code></td>
+<td>Another controller has this identity, or an old device under it cannot be removed because a program holds it open</td>
+</tr>
+<tr>
+<td><code class="pf-long">Invalid<wbr/>Operation<wbr/>Exception</code></td>
+<td>The device did not start, its predecessor is still there, or another program has held the lock for ten minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../../sdk/programs-side-by-side/#when-a-create-is-refused">When a create is refused</a> lists the cases one by one.</p>
+<hr/>
+<h2 id="removing-a-controller">Removing a controller<a class="headerlink" href="#removing-a-controller" title="Permanent link">¶</a></h2>
+<p><code>Dispose</code> ends the controller’s output thread, removes its devices, waits until Windows reports them
+gone, and frees the shared memory and the number. After it returns, no program sees the controller
+anymore.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Controller</th>
+<th>What is removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Most profiles</td>
+<td>The device with HIDMaestro’s driver, and with it the HID device below</td>
+</tr>
+<tr>
+<td>Mice, Xbox One, Series, Elite and Adaptive</td>
+<td>The software device, and with it the HID device below</td>
+</tr>
+<tr>
+<td>Xbox 360</td>
+<td>The XUSB companion first, then the device</td>
+</tr>
+<tr>
+<td>On the USB/IP driver</td>
+<td>The virtual cable is pulled</td>
+</tr>
+</tbody>
+</table></div>
+<p>A parent always goes before what is below it. Only one removal runs on the computer at a time, so
+removing several controllers takes about the sum of their times.</p>
+<p>Windows keeps a record of some removed devices, which Device Manager shows only with hidden devices.
+The next create of the same controller uses its record again. The SDK clears old ones in the
+background, once in each run of a program.</p>
+<h3 id="a-removal-no-program-can-refuse">A removal no program can refuse<a class="headerlink" href="#a-removal-no-program-can-refuse" title="Permanent link">¶</a></h3>
+<p>Windows asks before it removes a device. Any program that has it open can say no, and Steam holds
+PlayStation controllers open.</p>
+<p><code>Dispose</code> therefore asks first, as Safely Remove Hardware does, and changes nothing yet. Programs that
+listen for the question let go of the device. If one refuses, the driver reports that its device has
+failed. Windows then removes the device as if a cable had been pulled, and asks no one. A program that
+was still reading gets an error, as with a real unplugged controller.</p>
+<p>A program that holds the device open and never reads from it costs time. Windows waits about 5 s before
+it refuses the question, and <code>Dispose</code> returns after about 7.5 s. Windows finishes the removal when
+that program closes the device. If you create a controller with the same identity before then, the
+create fails within about 2 s and says that a program still holds the old one.</p>
+<p>Software devices, such as mice and Xbox Series controllers, and controllers on the USB/IP driver need
+no question. No program can refuse their removal.</p>
+<h3 id="several-at-once">Several at once<a class="headerlink" href="#several-at-once" title="Permanent link">¶</a></h3>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">ctx</span><span class="p">.</span><span class="n">DisposeControllersInParallel</span><span class="p">(</span><span class="n">controllers</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">controller</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{controller.Profile.Id}: {ms} ms"</span><span class="p">));</span>
+</code></pre></div>
+<p>This saves the search for leftovers after each controller and does it once at the end. The times it
+reports contain the wait for the removals before. When your callback throws, all controllers are still
+removed, and the exceptions come out together in one <code>AggregateException</code>. <code>HMContext.Dispose</code> removes
+its controllers the same way.</p>
+<h3 id="another-profile-in-the-same-slot">Another profile in the same slot<a class="headerlink" href="#another-profile-in-the-same-slot" title="Permanent link">¶</a></h3>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">controller</span><span class="p">.</span><span class="n">Dispose</span><span class="p">();</span>
+<span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateControllerAt</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"dualsense"</span><span class="p">)</span><span class="o">!</span><span class="p">);</span>
+</code></pre></div>
+<p><code>Dispose</code> returns only when the old device is gone, so the new one cannot collide with it. Slots do
+not close up. When slot 1 of three is removed, the others stay 0 and 2, and the next
+<code>CreateController</code> takes 1.</p>
+<hr/>
+<h2 id="when-a-program-ends"><a id="force-kill-recovery"></a>When a program ends<a class="headerlink" href="#when-a-program-ends" title="Permanent link">¶</a></h2>
+<p>A program that ends without <code>Dispose</code> has its controllers removed by the SDK as it exits. That waits
+at most 10 s for work in progress.</p>
+<p>A program that crashes or is closed by force cannot do that. Its controllers stay until the next
+program with HIDMaestro starts: the first <code>InstallDriver</code> or <code>CreateController</code> of any program finds
+that their owner is gone and removes them. <code>HMContext.<wbr/>Remove<wbr/>AllVirtual<wbr/>Controllers()</code> does the same
+when you call it. It never touches the controllers of a running program, your own included.</p>
+<h3 id="cleaning-up-by-hand">Cleaning up by hand<a class="headerlink" href="#cleaning-up-by-hand" title="Permanent link">¶</a></h3>
+<div class="language-text highlight"><pre><span></span><code>HIDMaestroTest.exe cleanup
+</code></pre></div>
+<p>This removes every HIDMaestro controller on the computer, running programs’ included, and then the
+driver. In code it is
+<code>HMContext.<wbr/>Remove<wbr/>AllVirtual<wbr/>Controllers(<wbr/>HMCleanupScope.<wbr/>Everything, preserveInstall: false)</code>.</p>
+<p>Do not remove the driver with <code>pnputil /delete-driver /uninstall /force</code> while a controller exists.
+Its devices are left asking for a restart. A new version needs no removal at all, because
+<code>InstallDriver</code> replaces the old one.</p>
+<hr/>
+<h2 id="how-long-it-takes">How long it takes<a class="headerlink" href="#how-long-it-takes" title="Permanent link">¶</a></h2>
+<p>Medians of HIDMaestro 2.4.2 on a desktop PC with a Ryzen 9 9950X3D:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Create";--c3:"Dispose"'>
+<thead>
+<tr>
+<th>Controller</th>
+<th style="text-align: right;">Create</th>
+<th style="text-align: right;">Dispose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DualShock 4</td>
+<td style="text-align: right;">176 ms</td>
+<td style="text-align: right;">109 ms</td>
+</tr>
+<tr>
+<td>Xbox 360</td>
+<td style="text-align: right;">417 ms</td>
+<td style="text-align: right;">176 ms</td>
+</tr>
+<tr>
+<td>DualSense with its speakers, over USB/IP</td>
+<td style="text-align: right;">5.8 ms</td>
+<td style="text-align: right;">9.6 ms</td>
+</tr>
+<tr>
+<td>GameCube adapter, over USB/IP</td>
+<td style="text-align: right;">5.7 ms</td>
+<td style="text-align: right;">10.1 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two USB devices return before Windows has set them up. A program had its first controller 472 ms
+after it started. The <a href="https://hidmaestro.org/performance.html">performance page</a> compares every
+release with the one before.</p>
+<hr/>
+<h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S12_<wbr/>ForceKill_<wbr/>Recovery</code></td>
+<td>After a program is closed by force, the next one removes its controllers</td>
+</tr>
+<tr>
+<td><code>S17_<wbr/>ForceKill_<wbr/>MidCascade</code></td>
+<td>The same when it is closed in the middle of a removal</td>
+</tr>
+<tr>
+<td><code>S57_<wbr/>Xusb_<wbr/>Wgi_<wbr/>Single</code></td>
+<td>In thirty quick cycles no XInput slot comes back after <code>Dispose</code> has returned</td>
+</tr>
+<tr>
+<td><code>S71_Coexistence</code></td>
+<td>Programs side by side, with a sweep that leaves live controllers alone</td>
+</tr>
+<tr>
+<td><code>S77_Pnp_Notify</code></td>
+<td>Creates and removals wait for Windows’ own notifications</td>
+</tr>
+<tr>
+<td><code>S114_<wbr/>Create_<wbr/>Stands</code></td>
+<td>What a create hands back stays as it is, on each driver</td>
+</tr>
+</tbody>
+</table></div>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../swdevice-and-pnp/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">SwDevice and PnP</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../coexistence/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">How programs share a computer</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2878,61 +2332,51 @@
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../start/quickstart/">Quickstart</a></li>
+          <li><a href="../../sdk/sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../multi-controller/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Multi-Controller">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Multi-Controller
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../driver-install-and-signing/" class="md-footer__link md-footer__link--next" aria-label="Next: Driver Install and Signing">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Driver Install and Signing
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -2947,10 +2391,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

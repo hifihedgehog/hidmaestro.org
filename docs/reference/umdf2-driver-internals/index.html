@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="How HIDMaestro.dll answers Windows’ requests for a controller, and how it takes input from your program.">
       
       
       
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>UMDF2 Driver Internals - HIDMaestro Documentation</title>
-      
-    
+    <title>UMDF2 driver internals - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="UMDF2 driver internals - HIDMaestro">
+  <meta property="og:description" content="How HIDMaestro.dll answers Windows’ requests for a controller, and how it takes input from your program.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/reference/umdf2-driver-internals/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              UMDF2 Driver Internals
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -414,83 +431,58 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../start/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -498,83 +490,18 @@
       <a href="../../start/installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Removing HIDMaestro
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -582,27 +509,18 @@
       <a href="../../start/quickstart/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -610,27 +528,56 @@
       <a href="../../start/glossary/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Glossary
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -638,27 +585,18 @@
       <a href="../../start/migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -668,97 +606,92 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../sdk/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../sdk/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -766,111 +699,18 @@
       <a href="../../sdk/sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -878,223 +718,56 @@
       <a href="../../sdk/output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+      <a href="../../sdk/force-feedback/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
+    HID descriptor builder
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/switch2-pro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1102,27 +775,249 @@
       <a href="../../sdk/oem-name-override/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
+    OEM name override
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1132,79 +1027,77 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1212,27 +1105,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1240,27 +1143,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1268,27 +1162,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1296,34 +1181,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1331,17 +1206,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1355,98 +1222,106 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
+    
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label"  aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" checked>
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" >
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1454,30 +1329,21 @@
       <a href="../architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -1488,44 +1354,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1534,15 +1386,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#driver-position-in-the-hid-stack" class="md-nav__link">
+  <a href="#its-place-in-windows" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Driver position in the HID stack
+        Its place in Windows
       
     </span>
   </a>
@@ -1550,10 +1402,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#device-context" class="md-nav__link">
+  <a href="#starting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device context
+        Starting
       
     </span>
   </a>
@@ -1561,10 +1413,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#evtdeviceadd" class="md-nav__link">
+  <a href="#the-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        EvtDeviceAdd
+        The requests
       
     </span>
   </a>
@@ -1572,33 +1424,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-devnode-with-no-configuration" class="md-nav__link">
+  <a href="#input-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A devnode with no configuration
+        Input reports
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#evtiodevicecontrol-the-dispatch-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EvtIoDeviceControl: the dispatch table
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="EvtIoDeviceControl: the dispatch table">
+    <nav class="md-nav" aria-label="Input reports">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ioctl-constants-the-v1139-fix" class="md-nav__link">
+  <a href="#when-your-program-ends" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IOCTL constants: the v1.1.39 fix
+        When your program ends
       
     </span>
   </a>
@@ -1611,10 +1452,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ioctl_hid_read_report-seqno-gate-manual-queue" class="md-nav__link">
+  <a href="#output-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IOCTL_HID_READ_REPORT: seqno gate + manual queue
+        Output reports
       
     </span>
   </a>
@@ -1622,10 +1463,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#worker-thread" class="md-nav__link">
+  <a href="#feature-answers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Worker thread
+        Feature answers
       
     </span>
   </a>
@@ -1633,66 +1474,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sony-feature-reports-and-why-calibration-cannot-be-zeros" class="md-nav__link">
+  <a href="#when-the-device-goes-away" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sony feature reports and why calibration cannot be zeros
+        When the device goes away
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sony feature reports and why calibration cannot be zeros">
+    <nav class="md-nav" aria-label="When the device goes away">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#firmware-info-0x20-is-validated-too-not-just-read-v146" class="md-nav__link">
+  <a href="#failing-the-device-on-request" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Firmware info (0x20) is validated too, not just read (v1.4.6)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#serving-real-values-in-0x20-forced-0x22-to-answer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Serving real values in 0x20 forced 0x22 to answer
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-dualshock-4s-pairing-read-0x12-v147" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The DualShock 4's pairing read, 0x12 (v1.4.7)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-the-edge-needs-its-own-firmware-line-v147" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why the Edge needs its own firmware line (v1.4.7)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-full-sony-startup-surface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The full Sony startup surface
+        Failing the device on request
       
     </span>
   </a>
@@ -1705,10 +1502,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#switch-pro-protocol" class="md-nav__link">
+  <a href="#the-package" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Switch Pro protocol
+        The package
       
     </span>
   </a>
@@ -1716,148 +1513,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#switch-2-pro-no-responder-needed-v150" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Switch 2 Pro: no responder needed (v1.5.0)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#output-ring-writes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Output ring writes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#pid-ffb-driver-side-ebi-auto-allocation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PID FFB: driver-side EBI auto-allocation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ioctl_umdf_hid_get_feature-pid-state-read" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IOCTL_UMDF_HID_GET_FEATURE: PID state read
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dacl-on-the-shared-sections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DACL on the shared sections
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#version-announcement-v200" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Version announcement (v2.0.0)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#self-cleanup-at-unload" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-cleanup at unload
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Self-cleanup at unload">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#failing-the-device-on-request-v200-protocol-5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Failing the device on request (v2.0.0, protocol 5)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#inf-hidmaestroinf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        INF: hidmaestro.inf
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#self-contained-no-msvcrt" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-contained, no MSVCRT
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#source-layout-summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Source layout summary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        What is tested
       
     </span>
   </a>
@@ -1871,11 +1530,10 @@
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1883,55 +1541,18 @@
       <a href="../xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1939,83 +1560,37 @@
       <a href="../shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../cross-api-coverage/" class="md-nav__link">
+      <a href="../swdevice-and-pnp/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    SwDevice and PnP
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../multi-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -2023,27 +1598,37 @@
       <a href="../lifecycle-and-teardown/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -2051,27 +1636,146 @@
       <a href="../driver-install-and-signing/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Driver install and signing
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" >
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" >
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -2079,27 +1783,18 @@
       <a href="../build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2107,27 +1802,18 @@
       <a href="../testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2135,32 +1821,38 @@
       <a href="../references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -2173,7 +1865,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2182,15 +1876,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#driver-position-in-the-hid-stack" class="md-nav__link">
+  <a href="#its-place-in-windows" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Driver position in the HID stack
+        Its place in Windows
       
     </span>
   </a>
@@ -2198,10 +1892,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#device-context" class="md-nav__link">
+  <a href="#starting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Device context
+        Starting
       
     </span>
   </a>
@@ -2209,10 +1903,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#evtdeviceadd" class="md-nav__link">
+  <a href="#the-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        EvtDeviceAdd
+        The requests
       
     </span>
   </a>
@@ -2220,33 +1914,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-devnode-with-no-configuration" class="md-nav__link">
+  <a href="#input-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A devnode with no configuration
+        Input reports
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#evtiodevicecontrol-the-dispatch-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EvtIoDeviceControl: the dispatch table
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="EvtIoDeviceControl: the dispatch table">
+    <nav class="md-nav" aria-label="Input reports">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ioctl-constants-the-v1139-fix" class="md-nav__link">
+  <a href="#when-your-program-ends" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IOCTL constants: the v1.1.39 fix
+        When your program ends
       
     </span>
   </a>
@@ -2259,10 +1942,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ioctl_hid_read_report-seqno-gate-manual-queue" class="md-nav__link">
+  <a href="#output-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IOCTL_HID_READ_REPORT: seqno gate + manual queue
+        Output reports
       
     </span>
   </a>
@@ -2270,10 +1953,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#worker-thread" class="md-nav__link">
+  <a href="#feature-answers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Worker thread
+        Feature answers
       
     </span>
   </a>
@@ -2281,66 +1964,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sony-feature-reports-and-why-calibration-cannot-be-zeros" class="md-nav__link">
+  <a href="#when-the-device-goes-away" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sony feature reports and why calibration cannot be zeros
+        When the device goes away
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sony feature reports and why calibration cannot be zeros">
+    <nav class="md-nav" aria-label="When the device goes away">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#firmware-info-0x20-is-validated-too-not-just-read-v146" class="md-nav__link">
+  <a href="#failing-the-device-on-request" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Firmware info (0x20) is validated too, not just read (v1.4.6)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#serving-real-values-in-0x20-forced-0x22-to-answer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Serving real values in 0x20 forced 0x22 to answer
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-dualshock-4s-pairing-read-0x12-v147" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The DualShock 4's pairing read, 0x12 (v1.4.7)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-the-edge-needs-its-own-firmware-line-v147" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why the Edge needs its own firmware line (v1.4.7)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-full-sony-startup-surface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The full Sony startup surface
+        Failing the device on request
       
     </span>
   </a>
@@ -2353,10 +1992,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#switch-pro-protocol" class="md-nav__link">
+  <a href="#the-package" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Switch Pro protocol
+        The package
       
     </span>
   </a>
@@ -2364,148 +2003,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#switch-2-pro-no-responder-needed-v150" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Switch 2 Pro: no responder needed (v1.5.0)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#output-ring-writes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Output ring writes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#pid-ffb-driver-side-ebi-auto-allocation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PID FFB: driver-side EBI auto-allocation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ioctl_umdf_hid_get_feature-pid-state-read" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IOCTL_UMDF_HID_GET_FEATURE: PID state read
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dacl-on-the-shared-sections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DACL on the shared sections
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#version-announcement-v200" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Version announcement (v2.0.0)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#self-cleanup-at-unload" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-cleanup at unload
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Self-cleanup at unload">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#failing-the-device-on-request-v200-protocol-5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Failing the device on request (v2.0.0, protocol 5)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#inf-hidmaestroinf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        INF: hidmaestro.inf
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#self-contained-no-msvcrt" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Self-contained, no MSVCRT
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#source-layout-summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Source layout summary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        What is tested
       
     </span>
   </a>
@@ -2523,682 +2024,213 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">How it is built</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
-
-
-
-<h1 id="umdf2-driver-internals">UMDF2 Driver Internals<a class="headerlink" href="#umdf2-driver-internals" title="Permanent link">&para;</a></h1>
-<p><code>HIDMaestro.dll</code> is a UMDF2 lower filter driver under <code>mshidumdf.sys</code>. This page documents the driver's responsibilities, the IOCTL dispatch table, the device context, the worker thread, the seqno-gated <code>READ_REPORT</code> path, and the empirical reasons each design choice exists. UMDF2 framework reference: search Microsoft Learn for "User-Mode Driver Framework version 2".</p>
-<p>Source: <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.c"><code>driver/driver.c</code></a>, <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.h"><code>driver/driver.h</code></a>.</p>
-<p>For the XUSB companion driver, see <a href="../xusb-companion/">XUSB Companion</a>. For the SDK side that talks to this driver, see <a href="../../sdk/sdk-reference/">SDK Reference</a> and <a href="../shared-memory-protocol/">Shared Memory Protocol</a>.</p>
-<hr />
-<h2 id="driver-position-in-the-hid-stack">Driver position in the HID stack<a class="headerlink" href="#driver-position-in-the-hid-stack" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│ Consumer (DInput / XInput / WGI / SDL3 / Browser)   │
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└─────────────────────────────────────────────────────┘
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                        ↓ HID class IOCTLs
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│ HidClass.sys                                         │  Kernel
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│  Owns IOCTL_HID_READ_REPORT pump, preparsed data,    │
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│  HID class device interface registration.            │
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└─────────────────────────────────────────────────────┘
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                        ↓
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│ xinputhid.sys (xinputhid Xbox profiles only)         │  Kernel filter
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│  16-button HID synthesis, native XInput delivery.    │
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>└─────────────────────────────────────────────────────┘
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>                        ↓
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│ mshidumdf.sys (HID minidriver function driver)       │  Kernel
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│  Marshals HID IOCTLs into UMDF2 IRPs.                │
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>└─────────────────────────────────────────────────────┘
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>                        ↓ IOCTL_UMDF_HID_*
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│ WUDFRd.sys (UMDF reflector)                          │  Kernel
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│  Bridges to the user-mode WUDFHost instance.         │
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>└─────────────────────────────────────────────────────┘
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>                        ↓
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>┌─────────────────────────────────────────────────────┐
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│ HIDMaestro.dll (this driver): UMDF2 lower filter    │  User mode
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>│  EvtIoDeviceControl handles GET_DEVICE_DESCRIPTOR,   │
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>│  GET_REPORT_DESCRIPTOR, READ_REPORT, GET_FEATURE,    │
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│  SET_OUTPUT_REPORT, GET_STRING.                      │
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>└─────────────────────────────────────────────────────┘
-</code></pre></div>
-<p><strong><code>mshidumdf.sys</code> is the function driver; HIDMaestro.dll is the lower filter.</strong> This is the standard UMDF2 HID minidriver pattern from Microsoft's <a href="https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2"><code>vhidmini2</code> sample</a>. The HID class stack sees a real HID device because mshidumdf services the class queries; HIDMaestro just handles the IOCTLs that mshidumdf marshals down via <code>IOCTL_UMDF_HID_*</code> codes.</p>
-<p>The driver compiles as a DLL (UMDF2 differs from KMDF in this), uses <code>EvtIoDeviceControl</code> (not <code>InternalDeviceControl</code>), and includes <code>&lt;windows.h&gt;</code> (not <code>&lt;ntddk.h&gt;</code>).</p>
-<hr />
-<h2 id="device-context">Device context<a class="headerlink" href="#device-context" title="Permanent link">&para;</a></h2>
-<p><code>DEVICE_CONTEXT</code> is the per-device WDF context allocated by the framework on <code>EvtDeviceAdd</code>. The big picture:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_DEVICE_CONTEXT</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">WDFDEVICE</span><span class="w">   </span><span class="n">Device</span><span class="p">;</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="cm">/* HID descriptor: set by user-mode at create time, returned to HID class */</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">UCHAR</span><span class="w">       </span><span class="n">ReportDescriptor</span><span class="p">[</span><span class="n">HIDMAESTRO_MAX_DESCRIPTOR_SIZE</span><span class="p">];</span><span class="w">   </span><span class="c1">// 4 KB</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">ReportDescriptorSize</span><span class="p">;</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">HID_DESCRIPTOR</span><span class="w">          </span><span class="n">HidDescriptor</span><span class="p">;</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">HID_DEVICE_ATTRIBUTES</span><span class="w">   </span><span class="n">HidDeviceAttributes</span><span class="p">;</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">InputReportByteLength</span><span class="p">;</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="n">UCHAR</span><span class="w">       </span><span class="n">FirstInputReportId</span><span class="p">;</span><span class="w">        </span><span class="c1">// the report a data-only frame goes out as</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="n">BOOLEAN</span><span class="w">     </span><span class="n">InputReportIdConfigured</span><span class="p">;</span><span class="w">   </span><span class="c1">// v2.0.0: taken from the SDK&#39;s InputReportId</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="cm">/* Latest input report cache (for READ_REPORT) */</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="n">UCHAR</span><span class="w">       </span><span class="n">InputReport</span><span class="p">[</span><span class="n">HIDMAESTRO_MAX_REPORT_SIZE</span><span class="p">];</span><span class="w">   </span><span class="c1">// 1 KB</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">InputReportSize</span><span class="p">;</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="n">BOOLEAN</span><span class="w">     </span><span class="n">InputReportReady</span><span class="p">;</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">LastDeliveredInputSeqNo</span><span class="p">;</span><span class="w">   </span><span class="c1">// seqno gate</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="cm">/* Strings */</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">ProductString</span><span class="p">[</span><span class="mi">128</span><span class="p">];</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">ProductStringBytes</span><span class="p">;</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">SerialString</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span><span class="w">          </span><span class="c1">// &quot;HM-CTL-NNNN&quot; for SDL3 disambiguation</span>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">SerialStringBytes</span><span class="p">;</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">    </span><span class="cm">/* Queues */</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">    </span><span class="n">WDFQUEUE</span><span class="w">    </span><span class="n">DefaultQueue</span><span class="p">;</span><span class="w">     </span><span class="c1">// parallel: HID IOCTLs</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="n">WDFQUEUE</span><span class="w">    </span><span class="n">ManualQueue</span><span class="p">;</span><span class="w">      </span><span class="c1">// manual: pended READ_REPORT requests</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span><span class="cm">/* Locks: SRW locks since 2.1.0, initialized by the context&#39;s zeroing */</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="n">SRWLOCK</span><span class="w">     </span><span class="n">InputLock</span><span class="p">;</span>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">    </span><span class="n">SRWLOCK</span><span class="w">     </span><span class="n">OutputLock</span><span class="p">;</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">    </span><span class="n">SRWLOCK</span><span class="w">     </span><span class="n">FeatureLock</span><span class="p">;</span>
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">    </span><span class="cm">/* Shared memory: input */</span>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">    </span><span class="n">HANDLE</span><span class="w">      </span><span class="n">SharedMemHandle</span><span class="p">;</span>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">    </span><span class="n">PVOID</span><span class="w">       </span><span class="n">SharedMemPtr</span><span class="p">;</span><span class="w">          </span><span class="c1">// HIDMAESTRO_SHARED_INPUT view</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">SharedMemSeqNo</span><span class="p">;</span>
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">    </span><span class="n">HANDLE</span><span class="w">      </span><span class="n">InputDataEvent</span><span class="p">;</span><span class="w">        </span><span class="c1">// OpenEvent on Global\HIDMaestroInputEvent&lt;N&gt;</span>
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">    </span><span class="n">HANDLE</span><span class="w">      </span><span class="n">StopEvent</span><span class="p">;</span><span class="w">             </span><span class="c1">// Global\HIDMaestroStopEvent&lt;N&gt;</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">    </span><span class="n">HANDLE</span><span class="w">      </span><span class="n">WorkerThread</span><span class="p">;</span>
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">InputEventName</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">StopEventName</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a>
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">    </span><span class="cm">/* Shared memory: output ring */</span>
-<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="w">    </span><span class="n">HANDLE</span><span class="w">      </span><span class="n">OutputMemHandle</span><span class="p">;</span>
-<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="w">    </span><span class="n">PVOID</span><span class="w">       </span><span class="n">OutputMemPtr</span><span class="p">;</span>
-<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">OutputWriteCount</span><span class="p">;</span><span class="w">      </span><span class="c1">// re-open every 500 writes (#2)</span>
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>
-<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">    </span><span class="cm">/* Shared memory: PID FFB state */</span>
-<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="w">    </span><span class="n">HANDLE</span><span class="w">      </span><span class="n">PidStateMemHandle</span><span class="p">;</span>
-<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="w">    </span><span class="n">PVOID</span><span class="w">       </span><span class="n">PidStateMemPtr</span><span class="p">;</span>
-<a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">PidStateMappingName</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
-<a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a>
-<a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">    </span><span class="cm">/* Per-instance identity */</span>
-<a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="w">    </span><span class="n">ULONG</span><span class="w">       </span><span class="n">ControllerIndex</span><span class="p">;</span>
-<a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">ConfigRegPath</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span><span class="w">     </span><span class="c1">// SOFTWARE\HIDMaestro\Controller&lt;N&gt;</span>
-<a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">SharedMappingName</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span><span class="w"> </span><span class="c1">// Global\HIDMaestroInput&lt;N&gt;</span>
-<a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">OutputMappingName</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span><span class="w"> </span><span class="c1">// Global\HIDMaestroOutput&lt;N&gt;</span>
-<a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">    </span><span class="cm">/* ...the owner pipe fields, then (v2.0.0): */</span>
-<a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="w">    </span><span class="n">WCHAR</span><span class="w">       </span><span class="n">VersionMappingName</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span><span class="w"> </span><span class="c1">// Global\HIDMaestroVersion&lt;N&gt;</span>
-<a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="p">}</span><span class="w"> </span><span class="n">DEVICE_CONTEXT</span><span class="p">;</span>
-</code></pre></div>
-<p>The full struct is in <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.h"><code>driver/driver.h</code></a>.</p>
-<hr />
-<h2 id="evtdeviceadd">EvtDeviceAdd<a class="headerlink" href="#evtdeviceadd" title="Permanent link">&para;</a></h2>
-<p>Called by the framework when PnP binds the driver to a device. Sequence:</p>
-<ol>
-<li><strong>Create the WDF device.</strong></li>
-<li><strong>Initialize per-instance paths</strong> from <code>ControllerIndex</code>. As of v2.0.0 the driver reads its device instance ID before <code>WdfDeviceCreate</code>, takes the identity token from its last segment and reads the index from <code>HKLM\SOFTWARE\HIDMaestro\Identity\&lt;token&gt;</code>, which the SDK writes before any PnP work. Since v2.0.0 that is the controller's machine-wide transport index, which can differ from the SDK slot. The driver neither knows nor needs the difference. Builds:</li>
-<li><code>ConfigRegPath = "SOFTWARE\HIDMaestro\Controller&lt;N&gt;"</code></li>
-<li><code>SharedMappingName = "Global\HIDMaestroInput&lt;N&gt;"</code></li>
-<li><code>OutputMappingName = "Global\HIDMaestroOutput&lt;N&gt;"</code></li>
-<li><code>PidStateMappingName = "Global\HIDMaestroPidState&lt;N&gt;"</code></li>
-<li><code>InputEventName = "Global\HIDMaestroInputEvent&lt;N&gt;"</code></li>
-<li><code>StopEventName = "Global\HIDMaestroStopEvent&lt;N&gt;"</code></li>
-<li><code>VersionMappingName = "Global\HIDMaestroVersion&lt;N&gt;"</code> (v2.0.0)</li>
-<li><code>SerialString = "HM-CTL-&lt;index-zero-padded-to-4-digits&gt;"</code></li>
-<li><strong>Read configuration</strong> from <code>HKLM\SOFTWARE\HIDMaestro\Controller&lt;N&gt;</code>:</li>
-<li><code>ReportDescriptor</code> (REG_BINARY) &rarr; <code>ctx-&gt;ReportDescriptor</code></li>
-<li><code>VendorId</code> / <code>ProductId</code> / <code>VersionNumber</code> (REG_DWORD) &rarr; <code>ctx-&gt;HidDeviceAttributes</code></li>
-<li><code>LiveFeatureReport</code> (REG_DWORD, v2.0.0): one plus the ID of a feature report whose answer is the latest one the SDK wrote, as <code>dualshock-3-full</code>'s report 0 is.</li>
-<li><code>CachedInputReportIds</code> (REG_BINARY, v2.0.0, read only under the version contract): the profile's input report IDs.
-   As of v2.0.0 <code>HidAttrPid</code> is no longer read. A profile's <code>driverPid</code> goes into the parent's hardware IDs, where xinputhid's INF matches it.</li>
-<li><code>ProductString</code> (REG_SZ)</li>
-<li><code>InputReportByteLength</code> (REG_DWORD) for buffer sizing.</li>
-<li><code>FeatureAnswers</code> (REG_BINARY, v2.0.0): the controller's compiled feature answer table, read only under the version contract (see <a href="#version-announcement-v200">Version announcement</a>). Without it the driver serves no feature answers.</li>
-<li><code>InputReportId</code> (REG_BINARY, v2.0.0): the input report a data-only frame fills, in byte 0, its length as a 32-bit little-endian value in bytes 1-4, then the report descriptor the SDK read both from. The driver takes the ID only when that length equals the <code>InputReportByteLength</code> it has just read and the descriptor is the one in use, so a value a killed program left never pairs its ID with the length a v1.12.0 program writes for the same index. Without a value that passes, <code>EvtDeviceAdd</code> takes the first Report ID item of the descriptor's first Application Collection, as every earlier driver did.</li>
-<li><strong>Set HID device attributes</strong> from the values just read.</li>
-<li><strong>Create the parallel default queue</strong> with <code>EvtIoDeviceControl</code> for HID IOCTLs.</li>
-<li><strong>Create the manual queue</strong> for pended <code>READ_REPORT</code> requests.</li>
-<li><strong>The locks need no create.</strong> From 2.1.0 the input, output and feature locks are SRW locks in the zeroed device context. Through 2.0.3 the driver created UMDF wait locks here, which UMDF builds on an event, so each acquire and release took a system call.</li>
-<li><strong>Create the stop event and the output event.</strong> The worker opens <code>InputDataEvent</code>, which the SDK creates. As of v2.0.0 the driver creates <code>StopEvent</code> and the output event with <code>D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)</code>, so a program that is not elevated cannot open them. A <code>StopEvent</code> name another program made first is not used, and the worker gets an unnamed stop event. See <a href="../shared-memory-protocol/#section-names">Shared Memory Protocol</a>.</li>
-<li><strong>No section opens here.</strong> The worker opens the input section and those beside it once it has the input event. The output section opens at the first output report, and the PID state section at the first PID request.</li>
-<li><strong>Spawn the worker thread.</strong></li>
-</ol>
-<p>The input event may not exist yet when the device starts. The worker looks for it every 200 ms until it opens, and opens the input section with it.</p>
-<hr />
-<h2 id="a-devnode-with-no-configuration">A devnode with no configuration<a class="headerlink" href="#a-devnode-with-no-configuration" title="Permanent link">&para;</a></h2>
-<p>As of v2.0.0 the drivers keep no default device. A devnode with no index, neither an identity entry nor a <code>ControllerIndex</code>, or with no <code>Controller&lt;index&gt;</code> key holding a descriptor, fails its start with STATUS_DEVICE_CONFIGURATION_ERROR. Through v1.12.0 both drivers started such a devnode as an Xbox 360 pad on <code>Controller0</code>, from a built-in descriptor.</p>
-<hr />
-<h2 id="evtiodevicecontrol-the-dispatch-table">EvtIoDeviceControl: the dispatch table<a class="headerlink" href="#evtiodevicecontrol-the-dispatch-table" title="Permanent link">&para;</a></h2>
-<p>Every HID class request marshals through here as one of the <code>IOCTL_HID_*</code> or <code>IOCTL_UMDF_HID_*</code> codes from <code>&lt;hidport.h&gt;</code>:</p>
-<table>
+<h1 id="umdf2-driver-internals">UMDF2 driver internals<a class="headerlink" href="#umdf2-driver-internals" title="Permanent link">¶</a></h1>
+<p class="pf-lede">How <code>HIDMaestro.dll</code> answers Windows’ requests for a controller, and how it takes input from your program.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#its-place-in-windows">Its place in Windows</a></li><li><a href="#starting">Starting</a></li><li><a href="#the-requests">The requests</a></li><li><a href="#input-reports">Input reports</a></li><li><a href="#output-reports">Output reports</a></li><li><a href="#feature-answers">Feature answers</a></li><li><a href="#when-the-device-goes-away">When the device goes away</a></li><li><a href="#the-package">The package</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<h2 id="its-place-in-windows">Its place in Windows<a class="headerlink" href="#its-place-in-windows" title="Permanent link">¶</a></h2>
+<p><code>HIDMaestro.dll</code> runs in user mode, in a <code>WUDFHost.exe</code> of its own for each controller. It is built like
+Microsoft’s
+<a href="https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2"><code>vhidmini2</code> sample</a>. From
+the game down, a request passes these layers:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
-<th>IOCTL</th>
-<th>Handler</th>
+<th>Layer</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>IOCTL_HID_GET_DEVICE_DESCRIPTOR</code></td>
-<td>Return <code>ctx-&gt;HidDescriptor</code> (HID descriptor stub pointing at the report descriptor's length).</td>
+<td><code>HidClass.sys</code></td>
+<td>Windows’ HID class driver. It gives DirectInput, HIDAPI, Raw Input and browsers their HID device</td>
 </tr>
 <tr>
-<td><code>IOCTL_HID_GET_DEVICE_ATTRIBUTES</code></td>
-<td>Return <code>ctx-&gt;HidDeviceAttributes</code> (VID, PID, VersionNumber).</td>
+<td><code>xinputhid.sys</code></td>
+<td>Only for Xbox One and newer controllers. Windows’ driver for their XInput slot</td>
 </tr>
 <tr>
-<td><code>IOCTL_HID_GET_REPORT_DESCRIPTOR</code></td>
-<td>Copy <code>ctx-&gt;ReportDescriptor</code> to the output buffer.</td>
+<td><code>mshidumdf.sys</code></td>
+<td>Windows’ driver for HID devices whose own driver runs in user mode</td>
 </tr>
 <tr>
-<td><code>IOCTL_HID_READ_REPORT</code></td>
-<td>Seqno-gated cache hit OR pend in <code>ManualQueue</code>. See below.</td>
+<td><code>WUDFRd.sys</code></td>
+<td>Carries the requests into user mode</td>
 </tr>
 <tr>
-<td><code>IOCTL_HID_WRITE_REPORT</code></td>
-<td>Capture as <code>HidOutput</code> source &rarr; output ring.</td>
-</tr>
-<tr>
-<td><code>IOCTL_UMDF_HID_GET_FEATURE</code></td>
-<td>Serve the controller's feature answers (v2.0.0), then PID Pool / Block Load / State from the PID state shared section.</td>
-</tr>
-<tr>
-<td><code>IOCTL_UMDF_HID_SET_FEATURE</code></td>
-<td>On a PID report, first allocate an EBI (Create New Effect, 0x11), free one (Block Free, 0x1B) or free all (Device Control, 0x1C, with the reset value 4). Then capture as <code>HidFeature</code> source &rarr; output ring.</td>
-</tr>
-<tr>
-<td><code>IOCTL_UMDF_HID_GET_INPUT_REPORT</code></td>
-<td><code>HidD_GetInputReport</code>. As of v2.4.3 the latest report of the ID asked for, at its declared length, and <code>STATUS_NOT_SUPPORTED</code> for one that has not been sent. Through v2.4.2 the last report sent, whatever its ID.</td>
-</tr>
-<tr>
-<td><code>IOCTL_UMDF_HID_SET_OUTPUT_REPORT</code></td>
-<td>Free EBIs on Block Free and a Device Control reset as <code>SET_FEATURE</code> does, then capture as <code>HidOutput</code> source &rarr; output ring.</td>
-</tr>
-<tr>
-<td><code>IOCTL_HID_GET_STRING</code></td>
-<td>Return the serial string for the serial number's ID and the product string for every other, the manufacturer's included.</td>
-</tr>
-<tr>
-<td><code>IOCTL_HID_GET_INDEXED_STRING</code></td>
-<td>Return the product string.</td>
-</tr>
-<tr>
-<td><code>IOCTL_HID_ACTIVATE_DEVICE</code>, <code>IOCTL_HID_DEACTIVATE_DEVICE</code>, <code>IOCTL_HID_SEND_IDLE_NOTIFICATION_REQUEST</code></td>
-<td>Complete with <code>STATUS_SUCCESS</code>.</td>
-</tr>
-<tr>
-<td>(anything else)</td>
-<td>Complete with <code>STATUS_NOT_IMPLEMENTED</code>.</td>
+<td><code>HIDMaestro.dll</code></td>
+<td>Answers them</td>
 </tr>
 </tbody>
-</table>
-<h3 id="ioctl-constants-the-v1139-fix">IOCTL constants: the v1.1.39 fix<a class="headerlink" href="#ioctl-constants-the-v1139-fix" title="Permanent link">&para;</a></h3>
-<p>Pre-1.1.39, the driver header defined fabricated <code>IOCTL_UMDF_HID_*</code> values:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// WRONG values, pre-1.1.39</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#define IOCTL_UMDF_HID_SET_FEATURE        0x00210003</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="cp">#define IOCTL_UMDF_HID_GET_FEATURE        0x00210007</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="cp">#define IOCTL_UMDF_HID_SET_OUTPUT_REPORT  0x0021000B</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="cp">#define IOCTL_UMDF_HID_GET_INPUT_REPORT   0x0021000F</span>
-</code></pre></div>
-<p>These don't match what mshidumdf delivers. WDK <code>&lt;hidport.h&gt;</code> provides the real values:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// CORRECT, v1.1.39+</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cp">#define IOCTL_UMDF_HID_SET_FEATURE        HID_CTL_CODE(20)  </span><span class="c1">// 0x000B0053</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cp">#define IOCTL_UMDF_HID_GET_FEATURE        HID_CTL_CODE(21)  </span><span class="c1">// 0x000B0057</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cp">#define IOCTL_UMDF_HID_SET_OUTPUT_REPORT  HID_CTL_CODE(22)  </span><span class="c1">// 0x000B005B</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="cp">#define IOCTL_UMDF_HID_GET_INPUT_REPORT   HID_CTL_CODE(23)  </span><span class="c1">// 0x000B005F</span>
-</code></pre></div>
-<p>Pre-v1.1.39, every <code>SetFeature</code> / <code>GetFeature</code> / <code>SetOutputReport</code> / <code>GetInputReport</code> handler we shipped since v1.1.35 compiled but <strong>never fired</strong>: the case statement constants didn't match the framework's <code>IoControlCode</code>, so dispatch fell through to the default and returned <code>STATUS_NOT_IMPLEMENTED</code>.</p>
-<p>The fix is to include <code>&lt;hidport.h&gt;</code> in <code>driver.h</code> and let the WDK header own the values. The <code>#ifndef</code> guards in <code>driver.h</code> are kept as a safety net but should never fire on a current WDK.</p>
-<hr />
-<h2 id="ioctl_hid_read_report-seqno-gate-manual-queue"><code>IOCTL_HID_READ_REPORT</code>: seqno gate + manual queue<a class="headerlink" href="#ioctl_hid_read_report-seqno-gate-manual-queue" title="Permanent link">&para;</a></h2>
-<p>The naive design completes every <code>IOCTL_HID_READ_REPORT</code> synchronously from the cached input buffer. That worked, but it caused HidClass.sys to hammer <code>READ_REPORT</code> in a tight loop because every call returned instantly with the same stale data: <strong>CPU saturation</strong> at scale (issue #3 root cause).</p>
-<p>The fix is a <strong>seqno gate</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">NTSTATUS</span><span class="w"> </span><span class="nf">HandleReadReport</span><span class="p">(</span><span class="n">WDFREQUEST</span><span class="w"> </span><span class="n">Request</span><span class="p">,</span><span class="w"> </span><span class="n">PDEVICE_CONTEXT</span><span class="w"> </span><span class="n">ctx</span><span class="p">)</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">{</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="cm">/* A frame no read has carried yet? Complete synchronously. */</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">InputReportPending</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">CachedAfterDeliveredLocked</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="n">CompleteRequestWithCachedReport</span><span class="p">(</span><span class="n">Request</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">);</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">InputReportPending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">LastDeliveredInputSeqNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">SharedMemSeqNo</span><span class="p">;</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">STATUS_SUCCESS</span><span class="p">;</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="cm">/* No new data: pend in ManualQueue. The worker thread completes one</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="cm">       parked read per frame. The driver looks once more after the park,</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="cm">       for a frame the worker cached in between. */</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">WdfRequestForwardToIoQueue</span><span class="p">(</span><span class="n">Request</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">ManualQueue</span><span class="p">);</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="p">}</span>
-</code></pre></div>
-<p><code>CachedAfterDeliveredLocked</code> compares the two SeqNos by serial number arithmetic, so the frame after the counter wraps counts as new. Through v2.0.3 the test was <code>&gt;</code>, which left that read parked until the next frame.</p>
-<p><code>ProcessSharedInput</code> (called by the worker thread on each <code>InputDataEvent</code> signal):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">VOID</span><span class="w"> </span><span class="nf">ProcessSharedInput</span><span class="p">(</span><span class="n">PDEVICE_CONTEXT</span><span class="w"> </span><span class="n">ctx</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">{</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="cm">/* Updates ctx-&gt;InputReport and ctx-&gt;SharedMemSeqNo. A frame already</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="cm">       read ends here. */</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ReadNewFrameSeqlocked</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">InputReportPending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="cm">/* One frame completes one parked READ_REPORT. The others stay parked</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="cm">       for the next frame. */</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="n">WDFREQUEST</span><span class="w"> </span><span class="n">req</span><span class="p">;</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">WdfIoQueueRetrieveNextRequest</span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">ManualQueue</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">req</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="n">CompleteRequestWithCachedReport</span><span class="p">(</span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="p">);</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">InputReportPending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">LastDeliveredInputSeqNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">SharedMemSeqNo</span><span class="p">;</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="p">}</span>
-</code></pre></div>
-<p>With no read parked, the frame waits for the next <code>READ_REPORT</code>. Before v1.1.20 a frame completed every parked read. HidClass parks several, so a Raw Input reader got one press as several <code>WM_INPUT</code> messages (<a href="https://github.com/hifihedgehog/HIDMaestro/issues/8">issue #8</a>).</p>
-<p>Idle CPU per-controller: ~0.04% (was ~3% per controller pre-fix). The worker thread sleeps on <code>WaitForMultipleObjects(StopEvent, InputDataEvent, 500ms)</code>: the 500 ms timeout is a safety net. The worker then checks its exit flag, and after eight timeouts in a row it opens its handles again. Every input frame wakes a waiting worker. From 2.1.0 the worker counts itself in the signal section's <code>InputWaiters</code> before each wait and takes a frame handed over in <code>InputHandoff</code>, and a 2.1.0 SDK sets <code>InputDataEvent</code> only while a worker waits (see <a href="../shared-memory-protocol/#signal-section-v210">Shared Memory Protocol</a>).</p>
-<hr />
-<h2 id="worker-thread">Worker thread<a class="headerlink" href="#worker-thread" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">DWORD</span><span class="w"> </span><span class="n">WINAPI</span><span class="w"> </span><span class="n">SharedInputWorkerProc</span><span class="p">(</span><span class="n">LPVOID</span><span class="w"> </span><span class="n">lpParam</span><span class="p">)</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">{</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">PDEVICE_CONTEXT</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">PDEVICE_CONTEXT</span><span class="p">)</span><span class="n">lpParam</span><span class="p">;</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="cm">/* Try the SDK&#39;s input event every 200 ms until it opens, then open</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="cm">           the input section. FALSE at teardown. */</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">OpenInputObjects</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">        </span><span class="n">HANDLE</span><span class="w"> </span><span class="n">waits</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">StopEvent</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">InputDataEvent</span><span class="w"> </span><span class="p">};</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="n">ULONG</span><span class="w"> </span><span class="n">idleTimeouts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">            </span><span class="n">DWORD</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WaitForMultipleObjects</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">waits</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">);</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">            </span><span class="cm">/* issue #38: the flag is the exit condition, not the signal. */</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">TearingDown</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">WAIT_OBJECT_0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="cm">/* foreign signal: absorb, recycle */</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">                </span><span class="n">ResetEvent</span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">StopEvent</span><span class="p">);</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">TearingDown</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">                </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">            </span><span class="p">}</span>
-<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">WAIT_OBJECT_0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">idleTimeouts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">ProcessSharedInput</span><span class="p">(</span><span class="n">ctx</span><span class="p">);</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">WAIT_TIMEOUT</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">++</span><span class="n">idleTimeouts</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
-<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">        </span><span class="n">CloseInputObjects</span><span class="p">(</span><span class="n">ctx</span><span class="p">);</span><span class="w">             </span><span class="cm">/* recycle handles, then open them again */</span>
-<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="p">}</span>
-</code></pre></div>
-<ul>
-<li><strong>TearingDown flag</strong>: checked on every wake, including timeouts. It is the only exit condition. The <code>StopEvent</code> signal cannot be trusted in either direction, because a foreign sweep signals without teardown and a same-index sibling's device-start <code>ResetEvent</code> can eat our own cleanup's <code>SetEvent</code> on the shared named object. Worst-case exit latency is one 500 ms wait, inside cleanup's 2 s join.</li>
-<li><strong>WAIT_OBJECT_0</strong>: a foreign StopEvent signal. Absorbed with <code>ResetEvent</code>, then the handles recycle.</li>
-<li><strong>WAIT_OBJECT_0 + 1</strong>: <code>InputDataEvent</code> fired. Read the new frame and complete one pended request.</li>
-<li><strong>WAIT_TIMEOUT</strong>: 500 ms safety tick. A single timeout is the normal idle state, and handles recycle only after 8 consecutive ones.</li>
-</ul>
-<p>Created in <code>EvtDeviceAdd</code> and joined when the device goes. Cancellation via <code>SetEvent(StopEvent)</code> plus the <code>TearingDown</code> flag, then <code>WaitForSingleObject(WorkerThread, 2000)</code>.</p>
-<hr />
-<h2 id="sony-feature-reports-and-why-calibration-cannot-be-zeros">Sony feature reports and why calibration cannot be zeros<a class="headerlink" href="#sony-feature-reports-and-why-calibration-cannot-be-zeros" title="Permanent link">&para;</a></h2>
-<p>The driver answers the Sony arm-handshake feature reads (<code>0x05</code>, <code>0x09</code>,
-<code>0x20</code>, <code>0x02</code>, <code>0xA3</code>) from the controller's <code>FeatureAnswers</code> table. As
-of v2.0.0 the answers are profile data: six models under
-<code>profiles/models</code> hold each pad's table, the Sony profiles name theirs with
-<code>deviceModelFrom</code>, and the driver holds no Sony code and checks no VID. It
-serves the table only for a 2.0.0 SDK's controller (see
-<a href="#version-announcement-v200">Version announcement</a>). Through v1.12.0 the
-answers were code in <code>driver.c</code>, gated on VID <code>0x054C</code>.</p>
-<p>Those payloads were zero-filled until v1.4.4 (issue #43), and for the
-calibration reports that was a defect rather than a shortcut. <strong>Calibration
-is a divisor, not decoration.</strong> Every parser builds a sensitivity from the
-plus/minus pairs, so a zero blob yields a zero denominator:</p>
-<ul>
-<li>SDL's <code>HIDAPI_DriverPS5_LoadCalibrationData</code> computes
-  <code>(plus + minus) * RES / (pitchPlus - pitchMinus)</code>, which is <code>0.0f / 0</code>,
-  so the sensitivity becomes NaN. SDL still enumerates the pad, because
-  NaN gyro does not stop buttons or sticks. That is why SDL-based
-  consumers looked unaffected while native-PlayStation titles rejected the
-  device.</li>
-<li>Linux's <code>hid-playstation.c</code> checks <code>sens_denom == 0</code> at four sites, warns
-  <code>"Invalid gyro calibration data for axis (%d), disabling calibration"</code>,
-  and substitutes <code>S16_MAX</code>. The canonical driver defends against exactly
-  what this driver used to emit.</li>
-</ul>
-<p>Since v1.10.0 the served payload is the identity calibration for the
-pads' own units, with field offsets verified against <code>hid-playstation.c</code>:
-bias at <code>buf[1..6]</code> (zero), plus/minus at <code>buf[7..18]</code> (plus and minus
-8000), speed at <code>buf[19..22]</code> (500 each), accel at <code>buf[23..34]</code> (plus and
-minus 8192). SDL and <code>hid-playstation.c</code> turn that into exactly 16 counts
-per degree per second and 8192 per g, the units the SDK's motion fields
-carry. The v1.4.4 payload, the neutral calibration from
-<a href="https://github.com/cgutman/WinUHid">WinUHid</a> at plus and minus 10000,
-scaled rotation by 0.8 and acceleration by 0.82 in both.</p>
-<p>The field order follows the pad. <code>hid-playstation.c</code> and DS4Windows parse
-a DS4 over USB (report <code>0x02</code>) as <code>pitch+ pitch- yaw+ yaw- roll+ roll-</code>
-but over Bluetooth (report <code>0x05</code>) as <code>pitch+ yaw+ roll+ pitch- yaw-
-roll-</code>. Readers that take absolute values, SDL's PS4 driver and
-<code>hid-playstation.c</code>, read one payload the same under both orders.
-DS4Windows subtracts the minus reference from the plus one as it stands,
-so the USB order served over Bluetooth gave it a negative yaw denominator
-and an inverted yaw. As of v2.0.0 the order is in the data: the two
-DualShock 4 models hold report <code>0x05</code> in the Bluetooth order and the four
-DualSense models in the DualSense order. Over Bluetooth, reports <code>0x05</code>, <code>0x09</code>
-and <code>0x20</code> end with a CRC-32 seeded with <code>0xA3</code>. <code>hid-playstation.c</code>
-checks it, and RPCS3 closes a Bluetooth DualShock 4 whose calibration fails
-the check three times.</p>
-<p>Two sizing details worth keeping:</p>
-<ul>
-<li><strong>Report <code>0x09</code> is 20 bytes, not 17.</strong> That is what the real DualSense
-  descriptor declares and what <code>hid-playstation.c</code> requests, and
-  <code>ps_get_report</code> requires the transferred count to equal the requested
-  size exactly. A short reply fails on size before its contents are ever
-  examined. The MAC sits at bytes 1..6 and is synthesized per controller
-  in the locally-administered range, so it cannot collide with a real
-  pad's globally-assigned address.</li>
-<li><strong>CRC is a Bluetooth-only gate.</strong> <code>ps_get_report</code> verifies the trailing
-  CRC32 only when <code>hdev-&gt;bus == BUS_BLUETOOTH</code>, so USB paths, including
-  every composite persona, never reach it.</li>
-</ul>
-<p>On USB/IP, <code>UsbipEmulatedDevice</code> answers from the same model (v2.0.0), so a
-consumer that reads calibration from a composite sees exactly what the plain
-profile serves. <code>sony_feature_gate_check</code> (battery scenario S46) drives the real
-UMDF2 path and computes the denominators the way SDL and Linux do.</p>
-<h3 id="firmware-info-0x20-is-validated-too-not-just-read-v146">Firmware info (<code>0x20</code>) is validated too, not just read (v1.4.6)<a class="headerlink" href="#firmware-info-0x20-is-validated-too-not-just-read-v146" title="Permanent link">&para;</a></h3>
-<p>Calibration was not the only degenerate blob. Report <code>0x20</code>, the DS5
-firmware info, was zero-filled apart from one byte, on the reasoning that
-the only consumer known at the time read nothing else. A game with native
-PlayStation support proved otherwise: a USB capture of F1 22's startup
-shows it issuing <code>0x09</code>, the report descriptor twice, then <code>0x20</code>, and on
-a zeroed reply it abandons the device and repeats the whole sequence every
-500 ms indefinitely. It dies before calibration is ever requested, which
-is why fixing <code>0x05</code> changed nothing for it.</p>
-<p><code>0x20</code> now serves a real 64-byte blob captured from physical hardware,
-verbatim. Which field the game validates is not known, so no byte is
-synthesized. Two independent consumers agree on the layout:
-<code>hid-playstation.c</code> reads <code>hw_version</code> at le32 <code>buf[24]</code>, <code>fw_version</code> at
-le32 <code>buf[28]</code> and <code>update_version</code> at le16 <code>buf[44]</code>, while
-dualsense-tester reads the build date at 1..11, the time at 12..19,
-<code>fwType</code> le16 at 20, <code>hwInfo</code> le32 at 24, <code>mainFwVersion</code> le32 at 28 and
-<code>updateVersion</code> le16 at 44.</p>
-<p>WinUHid ships its own default blob and it is deliberately not used here.
-It reports <code>fwType</code> 4, which fails dualsense-tester's <code>fwType ∈ {2,3}</code>
-render gate. The captured blob reports 3 and satisfies both consumers.</p>
-<p>The cost of serving hardware's own bytes is that the build date belongs to
-the pad they came from, so every virtual DualSense reports it. WinUHid
-makes the same trade with a single fixed default for every emulated pad.</p>
-<h3 id="serving-real-values-in-0x20-forced-0x22-to-answer">Serving real values in <code>0x20</code> forced <code>0x22</code> to answer<a class="headerlink" href="#serving-real-values-in-0x20-forced-0x22-to-answer" title="Permanent link">&para;</a></h3>
-<p>Worth stating because it is the kind of coupling that turns one fix into
-one fix and one regression. dualsense-tester runs a traceability branch
-when <code>hwInfo &amp; 0xFFFF &gt;= 777</code> and <code>mainFwVersion &gt;= 65655</code>. Both are true
-of the real blob and both were false of the zeros, so that branch was
-previously unreachable. It opens by reading feature <code>0x22</code>, and a
-report ID without an answer gets <code>STATUS_NOT_SUPPORTED</code>.</p>
-<p>Shipping <code>0x20</code> alone would therefore have fixed the game by breaking the
-Factory Info panel that already worked. <code>0x22</code> is now served on both
-backends at the 64 bytes the descriptor declares. Its payload is zero past
-the report ID, and that is the honest value rather than a stub:
-<code>getBtPatchInfo</code> reads a le32 at offset 31 and its caller drops the row
-when the result is falsy, so zero reads as "this pad carries no Bluetooth
-patch". The report ID itself must be present, because that function bails
-when byte 0 is not <code>0x22</code>.</p>
-<p>Both lanes assert the 64 bytes against a literal spelled out in each probe
-(S43 for the composite backend, S46 for UMDF2), so neither backend can
-drift from it silently.</p>
-<h3 id="the-dualshock-4s-pairing-read-0x12-v147">The DualShock 4's pairing read, <code>0x12</code> (v1.4.7)<a class="headerlink" href="#the-dualshock-4s-pairing-read-0x12-v147" title="Permanent link">&para;</a></h3>
-<p>The DS4's equivalent of <code>0x09</code>, and the one Sony read whose absence is
-fatal rather than cosmetic. Every USB DualShock 4 profile declares it at 16
-bytes and the driver did not serve it until v1.4.7, so a declared report
-answered <code>STATUS_NOT_SUPPORTED</code>.</p>
-<p><code>hid-playstation.c</code> requests it in <code>dualshock4_get_mac_address</code> on USB, and
-the caller returns <code>ERR_PTR</code> when it fails, so the device is never created.
-The <code>0xA3</code> firmware read directly below it only warns and continues. SDL
-reads the same report as <code>k_ePS4FeatureReportIdSerialNumber</code> and rejects an
-all-zero address, so a zero-filled reply would not have satisfied it
-either. Both take the MAC from bytes 1..6.</p>
-<p>It serves the same stable per-controller locally-administered address the
-<code>0x09</code> path synthesizes. Bluetooth deliberately does not get it:
-<code>hid-playstation</code> takes the DS4's BT address from HIDP's <code>hdev-&gt;uniq</code>, and
-a real <code>dualshock-4-v2-bt</code> descriptor does not declare <code>0x12</code>.</p>
-<h3 id="why-the-edge-needs-its-own-firmware-line-v147">Why the Edge needs its own firmware line (v1.4.7)<a class="headerlink" href="#why-the-edge-needs-its-own-firmware-line-v147" title="Permanent link">&para;</a></h3>
-<p>The <code>0x20</code> capture came from a base DualSense, and the gate then keyed on
-VendorID with no PID branch, so Edge personas served it verbatim and
-claimed the base pad's identity.</p>
-<p>Sony's firmware-updater data records the base pad as Type <code>0004</code> and the
-Edge as Type <code>0044</code>. The captured blob carries <code>swSeries</code> <code>0x0004</code> and
-<code>updateVersion</code> <code>0x0630</code>, matching Sony's "DualSense, Type 0004, version
-0x0630" entry exactly. That agreement is what identifies those two offsets
-rather than inferring them from field names, and independently confirms the
-capture is genuine. PID <code>0x0DF2</code> now reports <code>0x0044</code> and <code>0x0217</code>.</p>
-<p>Everything else in the Edge's blob is still the base pad's. No public dump
-of an Edge <code>0x20</code> exists, and dualshock-tools does not map the Edge's
-<code>hwinfo</code> at all, skipping Board Model when <code>is_edge</code>. Nothing observed
-reads those fields on an Edge, since <code>hid-playstation</code> derives
-<code>use_vibration_v2</code> and <code>is_edge</code> from the PID and dualsense-tester's Edge
-page hardcodes its traceability gate, but that argues the inheritance is
-harmless rather than correct.</p>
-<h3 id="the-full-sony-startup-surface">The full Sony startup surface<a class="headerlink" href="#the-full-sony-startup-surface" title="Permanent link">&para;</a></h3>
-<p><code>0x02</code>, <code>0x05</code>, <code>0x09</code>, <code>0x12</code>, <code>0x20</code>, <code>0x22</code> and <code>0xA3</code>, each served on
-both backends. Feature <code>0x03</code> (capabilities) is deliberately absent: SDL
-reads it only on its third-party detection path, and both its PS4 and PS5
-drivers return early for a genuine Sony VID/PID, so a pad carrying Sony IDs
-is never asked for it.</p>
-<hr />
-<h2 id="switch-pro-protocol">Switch Pro protocol<a class="headerlink" href="#switch-pro-protocol" title="Permanent link">&para;</a></h2>
-<p>Most profiles are passive: the SDK submits state, the worker completes read requests. The Nintendo Switch Pro Controller (issue #33) is not. Hosts (SDL's <code>HIDAPI_DriverSwitch</code>, Steam, BetterJoy) drive a Nintendo init-and-subcommand protocol and stall without a device that answers. As of v2.0.0 that protocol is data in <code>profiles/nintendo/switch-pro.json</code>, and the SDK's protocol host (<code>Internal/ProtocolHost.cs</code>) runs it. The driver keeps no Switch Pro code. It sends each frame the SDK writes and publishes each output report as written. The SDK's output reader hands the report to the protocol before it raises <code>OutputReceived</code>, and a reply goes out ahead of the next report once the driver has delivered the frame before it.</p>
-<ul>
-<li><strong>USB init.</strong> <code>switch-pro-usb</code> carries the pad's 203-byte USB descriptor and its USB protocol: commands <code>80 01</code> / <code>80 02</code> / <code>80 03</code> get their <code>81 xx</code> replies, reporting device type Pro and a stable fabricated MAC, and its replies and reports are 64 bytes. <code>switch-pro</code> carries the Bluetooth descriptor, which declares no <code>0x80</code>/<code>0x81</code> family.</li>
-<li><strong>Subcommands.</strong> Output report <code>0x01</code> gets input-report <code>0x21</code> replies per the nxbt responder table, including SPI-flash reads served from a fabricated image: factory stick calibration (center <code>0x800</code>, range <code>0x600</code>) and IMU coefficients (<code>0x4000</code> accel, <code>0x343B</code> gyro) chosen so SDL's <code>LoadIMUCalibration</code> / <code>LoadStickCalibration</code> math reduces exactly to its own default scales. Unknown subcommands get a generic ACK rather than nxbt's silent ignore, because SDL retries an unanswered subcommand for ~500 ms where the Switch console does not.</li>
-<li><strong>Reports on the device clock.</strong> Full-mode <code>0x30</code> goes out every 15 ms on the device clock's grid, its timer byte counted per message. Genuine 12-byte <code>0x3F</code> simple-mode frames go out when the state changes, before the handshake and after a host selects simple mode, as a real pad sends them. Through v1.12.0 a driver thread slept 15 ms between frames, about 15.6 ms at the default timer resolution, streamed <code>0x3F</code> every 15 ms before the handshake, and sent nothing in mode <code>0x3F</code>.</li>
-</ul>
-<p>The profile's <code>stateBlock</code> turns a normal <code>SubmitState</code> into the <code>0x30</code> body: layout-mapped buttons, 12-bit nibble-packed sticks, and the calibrated IMU channel. <code>HMGamepadState.AccelG*</code> / <code>GyroDps*</code> are defined in the SDL-standard sensor frame, and the state block's fields own the SDL-to-Switch wire-frame permutation, so a consumer that reads motion from SDL submits it verbatim and the client-side SDL reconstructs the identical vector. A raw submit is that state block. HD rumble comes back decoded to coarse <code>leftMotor</code> / <code>rightMotor</code> amplitudes on <code>OutputDecoded</code> through <code>protocol.decoders.rumble</code>, the same lane Sony rumble rides. A profile made outside the catalog with the Switch Pro's VID and PID takes one of the two catalog models through its identity default, by connection. The <code>test/probes/switch_pro_check</code> probe replays SDL's exact init sequence over raw HID as the release gate, <code>switch_pro_sdl3_check</code> drives the pad through real SDL3 end to end, and <code>device_oracle_check switch-engine</code> holds the profile data to the responder the 1.x driver ran.</p>
-<hr />
-<h2 id="switch-2-pro-no-responder-needed-v150">Switch 2 Pro: no responder needed (v1.5.0)<a class="headerlink" href="#switch-2-pro-no-responder-needed-v150" title="Permanent link">&para;</a></h2>
-<p>The Switch 2 Pro Controller (<code>057E:2069</code>) is a protocol device like its predecessor, but unlike the Switch Pro it does <strong>not</strong> need a driver-side responder, and that difference is worth understanding before anyone adds one.</p>
-<p>A Switch 2 Pro declares three reports. <code>0x05</code> is a 63-byte vendor blob that a Nintendo protocol host reads, <code>0x09</code> is a structured gamepad view with 21 buttons and four 12-bit axes, and <code>0x02</code> is output. The device powers up emitting <code>0x09</code> and switches to <code>0x05</code> only when a host sends the <code>subUSBSelectReport</code> subcommand. So the pad is a complete, usable gamepad over plain HID before any handshake happens, which is exactly what the profile targets: report <code>0x09</code>, no protocol code, no <code>driver.c</code> changes. The profile marks its <code>extendedReport</code> <code>alwaysArmed</code> for the same reason. There is no handshake to wait for, and the descriptor's first declared report is the opaque <code>0x05</code> blob, so a profile that waited would present a live device that never moves.</p>
-<p>The whole format was reconstructed from source rather than captured from hardware. VIIPER's <code>device/ns2pro</code> supplies the descriptor item list and the report builders, SDL's <code>SDL_hidapi_switch2.c</code> independently confirms the button bits, and switch2-controllers-linux confirms them a third time. The predecessor profile's note claiming a hardware capture was required was simply wrong.</p>
-<p><strong>What SDL does with it, measured rather than assumed.</strong> SDL routes this VID/PID to its own Switch 2 driver, and that driver is out of reach: <code>HIDAPI_DriverSwitch2_InitUSB</code> wants libusb or WinUSB on the controller's second interface, and <code>HIDAPI_DriverSwitch2_InitBluetooth</code> is an unimplemented stub upstream that returns "Nintendo Switch2 controllers not supported over Bluetooth". A UMDF2 HID profile presents one HID interface and can offer neither, so <code>InitDevice</code> fails.</p>
-<p>What happens next is the part the withdrawn first cut of v1.5.0 asserted without testing. SDL cleans the driver up, the pad falls through to SDL's Windows backend, and it does arrive at the joystick layer with all 21 buttons and 4 axes carrying live input. It is not promoted to the gamepad layer, though, because SDL synthesizes mappings only for its HIDAPI, RawInput, WGI and XInput devices, and this pad is too new for <code>SDL_gamepad_db.h</code>. The profile's <code>sdlMapping</code> field closes that: a consumer prepends the runtime GUID and registers it, and SDL then reports a full gamepad including GR, GL and C. Gyro, accelerometer and HD rumble stay unavailable through SDL, since those ride the switch2 driver. <code>test/probes/switch2_pro_sdl3_check</code> gates all of it against a real SDL3 with a Switch Pro virtual as the same-window positive control.</p>
-<p><strong>Two encoder features exist because of this pad.</strong> <code>stick12-pair</code> packs two 12-bit axes into three shared bytes, and it is one field rather than two because the middle byte carries X's high nibble alongside Y's low nibble. <code>DPAD_UP</code> / <code>DOWN</code> / <code>LEFT</code> / <code>RIGHT</code> are button-mask sentinels sourced from <code>HMHat</code>, because report <code>0x09</code> spells the d-pad as four discrete bits with no hat. Diagonals set both components.</p>
-<p><strong>The axis map is load-bearing.</strong> The canonical trigger axes default to Z and Rz, and Rz is this pad's right stick Y. Without an <code>axisMap</code> pointing <code>leftTrigger</code> and <code>rightTrigger</code> at Z and Ry, usages this descriptor does not declare, a consumer pushing the right stick down would also assert ZR.</p>
-<hr />
-<h2 id="output-ring-writes">Output ring writes<a class="headerlink" href="#output-ring-writes" title="Permanent link">&para;</a></h2>
-<p>When an output IOCTL arrives (<code>SET_OUTPUT_REPORT</code>, <code>SET_FEATURE</code>, <code>WRITE_REPORT</code>):</p>
+</table></div>
+<p>To Windows the result is an ordinary HID device. The source is
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/driver.c"><code>driver/driver.c</code></a>.</p>
+<hr/>
+<h2 id="starting">Starting<a class="headerlink" href="#starting" title="Permanent link">¶</a></h2>
+<p>When Windows starts the device, the driver</p>
 <ol>
-<li>Take <code>OutputLock</code>.</li>
-<li><code>EnsureOutputMapping</code>: opens the output section if not already; periodic re-open every 500 writes for stale-handle recovery (issue #2). LocalService can't <code>CreateFileMapping(Global\)</code>, so it can only <code>OpenFileMapping</code> the section the elevated SDK created.</li>
-<li>Increment <code>Head</code> to get the new SeqNo.</li>
-<li>Write <code>Slots[(Head - 1) % 64]</code> with <code>Source</code>, <code>ReportId</code>, <code>DataSize</code>, <code>Data</code>.</li>
-<li>Write <code>SeqNo</code> last (memory barrier).</li>
-<li>Release <code>OutputLock</code>.</li>
-<li>Signal <code>Global\HIDMaestroOutputEvent&lt;N&gt;</code>, which wakes the SDK's reader thread (v1.3.19).</li>
+<li>reads its own instance ID, takes the controller’s
+   <a href="../swdevice-and-pnp/#stable-device-identity">token</a> from it, and finds the controller’s number under
+   that token in the registry</li>
+<li>compares the token with the tag in the <a href="../shared-memory-protocol/#version-section">version section</a></li>
+<li>reads the descriptor, the IDs, the names and the feature answers of that number</li>
+<li>makes its request queues and its events</li>
+<li>writes its version into the version section and starts its worker thread</li>
 </ol>
-<p>The ring holds 64 packets, so a reader that falls further behind loses the oldest. See <a href="../../sdk/output-passthrough/">Output Passthrough</a>.</p>
-<hr />
-<h2 id="pid-ffb-driver-side-ebi-auto-allocation">PID FFB: driver-side EBI auto-allocation<a class="headerlink" href="#pid-ffb-driver-side-ebi-auto-allocation" title="Permanent link">&para;</a></h2>
-<p>When <code>IOCTL_UMDF_HID_SET_FEATURE</code> arrives with Report ID 0x11 (PID Create New Effect), the driver:</p>
-<ol>
-<li><code>EnsurePidStateMapping</code>: opens the PID state section R/W (the v1.1.39 fix; pre-v1.1.39 it was opened FILE_MAP_READ which AV'd inside the driver-side write).</li>
-<li>Reads <code>EbiAllocBitmap</code> atomically. Picks the lowest free bit of the first <code>Pool_MaxSimultaneousEffects</code>, or of all 32 with no pool published.</li>
-<li><code>InterlockedOr(&amp;bitmap, 1u &lt;&lt; freeBit)</code> to claim the EBI, then increments <code>EbiAllocatedCount</code>.</li>
-<li>Acquires PID state's seqlock (increment SeqNo; +1 = mid-write, +2 = stable).</li>
-<li>Writes <code>BL_EffectBlockIndex = freeBit + 1</code>, <code>BL_LoadStatus = Success</code>, <code>BL_RAMPoolAvailable</code>.</li>
-<li>Releases seqlock (SeqNo += 1 to even).</li>
-<li>Captures the report to the output ring.</li>
-<li>Returns <code>STATUS_SUCCESS</code>.</li>
-</ol>
-<p><code>pid.dll</code>'s follow-up <code>GetFeature(0x12 BlockLoad)</code> reads from the same shared section, which the driver's IOCTL handler also sources from. The handshake completes within <code>pid.dll</code>'s synchronous IOCTL pair without waiting on user-mode. Mirrors vJoy's <code>Ffb_GetNextFreeEffect</code>. See <a href="../../sdk/force-feedback/">Force Feedback</a> for the SDK side.</p>
-<p>If no EBI is free when an allocation request arrives, the driver writes <code>BL_LoadStatus = Full</code>, <code>BL_EffectBlockIndex = 0</code>, and returns success. <code>pid.dll</code> propagates this to the game.</p>
-<p><code>PID Block Free</code> (0x1B) clears the effect's bit and lowers <code>EbiAllocatedCount</code>, and a <code>PID Device Control</code> reset (0x1C, value 4) clears them all. The driver does both when the report arrives as <code>SET_OUTPUT_REPORT</code> or <code>SET_FEATURE</code>, then captures it to the output ring. The consumer's <code>OutputReceived</code> handler frees only its own copy of the effect. A Block Free sent with <code>WriteFile</code> arrives as <code>IOCTL_HID_WRITE_REPORT</code>, which is captured and leaves the bitmap as it was.</p>
-<hr />
-<h2 id="ioctl_umdf_hid_get_feature-pid-state-read"><code>IOCTL_UMDF_HID_GET_FEATURE</code>: PID state read<a class="headerlink" href="#ioctl_umdf_hid_get_feature-pid-state-read" title="Permanent link">&para;</a></h2>
-<p>When the consumer pulls a Feature report ID 0x12 / 0x13 / 0x14, the driver reads the PID state section seqlocked:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="n">BOOLEAN</span><span class="w"> </span><span class="nf">ReadPidState</span><span class="p">(</span><span class="n">PDEVICE_CONTEXT</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">HIDMAESTRO_SHARED_PID_STATE</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">{</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">PidStateMemPtr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">EnsurePidStateMapping</span><span class="p">(</span><span class="n">ctx</span><span class="p">))</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="n">HIDMAESTRO_SHARED_PID_STATE</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">PidStateMemPtr</span><span class="p">;</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="n">ULONG</span><span class="w"> </span><span class="n">seq1</span><span class="p">,</span><span class="w"> </span><span class="n">seq2</span><span class="p">;</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">retries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">        </span><span class="n">seq1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src</span><span class="o">-&gt;</span><span class="n">SeqNo</span><span class="p">;</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">seq1</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">seq1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src</span><span class="o">-&gt;</span><span class="n">SeqNo</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// mid-write: re-read once</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">        </span><span class="n">MemoryBarrier</span><span class="p">();</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="n">out</span><span class="o">-&gt;</span><span class="n">PidEnabled</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">src</span><span class="o">-&gt;</span><span class="n">PidEnabled</span><span class="p">;</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">        </span><span class="n">out</span><span class="o">-&gt;</span><span class="n">BL_EffectBlockIndex</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">src</span><span class="o">-&gt;</span><span class="n">BL_EffectBlockIndex</span><span class="p">;</span>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">        </span><span class="c1">// ... copy all fields</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">        </span><span class="n">MemoryBarrier</span><span class="p">();</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">        </span><span class="n">seq2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src</span><span class="o">-&gt;</span><span class="n">SeqNo</span><span class="p">;</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">seq1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">seq2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="n">seq1</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
-<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">--</span><span class="n">retries</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">seq1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">seq2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="n">seq1</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="p">}</span>
-</code></pre></div>
-<p>Standard seqlock read. If the publisher (the SDK consumer's <code>PublishPid*</code> call) is mid-write, <code>seq1 &amp; 1</code>; the snapshot is unstable. Re-read up to 4 times.</p>
-<p>If <code>PidEnabled == 0</code> (consumer hasn't called <code>PublishPidPool</code> yet), the driver returns <code>STATUS_NO_SUCH_DEVICE</code> for the Pool Report (matches vJoy's "FFB not enabled" convention so DInput cleanly concludes "device exists but no FFB" without retrying) and <code>STATUS_NOT_SUPPORTED</code> for Block Load / State.</p>
-<hr />
-<h2 id="dacl-on-the-shared-sections">DACL on the shared sections<a class="headerlink" href="#dacl-on-the-shared-sections" title="Permanent link">&para;</a></h2>
-<p>The SDK creates the shared sections with the SDDL <code>O:BAD:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)(A;;GR;;;WD)</code>. Administrators own them. SYSTEM, BUILTIN\Administrators and LocalService get <code>GENERIC_ALL</code>, and Everyone gets <code>GENERIC_READ</code>. This is required because:</p>
-<ul>
-<li>The SDK consumer process (admin) writes input frames.</li>
-<li>WUDFHost runs as LocalService (which lacks <code>SeCreateGlobalPrivilege</code>, so the driver can NOT create the section) and must <code>OpenFileMapping</code> to read and, for every section but the input one, to write.</li>
-<li>Everyone's read access is for diagnostic tools that are not elevated.</li>
-</ul>
-<p>The section content is one virtual controller's HID state: not security-sensitive. The boundary is the IOCTL surface, which is mediated by the kernel HID stack and not by the shared section permissions.</p>
-<hr />
-<h2 id="version-announcement-v200">Version announcement (v2.0.0)<a class="headerlink" href="#version-announcement-v200" title="Permanent link">&para;</a></h2>
-<p>At add, and each time the driver opens the input section, <code>AnnounceVersion</code> opens <code>Global\HIDMaestroVersion&lt;N&gt;</code>, the 64-byte section the SDK creates beside the input section, and writes its half: its version from the build's generated version header, its capabilities (0x7, the input acknowledgement's delivered and release bits and, as of v2.4.0, its wide frame bit), the oldest SDK protocol it serves, <code>HIDMAESTRO_DRIVER_PROTOCOL_MIN</code>, 4, a memory barrier, and last its protocol, <code>HIDMAESTRO_DRIVER_PROTOCOL</code>, 5. A reader that sees a nonzero protocol therefore sees the version that goes with it. The driver reads a controller's 2.0.0 values, <code>FeatureAnswers</code> and the cached input report IDs, only when the section holds protocol 4 and the identity tag of the devnode's own token. A devnode whose index's section carries another token's tag fails its start with STATUS_DEVICE_CONFIGURATION_ERROR, and a value the driver cannot read fails the start and is named in the section's error word. <code>HMController.DriverVersion</code> reads the result. The layout is in <a href="../shared-memory-protocol/#version-section-v200">Shared Memory Protocol</a>.</p>
-<hr />
-<h2 id="self-cleanup-at-unload">Self-cleanup at unload<a class="headerlink" href="#self-cleanup-at-unload" title="Permanent link">&para;</a></h2>
-<p>When the device is removed (via <code>DIF_REMOVE</code> from the SDK or PnP), <code>EvtDeviceContextCleanup</code> runs:</p>
-<ol>
-<li><code>SetEvent(StopEvent)</code> to wake the worker.</li>
-<li><code>WaitForSingleObject(WorkerThread, 2000)</code>. Join.</li>
-<li><code>CloseHandle(WorkerThread)</code>.</li>
-<li>Close the named events.</li>
-<li>Unmap and close the shared sections.</li>
-</ol>
-<p>The framework calls <code>EvtDeviceContextCleanup</code> on the final reference release. WUDFHost may exit shortly after if no other devices are left in the host (per-instance host model).</p>
-<p>As of v2.0.0 both drivers let go of their index earlier, at <code>EvtDeviceSelfManagedIoFlush</code>, which the framework calls on a surprise removal and on a removal, never on a stop for a rebalance. The flush releases the sections and their views, the named events, the owner pipe, and the companion's pump thread and 8 ms timer. Through v1.12.0 they let go only in the context cleanup, which runs on <code>IRP_MN_REMOVE_DEVICE</code>. Windows sends that only once every handle to a surprise-removed device has closed, so a driver host whose device was surprise removed and never removed kept the index's output event and the companion's timer. The release clears each field it closes, so the cleanup after a flush finds nothing left. The HID driver purges its two queues first, since neither is power managed when it runs as a filter, so no I/O callback reads a view the release unmapped. A HID request to a surprise-removed device then fails in the framework with STATUS_INVALID_DEVICE_STATE instead of reaching the output ring.</p>
-<h3 id="failing-the-device-on-request-v200-protocol-5">Failing the device on request (v2.0.0, protocol 5)<a class="headerlink" href="#failing-the-device-on-request-v200-protocol-5" title="Permanent link">&para;</a></h3>
-<p>The input worker opens <code>Global\HIDMaestroRemoveEvent&lt;N&gt;</code> and <code>Global\HIDMaestroRemovedEvent&lt;N&gt;</code> with the input event and waits on the first after its other handles. The SDK signals it when a program refuses a <code>Dispose</code>'s removal query, and the worker then calls <code>WdfDeviceSetFailed(WdfDeviceFailedNoRestart)</code> and signals the second. Windows then removes the device and its HID children by surprise removal, as it removes an unplugged device, and asks no program that holds a child open. A queried removal asks every holder, and one refusal stops it. <code>IRP_MN_REMOVE_DEVICE</code> follows once the last handle closes, and the flush above releases the index before that. DsHidMini calls <code>WdfDeviceSetFailed</code> the same way, with <code>WdfDeviceFailedAttemptRestart</code> because it wants its device back. Microsoft documents both calls in "Handling an IRP_MN_SURPRISE_REMOVAL Request" and the <code>WdfDeviceSetFailed</code> reference. The SDK's side is in <a href="../lifecycle-and-teardown/#a-removal-no-program-can-refuse-v200">Lifecycle and Teardown</a>.</p>
-<hr />
-<h2 id="inf-hidmaestroinf">INF: <code>hidmaestro.inf</code><a class="headerlink" href="#inf-hidmaestroinf" title="Permanent link">&para;</a></h2>
-<p>Class <code>HIDClass</code>, ClassGuid <code>{745a17a0-...}</code>. PnP install matches <code>root\HIDMaestro</code>. The SDK creates devices via <code>SetupDiCreateDeviceInfoW</code> (plain HID profiles) or <code>SwDeviceCreate</code> (xinputhid profiles, and mice as of v2.4.3); both paths produce devnodes that match this INF.</p>
-<p>Key sections:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>[HIDMaestro_Install.NT.HW]
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>HKR,,&quot;LowerFilters&quot;,0x00010008,&quot;WUDFRd&quot;
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>HKR,,Security,,&quot;D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;WD)&quot;
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>[HIDMaestro_Install.NT.Services]
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>AddService = mshidumdf,0x000001fa,mshidumdf_Service
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>AddService = WUDFRd,0x000001f8,WUDFRD_Service
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>[HIDMaestro_Install.NT.Wdf]
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>UmdfService                 = HIDMaestro, HIDMaestro_UmdfService
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>UmdfKernelModeClientPolicy  = AllowKernelModeClients
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>UmdfFileObjectPolicy        = AllowNullAndUnknownFileObjects
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>UmdfMethodNeitherAction     = Copy
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>UmdfFsContextUsePolicy      = CanUseFsContext2
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>UmdfHostProcessSharing      = ProcessSharingDisabled    ← critical
-</code></pre></div>
-<p><code>UmdfHostProcessSharing = ProcessSharingDisabled</code> means each device instance gets its own WUDFHost. Default is <code>ProcessSharingEnabled</code> which pools every instance into one shared host: we hit non-linear CPU saturation on that path and the per-instance host model is what makes 6 mixed controllers actually scale. See <a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04"><code>docs/investigations/issue3-dual-xinputhid-saturation-2026-04/</code></a>.</p>
-<p>The INF carries <strong>no <code>xinputhid</code> UpperFilter</strong> at the HID level. The SDK writes that string per-instance after device creation, <strong>only for profiles with an XUSB companion</strong>: for non-companion profiles (DualSense, Xbox Series BT, Switch Pro), the HID path IS the only WGI Gamepad source, and blocking it with xinputhid would produce zero Gamepads.</p>
-<hr />
-<h2 id="self-contained-no-msvcrt">Self-contained, no MSVCRT<a class="headerlink" href="#self-contained-no-msvcrt" title="Permanent link">&para;</a></h2>
-<p>The driver doesn't link against MSVCRT. <code>swprintf</code> / <code>wsprintf</code> aren't available. The <code>AppendUlongDecimal</code> helper at the top of <code>driver.c</code> is hand-rolled string building. Linking MSVCRT into a UMDF2 driver is technically possible but introduces a dependency on a redistributable that LocalService might not have access to. Self-contained is simpler.</p>
-<hr />
-<h2 id="source-layout-summary">Source layout summary<a class="headerlink" href="#source-layout-summary" title="Permanent link">&para;</a></h2>
-<table>
+<p>A device without settings, or with the settings of another controller, refuses to start with
+<code>STATUS_<wbr/>DEVICE_<wbr/>CONFIGURATION_<wbr/>ERROR</code>. There is no default controller.</p>
+<hr/>
+<h2 id="the-requests">The requests<a class="headerlink" href="#the-requests" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
-<th>Function in <code>driver.c</code></th>
-<th>Purpose</th>
+<th>Request</th>
+<th>Answer</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>DriverEntry</code></td>
-<td>Framework entry, register <code>EvtDeviceAdd</code></td>
+<td><code class="pf-long">IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>DEVICE_<wbr/>DESCRIPTOR</code>, <code class="pf-long">IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>REPORT_<wbr/>DESCRIPTOR</code></td>
+<td>The profile’s descriptor</td>
 </tr>
 <tr>
-<td><code>EvtDeviceAdd</code></td>
-<td>Parse registry, create queues/locks/events, spawn worker</td>
+<td><code class="pf-long">IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>DEVICE_<wbr/>ATTRIBUTES</code></td>
+<td>Vendor ID, product ID and version</td>
 </tr>
 <tr>
-<td><code>InitInstancePaths</code></td>
-<td>Build per-instance section/registry path strings</td>
+<td><code>IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>STRING</code></td>
+<td>The serial number, and the product name for every other string</td>
 </tr>
 <tr>
-<td><code>ReadConfigFromRegistry</code></td>
-<td>Read descriptor, VID/PID, version, strings</td>
+<td><code>IOCTL_<wbr/>HID_<wbr/>READ_<wbr/>REPORT</code></td>
+<td>The next input report</td>
 </tr>
 <tr>
-<td><code>EvtIoDeviceControl</code></td>
-<td>IOCTL dispatch, with the report and feature requests in its cases, the <code>HandleReadReport</code> above among them</td>
+<td><code class="pf-long">IOCTL_<wbr/>UMDF_<wbr/>HID_<wbr/>GET_<wbr/>INPUT_<wbr/>REPORT</code></td>
+<td>The latest report with the ID asked for, in its full length. <code>STATUS_<wbr/>NOT_<wbr/>SUPPORTED</code> if none was sent yet</td>
 </tr>
 <tr>
-<td><code>ServeFeature</code></td>
-<td>Answer a feature read from the profile's table</td>
+<td><code>IOCTL_<wbr/>HID_<wbr/>WRITE_<wbr/>REPORT</code>, <code class="pf-long">IOCTL_<wbr/>UMDF_<wbr/>HID_<wbr/>SET_<wbr/>OUTPUT_<wbr/>REPORT</code></td>
+<td>Goes to your program</td>
 </tr>
 <tr>
-<td><code>EnsurePidStateMapping</code> / <code>ReadPidState</code></td>
-<td>PID FFB state from the shared section</td>
+<td><code class="pf-long">IOCTL_<wbr/>UMDF_<wbr/>HID_<wbr/>SET_<wbr/>FEATURE</code></td>
+<td>Goes to your program</td>
 </tr>
 <tr>
-<td><code>AllocateEbiInBlockLoad</code> / <code>FreeEbi</code> / <code>ResetPidState</code></td>
-<td>EBI auto-alloc on Report ID 0x11, and its release</td>
-</tr>
-<tr>
-<td><code>EnsureOutputMapping</code> / <code>PublishOutput</code></td>
-<td>Output ring publish and its signal</td>
-</tr>
-<tr>
-<td><code>SharedInputWorkerProc</code> + <code>ProcessSharedInput</code></td>
-<td>The worker thread above: event-driven shared-mem read</td>
-</tr>
-<tr>
-<td><code>DeliverParked</code></td>
-<td>Give a frame to one parked <code>READ_REPORT</code></td>
-</tr>
-<tr>
-<td><code>OwnerGone</code></td>
-<td>Release frames once the owning program has ended</td>
-</tr>
-<tr>
-<td><code>EvtDeviceSelfManagedIoFlush</code> / <code>ReleaseIndexObjects</code></td>
-<td>Let go of the transport index when the device is removed</td>
+<td><code class="pf-long">IOCTL_<wbr/>UMDF_<wbr/>HID_<wbr/>GET_<wbr/>FEATURE</code></td>
+<td>From the profile’s table of answers, or the force feedback state</td>
 </tr>
 </tbody>
-</table>
-<p>The version contract both drivers read is in <code>hm_contract.h</code>.</p>
-<hr />
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+</table></div>
+<hr/>
+<h2 id="input-reports">Input reports<a class="headerlink" href="#input-reports" title="Permanent link">¶</a></h2>
+<p>Windows keeps several reads open at a time. The worker thread waits for the SDK’s event, copies the new
+report from the <a href="../shared-memory-protocol/#input-section">input section</a>, and completes one of the open
+reads with it. The others wait for the next report, so a game gets each report once.</p>
+<p>A report that arrives while no read is open is kept for the next one. When there is nothing new, the
+read stays open. Nothing polls, so a controller at rest takes next to no processor time.</p>
+<p>A report can come in three forms:</p>
 <ul>
-<li><a href="../architecture-overview/">Architecture Overview</a>: the driver's position in the full stack.</li>
-<li><a href="../xusb-companion/">XUSB Companion</a>: the second UMDF2 driver, for non-xinputhid Xbox profiles.</li>
-<li><a href="../shared-memory-protocol/">Shared Memory Protocol</a>: wire formats for input, output ring, PID state.</li>
-<li><a href="../swdevice-and-pnp/">SwDevice and PnP</a>: how device nodes get created and torn down.</li>
-<li><a href="../../sdk/force-feedback/">Force Feedback</a>: SDK-side counterpart to the PID state read/write protocol.</li>
-<li><a href="../../sdk/output-passthrough/">Output Passthrough</a>: SDK-side counterpart to the output ring.</li>
-<li><a href="../driver-install-and-signing/">Driver Install and Signing</a>: how the INF gets registered and the DLL gets signed.</li>
+<li>the profile’s first input report, with its values where the descriptor puts them</li>
+<li>a whole report of up to 80 bytes that the SDK has built, for profiles that
+  <a href="../../profiles/report-formats/">describe one</a></li>
+<li>a whole report of up to 1,024 bytes, from the wide frames section</li>
 </ul>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>For keyboards, mice and touch devices every report counts. Windows sends its next read once it has
+taken the last report, so the driver acknowledges a report when that next read arrives. The SDK writes
+the next one after that.</p>
+<p>The worker wakes at least every half second to see whether the device is going away. After four seconds
+without input it opens its events and sections again.</p>
+<h3 id="when-your-program-ends">When your program ends<a class="headerlink" href="#when-your-program-ends" title="Permanent link">¶</a></h3>
+<p>The SDK holds one end of a pipe for each controller, and the driver the other. When your program ends in
+any way, the pipe closes. The driver then sends the reports that let go of held keys, buttons and
+fingers.</p>
+<hr/>
+<h2 id="output-reports">Output reports<a class="headerlink" href="#output-reports" title="Permanent link">¶</a></h2>
+<p>What a game writes goes into the <a href="../shared-memory-protocol/#output-section">output ring</a> as it came. The
+driver looks into two kinds of force feedback report only: a new effect gets its number in the same
+call, and freeing an effect gives the number back (<a href="../../sdk/force-feedback/">Force feedback</a>).</p>
+<hr/>
+<h2 id="feature-answers">Feature answers<a class="headerlink" href="#feature-answers" title="Permanent link">¶</a></h2>
+<p>A game or a driver asks a controller for calibration, a serial number or a firmware version with a
+feature request, and expects the answer at once. The answers are part of the profile
+(<a href="../../profiles/report-formats/#answers-to-feature-requests">Answers to feature requests</a>). The SDK
+compiles them into a table that the driver reads when it starts. A report without an answer gets
+<code>STATUS_NOT_SUPPORTED</code>.</p>
+<p>The values have to be right, because programs calculate with them. SDL and Linux divide by the
+calibration of a DualSense, so zeros would turn its motion off. Games with native PlayStation support
+read the firmware report and do not go on without a plausible one. The Sony models therefore hold a real
+controller’s firmware report and a calibration of exactly 16 counts for one degree a second and 8,192
+for one g. The Bluetooth address in these answers is made up for each controller, from a range that no
+manufacturer uses.</p>
+<hr/>
+<h2 id="when-the-device-goes-away">When the device goes away<a class="headerlink" href="#when-the-device-goes-away" title="Permanent link">¶</a></h2>
+<p>As soon as Windows reports the removal, the driver closes its sections, events and the pipe. A program
+that still holds the old device open does not keep the controller’s number busy.</p>
+<h3 id="failing-the-device-on-request">Failing the device on request<a class="headerlink" href="#failing-the-device-on-request" title="Permanent link">¶</a></h3>
+<p>Windows asks every program with an open handle before it removes a device, and one of them can refuse.
+When that happens in a <code>Dispose</code>, the SDK signals the remove event. The driver then calls
+<code>WdfDeviceSetFailed</code>, and Windows removes the device as if it had been unplugged, without asking.
+<a href="../lifecycle-and-teardown/#a-removal-no-program-can-refuse">Lifecycle and teardown</a> has the SDK’s side.</p>
+<hr/>
+<h2 id="the-package">The package<a class="headerlink" href="#the-package" title="Permanent link">¶</a></h2>
+<p><code>hidmaestro.inf</code> matches the hardware ID <code>root\HIDMaestro</code> in the class <code>HIDClass</code>. Two of its settings
+matter for speed:</p>
 <ul>
-<li>UMDF2 framework primer: search Microsoft Learn for "User-Mode Driver Framework version 2".</li>
-<li><a href="https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2">vhidmini2 sample</a>: the Microsoft-provided reference HIDMaestro's pattern descends from.</li>
-<li><code>hidport.h</code>: the WDK header that defines the canonical <code>IOCTL_UMDF_HID_*</code> codes (<code>HID_CTL_CODE(20)</code>, <code>(21)</code>, <code>(22)</code>, <code>(23)</code>).</li>
-<li>WDF directives reference: search Microsoft Learn for "Specifying WDF Directives in INF Files" (covers <code>UmdfHostProcessSharing</code> and friends).</li>
-<li>HID architecture: search Microsoft Learn for "HID Architecture".</li>
-<li><a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04"><code>docs/investigations/issue3-dual-xinputhid-saturation-2026-04/</code></a>: the WUDFHost saturation root cause.</li>
-<li><a href="../references/">References</a>: full source bibliography.</li>
+<li><code>UmdfHostProcessSharing = ProcessSharingDisabled</code> gives each controller its own host process. In one
+  shared process, several controllers and the programs that read them waited for each other</li>
+<li><code>UmdfHostPriority = PriorityHigh</code> keeps input going while other programs use every processor core. At
+  normal priority a report waited 4 to 533 ms for a core</li>
 </ul>
+<p>The driver uses no C runtime library, so nothing else has to be installed for it.</p>
+<hr/>
+<h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
+<p>S89 runs the driver’s own code in a test harness and compares its answers with recorded ones. S46 reads
+the Sony answers from the live driver and calculates with them as SDL and Linux do. S70 and S116 check
+that no report of a keyboard, mouse or touch device is lost or swapped, S88 that neither the driver nor
+the SDK has code for a single device, and S93 that a driver and an SDK that do not fit refuse each other
+(<a href="../testing-and-verification/">Testing and verification</a>).</p>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../architecture-overview/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Architecture overview</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../xusb-companion/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">XUSB companion</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -3219,61 +2251,51 @@ is never asked for it.</p>
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../start/quickstart/">Quickstart</a></li>
+          <li><a href="../../sdk/sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../architecture-overview/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture Overview">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Architecture Overview
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../xusb-companion/" class="md-footer__link md-footer__link--next" aria-label="Next: XUSB Companion">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                XUSB Companion
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -3288,10 +2310,12 @@ is never asked for it.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

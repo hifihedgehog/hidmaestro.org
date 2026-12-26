@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="One controller, read by DirectInput, XInput, SDL, browsers and Windows.Gaming.Input: what each of them gets, and where it comes from.">
       
       
       
         <link rel="canonical" href="https://hidmaestro.org/docs/reference/cross-api-coverage/">
       
       
-        <link rel="prev" href="../shared-memory-protocol/">
+        <link rel="prev" href="../driver-install-and-signing/">
       
       
         <link rel="next" href="../multi-controller/">
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Cross-API Coverage - HIDMaestro Documentation</title>
-      
-    
+    <title>What each API sees - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="What each API sees - HIDMaestro">
+  <meta property="og:description" content="One controller, read by DirectInput, XInput, SDL, browsers and Windows.Gaming.Input: what each of them gets, and where it comes from.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/reference/cross-api-coverage/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -72,7 +153,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cross-api-coverage" class="md-skip">
+        <a href="#what-each-api-sees" class="md-skip">
           Skip to content
         </a>
       
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Cross-API Coverage
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -414,83 +431,58 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../start/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -498,83 +490,18 @@
       <a href="../../start/installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Removing HIDMaestro
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -582,27 +509,18 @@
       <a href="../../start/quickstart/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -610,27 +528,56 @@
       <a href="../../start/glossary/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Glossary
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -638,27 +585,18 @@
       <a href="../../start/migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -668,97 +606,92 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../sdk/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../sdk/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -766,111 +699,18 @@
       <a href="../../sdk/sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -878,223 +718,56 @@
       <a href="../../sdk/output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+      <a href="../../sdk/force-feedback/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
+    Force feedback
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
+    HID descriptor builder
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/switch2-pro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1102,27 +775,249 @@
       <a href="../../sdk/oem-name-override/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
+    OEM name override
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
       
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -1132,79 +1027,77 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1212,27 +1105,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1240,27 +1143,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1268,27 +1162,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1296,34 +1181,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1331,17 +1206,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1355,98 +1222,104 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
+    
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label"  aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" >
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" >
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1454,27 +1327,18 @@
       <a href="../architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1482,27 +1346,18 @@
       <a href="../umdf2-driver-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1510,55 +1365,18 @@
       <a href="../xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1566,30 +1384,143 @@
       <a href="../shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../swdevice-and-pnp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SwDevice and PnP
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lifecycle-and-teardown/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lifecycle and teardown
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../driver-install-and-signing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Driver install and signing
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
   
   
     
   
+  
+    
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" checked>
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" >
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+    
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -1600,44 +1531,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    What each API sees
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    What each API sees
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1646,9 +1563,20 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#xinput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XInput
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#directinput" class="md-nav__link">
@@ -1663,10 +1591,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-we-deliver" class="md-nav__link">
+  <a href="#the-triggers-of-an-xbox-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What we deliver
+        The triggers of an Xbox controller
       
     </span>
   </a>
@@ -1674,21 +1602,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#how" class="md-nav__link">
+  <a href="#names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-vxvy-velocity-usage-trick-every-xbox-profile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Vx/Vy velocity-usage trick (every Xbox profile)
+        Names
       
     </span>
   </a>
@@ -1701,77 +1618,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xinput" class="md-nav__link">
+  <a href="#sdl-and-hidapi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        XInput
+        SDL and HIDAPI
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="XInput">
+    <nav class="md-nav" aria-label="SDL and HIDAPI">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-we-deliver_1" class="md-nav__link">
+  <a href="#bluetooth" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#how-two-paths" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How: two paths
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-slot-1-skip-fix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The slot-1-skip fix
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#switch-pro-directinput-and-the-real-bluetooth-descriptor-issues-353637" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Switch Pro DirectInput and the real Bluetooth descriptor (issues #35/#36/#37)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-4-slot-cap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The 4-slot cap
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#xinput-slot-claim-wait" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        XInput slot-claim wait
+        Bluetooth
       
     </span>
   </a>
@@ -1784,287 +1646,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sdl3-hidapi" class="md-nav__link">
+  <a href="#browsers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SDL3 / HIDAPI
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="SDL3 / HIDAPI">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sony-motion-calibration-issue-43" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sony motion calibration (issue #43)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-ig_-enumerator-trick" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The &amp;IG_ enumerator trick
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bluetooth-identity-v200" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bluetooth identity (v2.0.0)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#custom-sdl3-fork" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Custom SDL3 fork
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#browser-gamepad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Browser Gamepad
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Browser Gamepad">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#single-browser-entry-per-controller" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Single browser entry per controller
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#browser-vibration-paths" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Browser vibration paths
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#chromiums-controller-order-quirk" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Chromium's controller order quirk
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#edge-firefox" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Edge / Firefox
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#windowsgaminginput-wgi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Windows.Gaming.Input (WGI)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Windows.Gaming.Input (WGI)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-classifier-pass-list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The classifier pass-list
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-we-dont-use-xnacomposite-for-the-companion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why we don't use XnaComposite for the companion
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-gameinput-registry-override" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The GameInput registry override
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#isdeviceorancestorfilteredby-the-literal-wstring-compare" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IsDeviceOrAncestorFilteredBy: the literal wstring compare
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ioctl_xusb_wait_for_input-the-async-input-pump" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IOCTL_XUSB_WAIT_FOR_INPUT: the async input pump
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#xusb-ioctl_xusb_wait_for_input-29-byte-response-format" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        XUSB IOCTL_XUSB_WAIT_FOR_INPUT 29-byte response format
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rawinput" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RawInput
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RawInput">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-phantom-axis-trap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The phantom-axis trap
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#microsoft-gameinput-newer-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Microsoft GameInput (newer API)
+        Browsers
       
     </span>
   </a>
@@ -2072,10 +1657,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#per-archetype-api-summary" class="md-nav__link">
+  <a href="#windowsgaminginput" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Per-archetype API summary
+        Windows.Gaming.Input
       
     </span>
   </a>
@@ -2083,10 +1668,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
+  <a href="#where-the-default-driver-differs-from-a-real-device" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verification
+        Where the default driver differs from a real device
       
     </span>
   </a>
@@ -2094,21 +1679,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        What is tested
       
     </span>
   </a>
@@ -2122,11 +1696,10 @@
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2134,83 +1707,64 @@
       <a href="../multi-controller/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
+    Several controllers
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lifecycle-and-teardown/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          
+        </ul>
+      </nav>
     </li>
   
 
-              
+            
+          
             
               
-                
   
   
   
-  
-    <li class="md-nav__item">
-      <a href="../driver-install-and-signing/" class="md-nav__link">
-        
-  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" >
+          
   
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Working on HIDMaestro
   </span>
-  
-  
 
-      </a>
-    </li>
-  
-
-              
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-                
-  
   
   
   
@@ -2218,27 +1772,18 @@
       <a href="../build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2246,27 +1791,18 @@
       <a href="../testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -2274,32 +1810,38 @@
       <a href="../references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -2312,7 +1854,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2321,9 +1865,20 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#xinput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XInput
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#directinput" class="md-nav__link">
@@ -2338,10 +1893,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-we-deliver" class="md-nav__link">
+  <a href="#the-triggers-of-an-xbox-controller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What we deliver
+        The triggers of an Xbox controller
       
     </span>
   </a>
@@ -2349,21 +1904,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#how" class="md-nav__link">
+  <a href="#names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-vxvy-velocity-usage-trick-every-xbox-profile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Vx/Vy velocity-usage trick (every Xbox profile)
+        Names
       
     </span>
   </a>
@@ -2376,77 +1920,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xinput" class="md-nav__link">
+  <a href="#sdl-and-hidapi" class="md-nav__link">
     <span class="md-ellipsis">
       
-        XInput
+        SDL and HIDAPI
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="XInput">
+    <nav class="md-nav" aria-label="SDL and HIDAPI">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-we-deliver_1" class="md-nav__link">
+  <a href="#bluetooth" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#how-two-paths" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How: two paths
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-slot-1-skip-fix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The slot-1-skip fix
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#switch-pro-directinput-and-the-real-bluetooth-descriptor-issues-353637" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Switch Pro DirectInput and the real Bluetooth descriptor (issues #35/#36/#37)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-4-slot-cap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The 4-slot cap
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#xinput-slot-claim-wait" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        XInput slot-claim wait
+        Bluetooth
       
     </span>
   </a>
@@ -2459,287 +1948,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sdl3-hidapi" class="md-nav__link">
+  <a href="#browsers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SDL3 / HIDAPI
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="SDL3 / HIDAPI">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sony-motion-calibration-issue-43" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sony motion calibration (issue #43)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-ig_-enumerator-trick" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The &amp;IG_ enumerator trick
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bluetooth-identity-v200" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Bluetooth identity (v2.0.0)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#custom-sdl3-fork" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Custom SDL3 fork
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#browser-gamepad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Browser Gamepad
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Browser Gamepad">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#single-browser-entry-per-controller" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Single browser entry per controller
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#browser-vibration-paths" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Browser vibration paths
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#chromiums-controller-order-quirk" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Chromium's controller order quirk
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#edge-firefox" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Edge / Firefox
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#windowsgaminginput-wgi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Windows.Gaming.Input (WGI)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Windows.Gaming.Input (WGI)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-classifier-pass-list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The classifier pass-list
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#why-we-dont-use-xnacomposite-for-the-companion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why we don't use XnaComposite for the companion
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-gameinput-registry-override" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The GameInput registry override
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#isdeviceorancestorfilteredby-the-literal-wstring-compare" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IsDeviceOrAncestorFilteredBy: the literal wstring compare
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ioctl_xusb_wait_for_input-the-async-input-pump" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        IOCTL_XUSB_WAIT_FOR_INPUT: the async input pump
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#xusb-ioctl_xusb_wait_for_input-29-byte-response-format" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        XUSB IOCTL_XUSB_WAIT_FOR_INPUT 29-byte response format
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rawinput" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RawInput
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RawInput">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#what-we-deliver_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What we deliver
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-phantom-axis-trap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The phantom-axis trap
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#microsoft-gameinput-newer-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Microsoft GameInput (newer API)
+        Browsers
       
     </span>
   </a>
@@ -2747,10 +1959,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#per-archetype-api-summary" class="md-nav__link">
+  <a href="#windowsgaminginput" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Per-archetype API summary
+        Windows.Gaming.Input
       
     </span>
   </a>
@@ -2758,10 +1970,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
+  <a href="#where-the-default-driver-differs-from-a-real-device" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verification
+        Where the default driver differs from a real device
       
     </span>
   </a>
@@ -2769,21 +1981,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#what-is-tested" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        References
+        What is tested
       
     </span>
   </a>
@@ -2801,345 +2002,290 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Technical reference</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">What programs see</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
-
-
-
-<h1 id="cross-api-coverage">Cross-API Coverage<a class="headerlink" href="#cross-api-coverage" title="Permanent link">&para;</a></h1>
-<p>How a single HIDMaestro virtual device reaches DirectInput, XInput, SDL3 / HIDAPI, browser Gamepad, and Windows.Gaming.Input simultaneously, and the tricks each path requires. Most user-mode virtual-controller projects get one or two of these APIs right; HIDMaestro targets all five.</p>
-<p>This page is the per-API breakdown. The general data flow lives in <a href="../architecture-overview/">Architecture Overview</a>; the underlying device-tree shapes live in <a href="../../profiles/profile-system/">Profile System</a>; the descriptor mechanics live in <a href="../../sdk/hid-descriptor-builder/">HID Descriptor Builder</a>.</p>
-<hr />
-<h2 id="directinput">DirectInput<a class="headerlink" href="#directinput" title="Permanent link">&para;</a></h2>
-<p><code>dinput8.dll</code> reads the HID descriptor directly from the kernel's preparsed data and exposes the device as a "joystick" with a fixed axis enumeration order: X, Y, Z, Rx, Ry, Rz, Slider0, Slider1, plus POVs and buttons.</p>
-<h3 id="what-we-deliver">What we deliver<a class="headerlink" href="#what-we-deliver" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Correct axes for the profile.</strong> Sticks at X/Y, Rx/Ry as the descriptor declares them. <strong>All Xbox profiles</strong> (Xbox 360 Wired, Xbox Series BT, Xbox One BT, Xbox Elite v2 BT) present <strong>combined</strong> triggers in DirectInput: one Z axis carrying <code>LT - RT</code>, matching real <code>xusb22.sys</code> behavior. Sony profiles (DualSense, DualShock 4) present separate triggers in DI as Z and Rz, matching their native descriptors.</li>
-<li><strong>Correct VID/PID.</strong> Read from <code>HidD_GetAttributes</code>, set per-profile.</li>
-<li><strong>Correct product / manufacturer / serial strings.</strong> Per-instance serial (<code>HM-CTL-&lt;index&gt;</code>) lets DirectInput disambiguate two virtuals with the same VID:PID/ProductString.</li>
-<li><strong>HID PID 1.0 force feedback.</strong> <code>pid.dll</code> discovers the canonical PID block in the descriptor and the round-trip (Pool, Block Load, Set Effect, Effect Operation Start) works. See <a href="../../sdk/force-feedback/">Force Feedback</a>.</li>
-</ul>
-<h3 id="how">How<a class="headerlink" href="#how" title="Permanent link">&para;</a></h3>
-<p><code>mshidumdf.sys</code> is the function driver under HidClass; HIDMaestro.dll is the lower filter. DirectInput pulls preparsed data from the kernel HID stack just like a real device. No DI-specific shenanigans: just a correct descriptor and <code>IOCTL_UMDF_HID_GET_FEATURE</code> wired to the PID state shared section.</p>
-<h3 id="the-vxvy-velocity-usage-trick-every-xbox-profile">The Vx/Vy velocity-usage trick (every Xbox profile)<a class="headerlink" href="#the-vxvy-velocity-usage-trick-every-xbox-profile" title="Permanent link">&para;</a></h3>
-<p>Real Xbox controllers (360, Series, One, Elite) all expose a <strong>combined</strong> trigger axis (Z) in DirectInput: that's <code>xusb22.sys</code>'s legacy DI shape. Browsers and WGI need separate trigger values. Previous user-mode virtual solutions had to choose: correct DI (5 axes, combined Z) or correct browser (6 axes, separate triggers).</p>
-<p>HIDMaestro uses HID <strong>velocity usages</strong> (Vx and Vy, Usage Page 0x01, Usages 0x40 and 0x41 per HID Usage Tables 1.5 §4, listed at <a href="https://www.usb.org/document-library">usb.org/document-library</a>) to carry separate trigger values in the same HID report. DirectInput does <strong>not</strong> map velocity usages to any axis slot. It sees 5 axes (X, Y, Rx, Ry, combined Z), matching real <code>xusb22.sys</code> for every Xbox controller. Microsoft GameInput / WGI enumerates Vx/Vy as additional axes and reads separate trigger data via the GameInput registry mapping (see WGI section below).</p>
-<p>Result: 5 axes and combined Z trigger in DirectInput (matching real <code>xusb22.sys</code> for the entire Xbox family), separate triggers in the browser (matching real XInput), all from one HID descriptor.</p>
-<p>The velocity usages are emitted by appending raw bytes via <code>HidDescriptorBuilder.AddRaw</code>: the fluent <code>AddTrigger</code> doesn't emit Vx/Vy because their byte-alignment validation is different. The catalog Xbox profiles do this manually; custom profiles needing the trick follow the same pattern.</p>
-<hr />
-<h2 id="xinput">XInput<a class="headerlink" href="#xinput" title="Permanent link">&para;</a></h2>
-<p><code>xinput1_4.dll</code> discovers Xbox controllers through the <strong>XUSB device interface GUID</strong> <code>{EC87F1E3-...}</code>, <strong>not</strong> by HID class. Walks <code>SetupDiGetClassDevsW(GUID_DEVINTERFACE_XUSB)</code> and returns up to 4 slots.</p>
-<h3 id="what-we-deliver_1">What we deliver<a class="headerlink" href="#what-we-deliver_1" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Single-slot allocation contiguously from 0</strong> for Xbox-family profiles.</li>
-<li><strong>Separate triggers</strong> (LT, RT independent).</li>
-<li><strong>Correct button mapping</strong> including Guide via <code>XInputGetStateEx</code> (the undocumented 0x0400 bit).</li>
-<li><strong>D-pad</strong> (fixed in v1.3.3: pre-v1.3.3 the SDK never wrote hat bits into the GIP buffer; consumers hitting <code>xusb22</code> directly missed the d-pad).</li>
-<li><strong>Rumble passthrough</strong> via <code>IOCTL_XUSB_SET_STATE</code> &rarr; <code>OutputReceived(HMOutputSource.XInput)</code>.</li>
-</ul>
-<h3 id="how-two-paths">How: two paths<a class="headerlink" href="#how-two-paths" title="Permanent link">&para;</a></h3>
-<p><strong>Path 1: xinputhid Xbox profiles</strong> (Xbox Series BT family). The HID child binds Microsoft's <code>xinputhid.sys</code> as an upper filter. <code>xinputhid</code> natively publishes the XUSB device interface and translates <code>IOCTL_XUSB_*</code> to its own internal HID-out / HID-in path. HIDMaestro just provides the descriptor and bytes.</p>
-<p><strong>Path 2: non-xinputhid Xbox profiles</strong> (Xbox 360 Wired family). The HIDMaestro <strong>XUSB companion</strong> at <code>SWD\HIDMAESTRO\&lt;token&gt;</code> registers the XUSB device interface itself. The companion handles every <code>IOCTL_XUSB_*</code> directly, reading the 14-byte GIP buffer the SDK packs in shared memory and translating to <code>XINPUT_GAMEPAD</code> wire format. See <a href="../xusb-companion/">XUSB Companion</a>.</p>
-<h3 id="the-slot-1-skip-fix">The slot-1-skip fix<a class="headerlink" href="#the-slot-1-skip-fix" title="Permanent link">&para;</a></h3>
-<p>Pre-SWD-migration, virtual Xbox controllers were assigned to slots 1, 2, 3 and slot 0 was empty. Cause: the null-sentinel ContainerID <code>{00000000-...-FFFF-FFFFFFFFFFFF}</code> triggered a code path in <code>xinput1_4!FUN_18000de2c</code> that set bit 2 on the device struct and made the fallback slot allocator skip iter 0.</p>
-<p>Fix: assign explicit per-controller ContainerID via <code>SwDeviceCreate</code>. Slots fill 0..3 contiguously. See <a href="../swdevice-and-pnp/">SwDevice and PnP</a>.</p>
-<h3 id="switch-pro-directinput-and-the-real-bluetooth-descriptor-issues-353637">Switch Pro DirectInput and the real Bluetooth descriptor (issues #35/#36/#37)<a class="headerlink" href="#switch-pro-directinput-and-the-real-bluetooth-descriptor-issues-353637" title="Permanent link">&para;</a></h3>
-<p>The real Pro Controller's HID descriptor declares a report 0x30 layout that does not match the Nintendo full-mode bytes the controller actually streams, and real hardware hides this by streaming nothing until a host completes the 0x80 handshake. The virtual Pro streams immediately (so SDL's report-ID sniff locks full mode from the first read), which exposed the mismatch to descriptor-driven parsers: joy.cpl showed strobing buttons, wandering axes, and a spinning hat.</p>
-<p>Since v1.3.19 the pre-handshake stream is packed in the layout the descriptor declares (buttons at bytes 1-2, four 16-bit axes, hat nibble), so DirectInput consumers read a working pad, which is strictly better than real hardware's dead pre-handshake pad. The first Switch-protocol write (any 0x80 USB command or 0x01 subcommand) flips the stream permanently to the Nintendo layout. Note that Chromium-based browsers with an active gamepad service speak the Nintendo protocol and initialize the pad within milliseconds of arrival, exactly as they do to real hardware, after which DirectInput sees the same post-handshake stream real hardware produces.</p>
-<p>Since v1.3.20 (issue #36) the responder's SPI analog-stick parameter block serves a ZERO stick dead zone (a real Pro reports ~150 counts, ~10% of the calibration range). Chromium's Nintendo driver reads the dead zone from that block and radially snaps both axes to center inside it, so the virtual pad now delivers the full linear range from center in every browser Gamepad API consumer. SDL and Steam's SDL lineage never read the parameter block (factory and user calibration only) and are unaffected. <code>switch_pro_check</code> asserts the zero on the wire so a future parameter-block refresh from hardware captures cannot silently reintroduce the dead band.</p>
-<p>Since v1.3.21 (issue #37) the virtual Pro ships the real BLUETOOTH descriptor, extracted byte-exact from a live Pro Controller's SDP cache. Report 0x3F is the only report DirectInput can parse (16 buttons, null-state hat, X/Y/Rx/Ry at 16 bits). The full-mode reports 0x21/0x30/0x31-0x33 are vendor blobs. Pre-handshake the pad sends genuine 12-byte 0x3F simple-mode frames, so joy.cpl reads a live pad through a report a real Pro actually declares rather than v1.3.19's synthetic layout. As of v2.0.0 the protocol is profile data the SDK runs, and 0x3F goes out when the state changes, before the handshake and after a host selects simple mode, as a real pad sends it. Full-mode 0x30 goes out every 15 ms on the device clock's grid. The first 0x01 subcommand flips the stream to the 49-byte Bluetooth full-mode 0x30, which DirectInput ignores entirely. The DInput view freezes at neutral exactly as a real Bluetooth Pro does once Steam or a browser owns it, so the v1.3.19 Chromium caveat is gone: post-handshake bytes can no longer reach descriptor-driven parsers at all. The 0x80 USB-init family is absent from the descriptor (writes fail at HidClass, as on real hardware), so SDL initializes over its Bluetooth path. The profile presents a Bluetooth bus and HID version 0 to match the live pad's enumeration.</p>
-<h3 id="the-4-slot-cap">The 4-slot cap<a class="headerlink" href="#the-4-slot-cap" title="Permanent link">&para;</a></h3>
-<p><code>xinput1_4.dll</code> hard-caps at 4 slots. This <strong>only constrains Xbox-family profiles</strong> (xbox-360-wired, xbox-series-xs-bt, etc.); non-Xbox profiles (DualSense, Switch Pro, wheels, sticks) don't claim XInput slots and can run beyond 4 simultaneously through DInput / HIDAPI / WGI / RawInput / Browser.</p>
-<p>For up-to-date multi-slot testing, use Nefarius's <a href="https://github.com/nefarius/MultiPadTester">MultiPadTester</a>: the historical 4-slot WGI cap was fixed upstream per <code>nefarius/MultiPadTester#15</code>.</p>
-<h3 id="xinput-slot-claim-wait">XInput slot-claim wait<a class="headerlink" href="#xinput-slot-claim-wait" title="Permanent link">&para;</a></h3>
-<p><code>SetupController</code> runs three wait budgets after device create. The third, <code>WaitForXInputSlotClaim</code>, was 15 s pre-v1.3.2. The slot-claim wait was the <strong>dominant cost</strong>: distribution is bimodal (xinputhid publishes the slot in &lt;100 ms when healthy, never publishes when xinputhid's allocator is in a stuck state), so the prior 15 s budget burned the full duration on every stuck case. PadForge users observed 13-14 s freezes on a single Xbox Series BT create.</p>
-<p>The 500 ms cap (post-v1.3.2) sits ~5x above the slowest observed healthy claim and degrades the stuck case to a near-imperceptible pause. Controller stays functional via DI / HIDAPI / Browser / WGI when XInput doesn't pick it up; XInput consumers see the slot appear lazily on their next poll cycle.</p>
-<hr />
-<h2 id="sdl3-hidapi">SDL3 / HIDAPI<a class="headerlink" href="#sdl3-hidapi" title="Permanent link">&para;</a></h2>
-<p>SDL3 detects gamepads through three backends with fallback: XInput, HIDAPI (libusb-mode HID enumeration), and a RawInput fallback. SDL3's controller mapping database (<code>gamecontrollerdb.txt</code>) keys by GUID derived from VID/PID/version.</p>
-<h3 id="what-we-deliver_2">What we deliver<a class="headerlink" href="#what-we-deliver_2" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Correct identity</strong> via <code>HidD_GetProductString</code> / <code>HidD_GetManufacturerString</code> / <code>HidD_GetSerialNumberString</code>.</li>
-<li><strong>Bluetooth bus type</strong> for BT-mode profiles, from the hardware and compatible IDs a real device of the profile's transport carries (see <a href="#bluetooth-identity-v200">Bluetooth identity</a>).</li>
-<li><strong>Per-instance disambiguation.</strong> Two virtual DualSense with the same VID:PID/ProductString get unique serials (<code>HM-CTL-0001</code>, <code>HM-CTL-0002</code>) so <code>hid_enumerate</code> doesn't bucket them as one device.</li>
-</ul>
-<h3 id="sony-motion-calibration-issue-43">Sony motion calibration (issue #43)<a class="headerlink" href="#sony-motion-calibration-issue-43" title="Permanent link">&para;</a></h3>
-<p>A DualSense or DualShock 4 profile answers the Sony calibration feature
-report with real, non-degenerate values. Consumers derive a gyro and accel
-sensitivity from the plus/minus pairs it carries, so the zero-filled blob
-served before v1.4.4 produced a zero denominator: SDL's PS5 driver landed
-on NaN, and Linux's <code>hid-playstation.c</code> classified the report as invalid
-and disabled calibration outright.</p>
-<p>The split this created is worth knowing when triaging a report. A consumer
-that never reads calibration (joy.cpl, DirectInput, Steam Input,
-dualsense-tester) behaved correctly the whole time, and SDL kept
-enumerating the pad because NaN gyro does not stop buttons or sticks. What
-broke was titles with native PlayStation support, which read the
-calibration and rejected the device. "Works in Steam, rejected by the game"
-is the signature of this class of problem.</p>
-<p>Report <code>0x09</code> also grew from 17 to the 20 bytes the descriptor declares,
-since <code>ps_get_report</code> requires an exact size match and rejected the short
-reply before looking at it.</p>
-<p>Since v1.10.0 the calibration is the identity for the pads' own units,
-8192 counts per g and 16 per degree per second: zero biases, gyro
-references of plus and minus 8000 at a speed of 500, and accelerometer
-references of plus and minus 8192. SDL and Linux read a submitted 1 g as
-1 g. The v1.4.4 payload, plus and minus 10000 throughout, made them read
-1 g as 0.82 g and rotation at 0.8 of its rate. A DualShock 4's Bluetooth
-report <code>0x05</code> lists the three plus references before the three minus
-references, unlike its USB report <code>0x02</code> and the DualSense, and the driver
-now serves each pad its own order. DS4Windows subtracts the minus
-reference from the plus one without an absolute value, so the single
-order served before made it invert the Bluetooth DualShock 4's yaw. Over
-Bluetooth, reports <code>0x05</code>, <code>0x09</code> and <code>0x20</code> end with the CRC-32 a real
-pad sends. <code>hid-playstation.c</code> checks it, and RPCS3 closes a Bluetooth
-DualShock 4 whose calibration fails the check three times.</p>
-<h3 id="the-ig_-enumerator-trick">The &amp;IG_ enumerator trick<a class="headerlink" href="#the-ig_-enumerator-trick" title="Permanent link">&para;</a></h3>
-<p>By using <code>VID_*&amp;PID_*&amp;IG_00</code> as the device enumerator, the HID child's device path contains <code>&amp;IG_</code>. This has three simultaneous effects:</p>
-<ul>
-<li><strong><a href="https://source.chromium.org/chromium/chromium/src/+/main:device/gamepad/raw_input_data_fetcher_win.cc">Chromium RawInput</a></strong> skips it (prevents duplicate gamepad entries).</li>
-<li><strong><a href="https://github.com/libusb/hidapi/blob/master/windows/hid.c">HIDAPI</a></strong> skips it (by design for XInput-handled devices).</li>
-<li><strong><a href="https://github.com/libsdl-org/SDL/tree/main/src/joystick/windows">SDL3</a></strong> still detects it: it falls through to the RawInput backend and maps by VID/PID.</li>
-</ul>
-<p>One string in a device path controls three different detection paths across three different libraries.</p>
-<h3 id="bluetooth-identity-v200">Bluetooth identity (v2.0.0)<a class="headerlink" href="#bluetooth-identity-v200" title="Permanent link">&para;</a></h3>
-<p>SDL3 and hidapi read the bus as Bluetooth from <code>BTHENUM</code> or <code>BTHLEDEVICE</code> in the parent's compatible IDs, and as LE from the second (see HIDAPI's Windows backend at <a href="https://github.com/libusb/hidapi/blob/master/windows/hid.c"><code>windows/hid.c</code></a>, <code>hid_internal_detect_bus_type</code>). A Bluetooth profile's parent carries the hardware and compatible IDs a real device of its transport carries, read from a present DualSense (classic) and Xbox Series pad (LE), and no bus type GUID, <strong>without Bluetooth hardware</strong> and <strong>without a kernel bus driver</strong>.</p>
-<ul>
-<li><code>"bluetoothTransport": "classic"</code>, the default, gives <code>BTHENUM\{00001124-0000-1000-8000-00805f9b34fb}_VID&amp;0002054c_PID&amp;0ce6</code> and <code>..._LOCALMFG&amp;0002</code>, with compatible IDs <code>BTHENUM\{00001124-...}</code> and <code>..._GENERIC</code>.</li>
-<li><code>"le"</code> gives <code>BTHLEDevice\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&amp;02045e_PID&amp;0b13_REV&amp;0523</code>, the same without <code>_REV</code>, and <code>..._LOCALMFG&amp;0002</code>, with compatible IDs <code>BTHLEDevice\{00001812-...}</code> and <code>BTHLEDevice\GenericATTService</code>. The LE revision is the profile's <code>versionNumber</code>.</li>
-<li><code>bluetoothVendorIdSource</code> says who assigned the VID: the USB-IF (<code>"usb"</code>, the default, 2) or the Bluetooth SIG (<code>"bluetooth"</code>, 1, as the Luna's <code>_Dev_VID&amp;010171</code> carries).</li>
-</ul>
-<p><code>_LOCALMFG</code> names the host's Bluetooth radio, and HIDMaestro writes 0002, the company of the Intel radio every Bluetooth device on the development machine carried. No INF there matches a <code>_LOCALMFG</code> ID. The catalog has 18 classic and 8 LE profiles.</p>
-<p>A create stamps the bus type GUID only on the parent it made, by its connection: GUID_BUS_TYPE_USB for a USB profile, none for a Bluetooth one, and HID class names the child. Through 1.x every Bluetooth profile carried the LE compatible ID and a hardware ID of the form <code>BTHENUM\Dev_VID&amp;02&lt;vid&gt;</code>, which no real device carries, and every create stamped GUID_BUS_TYPE_USB on every HIDMaestro devnode on the machine and on each one's first child, Bluetooth profiles and other programs' devices included.</p>
-<h3 id="custom-sdl3-fork">Custom SDL3 fork<a class="headerlink" href="#custom-sdl3-fork" title="Permanent link">&para;</a></h3>
-<p>PadForge's SDL3 fork (branch <code>feat/hidmaestro-filter</code>) adds a substring filter list at <code>SDL_OpenJoystick</code> so SDL doesn't open HIDMaestro virtuals <strong>as input devices</strong> when PadForge owns those virtuals. This is a <strong>PadForge-side concern</strong>: PadForge needs to enumerate physical controllers (via SDL) without re-enumerating its own HIDMaestro virtuals as input.</p>
-<p>If you write a different consumer that doesn't need this filter (an emulator that just reads its own HIDMaestro output as gamepads is a corner case), you can use stock SDL3.</p>
-<hr />
-<h2 id="browser-gamepad">Browser Gamepad<a class="headerlink" href="#browser-gamepad" title="Permanent link">&para;</a></h2>
-<p>Chromium's <code>navigator.getGamepads()</code> exposes connected gamepads to web pages. Modern Win10/11 Chromium uses <strong>Windows.Gaming.Input</strong> (WGI) on the input read path and dispatches <code>Gamepad.Vibration</code> through WGI on the rumble write path.</p>
-<h3 id="what-we-deliver_3">What we deliver<a class="headerlink" href="#what-we-deliver_3" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>STANDARD_GAMEPAD layout</strong> for Xbox-family profiles (<code>mapping = "standard"</code>, axes 0..3 are sticks, axes 4 and 5 are triggers, buttons 0..16 are the standard gamepad layout).</li>
-<li><strong>Separate triggers</strong> in the buttons array (4 / 5 indexes for LT / RT).</li>
-<li><strong><code>put_Vibration</code> round-trip</strong> on Win10/11 through Chromium's WGI vibration path. The motor magnitudes reach <code>HMController.OutputReceived</code>.</li>
-</ul>
-<h3 id="single-browser-entry-per-controller">Single browser entry per controller<a class="headerlink" href="#single-browser-entry-per-controller" title="Permanent link">&para;</a></h3>
-<p>Real controllers expose one entry in Chromium's gamepad list. HIDMaestro's <code>&amp;IG_</code> enumerator skips the duplicate-device condition (Chromium's RawInput backend skips <code>&amp;IG_</code> paths, leaving only the WGI path).</p>
-<h3 id="browser-vibration-paths">Browser vibration paths<a class="headerlink" href="#browser-vibration-paths" title="Permanent link">&para;</a></h3>
-<p>Three different routings depending on architecture group:</p>
-<table>
+<h1 id="what-each-api-sees">What each API sees<a class="headerlink" href="#what-each-api-sees" title="Permanent link">¶</a></h1>
+<p class="pf-lede">One controller, read by DirectInput, XInput, SDL, browsers and Windows.Gaming.Input: what each of them gets, and where it comes from.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#xinput">XInput</a></li><li><a href="#directinput">DirectInput</a></li><li><a href="#sdl-and-hidapi">SDL and HIDAPI</a></li><li><a href="#browsers">Browsers</a></li><li><a href="#windowsgaminginput">Windows.Gaming.Input</a></li><li><a href="#where-the-default-driver-differs-from-a-real-device">Where the default driver differs from a real device</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<figure class="pf-figure"><picture><source sizes="(min-width: 76.25em) 780px, (min-width: 60em) 70vw, 96vw" srcset="/assets/hero/dualsense-half-900.avif 900w, /assets/hero/dualsense-half-1400.avif 1400w, /assets/hero/dualsense-half-2200.avif 2200w, /assets/hero/dualsense-half-3200.avif 3200w" type="image/avif"/><img alt="A DualSense, one half drawn in lines of light and the other half solid" decoding="async" height="788" src="/assets/hero/dualsense-half.jpg" width="1400"/></picture></figure>
+<p>A game finds each controller once, whatever it reads it with.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c2:"PlayStation, Switch, wheels, sticks";--c3:"Xbox 360";--c4:"Xbox One, Series, Elite, Adaptive"'>
 <thead>
 <tr>
-<th>Profile group</th>
-<th>Chromium's <code>put_Vibration</code> path</th>
+<th>Read through</th>
+<th>PlayStation, Switch, wheels, sticks</th>
+<th>Xbox 360</th>
+<th>Xbox One, Series, Elite, Adaptive</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Plain HID</strong> (DualSense, Logitech wheels)</td>
-<td>WGI dispatches a HID Output report to the HID device. Surfaces as <code>HMOutputSource.HidOutput</code>.</td>
+<td>XInput</td>
+<td>Not visible</td>
+<td>A slot, separate triggers, Guide button</td>
+<td>The same</td>
 </tr>
 <tr>
-<td><strong>Non-xinputhid Xbox</strong> (Xbox 360 Wired)</td>
-<td>WGI dispatches <code>IOCTL_XUSB_SET_STATE</code> to the XUSB companion via the xinputhid UpperFilter tripwire. Surfaces as <code>HMOutputSource.XInput</code>.</td>
+<td>DirectInput</td>
+<td>The axes and buttons of the real descriptor</td>
+<td>5 axes with both triggers on Z, 10 buttons</td>
+<td>5 axes with both triggers on Z, 16 buttons</td>
 </tr>
 <tr>
-<td><strong>xinputhid Xbox</strong> (Xbox Series BT)</td>
-<td>WGI dispatches via the HID path; <code>xinputhid.sys</code> translates internally. Surfaces as <code>HMOutputSource.HidOutput</code>.</td>
+<td>SDL 3</td>
+<td>SDL’s own driver for the model, or DirectInput</td>
+<td>Through XInput</td>
+<td>Through XInput</td>
+</tr>
+<tr>
+<td><code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
+<td><code>RawGame<wbr/>Controller</code>, and <code>Gamepad</code> where Windows has a mapping</td>
+<td><code>Gamepad</code></td>
+<td><code>Gamepad</code></td>
+</tr>
+<tr>
+<td>Chrome and Edge</td>
+<td>Through Raw Input</td>
+<td>Standard layout</td>
+<td>Standard layout</td>
 </tr>
 </tbody>
-</table>
-<p>In all three cases the consumer's <code>OutputReceived</code> handler fires; only the wire format differs.</p>
-<h3 id="chromiums-controller-order-quirk">Chromium's controller order quirk<a class="headerlink" href="#chromiums-controller-order-quirk" title="Permanent link">&para;</a></h3>
-<p>Chromium uses <strong>alphabetical / lexical GUID ordering</strong> for the gamepad list. Any match to physical creation order is coincidental. If your consumer cares about controller ordering at the browser layer, sort or remap on the consumer side: the SDK creates virtuals in deterministic order, but Chromium reorders.</p>
-<p>Chromium also caches gamepad slots within a session. Adding/removing controllers during a Chromium session leaves stale duplicate slots with identical inputs. <strong>Restart Chromium to clear.</strong> Not a HIDMaestro bug.</p>
-<h3 id="edge-firefox">Edge / Firefox<a class="headerlink" href="#edge-firefox" title="Permanent link">&para;</a></h3>
-<p>Edge uses Chromium's pipeline so behaves identically. Firefox's Gamepad implementation is also Chromium-derived for the WGI path on Win11.</p>
-<hr />
-<h2 id="windowsgaminginput-wgi">Windows.Gaming.Input (WGI)<a class="headerlink" href="#windowsgaminginput-wgi" title="Permanent link">&para;</a></h2>
-<p>The WinRT API surface that powers <code>Gamepad.Vibration</code>, <code>RawGameController</code>, <code>IGameController</code>, etc. Used by Chromium for browser Gamepad and by UWP / WinUI games. <strong>Most fragile of the five surfaces</strong>: the most empirical investigation went into making this work.</p>
-<h3 id="what-we-deliver_4">What we deliver<a class="headerlink" href="#what-we-deliver_4" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>One Gamepad entity per controller.</strong> Not two splitting input/vibration.</li>
-<li><strong>Live input</strong> via the HID path or the XUSB path depending on profile group.</li>
-<li><strong>Working <code>put_Vibration</code></strong> via the same path.</li>
-</ul>
-<h3 id="the-classifier-pass-list">The classifier pass-list<a class="headerlink" href="#the-classifier-pass-list" title="Permanent link">&para;</a></h3>
-<p>Decomp of <code>Windows.Gaming.Input.dll</code> (Win11 26200) shows that <code>ProviderManagerWorker::OnPnpDeviceAdded</code> admits a device into its provider graph if <strong>either</strong>:</p>
-<ol>
-<li>The device's ClassGuid is in a hard-coded four-entry pass-list:</li>
-<li>HIDClass <code>{745A17A0-...}</code></li>
-<li>XnaComposite <code>{D61CA365-...}</code></li>
-<li>Two others (one is a setup class for legacy XBox, one is GameInput-related)</li>
-<li><code>IsDeviceOrAncestorFilteredBy(path, L"xinputhid")</code> returns true.</li>
-</ol>
-<p>Both branches are reverse-engineered from the Win11 26200 binary; the full Ghidra output and ProcMon traces are archived at <a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04"><code>docs/investigations/wgi-silent-sink-2026-04/</code></a>.</p>
-<p>Path 1 admits plain HID profiles (HIDClass) automatically. Path 2 is what admits the System-class XUSB companion via the registry-string tripwire: see <a href="../xusb-companion/">XUSB Companion</a>.</p>
-<p><code>System</code> class is <strong>not</strong> on the pass-list. So plain System-class devices are skipped by WGI unless they also have <code>"xinputhid"</code> in their UpperFilters.</p>
-<h3 id="why-we-dont-use-xnacomposite-for-the-companion">Why we don't use XnaComposite for the companion<a class="headerlink" href="#why-we-dont-use-xnacomposite-for-the-companion" title="Permanent link">&para;</a></h3>
-<p>Initially obvious choice: XnaComposite is on the pass-list. Why pick System?</p>
-<p>XnaComposite triggers classifier branch 1 and creates a WGI Gamepad entity automatically: which would be a <strong>second</strong> WGI entity alongside the main HID device's HID-path Gamepad. Two WGI Gamepads splitting input and vibration on one logical controller hangs the entire <code>Windows.Gaming.Input</code> subsystem. Recovery: <code>Restart-Service -Force GameInputSvc</code>.</p>
-<p>The System class isn't classified at all, then admitted via the UpperFilter tripwire and dispatched via the XUSB path. Exactly one Gamepad entity per logical controller. A second entity for the same controller hangs WGI.</p>
-<h3 id="the-gameinput-registry-override">The GameInput registry override<a class="headerlink" href="#the-gameinput-registry-override" title="Permanent link">&para;</a></h3>
-<p>Windows ships a built-in GameInput mapping database for known VID/PIDs at <code>HKLM\SYSTEM\CurrentControlSet\Control\GameInput\Devices\&lt;key&gt;</code>. It tells WGI how to map HID axes/buttons to the Gamepad interface (which axis is leftStickX, which is the trigger, etc.).</p>
-<p>For Xbox profiles using the Vx/Vy velocity-usage trick, the default mapping points trigger axes at the combined Z axis (axis 4). HIDMaestro writes custom GameInput mappings that point trigger axes at Vx/Vy (axes 5 and 6). WGI's Gamepad object then reads actual separate trigger values from the Vx/Vy fields.</p>
-<p>Mapping format is undocumented; HIDMaestro emits the byte sequences empirically determined to work for Xbox 360 / Xbox Series profiles. See <code>DeviceOrchestrator.GameInputMapping*</code> methods.</p>
-<h3 id="isdeviceorancestorfilteredby-the-literal-wstring-compare"><code>IsDeviceOrAncestorFilteredBy</code>: the literal wstring compare<a class="headerlink" href="#isdeviceorancestorfilteredby-the-literal-wstring-compare" title="Permanent link">&para;</a></h3>
-<p>The check is a <code>wcsncmp</code> against <code>"xinputhid"</code>. Doesn't load <code>xinputhid.sys</code>. Doesn't check whether the filter actually attached. Just asks "does any ancestor's UpperFilters MULTI_SZ contain this string". Writing the string in the INF AddReg is sufficient.</p>
-<p>This was discovered by Ghidra-decompiling <code>Windows.Gaming.Input.dll</code> and seeing the literal <code>wcsncmp</code> instruction. See <a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04"><code>docs/investigations/wgi-silent-sink-2026-04/</code></a> for the multi-week investigation.</p>
-<h3 id="ioctl_xusb_wait_for_input-the-async-input-pump"><code>IOCTL_XUSB_WAIT_FOR_INPUT</code>: the async input pump<a class="headerlink" href="#ioctl_xusb_wait_for_input-the-async-input-pump" title="Permanent link">&para;</a></h3>
-<p>WGI's <code>XusbDevice::QueueInputBuffer</code> issues <code>IOCTL_XUSB_WAIT_FOR_INPUT</code> async. <strong>Completing it synchronously kills the WGI input pump</strong>: verified empirically. The XUSB companion parks each request in a manual-dispatch queue and completes it with the 29-byte response when a frame changes the pad's state. See <a href="../xusb-companion/">XUSB Companion</a>.</p>
-<h3 id="xusb-ioctl_xusb_wait_for_input-29-byte-response-format">XUSB <code>IOCTL_XUSB_WAIT_FOR_INPUT</code> 29-byte response format<a class="headerlink" href="#xusb-ioctl_xusb_wait_for_input-29-byte-response-format" title="Permanent link">&para;</a></h3>
-<table>
+</table></div>
+<hr/>
+<h2 id="xinput">XInput<a class="headerlink" href="#xinput" title="Permanent link">¶</a></h2>
+<p>XInput does not read HID. It looks for devices with the XUSB interface and gives the first four of
+them a slot, from 0 up.</p>
+<p>An Xbox 360 profile gets that interface from <a href="../xusb-companion/">the XUSB companion</a>, and so can any
+profile of your own. For the newer Xbox controllers Windows loads its own driver, <code>xinputhid.sys</code>,
+on top of HIDMaestro’s device, as it does for a real one.</p>
+<hr/>
+<h2 id="directinput">DirectInput<a class="headerlink" href="#directinput" title="Permanent link">¶</a></h2>
+<p>DirectInput builds its axes and buttons from the HID descriptor, always in the order X, Y, Z, Rx, Ry,
+Rz and two sliders. A catalog profile carries the descriptor of the real device, so a game’s own
+bindings for that device fit.</p>
+<h3 id="the-triggers-of-an-xbox-controller">The triggers of an Xbox controller<a class="headerlink" href="#the-triggers-of-an-xbox-controller" title="Permanent link">¶</a></h3>
+<p>A real Xbox controller shows DirectInput both triggers on one axis, Z. Pressing one moves it up,
+pressing the other moves it down, and pressing both cancels out. <code>Windows.Gaming.Input</code> and browsers
+need two separate values.</p>
+<p>HIDMaestro’s Xbox profiles have both. Besides the combined Z axis, the report holds each trigger once
+more, on the HID axes Vx and Vy. Those are meant for velocities, and DirectInput does not list them.
+So a game that reads DirectInput sees the five axes of the real controller, and everything else gets
+two triggers.</p>
+<h3 id="names">Names<a class="headerlink" href="#names" title="Permanent link">¶</a></h3>
+<p>The name in <strong>Game Controllers</strong> (<code>joy.cpl</code>) belongs to a vendor and product ID, not to one device.
+The SDK sets it while the controller exists and then puts the old one back.
+<a href="../../sdk/oem-name-override/">Name override</a> shows how to choose it.</p>
+<hr/>
+<h2 id="sdl-and-hidapi">SDL and HIDAPI<a class="headerlink" href="#sdl-and-hidapi" title="Permanent link">¶</a></h2>
+<p>SDL recognizes a controller by its vendor and product ID and by its bus. For 29 profiles it uses its
+own driver for the model, with motion, touchpad, lights and rumble. Among them are the DualSense, the
+DualShock 4, the Switch Pro Controller, the Joy-Con and the Stadia controller. It reads Xbox
+controllers through XInput and the rest through DirectInput.</p>
+<p>HIDAPI leaves out every device with <code>&amp;IG_</code> in its path. That is the mark of an Xbox controller, which
+XInput already serves.</p>
+<h3 id="bluetooth">Bluetooth<a class="headerlink" href="#bluetooth" title="Permanent link">¶</a></h3>
+<p>A controller often sends other reports over Bluetooth than over USB. HIDAPI and SDL find out which by
+looking at the <em>compatible IDs</em> of the device above the HID device. A Bluetooth profile has the IDs of
+a real one there:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Hardware ID";--c3:"Compatible ID"'>
 <thead>
 <tr>
-<th>Offset</th>
-<th>Value</th>
-<th>Meaning</th>
+<th><code>bluetooth<wbr/>Transport</code></th>
+<th>Hardware ID</th>
+<th>Compatible ID</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0..1</td>
-<td><code>0x0103</code> stored as a little-endian USHORT, so the bytes read <code>03 01</code></td>
-<td>Version word</td>
+<td><code>classic</code></td>
+<td><code class="pf-long">BTHENUM\<wbr/>{00001124-0000-1000-8000-00805f9b34fb}_<wbr/>VID&amp;0002054c_<wbr/>PID&amp;0ce6</code></td>
+<td><code class="pf-long">BTHENUM\<wbr/>{00001124-0000-1000-8000-00805f9b34fb}</code></td>
 </tr>
 <tr>
-<td>2</td>
-<td><code>0x03</code></td>
-<td>RESUMED state</td>
-</tr>
-<tr>
-<td>9</td>
-<td><code>0x00</code></td>
-<td>Magic byte that makes <code>XusbInputParser</code>'s built-in Gamepad template match (a prior <code>0x14</code> value here produced an all-zero <code>GetCurrentReading</code> despite input arriving)</td>
-</tr>
-<tr>
-<td>10</td>
-<td><code>0x14</code></td>
-<td>Non-zero gate byte</td>
-</tr>
-<tr>
-<td>11..28</td>
-<td>XUSB state</td>
-<td>Buttons / triggers / sticks</td>
+<td><code>le</code></td>
+<td><code class="pf-long">BTHLEDevice\<wbr/>{00001812-0000-1000-8000-00805f9b34fb}_<wbr/>Dev_<wbr/>VID&amp;02045e_<wbr/>PID&amp;0b13_<wbr/>REV&amp;0523</code></td>
+<td><code class="pf-long">BTHLEDevice\<wbr/>{00001812-0000-1000-8000-00805f9b34fb}</code></td>
 </tr>
 </tbody>
-</table>
-<p>These constants come from Ghidra + binary-search testing. The <code>state[9]=0x00</code> magic byte is the most counterintuitive: in the Microsoft tooling that generated these state frames, that field would presumably mean something specific, but in our context the only thing that matters is that the <code>XusbInputParser</code> template matches it.</p>
-<hr />
-<h2 id="rawinput">RawInput<a class="headerlink" href="#rawinput" title="Permanent link">&para;</a></h2>
-<p>Chromium and other browsers may fall back to RawInput (<code>Win32 Raw Input API</code>) for device enumeration when the WGI path doesn't fire. RawInput sees every HID device on the system.</p>
-<h3 id="what-we-deliver_5">What we deliver<a class="headerlink" href="#what-we-deliver_5" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Skipped by default</strong> for Xbox profiles via the <code>&amp;IG_</code> substring blocklist Chromium maintains.</li>
-<li><strong>Visible</strong> for non-XInput profiles.</li>
-</ul>
-<h3 id="the-phantom-axis-trap">The phantom-axis trap<a class="headerlink" href="#the-phantom-axis-trap" title="Permanent link">&para;</a></h3>
-<p>Chromium's RawInput parser surfaces any trailing Const Input item as a phantom axis with a literal value (<code>AXIS 9 = 1227133568</code>). Issue #6.</p>
-<p><code>HidDescriptorBuilder.AddButtons(N)</code> rounds button counts up to a byte boundary instead of emitting a Const padding item. <code>AddTrigger(name, bits)</code> rejects non-byte-aligned bit counts that would force a Const pad. Fluent descriptor authoring eliminates this trap by construction; raw descriptor authoring (via <code>AddRaw</code>) needs to handle it manually.</p>
-<hr />
-<h2 id="microsoft-gameinput-newer-api">Microsoft GameInput (newer API)<a class="headerlink" href="#microsoft-gameinput-newer-api" title="Permanent link">&para;</a></h2>
-<p>The official product name is <strong>Microsoft GameInput</strong> (note the spacing: no dot, <code>GameInput</code> is one word). The DLL on Windows is <code>GameInput.dll</code>. Distinct from the older <code>Windows.Gaming.Input</code> WinRT surface (WGI), but on current Windows builds both run through the same kernel-side dispatch. Reads device-to-Gamepad mapping from <code>HKLM\SYSTEM\CurrentControlSet\Control\GameInput\Devices\</code>.</p>
-<p>We don't currently target Microsoft GameInput differently from WGI. Investigation in 2026-04 confirmed:</p>
-<ul>
-<li>No user-mode provider model exists.</li>
-<li>Haptics still route through the same kernel drivers as WGI.</li>
-<li>Chromium doesn't use Microsoft GameInput on Win11.</li>
-</ul>
-<p>See <a href="../../start/glossary/">Glossary</a> for the term and <code>docs/investigations/wgi-silent-sink-2026-04/</code> for the rationale. <strong>Not a lever for HIDMaestro work.</strong></p>
-<hr />
-<h2 id="per-archetype-api-summary">Per-archetype API summary<a class="headerlink" href="#per-archetype-api-summary" title="Permanent link">&para;</a></h2>
-<table>
+</table></div>
+<p>The computer needs no Bluetooth radio for this. The catalog has 26 Bluetooth profiles, 18 classic and
+8 Low Energy.</p>
+<hr/>
+<h2 id="browsers">Browsers<a class="headerlink" href="#browsers" title="Permanent link">¶</a></h2>
+<p>Chrome and Edge choose the way they read a controller by its model. This is how Chromium’s source
+stood in October 2026:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Read through";--c3:"Vibration from a page arrives as"'>
 <thead>
 <tr>
-<th>API</th>
-<th>Plain HID</th>
-<th>Non-xinputhid Xbox</th>
-<th>xinputhid Xbox</th>
+<th>Controller</th>
+<th>Read through</th>
+<th>Vibration from a page arrives as</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>DirectInput</strong></td>
-<td>descriptor-correct axes, buttons</td>
-<td>5 axes (combined Z; Vx/Vy invisible) + 10 btns</td>
-<td>5 axes (combined Z; Vx/Vy invisible) + 16 btns (xinputhid synth)</td>
+<td>Xbox</td>
+<td><code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
+<td>The packet a game sends: source <code>XInput</code> for Xbox 360, <code>HidOutput</code> for the newer ones</td>
 </tr>
 <tr>
-<td><strong>XInput</strong></td>
-<td>not visible</td>
-<td>1 slot, separate triggers, Guide</td>
-<td>1 slot, separate triggers, Guide</td>
+<td>DualShock 4</td>
+<td>Raw Input</td>
+<td>The controller’s own output report</td>
 </tr>
 <tr>
-<td><strong>SDL3 / HIDAPI</strong></td>
-<td>HIDAPI direct (USB or BT bus type)</td>
-<td>XInput backend (&amp;IG_ filter)</td>
-<td>XInput backend (&amp;IG_ filter)</td>
+<td>Switch Pro Controller, Joy-Con</td>
+<td>The browser’s Nintendo code</td>
+<td>The controller’s own rumble report</td>
 </tr>
 <tr>
-<td><strong>Browser Gamepad</strong></td>
-<td>Detected, separate triggers (where descriptor allows)</td>
-<td>STANDARD_GAMEPAD via WGI&rarr;XUSB</td>
-<td>STANDARD_GAMEPAD via WGI&rarr;HID</td>
+<td>Stadia</td>
+<td>Raw Input</td>
+<td>Output report <code>0x05</code></td>
 </tr>
 <tr>
-<td><strong>WGI</strong></td>
-<td>1 Gamepad via HID classifier</td>
-<td>1 Gamepad via XUSB tripwire</td>
-<td>1 Gamepad via HID classifier (xinputhid filtered)</td>
+<td>DualSense and all others</td>
+<td>Raw Input</td>
+<td>Nothing, because the browser sends them none</td>
 </tr>
 </tbody>
-</table>
-<hr />
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
-<p><code>scripts/verify.py</code> checks all five paths in one pass:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python scripts\verify.py --controllers 4
+</table></div>
+<p>All of it reaches your program through <a href="../../sdk/output-passthrough/"><code>OutputReceived</code></a>. A page sees up
+to eight controllers since version 155, and four before that.</p>
+<p>The browser gives a page the <em>standard</em> layout for controllers it knows, in the order the web standard
+prescribes. Others are listed with their axes and buttons as they come.</p>
+<hr/>
+<h2 id="windowsgaminginput">Windows.Gaming.Input<a class="headerlink" href="#windowsgaminginput" title="Permanent link">¶</a></h2>
+<p>This interface lists every game controller as a <code>RawGameController</code>. It is also a <code>Gamepad</code>, with named
+sticks and buttons, if it is an Xbox controller or if Windows has a mapping for its IDs. Windows has
+one for the first DualShock 4 and for the Switch Pro Controller over Bluetooth. It has none for the
+DualSense, real or virtual.</p>
+<p>Your own IDs have no mapping either. For a profile built in code with the usual gamepad layout, the SDK
+adds one while the controller exists. The layout is two sticks on X, Y, Z and Rz, triggers on Rx and
+Ry, a hat and at least ten buttons.</p>
+<p>GameInput, Microsoft’s newest interface, reads the same devices and the same mappings.</p>
+<hr/>
+<h2 id="where-the-default-driver-differs-from-a-real-device">Where the default driver differs from a real device<a class="headerlink" href="#where-the-default-driver-differs-from-a-real-device" title="Permanent link">¶</a></h2>
+<p>On the USB/IP driver Windows’ own drivers run the controller, so every program reads it as it reads the
+real one. On HIDMaestro’s own driver these readings differ:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Difference";--c3:"Profiles"'>
+<thead>
+<tr>
+<th>What a program reads</th>
+<th>Difference</th>
+<th style="text-align: right;">Profiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The bus in HIDAPI</td>
+<td>“Unknown” in place of USB. SDL still says USB</td>
+<td style="text-align: right;">199</td>
+</tr>
+<tr>
+<td>The name in <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
+<td>The name of the controller, where Windows calls a real one “HID-compliant game controller”</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr>
+<td>The DirectInput name in SDL</td>
+<td>Without the manufacturer</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>Version numbers of an Xbox 360 controller</td>
+<td>HID version 0100 and XInput revision 0110, for 0000 and the controller’s own</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>The product ID of a wired Xbox One or newer controller in <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
+<td><code>02FF</code>, the ID of its HID device</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>How a Bluetooth Xbox controller is connected, in XInput and <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
+<td>Wired</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>A program that needs the reading of the real device asks for the other driver:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"xbox-series-xs-bt"</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="n">HMBackend</span><span class="p">.</span><span class="n">Usbip</span><span class="p">);</span>
 </code></pre></div>
-<p>Per-controller:</p>
-<ul>
-<li>XInput slot status (<code>XInputGetState</code>)</li>
-<li>DirectInput axes/buttons (<code>winmm.joyGetDevCapsW</code>)</li>
-<li>HIDAPI enumeration (<code>hid.enumerate</code>)</li>
-<li>Browser Gamepad state (headless Chrome &rarr; <code>navigator.getGamepads()</code>)</li>
-<li>WGI Gamepad state (<code>winrt.windows.gaming.input.RawGameController</code>)</li>
-<li>HID enumeration order (filtered by <code>HM-CTL-</code> serial)</li>
-</ul>
-<p>PASS if every API agrees on slot count, identity, and basic state. Exit 0 / 1.</p>
-<p>See <a href="../testing-and-verification/">Testing and Verification</a> for the regression battery integration.</p>
-<hr />
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="../architecture-overview/">Architecture Overview</a>: the full data flow these per-API mechanics fit into.</li>
-<li><a href="../xusb-companion/">XUSB Companion</a>: the XInput / WGI dispatch path for non-xinputhid Xbox profiles.</li>
-<li><a href="../umdf2-driver-internals/">UMDF2 Driver Internals</a>: the driver IOCTLs the kernel HID stack marshals from these APIs.</li>
-<li><a href="../../sdk/hid-descriptor-builder/">HID Descriptor Builder</a>: the velocity-usage trick + button/trigger byte alignment.</li>
-<li><a href="../../profiles/profile-system/">Profile System</a>: the three architecture groups that determine which path applies.</li>
-</ul>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
-<ul>
-<li>HID Usage Tables 1.5: Vx/Vy usage codes (Generic Desktop §4). Download from <a href="https://www.usb.org/document-library">usb.org/document-library</a>.</li>
-<li><a href="https://www.w3.org/TR/gamepad/">W3C Gamepad API</a>: STANDARD_GAMEPAD mapping bucket.</li>
-<li><a href="https://source.chromium.org/chromium/chromium/src/+/main:device/gamepad/">Chromium gamepad backend</a>: <code>&amp;IG_</code> skip semantics in RawInput.</li>
-<li><a href="https://github.com/libusb/hidapi">HIDAPI</a>: the Windows backend at <code>windows/hid.c</code> has bus type detection (the <code>BTHENUM</code> and <code>BTHLEDEVICE</code> compatible ID checks).</li>
-<li><a href="https://github.com/libsdl-org/SDL">SDL3</a>: XInput / RawInput / HIDAPI fallback hierarchy under <code>src/joystick/windows/</code>.</li>
-<li>XInput documentation: search Microsoft Learn for "XInput Game Controller APIs". 4-slot cap, <code>XInputGetState</code> semantics.</li>
-<li><a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04"><code>docs/investigations/wgi-silent-sink-2026-04/</code></a>: Ghidra decomp of WGI's <code>OnPnpDeviceAdded</code> classifier and <code>IsDeviceOrAncestorFilteredBy</code>.</li>
-<li><a href="../references/">References</a>: full source bibliography for every claim in this wiki.</li>
-</ul>
+<hr/>
+<h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S115_<wbr/>Identity_<wbr/>Fidelity</code></td>
+<td>Creates all 247 ready profiles and compares what HIDAPI, XInput, <code>Windows.<wbr/>Gaming.<wbr/>Input</code>, SDL and Chrome call them with a recorded list, on each driver</td>
+</tr>
+<tr>
+<td><code>S108_<wbr/>Bluetooth_<wbr/>Identity</code></td>
+<td>The 26 Bluetooth profiles read as Bluetooth on each driver</td>
+</tr>
+<tr>
+<td><code>S67_Wgi_Mapping</code></td>
+<td>What <code>Windows.<wbr/>Gaming.<wbr/>Input</code> reads from an Xbox 360 controller, a DualSense and a profile built in code</td>
+</tr>
+<tr>
+<td><code class="pf-long">S40_<wbr/>Xbox_<wbr/>Combined_<wbr/>Trigger</code></td>
+<td>The combined Z axis and the two separate triggers of an Xbox 360 controller</td>
+</tr>
+<tr>
+<td><code>S34_<wbr/>Trigger_<wbr/>Live_<wbr/>Check</code></td>
+<td>Each trigger arrives as it was sent</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>scripts/verify.py</code> in the repository reads running controllers through XInput, DirectInput, HIDAPI,
+GameInput and a browser, and compares the answers.</p>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../driver-install-and-signing/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Driver install and signing</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../multi-controller/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Several controllers</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -3160,61 +2306,51 @@ DualShock 4 whose calibration fails the check three times.</p>
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../start/quickstart/">Quickstart</a></li>
+          <li><a href="../../sdk/sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../shared-memory-protocol/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Shared Memory Protocol">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Shared Memory Protocol
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../multi-controller/" class="md-footer__link md-footer__link--next" aria-label="Next: Multi-Controller">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Multi-Controller
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -3229,10 +2365,12 @@ DualShock 4 whose calibration fails the check three times.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

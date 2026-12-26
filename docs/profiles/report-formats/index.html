@@ -1,0 +1,3064 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Some devices need more than a list of controls: bytes the descriptor leaves open, several report formats, or commands to answer. This page explains how a profile describes them.">
+      
+      
+      
+        <link rel="canonical" href="https://hidmaestro.org/docs/profiles/report-formats/">
+      
+      
+        <link rel="prev" href="../profile-system/">
+      
+      
+        <link rel="next" href="../custom-profiles/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    <title>Report formats - HIDMaestro</title>
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
+    
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="Report formats - HIDMaestro">
+  <meta property="og:description" content="Some devices need more than a list of controls: bytes the descriptor leaves open, several report formats, or commands to answer. This page explains how a profile describes them.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/profiles/report-formats/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#report-formats" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
+    </label>
+    <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Loading the pages
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sdk/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  SDK
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Profiles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
+  </div>
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/glossary/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/migration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Moving from 1.x
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../sdk/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    SDK
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0" aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/sdk-reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SDK reference
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/output-passthrough/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Output passthrough
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/hid-descriptor-builder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    HID descriptor builder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/oem-name-override/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OEM name override
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" >
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/usb-audio-composite/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controllers with sound
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/dualshock-3/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DualShock 3 and pressure
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/switch2-pro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Switch 2 Pro with motion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/gamecube-adapter/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wii U GameCube adapter
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/keyboards-and-mice/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sdk/vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" checked>
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Profiles
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label"  aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profile-system/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profile system
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-devices-need-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which devices need this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-report-byte-by-byte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A report byte by byte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A report byte by byte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-field-holds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a field holds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-value-becomes-a-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a value becomes a number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checksums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checksums
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-layout-starts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the layout starts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-report-goes-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a report goes out
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output reports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-controllers-in-one-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several controllers in one report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeating-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeating at rest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-the-device-builds-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports the device builds itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and replies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands and replies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-usbip-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the USB/IP driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#answers-to-feature-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answers to feature requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-usb-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whole USB devices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device models
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Custom profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profile-extractor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profile extractor
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-profiles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contributing profiles
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+    
+      
+        
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" >
+      
+        
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
+  
+  <span class="md-ellipsis">
+    Technical reference
+  </span>
+
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0" aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" >
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/architecture-overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture overview
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/umdf2-driver-internals/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UMDF2 driver internals
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/xusb-companion/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    XUSB companion
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shared-memory-protocol/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Shared memory protocol
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SwDevice and PnP
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lifecycle-and-teardown/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lifecycle and teardown
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/driver-install-and-signing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Driver install and signing
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/build-and-release/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Build and release
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/testing-and-verification/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testing and verification
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/references/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    References
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-devices-need-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which devices need this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-report-byte-by-byte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A report byte by byte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A report byte by byte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-field-holds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a field holds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-value-becomes-a-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a value becomes a number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checksums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checksums
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-layout-starts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the layout starts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-report-goes-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a report goes out
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output reports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-controllers-in-one-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several controllers in one report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeating-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeating at rest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports-the-device-builds-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports the device builds itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and replies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands and replies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-usbip-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the USB/IP driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#answers-to-feature-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Answers to feature requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-usb-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whole USB devices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device models
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">Profiles</a></li>
+        
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+<h1 id="report-formats">Report formats<a class="headerlink" href="#report-formats" title="Permanent link">¶</a></h1>
+<p class="pf-lede">Some devices need more than a list of controls: bytes the descriptor leaves open, several report formats, or commands to answer. This page explains how a profile describes them.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#which-devices-need-this">Which devices need this</a></li><li><a href="#a-report-byte-by-byte">A report byte by byte</a></li><li><a href="#output-reports">Output reports</a></li><li><a href="#several-controllers-in-one-report">Several controllers in one report</a></li><li><a href="#repeating-at-rest">Repeating at rest</a></li><li><a href="#reports-the-device-builds-itself">Reports the device builds itself</a></li><li><a href="#commands-and-replies">Commands and replies</a></li><li><a href="#answers-to-feature-requests">Answers to feature requests</a></li><li><a href="#whole-usb-devices">Whole USB devices</a></li><li><a href="#device-models">Device models</a></li></ul></details>
+<h2 id="which-devices-need-this">Which devices need this<a class="headerlink" href="#which-devices-need-this" title="Permanent link">¶</a></h2>
+<p>For most devices the descriptor says where each stick and button sits in the report, and the SDK
+places your values by it. Such a profile needs nothing from this page.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>A device that</th>
+<th>has in its profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sends bytes its descriptor calls vendor data, such as motion or touch</td>
+<td><a href="#a-report-byte-by-byte"><code>extendedReport</code></a></td>
+</tr>
+<tr>
+<td>takes rumble, lights or trigger effects in a format of its own</td>
+<td><a href="#output-reports"><code>extended<wbr/>Output<wbr/>Report</code></a></td>
+</tr>
+<tr>
+<td>puts several controllers in one report</td>
+<td><a href="#several-controllers-in-one-report"><code>ports</code></a></td>
+</tr>
+<tr>
+<td>keeps sending while nothing moves</td>
+<td><a href="#repeating-at-rest"><code>stream</code></a></td>
+</tr>
+<tr>
+<td>has more than one report format, or counters and timers in its reports</td>
+<td><a href="#reports-the-device-builds-itself"><code>stateBlock</code> and <code>inputReports</code></a></td>
+</tr>
+<tr>
+<td>waits for commands and replies to them</td>
+<td><a href="#commands-and-replies"><code>protocol</code></a></td>
+</tr>
+<tr>
+<td>answers when a program reads a feature report</td>
+<td><a href="#answers-to-feature-requests"><code>featureStubs</code></a></td>
+</tr>
+<tr>
+<td>has several USB interfaces or sound</td>
+<td><a href="#whole-usb-devices"><code>usbConfiguration</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p>All of it is data. The SDK has no code for a single device, so a profile of your own can use
+everything the catalog uses. <a href="../profile-system/#checking-a-profile-before-you-ship-it">Check the file</a>
+as you go: a mistake is refused with its place in the JSON.</p>
+<hr/>
+<h2 id="a-report-byte-by-byte">A report byte by byte<a class="headerlink" href="#a-report-byte-by-byte" title="Permanent link">¶</a></h2>
+<p><code>extendedReport</code> lists the fields of an input report. Over Bluetooth, a DualSense sends 78 bytes
+that its descriptor calls vendor data. This is part of its profile:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"extendedReport"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"reportId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x31"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"armOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"featureRead"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reportId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x05"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8-rolling"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"btSeqTag"</span><span class="p">,</span><span class="w"> </span><span class="nt">"initial"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8-axis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"leftStickX"</span><span class="p">,</span><span class="w"> </span><span class="nt">"center"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8-axis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"leftStickY"</span><span class="p">,</span><span class="w"> </span><span class="nt">"center"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8-trigger"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"leftTrigger"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="nt">"bits"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0-3"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hat-octant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hat"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"neutralValue"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="nt">"bits"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4-7"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"button-mask"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"buttons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"X"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Y"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int16-le"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gyroPitch"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"74-77"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crc32-le"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"prefix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">161</span><span class="p">,</span><span class="w"> </span><span class="mi">49</span><span class="p">],</span><span class="w"> </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="mi">73</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>size</code> counts the whole report, and byte 0 is the report ID.</li>
+<li><code>byte</code> is the place of a field, <code>bytes</code> a range such as <code>"74-77"</code>, and <code>bits</code> a range inside one
+  byte. Bit 0 is the lowest.</li>
+<li><code>semantic</code> is the value of <code>HMGamepadState</code> that goes there.</li>
+<li>Bytes that no field covers are zero.</li>
+</ul>
+<p>The descriptor has to declare a report with this ID and this length. The check of a profile does
+not compare the two, so do that yourself.</p>
+<h3 id="what-a-field-holds">What a field holds<a class="headerlink" href="#what-a-field-holds" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"type";--c3:"semantic"'>
+<thead>
+<tr>
+<th>Value</th>
+<th><code>type</code></th>
+<th><code>semantic</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A stick axis</td>
+<td><code>uint8-axis</code>, <code>int16-axis</code></td>
+<td><code>leftStickX</code>, <code>leftStickY</code>, <code>rightStickX</code>, <code>rightStickY</code></td>
+</tr>
+<tr>
+<td>Both axes of a stick, 12 bits each, in three bytes</td>
+<td><code>stick12-pair</code></td>
+<td><code>leftStick</code>, <code>rightStick</code></td>
+</tr>
+<tr>
+<td>A trigger</td>
+<td><code>uint8-trigger</code>, <code>uint16-trigger</code></td>
+<td><code>leftTrigger</code>, <code>rightTrigger</code></td>
+</tr>
+<tr>
+<td>Buttons, one bit each</td>
+<td><code>button-mask</code></td>
+<td>None. <code>buttons</code> names the button of each bit</td>
+</tr>
+<tr>
+<td>The d-pad as a hat</td>
+<td><code>hat-octant</code></td>
+<td><code>hat</code></td>
+</tr>
+<tr>
+<td>How hard a button is pressed</td>
+<td><code>uint8-pressure</code></td>
+<td><code>pressureA</code>, <code>pressureDpadUp</code>, <code>pressure<wbr/>Left<wbr/>Bumper</code> and so on</td>
+</tr>
+<tr>
+<td>Motion in g and degrees a second</td>
+<td><code>int16-le</code> with <code>scale</code></td>
+<td><code>accelGX</code> to <code>accelGZ</code>, <code>gyroDpsX</code> to <code>gyroDpsZ</code></td>
+</tr>
+<tr>
+<td>Motion as the raw number your program sends</td>
+<td><code>int16-le</code>, <code>uint10-be</code></td>
+<td><code>accelX</code> to <code>accelZ</code>, <code>gyroPitch</code>, <code>gyroYaw</code>, <code>gyroRoll</code></td>
+</tr>
+<tr>
+<td>A finger on a touchpad, in Sony’s four bytes</td>
+<td><code>touchpad-finger</code></td>
+<td><code>touchpadFinger0</code>, <code>touchpadFinger1</code></td>
+</tr>
+<tr>
+<td>A finger on a Steam trackpad</td>
+<td><code>int16-pad</code>, <code>int16-pad-or-stick</code></td>
+<td><code>leftPadX</code>, <code>leftPadY</code>, <code>rightPadX</code>, <code>rightPadY</code></td>
+</tr>
+<tr>
+<td>Its pressure</td>
+<td><code>uint16-pressure</code></td>
+<td><code>leftPadPressure</code>, <code>rightPadPressure</code></td>
+</tr>
+<tr>
+<td>Battery level</td>
+<td><code>uint8-battery</code>, <code>uint8-level-map</code></td>
+<td><code>batteryLevel</code></td>
+</tr>
+<tr>
+<td>Status bits</td>
+<td><code>bitfield</code></td>
+<td>None. <code>buttons</code> names them: <code>batteryCharging</code>, <code>batteryFull</code>, <code>micMuted</code>, <code>headphones<wbr/>Connected</code>, <code>cableConnected</code></td>
+</tr>
+<tr>
+<td>The time of the motion sample</td>
+<td><code>uint16-le</code>, <code>uint32-le</code></td>
+<td><code>sensorTimestamp</code></td>
+</tr>
+<tr>
+<td>A counter that goes up with every report</td>
+<td><code>uint8-rolling</code>, <code>uint32-rolling</code></td>
+<td>Any name. Two fields with one name share a counter</td>
+</tr>
+<tr>
+<td>A byte that never changes</td>
+<td><code>uint8</code> with <code>initial</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>A checksum</td>
+<td><code>crc32-le</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>In a <code>button-mask</code>, the names are those of <code>HMButton</code>, or <code>"#5"</code> for its bit 5. <code>"_"</code> leaves a bit
+out. <code>DPAD_UP</code>, <code>DPAD_DOWN</code>, <code>DPAD_LEFT</code> and <code>DPAD_RIGHT</code> are the d-pad, <code>LT_DIGITAL</code> and
+<code>RT_DIGITAL</code> the buttons that go down with a trigger, and <code>LEFTPAD_TOUCH</code> and <code>RIGHTPAD_TOUCH</code> a
+finger on a trackpad.</p>
+<h3 id="how-a-value-becomes-a-number">How a value becomes a number<a class="headerlink" href="#how-a-value-becomes-a-number" title="Permanent link">¶</a></h3>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="3" style='--c2:"For"'>
+<thead>
+<tr>
+<th>Key</th>
+<th>For</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min</code>, <code>max</code></td>
+<td>Sticks, triggers, pressure</td>
+<td>The numbers at both ends. Without them a field uses its whole range</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>uint8-axis</code>, <code>int16-le</code>, <code>uint10-be</code></td>
+<td>The number at rest</td>
+</tr>
+<tr>
+<td><code>invert</code></td>
+<td>Sticks and triggers</td>
+<td>The number grows the other way. The SDK’s sticks run from left to right and from top to bottom</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td><code>int16-le</code></td>
+<td>Counts for one g or one degree a second, as a number or a fraction such as <code>[13371, 936]</code></td>
+</tr>
+<tr>
+<td><code>negate</code>, <code>repeat</code></td>
+<td>With <code>scale</code></td>
+<td>The other direction, and <code>[count, distance]</code> for a report with several samples</td>
+</tr>
+<tr>
+<td><code>dpad: "resolved"</code></td>
+<td><code>button-mask</code>, <code>hat-octant</code></td>
+<td>Reads the d-pad from every form your program can send it in</td>
+</tr>
+<tr>
+<td><code>triggerThreshold</code></td>
+<td><code>button-mask</code></td>
+<td>How far a trigger moves before its button goes down: <code>{ "max": 32767, "at": 29490 }</code></td>
+</tr>
+<tr>
+<td><code>levels</code>, <code>chargingValue</code>, <code>fullValue</code></td>
+<td><code>uint8-level-map</code></td>
+<td>The byte for each of the eleven battery levels, while charging, and when full</td>
+</tr>
+<tr>
+<td><code>clock: "accumulate"</code>, <code>divisor</code>, <code>holdWhile</code></td>
+<td><code>sensorTimestamp</code></td>
+<td>A device clock that goes on by itself, its unit, and when it stands still</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>uint16-trigger</code> and a <code>uint16-pressure</code> need their <code>max</code>, and an <code>int16-axis</code> for a Y axis needs
+its <code>invert</code>. Real devices differ there, so the profile has to say.</p>
+<p>The SDK rounds to the nearest number, and a value halfway goes to the even one. A program that
+read 200 from a real controller and passes on 200 / 255 gets 200 in the report again. A value that
+is not a number becomes the field’s rest position.</p>
+<h3 id="checksums">Checksums<a class="headerlink" href="#checksums" title="Permanent link">¶</a></h3>
+<p><code>crc32-le</code> is the CRC-32 that Sony’s controllers use over Bluetooth. <code>scope</code> gives the bytes it
+covers. <code>prefix</code> holds bytes that count without being in the report. For Sony that is <code>0xA1</code> for an
+input report, <code>0xA2</code> for an output report and <code>0x53</code> for a feature report, and then the report ID.</p>
+<h3 id="when-the-layout-starts">When the layout starts<a class="headerlink" href="#when-the-layout-starts" title="Permanent link">¶</a></h3>
+<p>With <code>"alwaysArmed": true</code> the device sends this report from its first frame. Most profiles do.</p>
+<p>A Sony controller on Bluetooth starts with a short report and changes to the long one after a
+program has read one of its feature reports. <code>armOn</code> lists what makes the change: <code>featureRead</code>,
+<code>featureWrite</code> or <code>outputWrite</code>, each with a report ID. Until then the SDK fills the first report of
+the descriptor. After the change the long report stays for the life of the controller.</p>
+<p>A profile needs one of the two keys. Without them the layout is never used.</p>
+<h3 id="when-a-report-goes-out">When a report goes out<a class="headerlink" href="#when-a-report-goes-out" title="Permanent link">¶</a></h3>
+<p>A report goes out when your program sends a state. That is <code>"send": "submit"</code>, the default.</p>
+<p>Some devices report on a clock of their own. With <code>"send": "clock"</code> and <code>idleFrameIntervalMs</code>, one
+report goes out in each period and carries your latest state. The Steam Deck and the Steam
+Controller of 2026 do this every 4 ms, the Steam Controller of 2015 every 9 ms.</p>
+<hr/>
+<h2 id="output-reports">Output reports<a class="headerlink" href="#output-reports" title="Permanent link">¶</a></h2>
+<p><code>extendedOutputReport</code> has the same form for what a game sends. Each field turns up in
+<a href="../../sdk/output-passthrough/#named-values"><code>OutputDecoded</code></a> under its <code>semantic</code>, which can be any
+name you like, and <code>HMOutputEncoder</code> builds such a report from the same names. This is part of the
+DualSense’s report over USB:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"extendedOutputReport"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"reportId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x02"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rightMotor"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"leftMotor"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11-21"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bytes-passthrough"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rightTriggerEffect"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"45-47"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rgb24"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lightbar"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>An output field can be <code>uint8</code>, <code>uint8-rolling</code>, <code>uint8-axis</code>, <code>uint8-trigger</code>, <code>hat-octant</code>,
+<code>button-mask</code>, <code>rgb24</code>, <code>bytes-passthrough</code> or <code>packed-uint</code>, which gathers bits from several places
+into one number. The report can end with a <code>crc32-le</code>.</p>
+<p>Programs do not always write a report in the same form. SDL 2 and SDL 3 place the DualSense’s
+Bluetooth output one byte apart. <code>framings</code> describes the second form by a rule on a byte that
+tells them apart, and <code>packets</code> describes reports that carry this one as a part. Both are in
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/sony/dualsense-bt.json"><code>dualsense-bt.json</code></a>.</p>
+<hr/>
+<h2 id="several-controllers-in-one-report">Several controllers in one report<a class="headerlink" href="#several-controllers-in-one-report" title="Permanent link">¶</a></h2>
+<p>An adapter with several sockets sends all its controllers in one report, one block of bytes for
+each. <code>extendedReport.ports</code> describes the block once. This is the Wii U GameCube adapter:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"extendedReport"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"reportId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x21"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">37</span><span class="p">,</span><span class="w"> </span><span class="nt">"alwaysArmed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nt">"ports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"stride"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"connections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"empty"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x00"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wired"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wireless"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x22"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rumblePower"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x04"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1-8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"snapshots"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"origin"</span><span class="p">,</span><span class="w"> </span><span class="nt">"on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"connect"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"button-mask"</span><span class="p">,</span><span class="w"> </span><span class="nt">"buttons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span><span class="w"> </span><span class="s2">"X"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Y"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8-axis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"leftStickX"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uint8-axis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"semantic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"leftStickY"</span><span class="p">,</span><span class="w"> </span><span class="nt">"invert"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code>, <code>offset</code>, <code>stride</code></td>
+<td>How many blocks there are, where the first starts, and how far apart they are</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>The byte that says what is plugged in. The first of the <code>connections</code> is the empty port, the second the default. <code>flags</code> are bits that every port shows</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>The bytes of a block that are zero while its port is empty</td>
+</tr>
+<tr>
+<td><code>snapshots</code></td>
+<td>A copy of the block from the moment something is plugged in, for a reply to a command</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>The fields of one block, counted from its start</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>extendedOutputReport.<wbr/>ports</code> describes an output report in the same way. Your program works with
+<a href="../../sdk/gamecube-adapter/#ports"><code>controller.Ports</code></a>.</p>
+<hr/>
+<h2 id="repeating-at-rest">Repeating at rest<a class="headerlink" href="#repeating-at-rest" title="Permanent link">¶</a></h2>
+<p>A real DualSense sends a report every few milliseconds while it lies on the table. <code>stream</code> does the
+same: when your program has sent nothing for one period, the last state goes out again.</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"stream"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"periodMs"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.25</span><span class="p">,</span><span class="w"> </span><span class="nt">"timestamps"</span><span class="p">:</span><span class="w"> </span><span class="s2">"advance"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>periodMs</code></td>
+<td>The period, with fractions</td>
+</tr>
+<tr>
+<td><code>timestamps</code></td>
+<td><code>"hold"</code>, the default, repeats the last sensor timestamp. <code>"advance"</code> moves it on by the time that has passed, as Sony’s controllers do</td>
+</tr>
+<tr>
+<td><code>periodRegister</code></td>
+<td>A register of the <a href="#commands-and-replies">protocol</a> through which the host sets the period</td>
+</tr>
+<tr>
+<td><code>while</code></td>
+<td>The <a href="#conditions">condition</a> under which the device repeats</td>
+</tr>
+</tbody>
+</table></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Profiles</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DualSense Edge on USB</td>
+<td>1 ms</td>
+</tr>
+<tr>
+<td>DualSense family on Bluetooth</td>
+<td>1.25 ms</td>
+</tr>
+<tr>
+<td>DualSense and DualShock 4 on USB, Steam Deck</td>
+<td>4 ms</td>
+</tr>
+<tr>
+<td>OpenFFBoard</td>
+<td>101 ms</td>
+</tr>
+<tr>
+<td>Five Thrustmaster wheels</td>
+<td>250 ms</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="reports-the-device-builds-itself">Reports the device builds itself<a class="headerlink" href="#reports-the-device-builds-itself" title="Permanent link">¶</a></h2>
+<p>Some devices have several report formats and change between them on a command, or number their
+reports with a timer. Such a profile splits the work in two. <code>stateBlock</code> lists where your state is
+kept, with the same fields as <code>extendedReport</code>. <code>inputReports</code> says how each report is built from it.</p>
+<p>This is the main report of the Switch Pro Controller:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"inputReports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"full"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reportId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x30"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">49</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"while"</span><span class="p">:</span><span class="w"> </span><span class="s2">"protocolSeen &amp;&amp; inputMode in 30,31"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"send"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clock"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"program"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"const"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"0"</span><span class="p">:</span><span class="w"> </span><span class="s2">"30"</span><span class="p">,</span><span class="w"> </span><span class="nt">"2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"91"</span><span class="p">,</span><span class="w"> </span><span class="nt">"12"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B0"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"counter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"timer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"copy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2-10"</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"when"</span><span class="p">:</span><span class="w"> </span><span class="s2">"imu"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ops"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"copy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12-47"</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>Byte 0 is the report ID, and byte 1 comes from a timer. Buttons and sticks are copied from the state
+block, and motion only after a game has turned the sensor on.</p>
+<p><code>send</code> is <code>"clock"</code>, the default, for the device’s own period, <code>"change"</code> for a report that goes out
+when its bytes change, or <code>"submit"</code> for one with each state you send.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Step</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const</code></td>
+<td>Fixed bytes, each at its place</td>
+</tr>
+<tr>
+<td><code>copy</code>, <code>swap16</code></td>
+<td>A range of bytes, as it is or with the two bytes of each word swapped</td>
+</tr>
+<tr>
+<td><code>bits</code></td>
+<td>Single bits, each from its place to its place</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>A number, moved and scaled into another range</td>
+</tr>
+<tr>
+<td><code>pack12</code></td>
+<td>Two 16-bit numbers as 12-bit numbers in three bytes</td>
+</tr>
+<tr>
+<td><code>lookup</code></td>
+<td>A group of bits through a table, such as four d-pad bits to a hat</td>
+</tr>
+<tr>
+<td><code>hat8</code></td>
+<td>A stick as a hat with eight directions</td>
+</tr>
+<tr>
+<td><code>xor</code></td>
+<td>Bytes with chosen bits flipped</td>
+</tr>
+<tr>
+<td><code>counter</code></td>
+<td>A counter of the protocol</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>The steps inside it, only while a condition holds</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>liveFeatureReports</code> builds a feature report from the current state with the same steps.</p>
+<p><code>SubmitState</code> works as with any other profile. <code>SubmitRawReport</code> takes the state block itself on such
+a device, at its exact size. <code>HMProfile.<wbr/>BuildsItsOwnReports</code> tells you which kind a profile is.</p>
+<p>The SDK is built with a compiled function for each program of the catalog. Yours runs on an
+interpreter that gives the same bytes, in under 30 nanoseconds a report on a Lenovo Legion Pro 7.
+The <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/design/data-driven-devices.md">design note</a>
+has the exact rules of every step.</p>
+<hr/>
+<h2 id="commands-and-replies">Commands and replies<a class="headerlink" href="#commands-and-replies" title="Permanent link">¶</a></h2>
+<p>A Switch Pro Controller sends its full report only after the console has asked for it. <code>protocol</code>
+holds what such a device remembers, which commands it knows, and what it replies. This rule answers
+a read of its memory, where the stick calibration is:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"protocolSeen"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inputMode"</span><span class="p">,</span><span class="w"> </span><span class="nt">"bits"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"initial"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x30"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"counters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"timer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"bits"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"frame"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"memory"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x100000000"</span><span class="p">,</span><span class="w"> </span><span class="nt">"fill"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FF"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x603D"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"000660000880000660000880000660000660"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"clock"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"periodMs"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nt">"origin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"attach"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"outputReport"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"replyPrefix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"21"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"counter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"timer"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"91"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                     </span><span class="p">{</span><span class="w"> </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="s2">"full"</span><span class="p">,</span><span class="w"> </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3-11"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B0"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"match"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01 .. .. .. .. .. .. .. .. .. 10"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minLength"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"protocolSeen"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"reply"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="nt">"hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"90"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"echo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"echo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11-15"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="nt">"memory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"le32"</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"length"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"byte"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"replyLength"</span><span class="p">:</span><span class="w"> </span><span class="mi">49</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"replies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nt">"pending"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"overflow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dropOldest"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The device tries the rules in order, and the first that matches applies. <code>..</code> in <code>match</code> stands for
+any byte. A command that no rule matches is ignored.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td>The registers: what the device remembers, 1 to 32 bits each</td>
+</tr>
+<tr>
+<td><code>counters</code></td>
+<td>Numbers that go up with a report, a frame, a read or the time</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td>Memory that a reply reads from and a rule can write to</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>The clock on which reports go out, and the condition for it</td>
+</tr>
+<tr>
+<td><code>commands</code></td>
+<td>Where commands arrive, a common start for all replies, and the rules</td>
+</tr>
+<tr>
+<td><code>replies</code></td>
+<td>How replies go out, how many can wait, and which is dropped when more come</td>
+</tr>
+<tr>
+<td><code>decoders</code></td>
+<td>Commands that arrive as named values in <code>OutputDecoded</code>, such as rumble</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td>A rotation the device works out from its motion sensor, for the Switch 2 Pro</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>How many commands the device keeps for <code class="pf-long">controller.<wbr/>DeviceProtocol</code> to read</td>
+</tr>
+</tbody>
+</table></div>
+<p>A rule can set registers (<code>set</code>), store a byte of the command (<code>store</code>), write into memory (<code>write</code>)
+and queue a <code>reply</code>. A reply is made of parts: fixed bytes (<code>hex</code>), bytes of the command (<code>echo</code>), a
+register, a counter, memory, or part of a report (<code>input</code>).</p>
+<h3 id="conditions">Conditions<a class="headerlink" href="#conditions" title="Permanent link">¶</a></h3>
+<p>A condition tests registers. <code>imu</code> is true when the register is not 0, and <code>!imu</code> when it is.
+<code>inputMode==3F</code> compares, <code>inputMode in 30,31</code> allows several values, and <code>features&amp;0x04</code> tests bits.
+<code>&amp;&amp;</code> and <code>||</code> join tests, without parentheses. <code>["polling", "!stalled"]</code> means that both must hold.</p>
+<h3 id="on-the-usbip-driver">On the USB/IP driver<a class="headerlink" href="#on-the-usbip-driver" title="Permanent link">¶</a></h3>
+<p>The same protocol runs on both drivers. A USB device can do more, so these keys work on the USB/IP
+driver alone:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>endpoint</code></td>
+<td>The endpoint for reports, commands or replies</td>
+</tr>
+<tr>
+<td><code>setReport</code></td>
+<td>Takes a <code>SET_REPORT</code> request as a command too</td>
+</tr>
+<tr>
+<td><code>halt</code></td>
+<td>The condition under which the device stops answering, until its port is reset</td>
+</tr>
+<tr>
+<td><code>setProtocol</code>, <code>getStatus</code>, <code>getReport</code></td>
+<td>How it answers these USB requests</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reports and replies go out in the rhythm in which a real host asks for them. That rhythm comes from
+the interval in the endpoint’s descriptor: at full speed 1, 2, 4, 8, 16 or 32 ms.
+<code>controller.<wbr/>DeviceProtocol.<wbr/>HostPollInterval</code> plays a host that asks more often.</p>
+<hr/>
+<h2 id="answers-to-feature-requests">Answers to feature requests<a class="headerlink" href="#answers-to-feature-requests" title="Permanent link">¶</a></h2>
+<p><code>featureStubs</code> holds what the device answers when a program reads a feature report. Steam asks a
+Steam Controller for its data this way before it accepts it: it writes a message, then reads the
+answer.</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"featureStubs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"reports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x01"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"onReport"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AE"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01ae140146584139393630323030303031"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"patch"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"length"</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="nt">"encoding"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ascii"</span><span class="p">,</span><span class="w"> </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"instanceSerial"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"replyHead"</span><span class="p">:</span><span class="w"> </span><span class="s2">"requestReportId"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>size</code>, <code>data</code></td>
+<td>The report that is read, its length and its bytes. The rest is zero</td>
+</tr>
+<tr>
+<td><code>message</code>, <code>param</code></td>
+<td>Answers only after a write with these bytes</td>
+</tr>
+<tr>
+<td><code>patch</code></td>
+<td>Bytes that differ for each controller, such as a serial number</td>
+</tr>
+<tr>
+<td><code>replyHead</code></td>
+<td><code>"request<wbr/>ReportId"</code> puts the report ID in front</td>
+</tr>
+<tr>
+<td><code>echo</code></td>
+<td>Answers with the bytes that were written</td>
+</tr>
+<tr>
+<td><code>pages</code></td>
+<td>Several answers, one for each read</td>
+</tr>
+<tr>
+<td><code>sizes</code>, <code>minLength</code></td>
+<td>The lengths the answer comes in, and the shortest request it accepts</td>
+</tr>
+<tr>
+<td><code>crc32</code></td>
+<td>Ends the answer with a checksum</td>
+</tr>
+<tr>
+<td><code>notify</code></td>
+<td>Tells your program about the read, through <code>OutputReceived</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <code>patch</code> takes its value from <code>index</code>, <code>serial</code>, <code>instanceSerial</code> or an entry in <code>valueSources</code>. An
+entry there names a file and a key, such as the firmware date that Steam keeps for the Steam
+Controller of 2026. Only the USB/IP driver can read such a file.</p>
+<p>A profile can have 64 answers of up to 64 bytes. A report without an answer fails, as it does on a
+real device.</p>
+<hr/>
+<h2 id="whole-usb-devices">Whole USB devices<a class="headerlink" href="#whole-usb-devices" title="Permanent link">¶</a></h2>
+<p><code>usbConfiguration</code> describes the USB device itself. The USB/IP driver works without it: it builds one
+HID interface from the profile’s descriptor and IDs. Use the block in two cases.</p>
+<p>When a value of the real device matters, name only that value:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"usbConfiguration"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"busSpeed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"full"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"maxPowerMilliamps"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"inEndpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x81"</span><span class="p">,</span><span class="w"> </span><span class="nt">"maxPacketSize"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="nt">"interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"outEndpoint"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>When the device has more than one interface, give all of it, as read from the real one, and add
+<code>"backend": "usbip"</code>:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deviceDescriptor</code>, <code>configuration<wbr/>Descriptor</code></td>
+<td>The real descriptors as hex, sent byte for byte</td>
+</tr>
+<tr>
+<td><code class="pf-long">other<wbr/>Speed<wbr/>Configuration<wbr/>Descriptor</code></td>
+<td>The second configuration of a device that knows two speeds</td>
+</tr>
+<tr>
+<td><code>busSpeed</code></td>
+<td><code>"low"</code>, <code>"full"</code> or <code>"high"</code>, the default</td>
+</tr>
+<tr>
+<td><code>interfaces</code></td>
+<td>Every interface with its settings and endpoints. <code>function</code> says what it is: <code>hid</code>, <code>audioControl</code>, <code>audio<wbr/>StreamingOut</code>, <code>audioStreamingIn</code>, <code>vendor</code>, <code>xusb</code> or <code>gip</code></td>
+</tr>
+<tr>
+<td><code>audioControls</code></td>
+<td>The range of each volume control, as the real device reports it</td>
+</tr>
+<tr>
+<td><code>microsoftOs</code></td>
+<td>The answers by which Windows gives an interface its WinUSB driver without an installer</td>
+</tr>
+<tr>
+<td><code>winUsb</code></td>
+<td>The interface ID for a WinUSB binding on request, as <a href="../../sdk/gamecube-adapter/#dolphin-slippi-and-sdl">Dolphin</a> needs it</td>
+</tr>
+<tr>
+<td><code>sharedSerial</code></td>
+<td><code>true</code> when every unit of the device has the same serial number</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first interface with the function <code>hid</code> uses the profile’s <code>descriptor</code>. A second one has a
+<code>reportDescriptor</code> of its own. A device with the function <code>xusb</code> or <code>gip</code> has no HID interface and
+no <code>descriptor</code>, because it speaks Microsoft’s own format for Xbox controllers. The SDK compares <code>interfaces</code> with the descriptors and refuses a
+profile in which they differ.
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/sony/dualsense-composite.json"><code>dualsense-composite.json</code></a>
+is an example with four interfaces and sound.</p>
+<hr/>
+<h2 id="device-models">Device models<a class="headerlink" href="#device-models" title="Permanent link">¶</a></h2>
+<p>Many profiles behave alike: every DualSense answers the same requests. Such behavior is a device
+model, and a profile takes it by name:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"deviceModelFrom"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sony-dualsense"</span>
+</code></pre></div>
+<p>A model has three parts, and a profile can bring its own for each:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Part</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers</td>
+<td><code>featureStubs</code>, <code>valueSources</code></td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td><code>protocol</code>, <code>stateBlock</code>, <code>inputReports</code>, <code>live<wbr/>Feature<wbr/>Reports</code></td>
+</tr>
+<tr>
+<td>XInput</td>
+<td><code>xinput</code>, <code>driverMode</code>, <code>driverPid</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>For each part the SDK looks in this order and takes the first it finds, whole:</p>
+<ol>
+<li>The profile’s own keys.</li>
+<li>The model in <code>deviceModelFrom</code>. That is a file in <code>profiles/models</code>, a model in the <code>models</code>
+   folder beside your own profiles, or another profile.</li>
+<li>The model that belongs to the profile’s IDs.</li>
+<li>No model.</li>
+</ol>
+<p>The third step is for a profile you extract or build yourself. A Sony vendor ID gets Sony’s answers
+by product and connection. <code>057E:2009</code> gets the Switch Pro’s protocol, a profile with
+<code>sixaxisCompatible</code> that of the DualShock 3, and a Microsoft vendor ID with “xbox” in the name an
+XInput slot. The list is
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/models/identity-defaults.json"><code>identity-defaults.json</code></a>.
+<code>"deviceModel": "none"</code> turns it off.</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="p">(</span><span class="n">part</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">DeviceModelSource</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{part}: {source}"</span><span class="p">);</span><span class="w">            </span><span class="c1">// answers: named:sony-dualsense</span>
+</code></pre></div>
+<p>The parts are called <code>answers</code>, <code>protocol</code> and <code>presentation</code> there, and a source is <code>own</code>,
+<code>named:</code>, <code>identity:</code> or <code>none</code>. When a model does not fit the profile,
+<code>profile.<wbr/>DeviceModelProblem</code> says why.</p>
+<p>A <code>models</code> folder beside your profiles can hold models and an <code>identity-defaults.json</code> of your own.
+They need no build of the SDK.</p>
+
+
+
+
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../profile-system/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Profile system</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../custom-profiles/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Custom profiles</span>
+      </a>
+    
+  </nav>
+
+
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../start/quickstart/">Quickstart</a></li>
+          <li><a href="../../sdk/sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
+      
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
+      
+    
+  </body>
+</html>

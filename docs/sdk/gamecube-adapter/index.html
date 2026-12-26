@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HIDMaestro creates virtual game controllers that look like real hardware to Windows. These docs cover everything from the SDK quickstart to wire protocols.">
+        <meta name="description" content="Nintendo’s four-port adapter, the one Melee players use, for Dolphin, Slippi and SDL.">
       
       
       
         <link rel="canonical" href="https://hidmaestro.org/docs/sdk/gamecube-adapter/">
       
       
-        <link rel="prev" href="../touch-and-pen/">
+        <link rel="prev" href="../switch2-pro/">
       
       
-        <link rel="next" href="../programs-side-by-side/">
+        <link rel="next" href="../keyboards-and-mice/">
       
       
         
@@ -25,11 +25,7 @@
       <link rel="icon" href="../../assets/icon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>Wii U GameCube Adapter - HIDMaestro Documentation</title>
-      
-    
+    <title>Wii U GameCube adapter - HIDMaestro</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -37,6 +33,71 @@
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205h16v2H4zm0%204h16v2H4zm0%204h16v2H4zm0%204h10v2H4z%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%209h2V7h-2m1%2013c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m-1%2015h2v-6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2011h3v2h-3zM1%2011h3v2H1zM13%201v3h-2V1zM4.92%203.5l2.13%202.14-1.42%201.41L3.5%204.93zm12.03%202.13%202.12-2.13%201.43%201.43-2.13%202.12zM12%206a6%206%200%200%201%206%206c0%202.22-1.21%204.16-3%205.2V19a1%201%200%200%201-1%201h-4a1%201%200%200%201-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6%206%200%200%201%206-6m2%2015v1a1%201%200%200%201-1%201h-2a1%201%200%200%201-1-1v-1zm-3-3h2v-2.13c1.73-.44%203-2.01%203-3.87a4%204%200%200%200-4-4%204%204%200%200%200-4%204c0%201.86%201.27%203.43%203%203.87z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%202%206.5%202%2012s4.5%2010%2010%2010%2010-4.5%2010-10S17.5%202%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m4.59-12.42L10%2014.17l-2.59-2.58L6%2013l4%204%208-8z%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2018h2v-2h-2zm1-16A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m0%2018c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-14a4%204%200%200%200-4%204h2a2%202%200%200%201%202-2%202%202%200%200%201%202%202c0%202-3%201.75-3%205h2c0-2.25%203-2.5%203-5a4%204%200%200%200-4-4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%201%2021h22M12%206l7.53%2013H4.47M11%2010v4h2v-4m-2%206v2h2v-2%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18C6.47%202%202%206.47%202%2012s4.47%2010%2010%2010%2010-4.47%2010-10S17.53%202%2012%202m2.59%206L12%2010.59%209.41%208%208%209.41%2010.59%2012%208%2014.59%209.41%2016%2012%2013.41%2014.59%2016%2016%2014.59%2013.41%2012%2016%209.41z%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.27%203%203%208.27v7.46L8.27%2021h7.46C17.5%2019.24%2021%2015.73%2021%2015.73V8.27L15.73%203M9.1%205h5.8L19%209.1v5.8L14.9%2019H9.1L5%2014.9V9.1m6%205.9h2v2h-2zm0-8h2v6h-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%208h-2.81c-.45-.8-1.07-1.5-1.82-2L17%204.41%2015.59%203l-2.17%202.17a6%206%200%200%200-2.83%200L8.41%203%207%204.41%208.62%206c-.75.5-1.36%201.21-1.81%202H4v2h2.09c-.06.33-.09.66-.09%201v1H4v2h2v1c0%20.34.03.67.09%201H4v2h2.81A5.99%205.99%200%200%200%2015%2020.18c.91-.52%201.67-1.28%202.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4%207a4%204%200%200%201-4%204%204%204%200%200%201-4-4v-4a4%204%200%200%201%204-4%204%204%200%200%201%204%204zm-2-5v2h-4v-2zm-4%204h4v2h-4z%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1c0-.21-.07-.41-.18-.57L13%208.35V4h-2v4.35L5.18%2018.43c-.11.16-.18.36-.18.57m1%203a3%203%200%200%201-3-3c0-.6.18-1.16.5-1.63L9%207.81V6a1%201%200%200%201-1-1V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v1a1%201%200%200%201-1%201v1.81l5.5%209.56c.32.47.5%201.03.5%201.63a3%203%200%200%201-3%203zm7-6%201.34-1.34L16.27%2018H7.73l2.66-4.61zm-.5-4a.5.5%200%200%201%20.5.5.5.5%200%200%201-.5.5.5.5%200%200%201-.5-.5.5.5%200%200%201%20.5-.5%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2017h3l2-4V7h-6v6h3M6%2017h3l2-4V7H5v6h3z%22/%3E%3C/svg%3E');}</style>
+
 
 
     
@@ -45,14 +106,34 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="Wii U GameCube adapter - HIDMaestro">
+  <meta property="og:description" content="Nintendo’s four-port adapter, the one Melee players use, for Dolphin, Slippi and SDL.">
+  <meta property="og:url" content="https://hidmaestro.org/docs/sdk/gamecube-adapter/">
+  <meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+  <meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+  
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+
   </head>
   
   
@@ -83,72 +164,18 @@
     
     
       
-
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<script>if (!palette && matchMedia("(prefers-color-scheme: dark)").matches) document.body.setAttribute("data-md-color-scheme", "slate")</script>
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="HIDMaestro Documentation" class="md-header__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  <nav class="md-header__inner md-grid" aria-label="Site">
+    <a class="pf-mark" href="/" aria-label="HIDMaestro home"><img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="28" height="28">HIDMaestro</a>
+    <span class="pf-header-space"></span>
+    <label class="md-header__button pf-search-pill" for="__search">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      <span class="pf-search-pill__text">Search the docs</span>
+      <kbd class="pf-key" aria-hidden="true">/</kbd>
     </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            HIDMaestro Documentation
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Wii U GameCube Adapter
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-      
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-    
-    
-    
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+    <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -174,7 +201,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            Loading the pages
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -182,23 +209,39 @@
     </div>
   </div>
 </div>
-      
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
-  </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-      </div>
-    
-  </nav>
+    <form class="md-header__option" data-md-component="palette">
   
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+    <a class="pf-site-link pf-site-link--docs" href="../../" aria-current="true">Documentation</a>
+    <a class="pf-site-link" href="/specs.html">Specifications</a>
+    <a class="pf-site-link" href="/performance.html">Performance</a>
+    <a class="pf-site-link" href="/press/">Press</a>
+    <a class="pf-site-link" href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <label class="md-header__button md-icon pf-menu" for="__drawer" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </label>
+  </nav>
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -331,7 +374,7 @@
   
     
   
-  Technical Reference
+  Technical reference
 
         </a>
       </li>
@@ -354,32 +397,15 @@
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
-
-
-  
-
-
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="HIDMaestro Documentation" class="md-nav__button md-logo" aria-label="HIDMaestro Documentation" data-md-component="logo">
-      <img class="hm-logo-dark" src="../../assets/logo.png" alt="HIDMaestro">
-<img class="hm-logo-light" src="../../assets/logo-light.png" alt="HIDMaestro">
-    </a>
-    HIDMaestro Documentation
-  </label>
   
-    <div class="md-nav__source">
-      <a href="https://github.com/hifihedgehog/HIDMaestro" title="Go to repository" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </label>
   </div>
-  <div class="md-source__repository">
-    hifihedgehog/HIDMaestro
-  </div>
-</a>
-    </div>
-  
+  <label class="md-nav__title" for="__drawer">HIDMaestro documentation</label>
   <ul class="md-nav__list" data-md-scrollfix>
     
       
@@ -387,22 +413,13 @@
   
   
   
-  
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -414,83 +431,58 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_2" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../start/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../start/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Start
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0" aria-label="Pages of Start">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Start">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          Start
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Start
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
   
   
   
@@ -498,83 +490,18 @@
       <a href="../../start/installation/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Installation
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Removing HIDMaestro
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../start/platform-support/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Platform support
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -582,27 +509,18 @@
       <a href="../../start/quickstart/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Quickstart
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -610,27 +528,56 @@
       <a href="../../start/glossary/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Glossary
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/platform-support/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Platform support
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/removing-hidmaestro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Removing HIDMaestro
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -638,27 +585,18 @@
       <a href="../../start/migration/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Moving from 1.x
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
@@ -670,100 +608,98 @@
     
   
   
-  
     
     
       
         
-          
-        
       
-        
+    
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
+    
       
     
     
     
       
-        
-        
       
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3" checked>
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     SDK
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_3" id="__nav_3_label"  aria-label="Pages of SDK">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="SDK">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          SDK
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    SDK
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_2" >
+      
+        <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" >
+          
+  
+  <span class="md-ellipsis">
+    The API
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="The API">
+        <label class="md-nav__title" for="__nav_3_2">
+          <span class="md-nav__icon md-icon"></span>
+          The API
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -771,111 +707,18 @@
       <a href="../sdk-reference/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    SDK Reference
-  
-
-    
+    SDK reference
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../vr-controllers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    VR Controllers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../hid-descriptor-builder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    HID Descriptor Builder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../force-feedback/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Force Feedback
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -883,27 +726,152 @@
       <a href="../output-passthrough/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Output Passthrough
-  
-
-    
+    Output passthrough
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../force-feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Force feedback
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hid-descriptor-builder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    HID descriptor builder
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oem-name-override/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OEM name override
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../programs-side-by-side/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programs side by side
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_3_3" checked>
+      
+        <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" >
+          
+  
+  <span class="md-ellipsis">
+    Devices
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Devices">
+        <label class="md-nav__title" for="__nav_3_3">
+          <span class="md-nav__icon md-icon"></span>
+          Devices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -911,27 +879,37 @@
       <a href="../usb-audio-composite/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Composite USB Personas
-  
-
-    
+    Controllers with sound
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../steam-devices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Steam Deck and Steam Controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -939,27 +917,18 @@
       <a href="../dualshock-3/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    DualShock 3 and Pressure
-  
-
-    
+    DualShock 3 and pressure
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -967,86 +936,21 @@
       <a href="../switch2-pro/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Switch 2 Pro with Motion
-  
-
-    
+    Switch 2 Pro with motion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../keyboards-and-mice/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Keyboards and Mice
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../touch-and-pen/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Touchscreens, Touchpads and Pens
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
     
-  
   
   
     <li class="md-nav__item md-nav__item--active">
@@ -1057,44 +961,30 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
           
   
-  
   <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
+    Wii U GameCube adapter
   </span>
-  
-  
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active" aria-current="page">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Wii U GameCube Adapter
-  
-
-    
+    Wii U GameCube adapter
   </span>
-  
-  
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1103,33 +993,34 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#which-profile-to-pick" class="md-nav__link">
+  <a href="#ports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which profile to pick
+        Ports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buttons-and-sticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons and sticks
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#driving-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Driving it
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#rumble" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1137,6 +1028,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1148,6 +1044,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Dolphin, Slippi and SDL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-you-also-own-a-real-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If you also own a real adapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-binding-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the binding does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1174,10 +1098,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#known-issues" class="md-nav__link">
+  <a href="#related-profiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Known issues
+        Related profiles
       
     </span>
   </a>
@@ -1185,10 +1109,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-verified" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is verified
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is tested
       
     </span>
   </a>
@@ -1202,149 +1137,154 @@
     </li>
   
 
-              
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../programs-side-by-side/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Programs Side by Side
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../oem-name-override/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    OEM Name Override
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
           
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keyboards-and-mice/" class="md-nav__link">
         
+  
+  <span class="md-ellipsis">
+    Keyboards and mice
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../touch-and-pen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Touchscreens, touchpads and pens
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-controllers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    VR controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
       
-        
       
-        
-      
-        
+  
+  
+  
+    
+    
       
         
       
     
+      
     
+      
     
       
+    
       
-        
+    
       
+    
+      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../profiles/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../profiles/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
     Profiles
-  
-
-    
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0" aria-label="Pages of Profiles">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Profiles">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Profiles
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/catalog/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Profiles
+  <span class="md-ellipsis">
+    Every profile
+  </span>
+
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+            
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1352,27 +1292,37 @@
       <a href="../../profiles/profile-system/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile System
-  
-
-    
+    Profile system
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/report-formats/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Report formats
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1380,27 +1330,18 @@
       <a href="../../profiles/custom-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Custom Profiles
-  
-
-    
+    Custom profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1408,27 +1349,18 @@
       <a href="../../profiles/profile-extractor/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Profile Extractor
-  
-
-    
+    Profile extractor
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1436,34 +1368,24 @@
       <a href="../../profiles/contributing-profiles/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Contributing Profiles
-  
-
-    
+    Contributing profiles
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
     </li>
   
 
     
       
       
-  
   
   
   
@@ -1471,17 +1393,9 @@
       <a href="../../troubleshooting/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Troubleshooting
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
@@ -1493,95 +1407,98 @@
   
   
   
-  
     
     
       
         
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
       
     
+      
     
+      
     
       
-      
-        
-      
+    
     
     
     <li class="md-nav__item md-nav__item--nested">
       
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6" >
+      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../reference/" class="md-nav__link ">
-              
-  
+        <div class="md-nav__link md-nav__container">
+          <a href="../../reference/" class="md-nav__link " >
+            
   
   <span class="md-ellipsis">
-    
-  
-    Technical Reference
-  
-
-    
+    Technical reference
   </span>
-  
-  
 
-            </a>
+          </a>
+          
+            <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0" aria-label="Pages of Technical reference">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          
+        </div>
+      
+      <nav class="md-nav" data-md-level="1" aria-label="Technical reference">
+        <label class="md-nav__title" for="__nav_6">
+          <span class="md-nav__icon md-icon"></span>
+          Technical reference
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+          
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
   
-    Technical Reference
   
+  
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_2" >
+      
+        <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    How it is built
+  </span>
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="How it is built">
+        <label class="md-nav__title" for="__nav_6_2">
+          <span class="md-nav__icon md-icon"></span>
+          How it is built
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
             
               
-            
-              
-                
-  
   
   
   
@@ -1589,27 +1506,18 @@
       <a href="../../reference/architecture-overview/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Architecture Overview
-  
-
-    
+    Architecture overview
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1617,27 +1525,18 @@
       <a href="../../reference/umdf2-driver-internals/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    UMDF2 Driver Internals
-  
-
-    
+    UMDF2 driver internals
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1645,55 +1544,18 @@
       <a href="../../reference/xusb-companion/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    XUSB Companion
-  
-
-    
+    XUSB companion
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SwDevice and PnP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1701,83 +1563,37 @@
       <a href="../../reference/shared-memory-protocol/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Shared Memory Protocol
-  
-
-    
+    Shared memory protocol
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
     <li class="md-nav__item">
-      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+      <a href="../../reference/swdevice-and-pnp/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Cross-API Coverage
-  
-
-    
+    SwDevice and PnP
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/multi-controller/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-Controller
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1785,27 +1601,37 @@
       <a href="../../reference/lifecycle-and-teardown/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Lifecycle and Teardown
-  
-
-    
+    Lifecycle and teardown
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/coexistence/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How programs share a computer
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
   
   
   
@@ -1813,27 +1639,140 @@
       <a href="../../reference/driver-install-and-signing/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Driver Install and Signing
-  
-
-    
+    Driver install and signing
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
             
               
-                
   
+  
+  
+    
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_3" >
+      
+        <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    What programs see
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="What programs see">
+        <label class="md-nav__title" for="__nav_6_3">
+          <span class="md-nav__icon md-icon"></span>
+          What programs see
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cross-api-coverage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What each API sees
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/multi-controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Several controllers
+  </span>
+
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    
+    
+      
+    
+      
+    
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_6_4" >
+      
+        <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+          
+  
+  <span class="md-ellipsis">
+    Working on HIDMaestro
+  </span>
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" data-md-level="2" aria-label="Working on HIDMaestro">
+        <label class="md-nav__title" for="__nav_6_4">
+          <span class="md-nav__icon md-icon"></span>
+          Working on HIDMaestro
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
   
   
   
@@ -1841,27 +1780,18 @@
       <a href="../../reference/build-and-release/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Build and Release
-  
-
-    
+    Build and release
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1869,27 +1799,18 @@
       <a href="../../reference/testing-and-verification/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Testing and Verification
-  
-
-    
+    Testing and verification
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
+            
+          
             
               
-                
-  
   
   
   
@@ -1897,32 +1818,38 @@
       <a href="../../reference/references/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     References
-  
-
-    
   </span>
-  
-  
 
       </a>
     </li>
   
 
-              
             
-          </ul>
-        </nav>
-      
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
     </li>
   
 
     
   </ul>
+  
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    <a class="pf-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+  </div>
 </nav>
                   </div>
                 </div>
@@ -1935,7 +1862,9 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1944,33 +1873,34 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#which-profile-to-pick" class="md-nav__link">
+  <a href="#ports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which profile to pick
+        Ports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buttons-and-sticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buttons and sticks
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#driving-it" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Driving it
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#rumble" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1978,6 +1908,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1989,6 +1924,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Dolphin, Slippi and SDL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-you-also-own-a-real-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If you also own a real adapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-binding-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the binding does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2015,10 +1978,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#known-issues" class="md-nav__link">
+  <a href="#related-profiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Known issues
+        Related profiles
       
     </span>
   </a>
@@ -2026,10 +1989,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-verified" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is verified
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is tested
       
     </span>
   </a>
@@ -2047,121 +2021,185 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      
+        
+        
+          <li class="md-path__item"><a href="../" class="md-path__link">SDK</a></li>
+        
+      
+        
+        
+          <li class="md-path__item"><span class="pf-path__group">Devices</span></li>
+        
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
+<h1 id="wii-u-gamecube-adapter">Wii U GameCube adapter<a class="headerlink" href="#wii-u-gamecube-adapter" title="Permanent link">¶</a></h1>
+<p class="pf-lede">Nintendo’s four-port adapter, the one Melee players use, for Dolphin, Slippi and SDL.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#ports">Ports</a></li><li><a href="#dolphin-slippi-and-sdl">Dolphin, Slippi and SDL</a></li><li><a href="#timing">Timing</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#related-profiles">Related profiles</a></li><li><a href="#limits">Limits</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<p><code>gamecube-adapter</code> is Nintendo’s Wii U GameCube adapter, WUP-028 (057E:0337). One virtual
+device holds up to four GameCube controllers, and each port has its own connection, input
+and rumble. Dolphin, Slippi and SDL open it through libusb, as they open a real one.</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">adapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"gamecube-adapter"</span><span class="p">)</span><span class="o">!</span><span class="p">);</span>
+<span class="n">adapter</span><span class="p">.</span><span class="n">BindWinUsb</span><span class="p">();</span>
 
+<span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">A</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">LeftTriggerClick</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="na">[HMAxis.X]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">HMAxis</span><span class="p">.</span><span class="n">Y</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">,</span><span class="w">     </span><span class="c1">// main stick pushed up</span>
+<span class="w">        </span><span class="na">[HMAxis.Rx]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">HMAxis</span><span class="p">.</span><span class="n">Ry</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w">   </span><span class="c1">// C-stick centered</span>
+<span class="w">        </span><span class="na">[HMAxis.Z]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">HMAxis</span><span class="p">.</span><span class="n">Rz</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">,</span><span class="w">    </span><span class="c1">// L bottomed out, R released</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">});</span>
+<span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">Connect</span><span class="p">(</span><span class="s">"wireless"</span><span class="p">);</span><span class="w">             </span><span class="c1">// a WaveBird on port 3, at rest</span>
+<span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">Disconnect</span><span class="p">();</span><span class="w">                    </span><span class="c1">// nothing on port 4</span>
 
-
-<h1 id="wii-u-gamecube-adapter">Wii U GameCube Adapter<a class="headerlink" href="#wii-u-gamecube-adapter" title="Permanent link">&para;</a></h1>
-<p><code>gamecube-adapter</code>, new in v2.0.0, is Nintendo's Wii U GameCube adapter, WUP-028 (057E:0337), the four-port adapter Melee players use. It runs on the USB/IP transport, so Dolphin, Slippi and SDL open it through libusb as they open a real one. The adapter is a profile and nothing else. Its four ports, its command protocol and its WinUSB binding are the profile's JSON, run by mechanisms any profile can use, and nothing in the SDK names the adapter.</p>
-<p>Source: <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/nintendo/gamecube-adapter.json"><code>profiles/nintendo/gamecube-adapter.json</code></a>, the design note's <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/design/coexistence.md#the-wii-u-gamecube-adapter-persona">adapter section</a> with every source and measurement, and the probes that verify it, <a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes"><code>test/probes/gc_*</code></a>.</p>
-<hr />
-<h2 id="which-profile-to-pick">Which profile to pick<a class="headerlink" href="#which-profile-to-pick" title="Permanent link">&para;</a></h2>
-<table>
+<span class="c1">// Port 2, plugged in with A held down.</span>
+<span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">Connect</span><span class="p">(</span><span class="s">"wired"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">A</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<hr/>
+<h2 id="ports">Ports<a class="headerlink" href="#ports" title="Permanent link">¶</a></h2>
+<p>A submit to one port leaves the others as they were, and a port keeps its number when its
+controller leaves and returns. <code>HMController.<wbr/>SubmitState</code> goes to port 1.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
-<th>Profile</th>
-<th>What it is</th>
-<th>Who reads it</th>
+<th>Call</th>
+<th>What happens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>gamecube-adapter</code></td>
-<td>The adapter's USB device on the USB/IP transport: one HID interface, four ports in report <code>0x21</code> once a host writes <code>0x13</code></td>
-<td>Dolphin, Slippi and SDL built with libusb, after <code>BindWinUsb</code></td>
+<td><code>Connect(<wbr/>connection)</code></td>
+<td>A controller appears at rest: sticks centered, triggers and buttons released. On a port that already holds one, it changes the connection and keeps the input</td>
 </tr>
 <tr>
-<td><code>gamecube-adapter-hid</code></td>
-<td>The adapter's 214-byte report descriptor on HIDMaestro's UMDF2 driver</td>
-<td>Nothing. Windows' HID parser rejects the descriptor and the device fails with Code 10, as a real adapter does on Windows' HID driver. Seen in a development experiment. No battery scenario creates this profile</td>
+<td><code>Connect(<wbr/>connection, state)</code></td>
+<td>A controller appears already holding that input, in one report, as one plugged in with a button held</td>
+</tr>
+<tr>
+<td><code>Disconnect()</code></td>
+<td>The port is empty, and its data bytes are zero</td>
 </tr>
 </tbody>
-</table>
-<p><code>joypad-gc-adapter</code> is joypad-os's emulation of the adapter, with the different 70-byte descriptor that firmware serves. It is not Nintendo's device.</p>
-<p>As of v2.0.0 a data frame on either UMDF2 profile fills input report 0x21, 38 bytes on <code>gamecube-adapter-hid</code> and 37 on <code>joypad-gc-adapter</code>. Through v1.12.0 the driver sent both as report 0x11, an output report's ID, at 1 byte. See <a href="../../profiles/profile-system/#the-report-a-data-frame-fills-v200">The report a data frame fills</a>.</p>
-<h2 id="driving-it">Driving it<a class="headerlink" href="#driving-it" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">adapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">&quot;gamecube-adapter&quot;</span><span class="p">)</span><span class="o">!</span><span class="p">);</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">adapter</span><span class="p">.</span><span class="n">BindWinUsb</span><span class="p">();</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">{</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">A</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">LeftTriggerClick</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="na">[HMAxis.X]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">HMAxis</span><span class="p">.</span><span class="n">Y</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">,</span><span class="w">     </span><span class="c1">// main stick pushed up</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="na">[HMAxis.Rx]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">HMAxis</span><span class="p">.</span><span class="n">Ry</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w">   </span><span class="c1">// C-stick centered</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="na">[HMAxis.Z]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">HMAxis</span><span class="p">.</span><span class="n">Rz</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">,</span><span class="w">    </span><span class="c1">// L bottomed out, R released</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="p">},</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">});</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">Connect</span><span class="p">(</span><span class="s">&quot;wireless&quot;</span><span class="p">);</span><span class="w">             </span><span class="c1">// a WaveBird on port 3, at rest</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">Connect</span><span class="p">(</span><span class="s">&quot;wired&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMButton</span><span class="p">.</span><span class="n">A</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// port 2, plugged in holding A</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">adapter</span><span class="p">.</span><span class="n">Ports</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">Disconnect</span><span class="p">();</span><span class="w">                    </span><span class="c1">// nothing on port 4</span>
-</code></pre></div>
-<p>Each port has its own connection, its own input and its own rumble. A submit to one port leaves the others as they were, and a port keeps its number when its controller leaves and returns. <code>HMController.SubmitState</code> goes to port 1.</p>
-<p>A controller connected to an empty port reports itself at rest, with both sticks centered and the triggers and buttons released, until the program's first submit. Hosts take a controller's origin from its first report, so a port that reported zeros there would read a resting stick as pushed into a corner. <code>Connect(connection, state)</code> plugs a controller in already holding a state: the connection and the input go out in one report, as a controller plugged in with a button held reports it. That form refuses the empty connection, which holds no controller. <code>Disconnect()</code> unplugs, and so does the one-argument <code>Connect</code> given the empty connection's name. Connecting a port that already holds a controller with <code>Connect(connection)</code>, to change its connection, keeps its input as last submitted. A disconnected port's data bytes are zero.</p>
-<p><code>HMButton.A</code>, <code>B</code>, <code>X</code> and <code>Y</code> are the controller's A, B, X and Y, <code>Start</code> is Start, and <code>RightBumper</code> is Z. L and R report their analog travel on the trigger axes and their clicks as <code>LeftTriggerClick</code> and <code>RightTriggerClick</code>, which the program sets once a trigger bottoms out. The main stick is the left stick, the C-stick the right stick, and the D-pad comes from <code>Hat</code>. <code>SubmitRaw</code> takes a port's eight data bytes exactly as the adapter sends them.</p>
-<p>A port holds one of <code>Ports.Connections</code>: <code>empty</code>, <code>wired</code> (the default), <code>wireless</code> for a WaveBird that is talking to its receiver (status 0x22), or <code>wirelessNotCommunicating</code> for a WaveBird that is not (status 0x20). Dolphin, SDL and ToadKing's driver read 0x20 as a connected WaveBird, and Nintendont reads it as an empty port. <code>Ports.Flags["rumblePower"]</code> is the adapter's second USB cable, which powers the controllers' motors. It starts on.</p>
-<h2 id="rumble">Rumble<a class="headerlink" href="#rumble" title="Permanent link">&para;</a></h2>
-<p>Output report <code>0x11</code> carries one motor command per port, the port's output field <code>rumble</code>: 0 stop, 1 run, 2 stop hard. Each port raises its own <code>OutputChanged</code>, and <code>GetOutput("rumble")</code> reads the last command. <code>OutputDecoded</code> carries them as <code>port1.rumble</code> to <code>port4.rumble</code>.</p>
-<p>The hosts decide when to send it. SDL refuses rumble on a WaveBird and on a port without rumble power, and sends 2 under its rumble-brake hint. Dolphin sends none to a WaveBird. The SDK reports the command and leaves the motor to the program.</p>
-<h2 id="dolphin-slippi-and-sdl">Dolphin, Slippi and SDL<a class="headerlink" href="#dolphin-slippi-and-sdl" title="Permanent link">&para;</a></h2>
-<p>Dolphin, Slippi and SDL open the adapter through libusb, which needs WinUSB, libusbK or libusb0 on the device. Windows binds its HID driver to a WUP-028 instead, and the device fails with Code 10. <code>BindWinUsb()</code> binds WinUSB to the virtual adapter's devnode and installs it on no other device, so the persona needs no Zadig. A real adapter that arrives while the virtual one is bound gets its own instance and the driver Windows gives it.</p>
-<p>The binding's package matches only a vendor-scoped compatible ID, behind fifteen IDs no device carries, so it ranks below input.inf for every real device. Before it binds, the call reads the devnode's driver list and refuses if no other driver outranks the package. It records the binding, then installs on the one devnode with <code>DiInstallDevice</code>. When a dropped connection brings the adapter back on another devnode, the binding moves to that devnode.</p>
-<p>A restore never changes the driver of a devnode that is present, so the binding outlasts the controller for as long as a device sits on that devnode. Once the devnode is gone, it is marked to install Windows' HID driver at its next arrival by the first of these: a HIDMaestro program disposing a controller, its cleanup (<code>RemoveAllVirtualControllers</code>), its reclaim of the controllers of a program that has ended, a binding that moves to the devnode a dropped adapter came back on, or the follow-up that watches the devnode for five minutes after its holder lets go. A program reclaims when it installs the driver or creates its first controller.</p>
-<p>This is a trade, and it can reach a real adapter. Every WUP-028 carries the same serial, so a real one can take the instance while the virtual one is gone, its connection down or its controller disposed. It then opens on WinUSB, as after Zadig, until it is unplugged. After a kill it can open on WinUSB again at its next plug-in, until a teardown, cleanup, reclaim, re-bind or follow-up finds the devnode gone and marks it. On Windows' HID driver a WUP-028 fails with Code 10, and libusb hosts need WinUSB, so this is the state many owners pick with Zadig on purpose.</p>
-<table>
+</table></div>
+<p>Programs take a controller’s resting position from its first report. That is why a new
+controller reports itself at rest until your first submit.</p>
+<p><code>Ports.Connections</code> names the connections a port can have:</p>
+<ul>
+<li><code>empty</code></li>
+<li><code>wired</code>, the default</li>
+<li><code>wireless</code>, a WaveBird that talks to its receiver (status 0x22)</li>
+<li><code>wireless<wbr/>NotCommunicating</code>, a WaveBird that does not (status 0x20). Dolphin, SDL and ToadKing’s driver read it as a connected WaveBird, and Nintendont as an empty port</li>
+</ul>
+<p><code>Ports.<wbr/>Flags["rumblePower"]</code> is the adapter’s second USB cable, which powers the motors. It
+starts on.</p>
+<h3 id="buttons-and-sticks">Buttons and sticks<a class="headerlink" href="#buttons-and-sticks" title="Permanent link">¶</a></h3>
+<p><code>HMButton.A</code>, <code>B</code>, <code>X</code> and <code>Y</code> are the controller’s A, B, X and Y, <code>Start</code> is Start, and
+<code>RightBumper</code> is Z. L and R report their travel on the trigger axes and their click as
+<code>LeftTriggerClick</code> and <code>RightTriggerClick</code>, which your program sets when a trigger bottoms
+out. The main stick is the left stick, the C-stick the right stick, and the D-pad comes
+from <code>Hat</code>. <code>SubmitRaw</code> takes a port’s eight data bytes exactly as the adapter sends them.</p>
+<h3 id="rumble">Rumble<a class="headerlink" href="#rumble" title="Permanent link">¶</a></h3>
+<p>Output report <code>0x11</code> has one motor command for each port: 0 stops, 1 runs and 2 stops hard.
+Each port raises its own <code>OutputChanged</code>, and <code>GetOutput("rumble")</code> reads the last command.
+<code>OutputDecoded</code> has them as <code>port1.rumble</code> to <code>port4.rumble</code>.</p>
+<p>SDL sends no rumble to a WaveBird or to a port without rumble power, and sends 2 when its
+rumble-brake setting is on. Dolphin sends none to a WaveBird. HIDMaestro reports the command
+and leaves the motor to your program.</p>
+<hr/>
+<h2 id="dolphin-slippi-and-sdl">Dolphin, Slippi and SDL<a class="headerlink" href="#dolphin-slippi-and-sdl" title="Permanent link">¶</a></h2>
+<p>These programs reach the adapter through libusb, which needs WinUSB on the device. Windows
+puts its own HID driver on a WUP-028 instead, and the device stops with Code 10. That is
+why owners of a real adapter run Zadig.</p>
+<p><code>BindWinUsb()</code> does it for the virtual adapter, and for no other device. Dolphin’s and
+Slippi’s own adapter code, compiled as it is, then reads all four ports, and so does SDL
+3.4.18 built with libusb. SDL lists one gamepad for each connected port, with player index
+0 to 3 for ports 1 to 4. The official SDL3 build for Windows has no libusb and lists no
+adapter, real or virtual.</p>
+<h3 id="if-you-also-own-a-real-adapter">If you also own a real adapter<a class="headerlink" href="#if-you-also-own-a-real-adapter" title="Permanent link">¶</a></h3>
+<p>Every WUP-028 has the same serial number, so Windows can take a real one for the virtual
+one when they are not plugged in at the same time.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
 <th>A real adapter arrives</th>
-<th>It gets</th>
+<th>The driver it gets</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>while the virtual adapter is bound</td>
-<td>its own port-named instance on input.inf, as without HIDMaestro</td>
+<td>Windows’ own HID driver, on an instance of its own, as without HIDMaestro</td>
 </tr>
 <tr>
 <td>after the virtual adapter was disposed</td>
-<td>the instance on input.inf, marked once the virtual adapter's devnode left</td>
+<td>Windows’ own HID driver</td>
 </tr>
 <tr>
-<td>after the virtual adapter's program was killed, once a HIDMaestro program has reclaimed its hold</td>
-<td>input.inf</td>
+<td>after your program was killed, once a HIDMaestro program has cleaned up after it</td>
+<td>Windows’ own HID driver</td>
 </tr>
 <tr>
-<td>after the virtual adapter's program was killed, before any reclaim</td>
-<td>the instance's WinUSB, as after Zadig, for as long as it is present, and again at its next plug-in if no teardown, cleanup, reclaim or follow-up has run since it was unplugged</td>
+<td>after your program was killed, before that cleanup</td>
+<td>WinUSB, as after Zadig, until it is unplugged</td>
 </tr>
 <tr>
-<td>while the virtual adapter's connection is down, in the 30 s before usbip-win2 imports it again</td>
-<td>the instance's WinUSB, which it keeps while it is present</td>
+<td>while the virtual adapter’s connection is down, in the 30 seconds before it returns</td>
+<td>WinUSB, while it is present</td>
 </tr>
 <tr>
-<td>on the instance the virtual adapter left when it came back on another devnode</td>
-<td>WinUSB while it is present. The instance is marked once it is gone, and its next arrival gets input.inf</td>
+<td>on the instance the virtual adapter left when it came back on another</td>
+<td>WinUSB, while it is present</td>
 </tr>
 <tr>
-<td>on an instance Zadig bound before</td>
-<td>Zadig's binding, which <code>BindWinUsb</code> never touches</td>
+<td>on an instance that Zadig bound before</td>
+<td>Zadig’s driver, which <code>BindWinUsb</code> never touches</td>
 </tr>
 </tbody>
-</table>
-<p>Dolphin's and Slippi's own adapter code, compiled unmodified, reads all four ports, and so does SDL 3.4.18 built with libusb. The official SDL3 build for Windows has no libusb, and lists no adapter, real or virtual, with or without Zadig. SDL lists one gamepad per connected port, with player index 0 to 3 for ports 1 to 4.</p>
-<h2 id="timing">Timing<a class="headerlink" href="#timing" title="Permanent link">&para;</a></h2>
-<p>The adapter's endpoints declare 8 ms, so a host reads it 125 times a second, and the adapter reads its controllers every 1.19971 ms. A report carries what the adapter's latest read found, as a real adapter's does. A submit therefore reaches the wire at the first host poll after the adapter's next controller read.</p>
-<p>Melee players overclock the adapter by making Windows poll it every millisecond. The adapter then delivers about 833 reports a second, because a poll that finds no new controller read gets nothing, and about 1000 with controllers in exactly ports 1 and 2. USB/IP has no host schedule to overclock, so the persona models the host poll. <code>DeviceProtocol.HostPollInterval</code> is 8 ms by default, and setting it to 1 ms serves the adapter as an overclocked host reads it. The descriptors stay as they are.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">adapter</span><span class="p">.</span><span class="n">DeviceProtocol</span><span class="o">!</span><span class="p">.</span><span class="n">HostPollInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromMilliseconds</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</table></div>
+<p>A real adapter on WinUSB works in Dolphin and Slippi. It is the state many owners choose
+with Zadig.</p>
+<h3 id="what-the-binding-does">What the binding does<a class="headerlink" href="#what-the-binding-does" title="Permanent link">¶</a></h3>
+<p>The driver package matches one ID that no real device carries, and it ranks below Windows’
+own driver for every real device. Before it binds, the call reads the device’s driver list
+and refuses if no other driver outranks the package. It records the binding, then installs
+on that one device. When a dropped connection brings the adapter back as another device,
+the binding moves with it.</p>
+<p>The binding stays as long as the device is present. Once the device has gone, it is marked
+to get Windows’ own driver at its next arrival. A HIDMaestro program does this when it
+disposes a controller, runs <code>Remove<wbr/>AllVirtual<wbr/>Controllers</code>, or starts and finds the
+controllers of a program that has ended. The program that bound the adapter also watches
+the device for five minutes after it lets go.</p>
+<hr/>
+<h2 id="timing">Timing<a class="headerlink" href="#timing" title="Permanent link">¶</a></h2>
+<p>The adapter declares 8 ms, so a program reads it 125 times a second, and it reads its
+controllers every 1.2 ms. A submit reaches the program at its first poll after the
+adapter’s next read, as with a real one.</p>
+<p>Melee players overclock the adapter by making Windows poll it every millisecond. The
+virtual adapter does the same when you ask for it:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">adapter</span><span class="p">.</span><span class="n">DeviceProtocol</span><span class="o">!</span><span class="p">.</span><span class="n">HostPollInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromMilliseconds</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 </code></pre></div>
-<p>Measured during development at commit d740d2c, on the development laptop, a 16-core Lenovo Legion Pro 7 on Windows 11, not on the release build: 1200 submits, forty in each of 30 runs, each at a random offset from the poll grid, submit to read at p50 and p95, and reports a second counted at the device, p50 over the 30 runs. The battery checks bounds, not these values: each read within the poll period plus the adapter's controller read plus 2 ms, and the rates within ranges around 125, 833 and 1000.</p>
-<table>
+<p>It then delivers about 833 reports a second, because a poll that finds no new read gets
+nothing, and about 1000 with controllers in exactly ports 1 and 2. A real overclocked
+adapter does the same.</p>
+<p>From a submit to the program’s read, the middle value and the 95th percentile of 1200
+submits:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--5 pf-table--short pf-table--rows" data-long="" style='--c2:"Polled every 8 ms";--c3:"Polled every 1 ms";--c4:"Reports a second at 1 ms, four ports";--c5:"Exactly ports 1 and 2"'>
 <thead>
 <tr>
-<th>Host</th>
-<th>8 ms poll</th>
-<th>1 ms poll</th>
+<th>Program</th>
+<th>Polled every 8 ms</th>
+<th>Polled every 1 ms</th>
 <th>Reports a second at 1 ms, four ports</th>
 <th>Exactly ports 1 and 2</th>
 </tr>
@@ -2189,41 +2227,137 @@
 <td>998.1</td>
 </tr>
 </tbody>
-</table>
-<p>At 8 ms the device sent 125.0 reports a second to each host. An overclocked real adapter sends about 833 a second with four ports and about 1000 with exactly ports 1 and 2.</p>
-<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p>The descriptors match the 57 public dumps of 057E:0337 field for field, except bMaxPacketSize0, which the dumps split between 8 and 64 and the persona reports as 8, and seven units' strings. They are USB 2.00, full speed, the 214-byte report descriptor that nine of the dumps print, interrupt IN <code>0x81</code> of 37 bytes and interrupt OUT <code>0x02</code> of 5 bytes. The dumps mask the serial. <code>15/07/2014</code> is the serial every source that shows one reports. Windows names a second adapter present at the same time after its port, for the virtual adapter as for a real one.</p>
-<p>Like the adapter, the persona sends no reports until a host writes <code>0x13</code>. Replies to <code>0x12</code> and <code>0x14</code> go out before it. From then on each host poll gets report <code>0x21</code>: the report ID and nine bytes per port, a status byte, two button bytes, the sticks and the analog L and R. <code>0x11</code> sets each port's motor, <code>0x12</code> reads each port's origin, its stick and trigger values when its controller connected, <code>0x14</code> stops the reports, and <code>0x15</code> stops the adapter until the host resets its port. A command whose reply finds another reply still waiting changes the adapter's state, and its reply is dropped. A SET_REPORT(Output) is one command, its whole data stage less a leading byte that matches the report ID in wValue, so the report a HID stack sends, <code>11 01 00 00 00</code> with ID 0x11, reads as command 0x01 and is ignored. GET_REPORT answers the requested report ID alone and stalls report ID 0 or a one-byte request. Those three follow loopj's adapter firmware under tinyusb, since no capture of a real adapter shows them. SET_PROTOCOL succeeds.</p>
-<p>All of it is data. <code>extendedReport.ports</code> gives the four port blocks, their status byte, connections, flag, origin snapshot and fields. <code>extendedOutputReport.ports</code> gives the motor commands. The top-level <code>protocol</code> gives the states the commands set, when the input endpoint answers, the adapter's 1.19971 ms controller read and its faster read for ports 1 and 2, the command rules and their replies, how many replies can wait, how a SET_REPORT is read, the halt after <code>0x15</code>, and the answers to SET_PROTOCOL, GET_STATUS and GET_REPORT. <code>usbConfiguration.winUsb</code> gives the interface GUID the binding registers. The SDK checks all of it when the file loads and compiles it again at create, so a profile that declares it wrongly is refused before the create takes anything machine-wide. See <a href="../../profiles/profile-system/#devices-with-ports-and-protocols-v200">Profile System</a>.</p>
-<h2 id="known-issues">Known issues<a class="headerlink" href="#known-issues" title="Permanent link">&para;</a></h2>
+</table></div>
+<p>These were measured on a Lenovo Legion Pro 7 with Windows 11 while 2.0.0 was in
+development. Every release checks bounds instead: each read within the poll period plus
+the adapter’s read plus 2 ms, and rates near 125, 833 and 1000.</p>
+<hr/>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<p>The descriptors match 57 public dumps of 057E:0337 field for field: USB 2.0, full speed, a
+214-byte report descriptor, interrupt IN <code>0x81</code> of 37 bytes and interrupt OUT <code>0x02</code> of 5
+bytes. Two things differ between the dumps, seven units’ strings and <code>bMaxPacketSize0</code>,
+which the virtual adapter reports as 8. The serial number is <code>15/07/2014</code>, the one every
+source shows.</p>
+<p>Like the real adapter, it sends no reports until a program writes <code>0x13</code>. From then on each
+poll gets report <code>0x21</code>: the report ID and nine bytes for each port, which are a status
+byte, two button bytes, the sticks and the analog L and R.</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x11</code></td>
+<td>Sets each port’s motor</td>
+</tr>
+<tr>
+<td><code>0x12</code></td>
+<td>Reads each port’s resting position from when its controller connected</td>
+</tr>
+<tr>
+<td><code>0x13</code></td>
+<td>Starts the reports</td>
+</tr>
+<tr>
+<td><code>0x14</code></td>
+<td>Stops the reports</td>
+</tr>
+<tr>
+<td><code>0x15</code></td>
+<td>Stops the adapter until the program resets its USB port</td>
+</tr>
+</tbody>
+</table></div>
+<p>A command that finds another reply still waiting takes effect, and its own reply is
+dropped. A <code>SET_REPORT</code> is one command: its data without a leading byte that matches the
+report ID. <code>GET_REPORT</code> answers with the report ID alone. These follow loopj’s adapter
+firmware, since no capture of a real adapter shows them.</p>
+<p>The adapter is data and nothing else. Its four ports, its commands and its WinUSB binding
+are the JSON of
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/nintendo/gamecube-adapter.json"><code>gamecube-adapter.json</code></a>,
+and any profile can use the same parts:</p>
 <ul>
-<li>usbip-win2 gives Windows the adapter's own full speed, and Windows' USB hub driver treats every device on that host controller as high speed. So usbip-win2 rewrites the interrupt endpoints' bInterval to 7, the same 8 ms period in microframes, and a host that reads the configuration descriptor through Windows sees bInterval 7 where a real adapter reports 8.</li>
-<li>The persona never sees a host arm remote wakeup, so a host that sends SET_FEATURE(DEVICE_REMOTE_WAKEUP) and then reads GET_STATUS sees the bit clear. No source read for this release shows which layer above usbip-win2 completes that request.</li>
-<li>A program killed while its adapter is bound leaves that instance on WinUSB for as long as a device is present on it. The instance is marked only once it is gone, as the table above shows.</li>
-<li>The uninstall-grade cleanup removes no devnode. A WinUSB package that a gone devnode still uses stays in the driver store, ranked below the driver Windows gives the device. A package it keeps is noted by INF name in <code>HKLM\SOFTWARE\HIDMaestroPackagesLeft</code>, value <code>WinUsb</code> (<code>REG_MULTI_SZ</code>), and the first sweep of each later program that finds the note removes the noted packages no devnode, present or gone, still uses, and keeps the rest noted.</li>
-<li>What a real adapter does after <code>0x15</code>, <code>0x16</code> and <code>0x17</code> comes from one survey of a real unit, and no host in the references sends them. The persona stops answering after <code>0x15</code> until a port reset, and resumes after a stall on the next <code>0x13</code>.</li>
+<li><code>extendedReport.ports</code>: the four port blocks with their status byte, connections, flag and fields</li>
+<li><code>extendedOutputReport.<wbr/>ports</code>: the motor commands</li>
+<li><code>protocol</code>: what each command does, its reply, and the 1.2 ms controller read</li>
+<li><code>usbConfiguration.winUsb</code>: the interface GUID that the binding registers</li>
 </ul>
-<h2 id="what-is-verified">What is verified<a class="headerlink" href="#what-is-verified" title="Permanent link">&para;</a></h2>
-<p>Battery scenarios S79 to S83:</p>
+<p><a href="../../profiles/report-formats/#several-controllers-in-one-report">Report formats</a>
+explains them. The
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/design/coexistence.md#the-wii-u-gamecube-adapter-persona">design note</a>
+has every source and measurement.</p>
+<hr/>
+<h2 id="related-profiles">Related profiles<a class="headerlink" href="#related-profiles" title="Permanent link">¶</a></h2>
 <ul>
-<li>S79 compiles every catalog profile's device model and compares the persona's bytes with the dumps three ways: as served, as Windows enumerates them before any driver loads, and as libusb reads them through WinUSB.</li>
-<li>S80 runs the protocol through WinUSB: SET_PROTOCOL, GET_STATUS, silence before <code>0x13</code>, each port's input, connection and rumble while the others keep their bytes, a controller connected to an empty port at rest or holding a state, <code>0x12</code>, <code>0x14</code>, stalls, <code>0x15</code>, SET_REPORT read as one command, GET_REPORT answered with the report ID alone, and the 8 ms and 1 ms rates. It resets the port from inside the process, since WinUSB has no device reset to send. On live controllers it also checks a Dispose that waits for a submit in progress and idle frames that leave an empty port empty, and in process a reply dropped while another waits and the low-speed poll table.</li>
-<li>S81 covers the binding: its rank below input.inf, one devnode bound beside a second adapter, the mark set once a disposed adapter's devnode has left, a killed owner's instance with an adapter arriving before and after the reclaim, and the order of the machine-wide locks a binding takes. S71 covers a binding that follows a dropped adapter beside another program's adapter.</li>
-<li>S82 compiles Dolphin's and Slippi's adapter code unmodified, each with the libusb its tree pins, and reads all four ports, origins, rumble, a WaveBird and a port leaving and returning.</li>
-<li>S83 runs the official SDL3 3.4.18 build, which lists nothing for the adapter while it lists a DualShock 4 created in the same run, and SDL 3.4.18 built with libusb, which reads every port's input, player index, connection and rumble.</li>
+<li><code>gamecube-adapter-hid</code> has the same descriptor on the UMDF2 driver. Windows’ HID parser refuses it, so the device stops with Code 10, as a real adapter does without WinUSB. No program can read it.</li>
+<li><code>joypad-gc-adapter</code> is joypad-os’s emulation of the adapter, with the 70-byte descriptor of its firmware.</li>
 </ul>
-<p>Not run: a real WUP-028 beside the persona.</p>
+<hr/>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
+<ul>
+<li>A program that reads the configuration descriptor through Windows sees <code>bInterval</code> 7 where a real adapter reports 8. Both mean 8 ms. The virtual host controller presents every device to Windows as high speed, which counts the interval in another unit.</li>
+<li>A program that turns on remote wakeup and then asks for the status sees it off.</li>
+<li><code>Remove<wbr/>AllVirtual<wbr/>Controllers(<wbr/>HMCleanupScope.<wbr/>Everything, false)</code> keeps a WinUSB package that a record of a gone adapter still names. The package ranks below Windows’ own driver, <code>HKLM\<wbr/>SOFTWARE\<wbr/>HIDMaestroPackagesLeft</code> notes it, and a later program removes it once no record names it.</li>
+<li>What a real adapter does after <code>0x15</code>, <code>0x16</code> and <code>0x17</code> comes from one survey of a real unit. The virtual one stops answering after <code>0x15</code> until a port reset, and resumes after a stall on the next <code>0x13</code>.</li>
+</ul>
+<hr/>
+<h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S79</td>
+<td>The bytes against the public dumps, three ways: as served, as Windows sees them, and as libusb reads them through WinUSB</td>
+</tr>
+<tr>
+<td>S80</td>
+<td>Every command through WinUSB: silence before <code>0x13</code>, each port alone, a controller that arrives at rest or holding input, stalls, and both poll rates</td>
+</tr>
+<tr>
+<td>S81</td>
+<td>The binding, a second adapter beside it, and a program killed while it holds one</td>
+</tr>
+<tr>
+<td>S82</td>
+<td>Dolphin’s and Slippi’s adapter code, compiled as it is: all four ports, resting positions, rumble, a WaveBird, and a port that leaves and returns</td>
+</tr>
+<tr>
+<td>S83</td>
+<td>The official SDL 3 build, which lists nothing, and SDL built with libusb, which reads every port</td>
+</tr>
+</tbody>
+</table></div>
+<p>A real WUP-028 has not been run beside it. The probes are
+<a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes"><code>test/probes/gc_*</code></a>.</p>
 
 
 
 
+  <nav class="pf-next" aria-label="Previous and next page">
+    
+      <a class="pf-next__link pf-next__link--previous" href="../switch2-pro/" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">Switch 2 Pro with motion</span>
+      </a>
+    
+    
+      <a class="pf-next__link pf-next__link--next" href="../keyboards-and-mice/" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">Keyboards and mice</span>
+      </a>
+    
+  </nav>
 
 
-
-
-
-
-
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2244,61 +2378,51 @@
       </main>
       
         <footer class="md-footer">
-  
-    
+  <div class="pf-foot md-grid">
+    <div class="pf-foot__columns">
+      <div class="pf-foot__brand">
+        <img class="pf-on-light" src="/assets/icon-dark-64.png" alt="" width="32" height="32"><img class="pf-on-dark" src="/assets/icon-64.png" alt="" width="32" height="32">
+        <p>Virtual controllers.<br>Real identity.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/specs.html">Specifications</a></li>
+          <li><a href="/performance.html">Performance</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="../../">Documentation</a></li>
+          <li><a href="../../start/quickstart/">Quickstart</a></li>
+          <li><a href="../sdk-reference/">SDK reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li>
+          <li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li>
+          <li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="https://padforge.org/">PadForge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pf-foot__fine">
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../touch-and-pen/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Touchscreens, Touchpads and Pens">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Touchscreens, Touchpads and Pens
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../programs-side-by-side/" class="md-footer__link md-footer__link--next" aria-label="Next: Programs Side by Side">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Programs Side by Side
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <nav class="product-footer-nav md-grid" aria-label="Site sections">
-    <a href="/">Home</a><a href="/press/">Press</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a>
-  </nav>
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
+        <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      
+        <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      
+        <p>All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.</p>
       
     </div>
   </div>
@@ -2313,10 +2437,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

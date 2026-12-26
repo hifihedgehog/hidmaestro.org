@@ -1,0 +1,216 @@
+/* =====================================================================
+   The press page. Loaded after shell.css (colors, header, footer) and
+   site.css (type, buttons). Every class of its own starts with pr-.
+   tools/build_press.py writes the page.
+   ===================================================================== */
+
+.press main { padding-bottom: clamp(72px, 8vw, 120px); }
+
+/* ── Date, title and what to take along ───────────────────────────── */
+
+.pr-folio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 32px;
+    padding-top: clamp(24px, 2.4vw, 36px);
+    font-size: 15px;
+    color: var(--text-2);
+}
+.pr-folio time { font-weight: 600; color: var(--text-1); }
+.pr-folio nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.pr-folio nav a { padding: 6px 0; text-decoration: none; }
+.pr-folio nav a:hover { color: var(--text-1); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+.pr-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem);
+    gap: 28px 48px;
+    align-items: end;
+    padding-top: clamp(32px, 4.6vw, 72px);
+}
+.pr-top h1 { font-size: clamp(2.375rem, 5.6vw, 6.5rem); }
+.pr-top h1 span, .pr-copy h2 span { display: block; }
+.pr-take { display: grid; gap: 18px; }
+.pr-take .t-lede { font-size: clamp(1.0625rem, 1.32vw, 1.375rem); text-wrap: balance; }
+
+/* ── The news: two pictures in one dark room ──────────────────────────
+   Both pictures end in the ground color, so they meet without an edge. */
+
+.pr-news { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(12px, 1.6vw, 28px); overflow: clip; }
+.pr-half img { width: 100%; }
+.pr-copy { padding: 0 clamp(24px, 3.4vw, 56px); }
+.pr-half:first-child .pr-copy { padding-left: max(var(--gutter), (100vw - 1440px) / 2); }
+.pr-half:last-child .pr-copy { padding-right: max(var(--gutter), (100vw - 1440px) / 2); }
+.pr-copy h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.9vw, 3.375rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--text-1);
+    text-wrap: balance;
+}
+.pr-copy > p:not(.pr-links) { margin-top: 18px; max-width: 38em; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+
+.pr-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-top: 20px; font-size: 16px; }
+.pr-links a, .pr-meta a, .pr-about p a, .pr-facts td a, .pr-head a, .pr-marks a {
+    color: var(--text-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--text-3);
+    text-decoration-thickness: 1px;
+}
+.pr-links a:hover, .pr-meta a:hover:hover, .pr-about p a:hover, .pr-facts td a:hover, .pr-head a:hover, .pr-marks a:hover { text-decoration-color: var(--ember); }
+.pr-links a { padding: 4px 0; }
+.pr-take-text {
+    min-width: 8.6em;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-1);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.pr-take-text:hover { background: var(--lift); }
+html:not(.js) .pr-take-text { display: none; }
+.press .t-1 { font-size: clamp(2rem, 4.2vw, 4.75rem); }
+
+/* ── Pictures ─────────────────────────────────────────────────────────
+   The widths in a line follow the shapes of the pictures, so all of them
+   have one height. */
+
+.pr-pictures { padding-top: clamp(88px, 9.6vw, 152px); }
+.pr-row { display: flex; gap: clamp(20px, 2.2vw, 32px); margin-top: clamp(40px, 4.4vw, 72px); }
+.pr-pic { flex: var(--r) 1 0; min-width: 0; }
+.pr-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: zoom-in; }
+.pr-open img { width: 100%; aspect-ratio: var(--r); border-radius: 10px; }
+.pr-pic figcaption{ padding-top: 14px; }
+.pr-pic h3{ margin: 0; font: 600 17px/1.35 var(--font); letter-spacing: -0.008em; color: var(--text-1); }
+.pr-pic figcaption p{ max-width: 44em; font-size: 15px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.pr-pic figcaption .pr-meta{ display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.pr-meta a { font-weight: 600; }
+.pr-nb, .pr-tables [data-fact] { white-space: nowrap; }
+.pr-row:has(.pr-pic:only-child) figcaption p { max-width: 62em; }
+
+/* ── Facts ────────────────────────────────────────────────────────── */
+
+.pr-facts { margin-top: clamp(96px, 10vw, 168px); padding: clamp(80px, 8vw, 128px) 0 clamp(80px, 8.4vw, 136px); background: var(--band); }
+.pr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; color: var(--text-2); }
+.pr-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 5vw, 88px); margin-top: clamp(32px, 3.6vw, 56px); }
+.pr-tables table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.pr-tables caption { padding-bottom: 16px; font: 600 clamp(1.375rem, 1.9vw, 1.875rem)/1.2 var(--font-display); letter-spacing: -0.02em; text-align: left; color: var(--text-1); }
+.pr-tables th, .pr-tables td { padding: 13px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; text-wrap: pretty; }
+.pr-tables th { width: 9.2em; padding-right: 20px; color: var(--text-2); }
+.pr-tables td { color: var(--text-1); }
+.pr-tables td span:not([data-fact], .pr-nb) { display: block; margin-top: 3px; font-size: 15px; color: var(--text-2); }
+.pr-tables table + table { margin-top: 56px; }
+.pr-tables h3 { margin-top: 36px; font: 600 17px/1.35 var(--font); letter-spacing: -0.008em; }
+.pr-tables h3 + p { margin-top: 8px; color: var(--text-2); text-wrap: pretty; }
+
+/* ── Trying it, and the marks ─────────────────────────────────────── */
+
+.pr-desk { display: grid; grid-template-columns: 1fr 1fr; gap: 64px clamp(40px, 5vw, 88px); padding-top: clamp(96px, 10vw, 168px); }
+.pr-desk h2, .pr-about h2 { margin: 0; font: 600 clamp(1.375rem, 1.9vw, 1.875rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--text-1); }
+.pr-desk p { margin-top: 10px; max-width: 34em; color: var(--text-2); text-wrap: pretty; }
+.pr-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(20px, 2.2vw, 32px); margin: 28px 0 0; padding: 0; list-style: none; }
+.pr-marks span { display: block; font-size: 15px; color: var(--text-2); }
+.pr-marks img { width: 100%; aspect-ratio: 1; padding: 14%; margin-bottom: 14px; border-radius: 16px; object-fit: contain; background: var(--card); }
+.pr-marks li:first-child img { background: #f3f4f7; }
+.pr-marks a { font-weight: 600; }
+.pr-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.pr-steps li { position: relative; max-width: 36em; padding: 14px 0 14px 44px; border-top: 1px solid var(--line); counter-increment: step; text-wrap: pretty; }
+.pr-steps li::before { content: counter(step); position: absolute; left: 0; font: 600 22px/1.2 var(--font-display); color: var(--text-3); }
+.pr-desk code { padding: 2px 6px; border-radius: 5px; background: var(--card); font-size: 0.92em; overflow-wrap: anywhere; }
+.pr-desk a { color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--text-3); text-decoration-thickness: 1px; }
+.pr-desk a:hover { text-decoration-color: var(--ember); }
+
+/* ── About, use, questions ────────────────────────────────────────── */
+
+.pr-about { margin-top: clamp(96px, 10vw, 168px); }
+.pr-about-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px clamp(40px, 5vw, 88px); padding-top: clamp(48px, 5vw, 80px); border-top: 1px solid var(--line-soft); }
+.pr-about p { margin-top: 12px; max-width: 40em; text-wrap: pretty; }
+#about-text { font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.55; }
+.pr-about h2:not(:first-child) { margin-top: 40px; }
+
+/* ── The enlarged picture ─────────────────────────────────────────── */
+
+.zoom { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; }
+.zoom::backdrop { background: rgba(5, 7, 11, 0.94); }
+.zoom[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 10px; padding: 14px; cursor: zoom-out; }
+.zoom img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; border-radius: 8px; }
+.zoom p { max-width: 70em; font-size: 14px; text-align: center; color: var(--text-2); }
+.cinema-x { position: absolute; right: 14px; top: 14px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-1); cursor: pointer; }
+.cinema-x:hover { background: var(--lift); }
+.cinema-x svg { width: 20px; height: 20px; }
+
+/* ── Smaller windows ──────────────────────────────────────────────── */
+
+@media (max-width: 1200px) {
+    .pr-top { grid-template-columns: 1fr; }
+    .pr-take { max-width: 40rem; }
+}
+@media (max-width: 1040px) {
+    .pr-tables, .pr-about-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .pr-top, .pr-news, .pr-desk { grid-template-columns: 1fr; }
+    .pr-half:first-child .pr-copy, .pr-half:last-child .pr-copy { padding: 0 var(--gutter); }
+    .pr-half + .pr-half { margin-top: 56px; }
+    .pr-copy > p:not(.pr-links) { font-size: 17px; }
+    .pr-row { flex-direction: column; gap: 40px; margin-top: 40px; }
+    .pr-pic { flex: none; }
+    .pr-tables th { width: 7.4em; padding-right: 14px; }
+    .pr-marks { gap: 24px 16px; }
+}
+
+/* ── High contrast ────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+    .pr-take-text, .cinema-x, .pr-marks img { border: 1px solid; }
+}
+
+/* ── On paper ─────────────────────────────────────────────────────────
+   The news, the facts and the texts to quote. The pictures are a small
+   overview, and what only works on a screen stays away. */
+
+@media print {
+    .pr-folio nav, .pr-take .actions, .pr-take .fine, .pr-links, .pr-meta a, #brand { display: none; }
+    .press main { padding-bottom: 6mm; }
+    .press .t-1 { font-size: 18pt; }
+    .pr-folio { padding-top: 0; }
+    .pr-top { gap: 2mm; padding-top: 4mm; }
+    .pr-top h1 { font-size: 25pt; }
+    .pr-take { max-width: none; }
+    .pr-news { grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 5mm; }
+    .pr-half + .pr-half { margin-top: 0; }
+    .pr-half:first-child .pr-copy, .pr-half:last-child .pr-copy { padding: 4mm 0 0; }
+    .pr-copy h2 { font-size: 16pt; }
+    .pr-copy > p:not(.pr-links), .pr-tables h3 + p, .pr-desk p, .pr-steps li, .pr-about p, #about-text { margin-top: 2.5mm; font-size: 10pt; line-height: 1.5; }
+    .pr-facts, .pr-pictures, .pr-about { margin-top: 9mm; padding: 0; }
+    .pr-pictures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 6mm; }
+    .pr-pictures .pr-head { grid-column: 1 / -1; }
+    .pr-row { display: contents; }
+    .pr-pic .pr-open img { height: 30mm; aspect-ratio: auto; border-radius: 0; object-fit: contain; object-position: 0 50%; }
+    .pr-pic { break-inside: avoid; }
+    .pr-pic h3 { font-size: 10pt; }
+    .pr-pic figcaption { padding-top: 2mm; }
+    .pr-pic figcaption p, .pr-pic figcaption .pr-meta { font-size: 8.5pt; line-height: 1.4; }
+    .pr-tables { gap: 9mm; margin-top: 4mm; }
+    .pr-tables table, .pr-tables td span:not([data-fact], .pr-nb) { font-size: 9.5pt; }
+    .pr-tables th, .pr-tables td { padding: 1.5mm 0; }
+    .pr-tables th { width: 32mm; }
+    .pr-tables h3 { margin-top: 5mm; }
+    .pr-desk { display: block; padding-top: 9mm; }
+    .pr-steps { margin-top: 3mm; }
+    .pr-steps li { padding: 1.5mm 0 1.5mm 8mm; margin: 0; }
+    .pr-steps li::before { font-size: 12pt; }
+    .pr-about-in { grid-template-columns: 1fr 1fr; gap: 8mm; padding-top: 6mm; break-inside: avoid; }
+    .pr-about h2:not(:first-child) { margin-top: 5mm; }
+}

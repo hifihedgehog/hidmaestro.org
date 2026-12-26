@@ -1,143 +1,185 @@
-HIDMaestro
-Product information | December 24, 2026
+HIDMaestro fact sheet
+December 24, 2026
 
-HIDMaestro is a free, open-source SDK for creating virtual game controllers, keyboards, mice, touchscreens, touchpads and pens on Windows. Applications use its C# API and JSON device profiles to define device identity, submit input, and receive output such as rumble and force feedback. PadForge uses HIDMaestro for virtual controller output. HIDMaestro is available under the MIT license, including for commercial use.
+HIDMaestro is a free, open-source SDK for virtual game controllers, keyboards,
+mice, touchscreens, touchpads and pens on Windows. A program picks one of 344
+device profiles or brings one of its own, and Windows, games, Steam and
+browsers see the name, the IDs and the layout of the real device. Rumble,
+force feedback, lights and sound come back to the program. One DLL holds the
+drivers for x64 and ARM64, so nobody has to install anything else. PadForge,
+foundation-sunshine, Vibepollo and dozens of other public projects use it,
+ship it or build on it.
 
-Website: https://hidmaestro.org/
-Press resources: https://hidmaestro.org/press/
-Current release: v2.4.3, December 24, 2026
-Release notes and downloads: https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.3
-Performance, release over release: https://hidmaestro.org/performance.html
-Platforms: Windows 10 and 11 on x64. Windows 11 on ARM64.
-SDK: C# / .NET 10. The driver and device profiles are embedded in HIDMaestro.Core.dll.
-Price: Free.
-License: MIT. Commercial use is permitted subject to the license terms.
-License text: https://github.com/hifihedgehog/HIDMaestro/blob/v2.4.3/LICENSE
+Website        https://hidmaestro.org/
+Press page     https://hidmaestro.org/press/
+Documentation  https://hidmaestro.org/docs/
+Release        https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.3
+Questions      https://discord.gg/qawTZHVhNH
 
-Architecture
-Applications submit input through the C# SDK. JSON profiles describe device
-identity and reports. On x64 the core HID/XUSB paths use Windows UMDF2. Composite USB
-profiles, and every profile on ARM64, use a signed usbip-win2 transport for USB
-HID, audio and vendor interfaces.
-Output events return to the application, which handles physical-device routing.
-Input API support depends on the selected profile.
-Version 2.0.0 moves device behavior out of code and into the profiles.
-Programs built on HIDMaestro 1.x must move to 2.0.0.
-Version 2.0.1 removes HIDMaestro from a computer, with HIDMaestroUninstall.exe
-from the release ZIP or one call from a program, and installs usbip-win2's
-host controller without usbip-win2's installer or its root-hub filter.
-Version 2.0.2 gives the Steam Deck and Steam Controller personas the motion,
-report timing, unit serials, pad pressure and trigger bits that SDL and Steam
-read from the real controllers.
-Version 2.0.3 makes a removal that includes usbip-win2 take usbip-win2's
-root-hub filter too, which an SDK through 2.0.0 installed.
-Version 2.1.0 fixes frames that arrived late, out of order or twice, keeps the
-Xbox 360 profiles' HID devices alive across a system sleep, and cuts the work
-the SDK, the driver and the USB/IP transport do for each frame.
-Version 2.2.0 adds sinput, an SInput gamepad that SDL opens through its
-SInput driver, and has joypad-steam-input answer the same features command.
-The driver is the 2.1.0 build.
-Version 2.3.0 runs every profile on Windows on ARM64, and each profile
-reads there as the device it is. HIDMaestro has two drivers: the UMDF2
-driver, which it self-signs on each machine, and the USB/IP driver, the
-usbip-win2 host controller it carries. Windows on ARM64 does not allow
-installing a self-signed UMDF2 driver, so every controller there runs on
-the USB/IP driver, as a USB device that Windows' own drivers bind, and a
-program needs no code change. On x64 the UMDF2 driver stays the default,
-and any profile can run on either driver. The DLL builds and signs the
-UMDF2 driver's catalogs itself and no longer carries Windows SDK or WDK
-tools. The UMDF2 driver is the 2.1.0 build.
-Version 2.4.0 adds touchscreens, precision touchpads and pens on both
-drivers, and Windows writes a touchscreen's Device Mode and a touchpad's
-Input Mode as it does for hardware. A USB/IP speaker now drains one 10 ms
-period at a time, as a real pad's does, through usbip-win2's root hub
-filter on HIDMaestro's own hub alone. The UMDF2 driver is 2.4.0.
-Version 2.4.1 puts every button of the dualshock-3 profile where a
-DualShock 3 sends it, with the D-pad and analog L2 and R2, and gives the 23
-Xbox profiles the names Windows' own drivers give the real controllers. On
-UMDF2 the wired Xbox One and Series pads present their HID device as
-045E:02FF, as Windows' own Xbox driver makes a real pad's. Its UMDF2 driver
-is version 2.4.1, the 2.4.0 code under the new version, so the first install
-after an upgrade deploys it.
-Version 2.4.2 decodes every way a host writes state to a DualSense over
-Bluetooth on the three DualSense Bluetooth profiles: report 0x31 in both of
-its framings, and the state packet in reports 0x32 to 0x39. On the UMDF2
-driver a Bluetooth controller's HID device has the path a real Bluetooth
-device of its transport has. Its UMDF2 driver is version 2.4.2, the 2.4.0
-code under the new version, so the first install after an upgrade deploys
-it.
-Version 2.4.3 delivers a virtual mouse's clicks while the user types.
-Through 2.4.2 HIDMaestro's mice on the UMDF2 driver sat in the computer's
-own device container, where Windows groups built-in devices. On the laptop
-it was measured on, which has a precision touchpad, Windows 11 drops the
-left clicks of a mouse there for about 0.7 s after a typed letter or Space.
-Each mouse now has a container of its own, as a separate USB mouse does. A
-create also replaces what a killed program left under its identity key.
-Report 0x09 of the virtual Switch 2 Pro now carries its motion, which the
-Steam client of December 21, 2026 reads. The UMDF2 driver answers a polled
-input report by the ID asked for, and a profile can no longer name a folder
-on another computer. The first install after an upgrade deploys the UMDF2
-driver of 2.4.3.
 
-Setup and validation
-Device creation and driver installation require administrator rights.
-For 2.4.3, the 115-scenario regression battery passed on two systems. On a
-Lenovo Legion Pro 7 16AFR10H laptop (AMD Ryzen 9 9955HX3D, 64 GB DDR5-5600,
-Windows 11 IoT Enterprise LTSC), all 115 scenarios passed. On a Microsoft
-Surface Pro for Business, 12-inch (2nd Edition) (Qualcomm Snapdragon X2 Plus,
-24 GB LPDDR5x-9523, Windows 11 Pro on ARM64), where every controller runs on
-USB/IP, 111 passed and 4 skipped. For 2.4.2 the battery also passed on a
-desktop PC with an ASUS ROG Crosshair X870E Extreme motherboard (AMD Ryzen 9
-9950X3D, 96 GB DDR5-6000, Windows 11 IoT Enterprise LTSC) and on a MeLE
-PCG02 GLE stick PC (Intel Celeron J4125, 8 GB LPDDR4-2133, Windows 10 IoT
-Enterprise LTSC): 110 passed and 5 skipped on each, on the UMDF2 driver,
-leaving out the checks that need a Steam client, a desktop session or Windows
-Sandbox.
-Installation: https://hidmaestro.org/docs/start/installation/
-Platform support: https://hidmaestro.org/docs/start/platform-support/
-Quickstart: https://hidmaestro.org/docs/start/quickstart/
-Testing: https://hidmaestro.org/docs/reference/testing-and-verification/
+HIDMaestro 2.4.3
+----------------
+Version        2.4.3. December 24, 2026
+Price          Free. No paid version, no account, no telemetry
+License        MIT. Commercial products may ship it
+Runs on        Windows 10 and 11 on x64, Windows 11 on ARM64
+For            Programs on .NET 10. In C# or any language that reaches a .NET
+               assembly. NativeAOT works too
+Creates        Gamepads, wheels, flight sticks, keyboards, mice, touchscreens,
+               touchpads, pens and VR controllers
+Profiles       344, from 74 vendors. 247 can be created as they are. 97 carry
+               names and IDs and wait for a descriptor
+Programs read  The name, the IDs, the layout and the bus of the real device.
+               In DirectInput, XInput, SDL3, Raw Input, GameInput,
+               Windows.Gaming.Input, Steam and browsers
+Comes back     Rumble, force feedback, trigger effects, lights and sound. As
+               events, about 0.15 ms after the game writes
+Latency        35 µs. The median of 10,000 button presses, from the program's
+               call until XInput reads the button
+At once        No fixed limit. XInput itself reads four
+Drivers        Two. HIDMaestro's own runs in user mode. Controllers with
+               sound, and every device on ARM64, use the host controller of
+               usbip-win2, a signed kernel-mode driver that HIDMaestro carries
+Users install  Nothing. The drivers come out of the program. Creating a device
+               takes administrator rights
+Download       31 MB. A ZIP for x64 and one for ARM64. The DLL alone has 4.7
+               MB
 
-Performance
-The notes of 2.0.0, 2.0.1, 2.0.2, 2.1.0, 2.3.0, 2.4.0, 2.4.1 and 2.4.2 compare
-each release with the one before it, both builds measured in one session: on
-the Legion Pro 7 laptop through 2.1.0, and from 2.3.0 on a desktop PC with an
-ASUS ROG Crosshair X870E Extreme motherboard (AMD Ryzen 9 9950X3D, 96 GB
-DDR5-6000, Windows 11 IoT Enterprise LTSC). The notes of 2.0.3 and 2.2.0 carry
-no comparison, so the chain treats those two steps as unchanged. The chain
-ends at 2.4.2. No comparison was run for 2.4.3. 2.4.2's comparison read every
-charted path level except process start to the first DualShock 4 controller,
-which read slower: 470.8 to 472.3 ms at the median. Chained from those
-comparisons, 2.4.2 takes 79% of 1.12.0's time from process start to the first
-DualShock 4 controller, 43% of its time to create an Xbox 360 controller, 77%
-of its time from SubmitState to a game's ReadFile on a DualShock 4, and 72% of
-its time for a SubmitState call on an Xbox 360 pad.
-Every tracked path, slower steps included:
-https://hidmaestro.org/performance.html
 
-Adoption
-PadForge is built on HIDMaestro end to end. Other public projects that use,
-ship or build on it include foundation-sunshine, Vibepollo, Sunshine Control
-Panel, Kitsune Input, HandHeld Legend's HHL Gamepad WLAN and
-JoystickGremlinEx, 62 projects in all: https://hidmaestro.org/specs.html#adopters
+The 2.4 releases
+----------------
+2.4.3          December 24, 2026. Virtual mice keep their clicks while
+               somebody types. The virtual Switch 2 Pro sends its motion in
+               the report that Steam's client of December 21 reads
+2.4.2          November 30, 2026. Every form in which a game writes to a
+               DualSense over Bluetooth reaches the program decoded
+2.4.1          November 27, 2026. Every button of the DualShock 3 stands where
+               the real one sends it, and 23 Xbox profiles have the names
+               Windows gives the real controllers
+2.4.0          November 25, 2026. Touchscreens, precision touchpads and pens
 
-References
-Specifications: https://hidmaestro.org/specs.html
-Architecture: https://hidmaestro.org/docs/reference/architecture-overview/
-Input APIs: https://hidmaestro.org/docs/reference/cross-api-coverage/
-Profiles: https://hidmaestro.org/docs/profiles/profile-system/
-Source: https://github.com/hifihedgehog/HIDMaestro
 
-Press assets
-architecture.svg: Architecture overview, 1600 x 960 SVG.
-performance.svg: Release-over-release performance charts, 1600 x 960 SVG.
-hidmaestro-dark-mark.png: Dark conductor mark for light backgrounds, 1024 x 1024 PNG.
-hidmaestro-light-mark.png: Light conductor mark for dark backgrounds, 1024 x 1024 PNG.
+Behind it
+---------
+On GitHub      Since April 2026. github.com/hifihedgehog/HIDMaestro
+Used by        62 public projects. PadForge, foundation-sunshine, Vibepollo,
+               Sunshine Control Panel, Kitsune Input, HHL Gamepad WLAN and
+               JoystickGremlinEx are among them. The whole list
+               (https://hidmaestro.org/specs.html#adopters)
+Tested with    115 scenarios. 2.4.3 passed all 115 on a Lenovo Legion Pro 7
+               with a Ryzen 9 9955HX3D. On a Microsoft Surface Pro with a
+               Snapdragon X2 Plus it passed 111 and skipped 4
+Timed          20 paths, release by release. 18 of them take less time in
+               2.4.2 than in 1.12.0. The other two take 1% and 9% more.
+               Performance (https://hidmaestro.org/performance.html)
 
-Credits
-Nefarius pioneered the UMDF2 controller-driver approach in DsHidMini:
-https://github.com/nefarius/DsHidMini
-The DualShock 3 profile's report descriptor is DsHidMini's, under its BSD 3-Clause license.
-Composite USB profiles use usbip-win2 by Vadym Hrynchyshyn:
-https://github.com/vadimgrn/usbip-win2
-Third-party notices: https://github.com/hifihedgehog/HIDMaestro/blob/v2.4.3/sdk/HIDMaestro.Core/THIRD-PARTY-NOTICES.txt
+
+What it does not do
+-------------------
+There is no Linux and no macOS build. Online play on a PlayStation or a Switch
+asks the controller for a chip that only real hardware has, and HIDMaestro
+does not imitate it. Kernel-level anti-cheat can detect a virtual device, and
+HIDMaestro does not hide one.
+
+
+Virtual controllers. Real identity.
+-----------------------------------
+HIDMaestro is a free C# SDK. A Windows program creates game controllers with
+it that have the name, the IDs, the layout and the habits of a real device,
+and Windows, games, Steam and browsers take each one for that device. 344
+devices come with it: gamepads, wheels, flight sticks, keyboards and mice from
+74 vendors. Each is a file that anybody can read, copy and change. What a game
+sends back, from rumble to the sound for a DualSense's speaker, reaches the
+program as an event. HIDMaestro is open source under the MIT license, and
+commercial products may ship it.
+
+
+Fingers, gestures and a pen.
+----------------------------
+Version 2.4 brings touchscreens, precision touchpads and pens to HIDMaestro. A
+virtual touchpad answers what Windows asks before it turns gestures on, a
+touchscreen takes up to 20 fingers in one report, and a pen has its pressure,
+its tilt and its buttons. It came out on November 25, 2026. HIDMaestro has
+since learned every form in which a game writes to a DualSense over Bluetooth,
+and Xbox controllers carry the names that Windows gives the real ones. The
+newest build, 2.4.3 of December 24, 2026, delivers the clicks of a virtual
+mouse while somebody types.
+
+
+Try it
+------
+It takes two minutes and the .NET 10 runtime
+(https://dotnet.microsoft.com/download/dotnet/10.0).
+1. Unpack the ZIP from the latest release
+   (https://github.com/hifihedgehog/HIDMaestro/releases/latest).
+2. Open a terminal as administrator in the folder HIDMaestroTest and start
+   HIDMaestroTest emulate dualsense.
+3. Open joy.cpl, Steam or a gamepad page in a browser. The DualSense is there,
+   and its stick draws circles.
+4. Type quit to end it. HIDMaestroUninstall.exe takes everything off the PC
+   again.
+
+
+Pictures
+--------
+The pictures are free to use in stories about HIDMaestro, in print, online and
+on video. The credit is HIDMaestro.
+
+hidmaestro-dualsense.jpg
+    Half drawn, half real. A DualSense at the moment
+    its profile becomes a device.
+hidmaestro-what-programs-read.jpg
+    What each program reads. One virtual
+    DualSense, and what HID, SDL3, Chrome, Windows.Gaming.Input and
+    DirectInput say about it.
+hidmaestro-344-profiles.jpg
+    The orchestra. One seat for each of the 344
+    profiles. The 247 filled ones can be created as they are.
+hidmaestro-xbox-series.jpg
+    Xbox Series controller. It takes one XInput
+    slot, with two separate triggers.
+hidmaestro-switch-2-pro.jpg
+    Switch 2 Pro Controller. Steam and SDL start
+    it with its own commands and read its motion.
+hidmaestro-dualshock-4.jpg
+    DualShock 4. Its reports leave every 4 ms at
+    rest, as the real one's do.
+hidmaestro-rumble.jpg
+    Rumble. What a game writes to the controller reaches
+    the program that made it.
+hidmaestro-controller-sound.jpg
+    Sound from the controller. A virtual
+    DualSense has the speaker, the haptics and the microphone of the real one.
+hidmaestro-keyboard-and-mouse.jpg
+    Keyboards and mice. 51 keyboards and 52
+    mice, each with the report descriptor of the real one.
+hidmaestro-touch-and-pen.jpg
+    Touchscreens, touchpads and pens. New in 2.4:
+    up to 20 fingers in one report, and a pen with pressure and tilt.
+hidmaestro-how-it-works.jpg
+    How it works. Input goes one way, and what a
+    game sends back comes the other way.
+hidmaestro-vr-controllers.jpg
+    VR controllers. A left and a right hand for
+    SteamVR.
+hidmaestro-latency.jpg
+    35 µs in a frame. One input beside one frame at 240
+    frames a second.
+hidmaestro-performance.jpg
+    Every release beside the one before. 20 timed
+    paths from 1.12.0 to 2.4.2, with 1.12.0 as 100%.
+
+
+Models and parts
+----------------
+The controllers in the pictures are 3D models by hado
+(https://www.cgtrader.com/designers/hado) and 3doverstock
+(https://www.cgtrader.com/designers/3doverstock), bought on CGTrader under its
+Royalty Free License. The keyboard, the mouse, the tablet, the pen and the VR
+controllers are HIDMaestro's own.
+HIDMaestro's user-mode driver follows the approach of DsHidMini by Nefarius
+Software Solutions (https://github.com/nefarius/DsHidMini). Its USB/IP devices
+use the host controller of usbip-win2 by Vadym Hrynchyshyn
+(https://github.com/vadimgrn/usbip-win2).
+Xbox, PlayStation, DualSense, DualShock, Nintendo Switch, Steam and other
+names belong to their owners. HIDMaestro is not affiliated with them.

@@ -56,7 +56,7 @@ checksum that does not match, as Bluetooth reports of Sony controllers do when t
 damaged, and `CrcChecked` says whether there was one to compare.
 
 A profile of your own gets the same event: describe the report under
-`extendedOutputReport` ([Profile system](../profiles/profile-system.md)).
+`extendedOutputReport` ([Report formats](../profiles/report-formats.md#output-reports)).
 
 ---
 

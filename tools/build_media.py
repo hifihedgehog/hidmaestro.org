@@ -40,6 +40,7 @@ PICTURES.update({
     "tiles/hands":      ((1600, 900), 1600, 62),
     "tiles/deck":       ((2560, 1600, 900), 1600, 62),
     "tiles/padforge":   ((2560, 1600, 900), 1600, 62),
+    "shots/extractor":  ((1960, 1400, 900), 1400, 62),
 })
 # Where a body stands in its picture, as one gray channel. Written as it is.
 MASKS = ["hero/%s-cover" % n for n in PADS]

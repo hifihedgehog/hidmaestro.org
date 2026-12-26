@@ -30,6 +30,8 @@
 
 - **[Profile system](profile-system.md)**
   Each field of the JSON file, how it is checked, and an Xbox 360 profile read line by line.
+- **[Report formats](report-formats.md)**
+  For devices with motion, touch, commands or several USB interfaces: how a profile describes them.
 - **[Contributing profiles](contributing-profiles.md)**
   How to send in the profile of a device you own, and what happens to it.
 - **[HID descriptor builder](../sdk/hid-descriptor-builder.md)**

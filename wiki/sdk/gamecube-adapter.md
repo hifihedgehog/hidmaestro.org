@@ -184,7 +184,7 @@ and any profile can use the same parts:
 - `protocol`: what each command does, its reply, and the 1.2 ms controller read
 - `usbConfiguration.winUsb`: the interface GUID that the binding registers
 
-[Devices with ports and protocols](../profiles/profile-system.md#devices-with-ports-and-protocols)
+[Report formats](../profiles/report-formats.md#several-controllers-in-one-report)
 explains them. The
 [design note](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/design/coexistence.md#the-wii-u-gamecube-adapter-persona)
 has every source and measurement.

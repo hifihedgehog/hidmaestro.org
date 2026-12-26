@@ -146,7 +146,7 @@ device reports.
 
 The fields that describe a whole USB device in a profile (`backend`, `usbConfiguration`,
 `microsoftOs`, `featureStubs`) are explained in
-[Profile system](../profiles/profile-system.md#devices-with-ports-and-protocols).
+[Report formats](../profiles/report-formats.md#whole-usb-devices).
 
 ---
 

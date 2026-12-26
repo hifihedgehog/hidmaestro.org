@@ -121,7 +121,7 @@ All of it is data in the profile
 [`switch2-pro-composite.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/nintendo/switch2-pro-composite.json):
 the registers, the flash image, the command rules and the 64-reply queue are its
 `protocol`, the two reports are programs in its `inputReports`, and the rumble is a
-`decoder`. [Report programs](../profiles/profile-system.md#report-programs-and-stream)
+`decoder`. [Report formats](../profiles/report-formats.md#reports-the-device-builds-itself)
 explains them, and `protocol.orientation` is open to any profile that sends its own
 reports on a clock.
 

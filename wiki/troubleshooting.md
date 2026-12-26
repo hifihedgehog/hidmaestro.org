@@ -98,7 +98,7 @@ foreach (var issue in ctx.ProfileLoadIssues)
     Console.WriteLine($"{issue.File} {issue.JsonPath}: {issue.Reason}");
 ```
 
-Give an edited copy of a catalog profile an ID of its own. [Keys 2.0.0 requires](profiles/profile-system.md#keys-200-requires)
+Give an edited copy of a catalog profile an ID of its own. [Moving from 1.x](start/migration.md#profile-files)
 helps with profiles written for 1.x, and `HIDMaestroProfileCheck.exe` in the release ZIP checks files
 without a program.
 

@@ -255,7 +255,7 @@ stick.SubmitState(new HMGamepadState { HatDegrees = 22.5f });
 | `Mouse`, `Keyboard` and the other complete devices | Counts out of range, a report ID used twice, and a second device without a report ID |
 
 The formats come from three documents of the
-[USB Implementers Forum](https://www.usb.org/document-library): the HID 1.11 specification, the
+[USB Implementers Forum](https://www.usb.org/documents): the HID 1.11 specification, the
 HID Usage Tables and HID PID 1.0. More patterns are in
 [Custom profiles](../profiles/custom-profiles.md).
 

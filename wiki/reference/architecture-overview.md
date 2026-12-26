@@ -96,10 +96,9 @@ and the SDK has no code for a single device.
 | `hmswd.exe` | Administrator, like your program | Ends by itself |
 
 Each controller has a host process of its own on purpose. In one shared host, six controllers and
-the programs that read them waited for each other: that process used nine minutes of processor time
-where separate ones used about two seconds. The
-[measurements](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04)
-are in the repository.
+the programs that read them waited for each other. That process used more than nine minutes of
+processor time in about five minutes, where separate ones used about two seconds each.
+[Issue 3](https://github.com/hifihedgehog/HIDMaestro/issues/3) tells how the problem was found.
 
 ---
 

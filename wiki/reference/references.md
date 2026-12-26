@@ -88,8 +88,6 @@ The repository keeps the evidence behind these pages.
   every mechanism with its measurements.
 - The [design notes](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/design) cover programs
   side by side, devices as data and the output signal.
-- The [investigations](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations) hold
-  traces, registry dumps and disassembly.
 - The [test suite](https://github.com/hifihedgehog/HIDMaestro/tree/master/test/regression) repeats the
   checks on a live computer. [Testing and verification](testing-and-verification.md) says how to run it.
 

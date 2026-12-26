@@ -79,7 +79,7 @@ stick.OutputReceived += (sender, packet) =>
 | `0x1D` | The strength of everything |
 
 The bytes follow section 5 of the
-[HID PID 1.0 specification](https://www.usb.org/document-library). PadForge's
+[HID PID 1.0 specification](https://www.usb.org/documents). PadForge's
 [decoder](https://github.com/hifihedgehog/PadForge) is a complete example in C#.
 
 Keep the handler short. The driver holds the last 64 packets, and the strength of an effect

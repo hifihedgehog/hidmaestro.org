@@ -50,8 +50,7 @@ rumble. Under the class `XnaComposite`, which is on the list, it would find two.
 | `POWER_INFO` | `0x80006380` | Accepted without an effect |
 
 Microsoft has not published these requests. The codes and layouts were read from `xinput1_4.dll` and
-`xusb22.sys` and compared with real controllers
-([investigations](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations)).
+`xusb22.sys` and compared with real controllers.
 
 The first four answers come from the profile. The model
 [`profiles/models/xusb-companion.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/models/xusb-companion.json)

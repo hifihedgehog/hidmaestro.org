@@ -43,6 +43,34 @@ On slow computers `HIDMAESTRO_TIMEOUT_SCALE=2` doubles every time limit.
 
 ---
 
+## The test program
+
+`HIDMaestroTest.exe` is in every release ZIP. The commands that create or remove devices ask for
+administrator rights and end other copies of the program first.
+
+| Command | What it does |
+|---|---|
+| `emulate <id> …` | Creates one controller or several and moves their sticks and buttons |
+| `emulate-file <path>` | Creates a controller from a JSON file for three minutes |
+| `list`, `search <text>`, `info <id>` | Shows the catalog, or one profile with the fields of its report |
+| `backend <id> …` | Says which driver each profile runs on here |
+| `latency <id>` | Measures the time from `SubmitState` until XInput reads a button. An Xbox 360 controller took 82 µs on the Legion Pro 7 |
+| `xusb-vibrate <slot>` | Sends rumble to an XInput slot |
+| `extract-profile` | Lists the HID devices of the computer. With a vendor and a product ID it writes that device's profile |
+| `cleanup` | Removes every HIDMaestro controller, and the driver unless you add `--keep-install` |
+
+While `emulate` runs, it takes commands from the keyboard:
+
+| Typed | Effect |
+|---|---|
+| `0 dualsense` | Controller 0 becomes a DualSense, and the others stay |
+| `remove 1` | Controller 1 leaves |
+| `pause`, `resume` | Input stops, and goes on |
+| `park 0 0.5 0` | The left stick of controller 0 stays halfway to the right. `park off` ends it |
+| `quit` | Removes the controllers and ends the program |
+
+---
+
 ## Checking one controller
 
 `scripts\verify.py` reads running controllers through XInput, DirectInput, HIDAPI,

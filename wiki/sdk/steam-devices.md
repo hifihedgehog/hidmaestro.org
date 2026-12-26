@@ -58,8 +58,9 @@ virtual ones never send mouse or keyboard input, so nothing has to be turned off
 
 The profile is a real unit's USB configuration: product name `Steam Controller`, a serial
 number, device version 3.00 and 150 bytes of configuration for its five interfaces. The
-controller is interface 2, with 64-byte input and feature reports. The serial pair carries
-no controller data.
+controller is interface 2, with 64-byte input and feature reports. An input report begins with
+`01 00 09 40`: version 1, type 9 for a Deck, 64 bytes. The serial pair carries no controller
+data.
 
 Steam also asks a Deck questions: it writes one to the device and reads the answer.
 `ID_GET_ATTRIBUTES_VALUES` (`0x83`) asks for the product ID, the date of the

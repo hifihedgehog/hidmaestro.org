@@ -259,8 +259,8 @@ public Action<long>? OnSubmitLatencyMicros { get; set; }
 
 `SubmitState` writes one frame in the profile's own format. Every API sees it: XInput,
 DirectInput, Raw Input, SDL, browsers and Windows.Gaming.Input. You decide how often. Many
-programs submit 250 to 1,000 times a second, and once per change is enough, because the device
-keeps its last state.
+programs submit 250 to 1,000 times a second. Submitting only when something changes works too,
+because the device stays at its last report.
 
 `SubmitRawReport` sends the bytes of a report you built, without the report ID. The driver adds
 it. Use it for data that `HMGamepadState` has no field for.
@@ -785,7 +785,7 @@ had made is gone.
 | Call or event | Thread |
 |---|---|
 | `InstallDriver`, `CreateController`, `Dispose` | Any. They wait for Windows, so keep them off a user interface thread |
-| `SubmitState` and the other submits | Any. The call takes well under a microsecond for a gamepad |
+| `SubmitState` and the other submits | Any. The call takes less than a microsecond for a gamepad |
 | `HMPort` calls | Any, also several at once |
 | `PublishPidPool` and the other force feedback calls | Any |
 | `HMDeviceExtractor` | Any |

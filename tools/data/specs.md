@@ -133,7 +133,7 @@ When a program is closed by force, its next start removes what it left and has a
 HIDMaestro.Core.dll holds all profiles, both drivers and their helpers for x64 and ARM64, in {dll}. It takes what the PC needs. No second package, no setup program, nothing for your users to find.
 
 ## InstallDriver()
-One call makes a certificate on the PC, signs the driver with it and installs it. No test mode, no purchased certificate, no restart. When the driver is current the call does nothing. It replaces an older one and never goes back from a newer one. See [Installation](/docs/start/installation/).
+One call makes a certificate on the PC, signs the driver with it and installs it. It needs no test mode and no restart. When the driver is current the call does nothing. It replaces an older one and never goes back from a newer one. See [Installation](/docs/start/installation/).
 
 ## User mode
 HIDMaestro's own code runs in user mode, where a bug cannot crash Windows. For most profiles on x64, no kernel-mode driver is installed at all.

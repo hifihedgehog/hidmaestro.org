@@ -419,6 +419,8 @@ def _tables(soup):
             heads = [_text(cell) for cell in rows[0]]
             long = [at for at in range(1, columns) if heads[at].lower() in PLAIN or max(len(row[at]) for row in body) > LONG_VALUE]
             named = [at for at in range(1, columns) if heads[at] and not (long == [at] and heads[at].lower() in PLAIN)]
+            if columns == 3 and set(long) & set(named):
+                long = [1, 2]   # two names in one row, both above their value
             table["class"].append("pf-table--rows")
             table["style"] = ";".join('--c%d:"%s"' % (at + 1, heads[at].replace("\\", "\\\\").replace('"', '\\"')) for at in named)
             table["data-long"] = " ".join(str(at + 1) for at in long)
@@ -430,6 +432,7 @@ def _tables(soup):
 # table are narrower than a line of text. A mark at the start of a word, and a
 # short ending such as .cs, stay where they are.
 LONG_CODE, LONG_IN_TABLE = 24, 17
+SCRAP = 3
 JOINTS = re.compile(r"(?<=[^\s(\[][/\\._:(])(?=[^/\\._:()])(?!\w{1,4}\W*$)|(?<=\w)(?=<\w)")
 HUMPS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=\w[A-Z])(?=[A-Z][a-z])")
 
@@ -439,7 +442,15 @@ def _parts(name, longest=LONG_CODE):
     parts = []
     for part in JOINTS.split(name):
         parts += HUMPS.split(part) if len(part) >= longest else [part]
-    return parts
+    whole = [parts[0]]   # HM, C:\ and W do not stand alone
+    for part in parts[1:]:
+        if len(whole[-1]) <= SCRAP:
+            whole[-1] += part
+        else:
+            whole.append(part)
+    if len(whole) > 1 and len(whole[-1]) <= SCRAP:
+        whole[-2:] = [whole[-2] + whole[-1]]
+    return whole
 
 
 def _pieces(text, longest=LONG_CODE):

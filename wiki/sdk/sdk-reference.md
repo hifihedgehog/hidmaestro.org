@@ -11,7 +11,7 @@ The deep-dive subjects each get their own page:
 - [Output Passthrough](output-passthrough.md): `OutputReceived` event, `HMOutputPacket`, `HMOutputSource`.
 - [OEM Name Override](oem-name-override.md): `HMOemNameOverride.Set` / `Clear` / `RecoverOrphans` / `ListActive`.
 - [Wii U GameCube Adapter](gamecube-adapter.md): `HMController.Ports`, `DeviceProtocol` and `BindWinUsb` on a four-port adapter.
-- [Programs Side by Side](programs-side-by-side.md): what programs that embed HIDMaestro on one machine can expect of each other.
+- [Programs Side by Side](programs-side-by-side.md): what programs that embed HIDMaestro on one computer can expect of each other.
 - [Custom Profiles](../profiles/custom-profiles.md): the `HMProfileBuilder` patterns.
 - [Profile Extractor](../profiles/profile-extractor.md): `HMDeviceExtractor` API used by the GUI tool.
 
@@ -85,7 +85,7 @@ public IReadOnlyList<HMProfileLoadIssue> ProfileLoadIssues { get; }   // v2.0.0
 
 `LoadDefaultProfiles` loads the embedded catalog (344 entries shipping inside `HIDMaestro.Core.dll`) and returns the count added. An id already loaded refuses the later file.
 
-`LoadProfilesFromDirectory(path)` loads `*.json` from a directory matching the [Profile System](../profiles/profile-system.md) schema. Useful for shipping a curated subset, or for hot-loading runtime-modified profiles. Schema validation files (`schema.json`) are skipped, and so is a `models` folder at the directory's top, which holds named device models and identity defaults for the directory's profiles (see [Device models](../profiles/profile-system.md#device-models-v200)). Files load recursively, in ordinal path order. Does not auto-load the embedded catalog: call both if you want catalog + custom.
+`LoadProfilesFromDirectory(path)` loads `*.json` from a directory matching the [Profile System](../profiles/profile-system.md) schema. Useful for shipping a curated subset, or for hot-loading runtime-modified profiles. Schema validation files (`schema.json`) are skipped, and so is a `models` folder at the directory's top, which holds named device models and identity defaults for the directory's profiles (see [Device models](../profiles/profile-system.md#device-models)). Files load recursively, in ordinal path order. Does not auto-load the embedded catalog: call both if you want catalog + custom.
 
 As of v2.0.0 profiles load strictly, and no load throws for a file's content. A file that does not parse, a key the schema lacks, a key written twice, a value a check refuses, a removed spelling or an id already loaded refuses the file, and `ProfileLoadIssues` lists it:
 
@@ -123,19 +123,19 @@ public void FinalizeNames();
 Throws:
 
 - `ArgumentNullException` if `profile` is null.
-- `HMResourceInUseException` when a live controller anywhere on the machine, in this program or another, holds the identity key, or when no transport index is free. It derives from `InvalidOperationException`. For an identity key a v2.0.0 or later program holds, it names that program. See [Exceptions](#exceptions-v200) for the other cases.
+- `HMResourceInUseException` when a live controller anywhere on the machine, in this program or another, holds the identity key, or when no transport index is free. It derives from `InvalidOperationException`. For an identity key a v2.0.0 or later program holds, it names that program. See [Exceptions](#exceptions) for the other cases.
 - `HMPayloadMissingException` when this build lacks what the profile runs on: the UMDF2 driver, or the USB/IP transport for a composite persona. Thrown before any machine-wide step.
 - `HMProfileException` (v2.0.0) for every defect of the profile itself, before any machine-wide step: no descriptor, a descriptor hex string that is not whole hex bytes, a layout that does not fit the descriptor, and a device model that does not compile. It derives from `InvalidOperationException` and names the profile, its file, the JSON path and the reason. It replaces the `ArgumentException` a profile with no descriptor threw and the `HMLayoutValidationException` a layout threw, which a create no longer throws.
-- `HMDriverVersionException` (v2.0.0) once the device has started, when its driver does not serve this SDK's protocol 4 or could not read a value the create wrote. The create removes its device first. See [Exceptions](#exceptions-v200).
+- `HMDriverVersionException` (v2.0.0) once the device has started, when its driver does not serve this SDK's protocol 4 or could not read a value the create wrote. The create removes its device first. See [Exceptions](#exceptions).
 - `InvalidOperationException` if device-node creation fails or the driver install fails, and when the driver fails the device's start, within one 25 ms poll, naming the device and its problem code. As of v2.0.0 a failed start waits while Windows has a device installation pending, unless the driver set its error word, since a device Windows flagged for reinstall fails its start until the queued install restarts it. A wait that runs out fails the create on any problem the device shows. A create that fails after its device exists removes that device by its instance ID. As of v2.0.0 also when another program holds the machine-wide PnP lock for ten minutes, when the device's prior life is still there after its removal, when the wait for Windows' pending installs fails, when what the registration gate removed comes back three times, and when a gamepad or XUSB companion is not made, where the create used to succeed without it. See [Registrations and removals](programs-side-by-side.md#registrations-and-removals).
 
 A create waits up to 30 seconds for Windows' pending device installs before it registers a devnode, through `CMP_WaitNoPendingInstallEvents`. Learn says not to call that function "while processing any events inside of a system-initiated callback function that is expected to return within a short amount of time", which includes a service's `ServiceMain` and its control handler ([CM_WaitNoPendingInstallEvents](https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_waitnopendinginstallevents)), so a service should not call `CreateController` from either.
 
 The returned `HMController` is live. Dispose it to remove the device, or dispose the entire context to remove all controllers it owns.
 
-`CreateControllerAt(index, profile)` is the same except it pins to a slot of this context. Used by live profile-switch workflows where you want to dispose the controller at slot N and replace it with a different profile while keeping N stable. Throws `InvalidOperationException` if the slot is in use, and `ArgumentOutOfRangeException` for a negative index. The transport index is N when no other program on the machine uses N, and otherwise the lowest free index, from 64 while a program built on v1.12.0 runs (see [`TransportIndex`](#transport-index-and-driver-version-v200)).
+`CreateControllerAt(index, profile)` is the same except it pins to a slot of this context. Used by live profile-switch workflows where you want to dispose the controller at slot N and replace it with a different profile while keeping N stable. Throws `InvalidOperationException` if the slot is in use, and `ArgumentOutOfRangeException` for a negative index. The transport index is N when no other program on the machine uses N, and otherwise the lowest free index, from 64 while a program built on v1.12.0 runs (see [`TransportIndex`](#transport-index-and-driver-version)).
 
-#### Identity keys (v1.8.0)
+#### Identity keys
 
 The `identityKey` overloads give the controller a durable identity. Every device path, the ContainerId and, for a USB/IP persona, the USB serial derive from the key, so a controller created again with the same key comes back at the same paths after a dispose, a process restart, a reboot or a driver upgrade. Programs that store a binding against a device path (SDL joystick path, RawInput name, GameInput device path) or a USB serial (Steam's per-controller configuration) keep it across those lives. Two upgrades gave some devices on the UMDF2 driver a new path once: v2.4.2 the Bluetooth profiles and v2.4.3 the USB mice. v2.4.3 also gave every mouse a new ContainerId.
 
@@ -183,7 +183,7 @@ public sealed class HMController : IDisposable
 }
 ```
 
-### Transport index and driver version (v2.0.0)
+### Transport index and driver version
 
 ```csharp
 public int TransportIndex { get; }
@@ -191,11 +191,11 @@ public IReadOnlyList<string> SectionNames { get; }
 public Version? DriverVersion { get; }
 ```
 
-`TransportIndex` is the machine-wide index the controller's shared sections, events, owner pipe and registry key are named with, and the `ControllerIndex` the driver reads. A program running alone gets its slot number here, as every release before v2.0.0 did. When another program on the machine already uses that index, the controller gets the lowest free one, so the value can differ between runs. While a program built on v1.12.0 runs, the search starts at 64: slot 0 on 64, slot 1 on 65. A keyless controller's identity, paths and container id, every controller's HID serial and MAC bytes, a byte of the XUSB capabilities, the USB/IP bus id and a keyless composite's USB serial and instance id move with the index. A keyed controller keeps its paths and container id. A program restarted after a crash gets its old index back only when it is 64 or more. See [Programs Side by Side](programs-side-by-side.md#transport-index).
+`TransportIndex` is the machine-wide index the controller's shared sections, events, owner pipe and registry key are named with, and the `ControllerIndex` the driver reads. A program running alone gets its slot number here, as every release before 2.0.0 did. When another program on the computer already uses that index, the controller gets the lowest free one, so the value can differ between runs. While a program built on 1.12.0 runs, the search starts at 64: slot 0 on 64, slot 1 on 65. A keyless controller's identity, paths and container id, every controller's HID serial and MAC bytes, a byte of the XUSB capabilities, the USB/IP bus id and a keyless composite's USB serial and instance id move with the index. A keyed controller keeps its paths and container id. A program restarted after a crash gets its old index back only when it is 64 or more. See [Programs Side by Side](programs-side-by-side.md#transport-index).
 
-`SectionNames` lists the kernel object names of the controller's shared-memory contract: `Global\HIDMaestroInput<N>`, `InputEvent`, `CompanionInputEvent`, `InputAck`, `InputAckEvent`, `Output`, `OutputEvent`, `PidState` and `Version`, each with the same `Global\HIDMaestro` prefix and `<N>` suffix, then the owner pipe `\\.\pipe\HIDMaestroOwner<N>`. A create makes the owner pipe first, before any section. When a v1.12.0 program started on the same index meanwhile, the create is refused there, and nothing of that program's is written over. Native writers that open the sections themselves read the names here rather than assuming N is the slot. See [Shared Memory Protocol](../reference/shared-memory-protocol.md).
+`SectionNames` lists the kernel object names of the controller's shared-memory contract: `Global\HIDMaestroInput<N>`, `InputEvent`, `CompanionInputEvent`, `InputAck`, `InputAckEvent`, `Output`, `OutputEvent`, `PidState` and `Version`, each with the same `Global\HIDMaestro` prefix and `<N>` suffix, then the owner pipe `\\.\pipe\HIDMaestroOwner<N>`. A create makes the owner pipe first, before any section. When a 1.12.0 program started on the same index meanwhile, the create is refused there, and nothing of that program's is written over. Native writers that open the sections themselves read the names here rather than assuming N is the slot. See [Shared Memory Protocol](../reference/shared-memory-protocol.md).
 
-`DriverVersion` is the version of the HIDMaestro driver the controller runs on, as the driver reports it in `Global\HIDMaestroVersion<N>`. It is null until the driver has started the device, on a driver older than v2.0.0, which reports none, and on a composite persona, which runs on the USB/IP transport.
+`DriverVersion` is the version of the HIDMaestro driver the controller runs on, as the driver reports it in `Global\HIDMaestroVersion<N>`. It is null until the driver has started the device, on a driver older than 2.0.0, which reports none, and on a composite persona, which runs on the USB/IP transport.
 
 ### Input
 
@@ -208,13 +208,13 @@ public void SubmitRawReport(ReadOnlySpan<byte> report);
 
 For a profile with an XUSB companion (`"xinput": {"via": "xusbCompanion"}`), the same call also packs a 14-byte GIP-format buffer for the companion to read on `IOCTL_XUSB_GET_STATE`. Every other profile skips this packing entirely (~60-80 instructions per frame saved).
 
-`SubmitRawReport(report)` pushes a raw HID input report for data `HMGamepadState` doesn't model, such as vendor extensions. Pass **data bytes only**: do NOT include a Report ID prefix. The driver prepends the Report ID automatically. For profiles with no Report ID, pass the full report as-is. As of v2.0.0 that report is the one the SDK tells the driver: the descriptor's first input report with game pad fields, a keyboard's or mouse's first input report, or the profile's `dataReportId`, at the profile's `inputReportSize` when it sets one. See [The report a data frame fills](../profiles/profile-system.md#the-report-a-data-frame-fills-v200).
+`SubmitRawReport(report)` pushes a raw HID input report for data `HMGamepadState` doesn't model, such as vendor extensions. Pass **data bytes only**: do NOT include a Report ID prefix. The driver prepends the Report ID automatically. For profiles with no Report ID, pass the full report as-is. Since 2.0.0 that report is the one the SDK tells the driver: the descriptor's first input report with game pad fields, a keyboard's or mouse's first input report, or the profile's `dataReportId`, at the profile's `inputReportSize` when it sets one. See [The report a data frame fills](../profiles/profile-system.md#the-report-a-data-frame-fills).
 
-Throws `ArgumentException` if `report` is empty or exceeds the 256-byte shared-section payload capacity. `SubmitRawExtendedReport` takes a whole report of up to 1024 bytes as of v2.4.0, where it took 80. A UMDF2 driver older than 2.4.0 carries 80 bytes, so on one the SDK refuses a longer report, or a verbatim frame past 80 bytes, with `NotSupportedException` before any byte goes. A device that builds its own reports (`HMProfile.BuildsItsOwnReports`: `switch-pro`, `switch-pro-usb`, `dualshock-3-full` and `switch2-pro-controller-composite`) takes `SubmitRawReport` and `SubmitRawExtendedReport` as its state block, verbatim and of the state block's size, and throws `ArgumentException` naming the size for any other length. Which report it sends, and when, belongs to the device. See [Switch 2 Pro with Motion](switch2-pro.md).
+Throws `ArgumentException` if `report` is empty or exceeds the 256-byte shared-section payload capacity. `SubmitRawExtendedReport` takes a whole report of up to 1024 bytes since 2.4.0, where it took 80. A UMDF2 driver older than 2.4.0 carries 80 bytes, so on one the SDK refuses a longer report, or a verbatim frame past 80 bytes, with `NotSupportedException` before any byte goes. A device that builds its own reports (`HMProfile.BuildsItsOwnReports`: `switch-pro`, `switch-pro-usb`, `dualshock-3-full` and `switch2-pro-controller-composite`) takes `SubmitRawReport` and `SubmitRawExtendedReport` as its state block, verbatim and of the state block's size, and throws `ArgumentException` naming the size for any other length. Which report it sends, and when, belongs to the device. See [Switch 2 Pro with Motion](switch2-pro.md).
 
 The output of either method becomes visible through every downstream API simultaneously: `XInputGetState`, `joy.cpl`, browser Gamepad, SDL3, WGI. See [Cross-API Coverage](../reference/cross-api-coverage.md) for the per-API translation.
 
-### Keyboards and mice (v1.12.0)
+### Keyboards and mice
 
 ```csharp
 public void SubmitMouse(in HMMouseState state);
@@ -231,7 +231,7 @@ Each submit method packs into the reports the profile's descriptor declares and 
 
 On a keyboard or mouse, `DeliversEveryReport` is true and each submit returns once the previous report has been delivered, at most one report per millisecond. `ReleasesOnConsumerExit` is true when the driver lets go of every held key and button if the process ends without disposing. `KeyboardLeds` holds the LED state Windows last sent, and `KeyboardLedsChanged` raises each change. See [Keyboards and Mice](keyboards-and-mice.md).
 
-### Touchscreens, touchpads and pens (v2.4.0)
+### Touchscreens, touchpads and pens
 
 ```csharp
 public void SubmitTouch(ReadOnlySpan<HMTouchContact> contacts, HMMouseButtons buttons = HMMouseButtons.None);
@@ -245,7 +245,7 @@ public int? TouchDeviceMode { get; }
 
 `TouchDeviceMode` is the Device Mode or Input Mode Windows last wrote to the configuration collection, or null until it writes one: 2 for a touchscreen's multiple input, 3 when Windows reads a touchpad's own reports. See [Touchscreens, Touchpads and Pens](touch-and-pen.md).
 
-### Ports, device protocols and WinUSB (v2.0.0)
+### Ports, device protocols and WinUSB
 
 ```csharp
 public HMPortSet Ports { get; }
@@ -253,9 +253,9 @@ public HMDeviceProtocol? DeviceProtocol { get; }
 public HMWinUsbBinding BindWinUsb();
 ```
 
-`Ports` holds the controller ports of a device that carries several controllers in one report, as the profile's `extendedReport.ports` declares them. It is empty for a profile with one controller. On a device with ports, `SubmitState` submits to port 1. See [HMPortSet and HMPort](#hmportset-and-hmport-v200).
+`Ports` holds the controller ports of a device that carries several controllers in one report, as the profile's `extendedReport.ports` declares them. It is empty for a profile with one controller. On a device with ports, `SubmitState` submits to port 1. See [HMPortSet and HMPort](#hmportset-and-hmport).
 
-`DeviceProtocol` is set for a USB/IP device whose profile declares a `protocol`, and null otherwise. See [HMDeviceProtocol](#hmdeviceprotocol-v200).
+`DeviceProtocol` is set for a USB/IP device whose profile declares a `protocol`, and null otherwise. See [HMDeviceProtocol](#hmdeviceprotocol).
 
 `BindWinUsb` binds WinUSB to this controller's virtual USB/IP device so libusb hosts such as Dolphin can open it, for a profile that declares `usbConfiguration.winUsb`. Nothing the device reports changes, and the driver goes on this device's devnode alone. The binding is recorded. When usbip-win2 imports the device again after a dropped connection, the binding moves to the devnode it came back on.
 
@@ -267,7 +267,7 @@ A restore never changes the driver of a present devnode, so a device that sits o
 | `AlreadyBound` | The device already carried WinUSB, libusbK or libusb0, a driver libusb opens, for example from Zadig. Nothing changed. |
 | `OtherDriver` | The device carries a driver from outside Windows, which this call leaves alone. Nothing changed. |
 
-Throws `InvalidOperationException` when the profile runs on the UMDF2 driver or declares no `winUsb`, when the device does not appear within 10 s, when WinUSB does not start on the devnode within 10 s, when another program holds the machine-wide WinUSB lock for two minutes or the deploy lock for ten, and when no driver Windows has for the device ranks above the package, which would let Windows choose it for every real device of that kind. Throws `TimeoutException` when the registry ledger's lock, or v1.12.0's mutex beside it, stays held for 30 s, scaled by `HIDMAESTRO_TIMEOUT_SCALE`, and `ObjectDisposedException` when the controller is disposed while the call waits. See [Wii U GameCube Adapter](gamecube-adapter.md).
+Throws `InvalidOperationException` when the profile runs on the UMDF2 driver or declares no `winUsb`, when the device does not appear within 10 s, when WinUSB does not start on the devnode within 10 s, when another program holds the machine-wide WinUSB lock for two minutes or the deploy lock for ten, and when no driver Windows has for the device ranks above the package, which would let Windows choose it for every real device of that kind. Throws `TimeoutException` when the registry ledger's lock, or 1.12.0's mutex beside it, stays held for 30 s, scaled by `HIDMAESTRO_TIMEOUT_SCALE`, and `ObjectDisposedException` when the controller is disposed while the call waits. See [Wii U GameCube Adapter](gamecube-adapter.md).
 
 ### Output (rumble / haptics / FFB / LEDs)
 
@@ -283,7 +283,7 @@ Handlers run on that thread, **not the consumer's UI thread**. Marshal back to U
 
 See [Output Passthrough](output-passthrough.md) for the wire format and consumer-side decoding patterns.
 
-### Output (parsed-field, v1.3.5+)
+### Output (parsed-field, 1.3.5+)
 
 ```csharp
 public event EventHandler<HMOutputDecodedEventArgs>? OutputDecoded;
@@ -299,7 +299,7 @@ public sealed class HMOutputDecodedEventArgs : EventArgs
 
 Fires alongside `OutputReceived` whenever an inbound output report matches the profile's `extendedOutputReport.reportId`. `Fields` is keyed by the JSON spec's `semantic` names; values map to runtime types per the field type (see [Profile System](../profiles/profile-system.md) / [Output Passthrough](output-passthrough.md) for the type table).
 
-Use `OutputDecoded` when the profile JSON describes the byte layout (Sony BT 0x31 in v1.3.5; future profiles by JSON addition only). Fall back to `OutputReceived` for raw bytes or for profiles without an `extendedOutputReport` block.
+Use `OutputDecoded` when the profile JSON describes the byte layout (Sony BT 0x31 in 1.3.5; future profiles by JSON addition only). Fall back to `OutputReceived` for raw bytes or for profiles without an `extendedOutputReport` block.
 
 ```csharp
 ctrl.OutputDecoded += (_, e) =>
@@ -336,7 +336,7 @@ The four shared-section publish/read methods. The driver answers `HidD_GetFeatur
 
 `PublishPidPool` is the gate: until called at least once, the driver returns `STATUS_NO_SUCH_DEVICE` for the Pool Report so DirectInput cleanly concludes "device exists but no FFB" rather than retrying. First call enables FFB on this controller; subsequent calls update pool state.
 
-`PublishPidBlockLoad` is now optional (v1.1.37+). The driver allocates EBIs synchronously inside its `SetFeature(0x11 Create New Effect)` IOCTL handler: the consumer reads the assigned EBI via `GetCurrentPidBlockLoad` rather than writes its own. Manual writes are still supported (overwrite the driver's allocation) but no longer needed for the canonical handshake.
+`PublishPidBlockLoad` is now optional (1.1.37+). The driver allocates EBIs synchronously inside its `SetFeature(0x11 Create New Effect)` IOCTL handler: the consumer reads the assigned EBI via `GetCurrentPidBlockLoad` rather than writes its own. Manual writes are still supported (overwrite the driver's allocation) but no longer needed for the canonical handshake.
 
 `PublishPidState` reflects current device state for the most-recently-referenced effect: paused, actuators enabled, safety switch, effect playing, etc. Update on Effect Operation Start/Stop, Device Reset, Device Pause, or Actuators Enable/Disable.
 
@@ -350,7 +350,7 @@ public void Dispose();
 
 Removes the virtual device from PnP, frees the per-controller shared memory section, signals the output-polling thread to stop, and releases handles. Idempotent: safe to call multiple times. Called automatically when the owning `HMContext` is disposed.
 
-As of v2.0.0 each devnode removal holds the machine-wide PnP lock from its call through its removal test, so a dispose waits while another program registers or removes a device. Called from the program's own `ProcessExit` handler, that wait comes out of one 10-second budget the process shares, and a controller it cuts short keeps its devices and its record entry for the SDK's exit handler or the next sweep. See [Registrations and removals](programs-side-by-side.md#registrations-and-removals).
+Since 2.0.0 each devnode removal holds the machine-wide PnP lock from its call through its removal test, so a dispose waits while another program registers or removes a device. Called from the program's own `ProcessExit` handler, that wait comes out of one 10-second budget the process shares, and a controller it cuts short keeps its devices and its record entry for the SDK's exit handler or the next sweep. See [Registrations and removals](programs-side-by-side.md#registrations-and-removals).
 
 The public `HIDMaestro.Internal` calls changed with it. `DeviceManager.WaitForDeviceRemoval(id, timeout)` waits for the DEVICEINSTANCEREMOVED notification of a devnode present at the call, up to 2 s past the devnode's leaving, where it returned once a locate failed. A HID child removed with its parent counts on the parent's notification. `DeviceManager.RemoveDevice` and `RemoveOrphanHidChildren` take the PnP lock, so they need an elevated process to touch a present devnode, and `RemoveDevice` throws `InvalidOperationException` with nothing removed when another program holds the lock for ten minutes.
 
@@ -451,7 +451,7 @@ public enum HMAxis : ushort
 
 The enum value encodes `(UsagePage << 8) | Usage` so it's a stable identifier consumers can switch on. Generic Desktop covers stick, trigger, slider, dial, wheel, and the velocity (Vx/Vy/Vz/Vbrx/Vbry/Vbrz/Vno) usages. Simulation Controls covers the analog flight, automotive, marine, and cycling control set.
 
-### Hat priority chain (v1.3.4)
+### Hat priority chain
 
 The encoder picks the first non-null in the order: `HatDegrees` &rarr; `HatHundredths` &rarr; `HatRaw` &rarr; `Hat`. Use:
 
@@ -616,7 +616,7 @@ Profiles are immutable. Mutation goes through `HMProfileBuilder.FromProfile(exis
 
 `ButtonMap` is the optional remapping table from `HMButton` bit position (index into the array) to descriptor button index (the value). Null = identity (Xbox layout). Sony's table reorders so Cross/Circle/Square/Triangle land at the right bit.
 
-Two extensions since v1.5.1. A `-1` entry means the profile does not carry that button: the bit is dropped instead of falling through to identity, which is what stopped `HMButton.Share` from aliasing onto the PS button on Sony pads. And a value at or past the declared button count addresses the contiguous 1-bit vendor-page run that continues the button array, when the descriptor has one. The DualSense family declares 15 buttons and then a 13x1-bit vendor field, and the Edge's back paddles and Fn buttons live in that field's bits on real hardware, invisible to DirectInput but read from the raw report by SDL, Steam Input and DS4Windows. The Edge profiles map them there (16 = left Fn 0x10 through 19 = right paddle 0x80), so the descriptor stays byte-identical to a real Edge's.
+Two extensions since 1.5.1. A `-1` entry means the profile does not carry that button: the bit is dropped instead of falling through to identity, which is what stopped `HMButton.Share` from aliasing onto the PS button on Sony pads. And a value at or past the declared button count addresses the contiguous 1-bit vendor-page run that continues the button array, when the descriptor has one. The DualSense family declares 15 buttons and then a 13x1-bit vendor field, and the Edge's back paddles and Fn buttons live in that field's bits on real hardware, invisible to DirectInput but read from the raw report by SDL, Steam Input and DS4Windows. The Edge profiles map them there (16 = left Fn 0x10 through 19 = right paddle 0x80), so the descriptor stays byte-identical to a real Edge's.
 
 `AxisMap` is the optional axis semantic override. Keys are hex HID usage codes (e.g. `"0x32"` for Z), values are semantic names (`"leftStickX"`, `"rightTrigger"`, etc.). Sony profiles override `Z/Rz &rarr; rightStick` and `Rx/Ry &rarr; triggers` because Sony's descriptor uses Generic Desktop usages differently from Xbox's.
 
@@ -637,7 +637,7 @@ Registering it is idempotent and safe even when SDL already has a mapping for th
 
 `AvailableAxes` returns every `HMAxis` the descriptor declares as an analog input, in descriptor order. Combined with `state.Axes`, this is the discovery + drive pair for descriptor-aware binding UIs ("Map physical input to virtual axis: \[dropdown of AvailableAxes\]") without hard-coding which axes a given profile exposes. Empty array when the profile has no descriptor.
 
-### `Layout` and the simple-slot framework (v1.3.9)
+### `Layout` and the simple-slot framework
 
 `HMProfile.Layout` is a discriminated union with 16 concrete kinds: `gamepad`, `joystick`, `flight_stick`, `hotas`, `wheel`, `pedals`, `shifter`, `handbrake`, `single_axis_accessory`, `arcade_stick`, `dance_pad`, `guitar`, `motion_wand`, `remote`, `controller_adapter`, `unspecified`. Each kind carries the structured fields that make sense for it (sticks, triggers, pedals, wheel rotation range, hat location, paddle count, rumble kind, IMU presence). Consumers render the right widget per profile by matching the layout's kind:
 
@@ -862,7 +862,7 @@ public static class HMOemNameOverride
 
 ---
 
-## HMPortSet and HMPort (v2.0.0)
+## HMPortSet and HMPort
 
 The controller ports of a device that carries several controllers in one report, such as a multi-port adapter, a multitap or a receiver. Get the set from `HMController.Ports`.
 
@@ -916,7 +916,7 @@ Each port has its own connection, input and output. The device sends one report 
 
 `OutputNames` are each port's output fields, as the profile's `extendedOutputReport.ports` declares them. `GetOutput` returns the host's last value for one: zero until a host sets it, and again after the device returns to its initial state at a port reset or detach. It throws `ArgumentException` for a name the ports do not declare, and `InvalidOperationException` on a device with no `extendedOutputReport.ports`. `OutputChanged` is raised on the controller's output thread when a host changes one of the port's fields, and when that return sets one back to zero. Handlers must be thread-safe. An exception a handler throws is caught and dropped, as `OutputReceived` drops them.
 
-## HMDeviceProtocol (v2.0.0)
+## HMDeviceProtocol
 
 The protocol of a USB/IP device whose profile declares a `protocol`: the registers and counters the host's commands and the device's clock set, and the host poll the device is served at. Get it from `HMController.DeviceProtocol`.
 
@@ -937,7 +937,7 @@ public sealed class HMDeviceProtocol
 
 `DescriptorPollInterval` is the poll period the input endpoint's descriptor gives, as Windows schedules it. `HostPollInterval` is the period the device is served at. Set it faster for a host that polls the device more often than its descriptor asks, as Melee players' adapter overclock does. The descriptors never change. Windows polls a low-speed interrupt endpoint every 8, 16 or 32 ms, a full-speed one every 1, 2, 4, 8, 16 or 32 ms and a high-speed one every 125, 250 or 500 microseconds or 1, 2 or 4 ms, and any other value throws `ArgumentOutOfRangeException`. The setter throws `InvalidOperationException` on a device that builds its reports and sends them on its own clock, such as `switch2-pro-controller-composite`, and on one whose protocol names no input endpoint, such as `steam-controller-2`.
 
-## HMBuildInfo (v2.0.0)
+## HMBuildInfo
 
 What this build of `HIDMaestro.Core.dll` carries. Official releases carry everything. A build from source can leave payloads out (see [Build and Release](../reference/build-and-release.md)), and then refuses whatever needs them with `HMPayloadMissingException` before any machine-wide step.
 
@@ -953,9 +953,9 @@ public static class HMBuildInfo
 public enum HMPayload { Driver = 0, UsbipTransport = 1, OpenVrDriver = 2 }
 ```
 
-Each answer is read once from the assembly's own embedded resources, so it describes the bytes the build holds, whatever settings built it. `DriverArchitectures` lists the architectures the UMDF2 driver is carried for, and every controller except a composite persona needs the one matching the machine. `UsbipArchitectures` lists them for the USB/IP transport composite personas ride, and is empty in a build made with `HMSkipUsbip`. `IsComplete` is true when the build carries both for x64 and ARM64, and the OpenVR driver. `HMContext.IsUsbipBackendAvailable` is false in a build without the transport for the machine.
+Each answer is read once from the assembly's own embedded resources, so it describes the bytes the build holds, whatever settings built it. `DriverArchitectures` lists the architectures the UMDF2 driver is carried for, and every controller except a composite persona needs the one matching the computer. `UsbipArchitectures` lists them for the USB/IP transport composite personas ride, and is empty in a build made with `HMSkipUsbip`. `IsComplete` is true when the build carries both for x64 and ARM64, and the OpenVR driver. `HMContext.IsUsbipBackendAvailable` is false in a build without the transport for the computer.
 
-## Exceptions (v2.0.0)
+## Exceptions
 
 All four derive from `InvalidOperationException`, so code that catches that keeps working.
 
@@ -991,13 +991,13 @@ public sealed class HMPayloadMissingException : InvalidOperationException
 }
 ```
 
-`HMResourceInUseException` is thrown by a create that asks for something another live controller holds: its identity key, a transport index when none is left, or the ParentIdPrefix its identity derives. It is also thrown when a v1.12.0 program starts on the create's transport index during the create, when another program made one of the index's events after the index was chosen, and for a key a context of the same process dropped without `Dispose` still holds. As of v2.4.3 it is thrown as well when a device that a closed program left under the key cannot be removed, and the message names the device. One with the new controller's own instance ID gives a plain `InvalidOperationException` instead. A refused create removes only what it made, so the other program's devices and configuration stay. When no index is left because other programs made objects under the SDK's names, the message counts those indices and names one. The owner fields are set only for an identity key that a program built on HIDMaestro 2.0.0 or later holds. Every other refusal leaves them null, and names the holder in its message at most.
+`HMResourceInUseException` is thrown by a create that asks for something another live controller holds: its identity key, a transport index when none is left, or the ParentIdPrefix its identity derives. It is also thrown when a 1.12.0 program starts on the create's transport index during the create, when another program made one of the index's events after the index was chosen, and for a key a context of the same process dropped without `Dispose` still holds. Since 2.4.3 it is thrown as well when a device that a closed program left under the key cannot be removed, and the message names the device. One with the new controller's own instance ID gives a plain `InvalidOperationException` instead. A refused create removes only what it made, so the other program's devices and configuration stay. When no index is left because other programs made objects under the SDK's names, the message counts those indices and names one. The owner fields are set only for an identity key that a program built on HIDMaestro 2.0.0 or later holds. Every other refusal leaves them null, and names the holder in its message at most.
 
 `HMDriverVersionException` is thrown by a UMDF2 create once its device has started, when the driver that started it does not serve this SDK's protocol 4 (`Problem` is `ProtocolNotServed`) or could not read a value the create wrote (`ValueNotRead`). The create removes its device first. A create installs its own driver over an older one, so `ProtocolNotServed` means a newer driver that dropped protocol 4, which needs an SDK of its release, or a mis-stamped one. No deploy throws it.
 
 `HMProfileException` is thrown by a create, and by `HMProfileBuilder.Build`, for a defect of the profile itself. `File` is null for a profile built in code.
 
-`HMPayloadMissingException` is thrown when this build lacks a payload the call needs. See [HMBuildInfo](#hmbuildinfo-v200).
+`HMPayloadMissingException` is thrown when this build lacks a payload the call needs. See [HMBuildInfo](#hmbuildinfo).
 
 ## Output / FFB types
 

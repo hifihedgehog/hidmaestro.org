@@ -44,7 +44,7 @@ var custom = new HMProfileBuilder()
 using var ctrl = ctx.CreateController(custom);
 ```
 
-`InputReportSize` is the input report's whole length on the wire, its ID byte included when the descriptor declares one. A descriptor hex string with a character that is not a hex digit, or an odd number of digits, refuses a profile file at load, and a profile built in code at create with `HMProfileException`. A profile whose real device sends its data in another input report than the SDK picks names that report with `dataReportId`. See [The report a data frame fills](profile-system.md#the-report-a-data-frame-fills-v200).
+`InputReportSize` is the input report's whole length on the wire, its ID byte included when the descriptor declares one. A descriptor hex string with a character that is not a hex digit, or an odd number of digits, refuses a profile file at load, and a profile built in code at create with `HMProfileException`. A profile whose real device sends its data in another input report than the SDK picks names that report with `dataReportId`. See [The report a data frame fills](profile-system.md#the-report-a-data-frame-fills).
 
 VID/PID and product string are preserved (Windows / Steam / games still see "DualSense"), but the descriptor declares 16 buttons instead of 15. The extra bit is real wire data: submit `HMButton.Touchpad` (bit 11) or any custom bit and the consumer reads it via DirectInput / SDL3 / Browser like any other button.
 
@@ -285,7 +285,7 @@ Lands in architecture group 2 (non-xinputhid Xbox + XUSB companion), through the
 
 ### Custom xinputhid-bound profile
 
-This requires hardware IDs that match `xinputhid.inf [GIP_Hid]`. Not portable to arbitrary VID:PIDs: xinputhid binds by hardware ID, and adding new IDs to `xinputhid.inf` requires modifying a Microsoft inbox driver (which we can't ship). Custom xinputhid profiles aren't supported as of v1.8.1.
+This requires hardware IDs that match `xinputhid.inf [GIP_Hid]`. Not portable to arbitrary VID:PIDs: xinputhid binds by hardware ID, and adding new IDs to `xinputhid.inf` requires modifying a Microsoft inbox driver (which we can't ship). Custom xinputhid profiles aren't supported since 1.8.1.
 
 If you need 16-button + native XInput + WGI vibration over Bluetooth, use one of the catalog Xbox Series / One / Elite v2 BT profiles directly.
 
@@ -359,7 +359,7 @@ A custom profile fails `HMContext.CreateController` if:
 - **No VID or PID was given.** `HMProfileBuilder.Build()` throws `HMProfileException`. A copy keeps its source's, and an explicit `Vid(0)` or `Pid(0)` builds.
 - **`IsDeployable` is false** (descriptor missing). `CreateController` throws `HMProfileException`.
 - **Descriptor is malformed.** The driver fails to bind; `CreateController` throws `InvalidOperationException` after the PnP wait times out.
-- **A report block does not compile** (v2.0.0). `CreateController` compiles `extendedReport`, `extendedOutputReport`, the ports, the protocol and the WinUSB block before anything machine-wide, and throws `HMProfileException` naming the profile and the JSON path, such as `extendedReport.fields[4] ('uint16-trigger').max is required`. The same check refuses a profile file at load, into `HMContext.ProfileLoadIssues`. A field written for 1.x needs `max` on `uint16-trigger` and `uint16-pressure`, `invert` on an int16 Y axis or pad, and `uint8-level-map` in place of `ds3-battery`. See [Keys 2.0.0 requires](profile-system.md#keys-200-requires).
+- **A report block does not compile** (2.0.0). `CreateController` compiles `extendedReport`, `extendedOutputReport`, the ports, the protocol and the WinUSB block before anything machine-wide, and throws `HMProfileException` naming the profile and the JSON path, such as `extendedReport.fields[4] ('uint16-trigger').max is required`. The same check refuses a profile file at load, into `HMContext.ProfileLoadIssues`. A field written for 1.x needs `max` on `uint16-trigger` and `uint16-pressure`, `invert` on an int16 Y axis or pad, and `uint8-level-map` in place of `ds3-battery`. See [Keys 2.0.0 requires](profile-system.md#keys-200-requires).
 
 Check a profile file with `HIDMaestroProfileCheck` from the release ZIP, which prints every load problem with its JSON path (see [Checking a profile](profile-system.md#checking-a-profile-before-you-ship-it)). Then test custom profiles against `scripts/verify.py` before shipping:
 

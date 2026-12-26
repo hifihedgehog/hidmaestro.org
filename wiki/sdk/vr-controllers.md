@@ -14,9 +14,9 @@ OpenVR's driver API is the one public door on Windows. It is not in competition 
 
 ## The dependency, stated plainly
 
-SteamVR is required, free, and almost always already present on a machine that plays PCVR (for lighthouse headsets it IS the headset driver). HIDMaestro never installs it, never launches a user's copy, and machines without it are untouched: `HMVR.IsSteamVRInstalled` reports false and everything else works as before.
+SteamVR is required, free, and almost always already present on a computer that plays PCVR (for lighthouse headsets it IS the headset driver). HIDMaestro never installs it, never launches a user's copy, and computers without it are untouched: `HMVR.IsSteamVRInstalled` reports false and everything else works as before.
 
-For a machine without the Steam client there is a verified Steam-free install path using Valve's own command-line tool, no account needed:
+For a computer without the Steam client there is a verified Steam-free install path using Valve's own command-line tool, no account needed:
 
 ```
 curl -L -o steamcmd.zip https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip
@@ -53,19 +53,19 @@ public sealed class HMVRController : IDisposable
 
 `GetHmdPose` is the reverse direction: the driver publishes the real headset pose every server frame, so a consumer can map head lean onto any flat-game input (the PadForge #49 request) without FreePIE-class tooling.
 
-`EnsureDriverRegistered` extracts the embedded driver to `%ProgramData%\HIDMaestro\openvr\hidmaestro` (a stable path, because the path registry stores absolute paths), registers it, and is content-hash idempotent. As of v2.0.0 the SDK writes the registry file itself, the one `VR_PATHREG_OVERRIDE` names when it is set and `%LOCALAPPDATA%\openvr\openvrpaths.vrpath` otherwise, the way `vrpathreg adddriver` and `removedriver` edit it, and runs nothing from the SteamVR folder. Through v1.12.0 it ran `vrpathreg.exe` elevated from that folder, which Steam lets users write. The registry written is the one in the profile of the account the process runs as: the signed-in user for a program elevated through UAC, the administrator's own account when an administrator's credentials were typed at a standard user's prompt, and SYSTEM's profile for a service. From the elevated half of a split token the write runs with the user's own rights. SteamVR reads the registry of the user it runs as when it starts, so a driver registered while SteamVR runs loads at its next start, and SteamVR shows no new-driver warning for it. A registration is refused when the account has no local application data folder.
+`EnsureDriverRegistered` extracts the embedded driver to `%ProgramData%\HIDMaestro\openvr\hidmaestro` (a stable path, because the path registry stores absolute paths), registers it, and is content-hash idempotent. Since 2.0.0 the SDK writes the registry file itself, the one `VR_PATHREG_OVERRIDE` names when it is set and `%LOCALAPPDATA%\openvr\openvrpaths.vrpath` otherwise, the way `vrpathreg adddriver` and `removedriver` edit it, and runs nothing from the SteamVR folder. Through 1.12.0 it ran `vrpathreg.exe` elevated from that folder, which Steam lets users write. The registry written is the one in the profile of the account the process runs as: the signed-in user for a program elevated through UAC, the administrator's own account when an administrator's credentials were typed at a standard user's prompt, and SYSTEM's profile for a service. From the elevated half of a split token the write runs with the user's own rights. SteamVR reads the registry of the user it runs as when it starts, so a driver registered while SteamVR runs loads at its next start, and SteamVR shows no new-driver warning for it. A registration is refused when the account has no local application data folder.
 
 `EnsureDriverRegistered` and `UnregisterDriver` throw `InvalidOperationException` when the registry cannot be updated, such as while SteamVR holds the file open for reading. A failure that came from another exception carries it as the inner exception. The refusal for a missing local application data folder carries none. A `UnregisterDriver` that throws keeps the idempotence gate set and the entry in place. Controllers appear only while a consumer holds the channel: no consumer, no phantom devices, and a dead consumer flips them to disconnected within seconds.
 
-The driver stays under `%ProgramData%\HIDMaestro\openvr\hidmaestro` because SteamVR loads the driver name `hidmaestro` from one registered path, and a v1.12.0 program registers that path again. `%ProgramData%\HIDMaestro` and the OpenVR folders are written so only Administrators and SYSTEM can change them, with read and execute for Users, since SteamVR reads them as the user. Each is reset in place when SYSTEM or Administrators own it and nobody else may change or delete it. Any other is moved aside, and refused when it cannot be moved. One case remains: a program that is not elevated and creates one of those folders first, then holds a file under it, or any program that holds one of the folders open while the extraction renames a file into it, makes `EnsureDriverRegistered` throw `InvalidOperationException` naming the folder. None of this can make the staging under `%ProgramFiles%` refuse.
+The driver stays under `%ProgramData%\HIDMaestro\openvr\hidmaestro` because SteamVR loads the driver name `hidmaestro` from one registered path, and a 1.12.0 program registers that path again. `%ProgramData%\HIDMaestro` and the OpenVR folders are written so only Administrators and SYSTEM can change them, with read and execute for Users, since SteamVR reads them as the user. Each is reset in place when SYSTEM or Administrators own it and nobody else may change or delete it. Any other is moved aside, and refused when it cannot be moved. One case remains: a program that is not elevated and creates one of those folders first, then holds a file under it, or any program that holds one of the folders open while the extraction renames a file into it, makes `EnsureDriverRegistered` throw `InvalidOperationException` naming the folder. None of this can make the staging under `%ProgramFiles%` refuse.
 
 ## Hand roles
 
 SteamVR distinguishes a *device* from a *hand*. Haptics and the "Waiting" window address devices. `/user/hand/left`, `/user/hand/right`, and SteamVR's own Test Controller page address roles, and the runtime decides which device holds each role. `Prop_ControllerRoleHint_Int32` only hints. The property that actually influences the decision is `Prop_ControllerHandSelectionPriority_Int32`, which the driver sets on both hands at activation (HIDMaestro issue #51).
 
-The default is `1000`, matching VRCHOTAS's mapped-controller value. Left unset the property reads back `0`, the same value SteamVR's own Index profile ends up with, which leaves the winner to an unstated runtime tiebreak on a machine that has both. A positive value states the answer.
+The default is `1000`, matching VRCHOTAS's mapped-controller value. Left unset the property reads back `0`, the same value SteamVR's own Index profile ends up with, which leaves the winner to an unstated runtime tiebreak on a computer that has both. A positive value states the answer.
 
-That default means the virtual hands take the roles from real controllers while a consumer is live. On a machine where the real hardware should keep them, set the priority negative in `steamvr.vrsettings`, the same register Valve's own Oculus Touch profile uses with `hand_priority: -1`:
+That default means the virtual hands take the roles from real controllers while a consumer is live. On a computer where the real hardware should keep them, set the priority negative in `steamvr.vrsettings`, the same register Valve's own Oculus Touch profile uses with `hand_priority: -1`:
 
 ```json
 "driver_hidmaestro": {
@@ -77,7 +77,7 @@ The driver logs the value it used and whether it came from settings or its built
 
 ## The legacy input lane (`GetControllerState`)
 
-Two client APIs read controller input from SteamVR. Games on the modern SteamVR Input system read *actions* through their action manifest. Background tools and older titles read the *legacy* API, `IVRSystem::GetControllerState`, and that lane only carries data vrserver generates through the controller profile's `legacy_binding`. The driver ships one (`legacy_bindings_hidmaestro.json`, HIDMaestro issue #55), mapped by the convention every Valve-shipped binding uses:
+Two client APIs read controller input from SteamVR. Games on the SteamVR Input system read *actions* through their action manifest. Background tools and older titles read the *legacy* API, `IVRSystem::GetControllerState`, and that lane only carries data vrserver generates through the controller profile's `legacy_binding`. The driver ships one (`legacy_bindings_hidmaestro.json`, HIDMaestro issue #55), mapped by the convention every Valve-shipped binding uses:
 
 | Legacy slot | Virtual control |
 | --- | --- |
@@ -98,7 +98,7 @@ Two behaviors of this lane worth knowing before debugging an "empty state" repor
 
 Any start order works. The driver (loaded whenever SteamVR runs) polls for the consumer's shared-memory channel, and the consumer's properties (`DriverConnected`, `ControllersLive`) report progress. Dispose releases the channel claim.
 
-## Verification status (v1.6.2)
+## Verification status
 
 Machine-verified end-to-end on two headless rigs (real SteamVR, null HMD, no headset, no Steam client), by `test/probes/vr_controller_smoke` (battery scenario S50): payload extraction, vrpathreg registration, vrserver loading the driver, deferred device registration, both controllers enumerating as connected `TrackedDeviceClass_Controller` with HIDMaestro serials through Valve's own `openvr_api`, hand roles held by both hands, the legacy axis-type declarations, a haptic pulse round-tripping client → vrserver → driver → `HapticReceived` with correct hand attribution, the consumer-restart cycle, and the legacy lane: a spawned scene-app reader observes `GetControllerState` packets advancing at 90 Hz with every axis tracking the submitted state and every mapped button landing on its legacy bit. The IPC protocol is additionally pinned byte-for-byte between the C# and C++ mirrors, both by S50's driver-role phase and by `static_assert`s compiled into the driver.
 

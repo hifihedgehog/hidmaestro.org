@@ -16,14 +16,14 @@ For transport index `<N>`, `HMController.TransportIndex`. A program running alon
 | Output | `Global\HIDMaestroOutput<N>` | ~16.5 KB | Driver / companion &rarr; consumer: rumble / haptics / FFB capture |
 | PID State | `Global\HIDMaestroPidState<N>` | 40 bytes, of which the driver's struct uses 36 | Consumer &rarr; driver: HID PID 1.0 state mirror. The driver writes its effect-block allocation back |
 | Input acknowledgement (v1.12.0) | `Global\HIDMaestroInputAck<N>` | 688 bytes | Driver &rarr; consumer: the last delivered frame's sequence number. Consumer &rarr; driver: release frames for keyboards and mice |
-| Version (v2.0.0) | `Global\HIDMaestroVersion<N>` | 64 bytes | Both directions: the SDK's and the driver's versions and protocols, and the controller's identity tag. See [Version section](#version-section-v200) |
-| Signal (v2.1.0) | `Global\HIDMaestroSignal<N>` | 256 bytes | Both directions: each driver's capability word, the HID driver's waiting workers, a frame the SDK hands to a busy worker instead of signaling it, and the companion's parked requests. See [Signal section](#signal-section-v210) |
+| Version (v2.0.0) | `Global\HIDMaestroVersion<N>` | 64 bytes | Both directions: the SDK's and the driver's versions and protocols, and the controller's identity tag. See [Version section](#version-section) |
+| Signal (v2.1.0) | `Global\HIDMaestroSignal<N>` | 256 bytes | Both directions: each driver's capability word, the HID driver's waiting workers, a frame the SDK hands to a busy worker instead of signaling it, and the companion's parked requests. See [Signal section](#signal-section) |
 
 Plus named events for wake-up, and the owner pipe:
 
 | Event | Name | Purpose |
 |-------|------|---------|
-| Input data | `Global\HIDMaestroInputEvent<N>` | Auto-reset. Signaled by the SDK after an input frame, from 2.1.0 only while the driver's worker waits (see [Signal section](#signal-section-v210)). The driver's worker thread waits on this. |
+| Input data | `Global\HIDMaestroInputEvent<N>` | Auto-reset. Signaled by the SDK after an input frame, from 2.1.0 only while the driver's worker waits (see [Signal section](#signal-section)). The driver's worker thread waits on this. |
 | Companion input | `Global\HIDMaestroCompanionInputEvent<N>` | Auto-reset. Signaled with the input event, for frames that carry GIP data, so the XUSB companion completes a parked read at frame arrival. From 2.1.0, only while the companion holds a parked WAIT_FOR_INPUT. |
 | Input acknowledgement | `Global\HIDMaestroInputAckEvent<N>` | Auto-reset. Signaled by the driver when it acknowledges a delivered frame (v1.12.0). From 2.1.0 the driver skips it when the controller's `AckSignal` value is 0, which a 2.1.0 SDK writes when nothing of the controller waits on it. |
 | Remove | `Global\HIDMaestroRemoveEvent<N>` | Created by the SDK with the input section. A `Dispose` of a ROOT device signals it when a program refuses its removal query, and the driver fails its device so Windows removes it by surprise removal (v2.0.0, driver protocol 5). |
@@ -103,7 +103,7 @@ Volatile.Write(ref view->SeqNo, seq + 2);  // even = stable, a release store aft
 SetEvent(inputEventHandle);                // 2.1.0: only while the driver's worker waits
 ```
 
-Until 2.1.0 the SDK wrote the payload between two full memory fences. The write barrier and the release store keep the order a reader needs: the odd number before the payload, and the payload before the even number. On x64 neither is a fence instruction, and on ARM64 they are `dmb ish` and `stlr`. From 2.1.0 the SetEvent depends on the signal section: see [Signal section](#signal-section-v210).
+Until 2.1.0 the SDK wrote the payload between two full memory fences. The write barrier and the release store keep the order a reader needs: the odd number before the payload, and the payload before the even number. On x64 neither is a fence instruction, and on ARM64 they are `dmb ish` and `stlr`. From 2.1.0 the SetEvent depends on the signal section: see [Signal section](#signal-section).
 
 ### Seqlock read protocol (reader)
 
@@ -296,7 +296,7 @@ This means a non-FFB consumer (PadForge with a non-FFB device, SdkDemo) can igno
 
 The `BL_*`, `Pool_*`, `State_*` field groups are wire-format compatible with the HID PID 1.0 report layouts they correspond to. The driver can `memcpy` directly into the IOCTL output buffer with minimal packing: no field-by-field rebuilding.
 
-### EBI auto-allocation (v1.1.37+)
+### EBI auto-allocation
 
 `EbiAllocBitmap` is a 32-bit field (32 simultaneous effects max). The driver atomically allocates on `SetFeature(0x11 Create New Effect)`:
 
@@ -328,7 +328,7 @@ The consumer reads the assigned EBI via `HMController.GetCurrentPidBlockLoad()`.
 
 ---
 
-## Version section (v2.0.0)
+## Version section
 
 `Global\HIDMaestroVersion<N>`, 64 bytes, `HIDMAESTRO_VERSION_INFO` in `driver/hm_contract.h`. The SDK creates it beside the input section before the devnode exists and writes its half, the identity tag included. It also writes the controller's index under `HKLM\SOFTWARE\HIDMaestro\Identity\<token>` before any PnP work. No existing layout changed.
 
@@ -353,7 +353,7 @@ Protocol 1 is the layout set through v1.11.0: the input and output sections, the
 
 ---
 
-## Signal section (v2.1.0)
+## Signal section
 
 `Global\HIDMaestroSignal<N>`, 256 bytes, `HIDMAESTRO_SIGNAL` in `driver/hm_contract.h`. A 2.1.0 or later SDK creates it as it maps the index, after the owner pipe and after it zeroes the input section. Each HID driver host maps it once and keeps it until its device goes, and the XUSB companion holds it from its add to its release. No existing layout changed.
 
@@ -393,7 +393,7 @@ The owner pipe's first instance is created with `FILE_FLAG_FIRST_PIPE_INSTANCE`.
 
 The driver and companion both `OpenFileMapping` (not `Create`): LocalService doesn't have permission to create.
 
-Beside the sections, the SDK writes each index's configuration under `HKLM\SOFTWARE\HIDMaestro\Controller<N>`. As of v2.0.0 that configuration gains `InputReportId` (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the `InputReportByteLength` beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds `FeatureAnswers`, its compiled feature answer table. The driver reads that table only under the version contract (see [Version section](#version-section-v200)), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds `DeviceInstanceId`, which no driver read, and a create writes `VendorId` and `ProductId` first. See [UMDF2 Driver Internals](umdf2-driver-internals.md).
+Beside the sections, the SDK writes each index's configuration under `HKLM\SOFTWARE\HIDMaestro\Controller<N>`. As of v2.0.0 that configuration gains `InputReportId` (REG_BINARY): the input report a data-only frame fills, its length as a 32-bit little-endian value, then the descriptor. The driver ignores a value whose length is not the `InputReportByteLength` beside it or whose descriptor is not the one in use, and then scans the descriptor as before. A 2.0.0 controller's configuration also holds `FeatureAnswers`, its compiled feature answer table. The driver reads that table only under the version contract (see [Version section](#version-section)), so a native writer that wants feature answers writes the section and the identity entry as the SDK does. The configuration no longer holds `DeviceInstanceId`, which no driver read, and a create writes `VendorId` and `ProductId` first. See [UMDF2 Driver Internals](umdf2-driver-internals.md).
 
 The SDK closes (`CloseHandle`) all sections in `HMController.Dispose` after the device removal IOCTL completes. The kernel reclaims the `Global\` namespace entry once the last handle drops. If the SDK process crashes without closing, the kernel reclaims when the process exits.
 

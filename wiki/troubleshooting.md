@@ -8,7 +8,7 @@ If you're not sure where to start, run the test app's cleanup command and try ag
 HIDMaestroTest.exe cleanup
 ```
 
-That removes every HIDMaestro device on the machine, another running program's included, then the driver packages and `HKLM\SOFTWARE\HIDMaestro`. After cleanup, a fresh `InstallDriver` rebuilds from scratch.
+That removes every HIDMaestro device on the computer, another running program's included, then the driver packages and `HKLM\SOFTWARE\HIDMaestro`. After cleanup, a fresh `InstallDriver` rebuilds from scratch.
 
 ---
 
@@ -89,7 +89,7 @@ Almost never needed in normal operation. The self-heal sweep prevents this from 
 
 ### A profile is missing after a load
 
-**Cause**: as of v2.0.0 profiles load strictly. A file that does not parse, a key the schema lacks, a key written twice, a value a check refuses, a removed spelling (`steamFirmwareStamp`, the `ds3-battery` type, `usbConfiguration.protocol`) or an id already loaded refuses the file, and the load does not throw.
+**Cause**: since 2.0.0 profiles load strictly. A file that does not parse, a key the schema lacks, a key written twice, a value a check refuses, a removed spelling (`steamFirmwareStamp`, the `ds3-battery` type, `usbConfiguration.protocol`) or an id already loaded refuses the file, and the load does not throw.
 
 **Fix**: read `HMContext.ProfileLoadIssues` after the load. Each entry names the file, the JSON path and the reason. Give an edited copy of a catalog profile an id of its own. See [Loading the catalog](profiles/profile-system.md#loading-the-catalog).
 
@@ -99,9 +99,9 @@ Almost never needed in normal operation. The self-heal sweep prevents this from 
 
 **Fix**: the exception's `JsonPath` and `Reason` name the key and the limit. See [Keys 2.0.0 requires](profiles/profile-system.md#keys-200-requires) for the keys a profile written for 1.x needs.
 
-### `InvalidOperationException` from `CreateController` since v2.0.0
+### `InvalidOperationException` from `CreateController` since 2.0.0
 
-**Cause**: one of the registration checks v2.0.0 added. Another program held the machine-wide PnP lock for ten minutes, the device's prior life or its record was still there after its removal, the wait for Windows' pending device installs failed, what the registration gate removed came back three times, or a gamepad or XUSB companion was not made. Through v1.12.0 a create without its companion succeeded with a controller no game saw.
+**Cause**: one of the registration checks 2.0.0 added. Another program held the machine-wide PnP lock for ten minutes, the device's prior life or its record was still there after its removal, the wait for Windows' pending device installs failed, what the registration gate removed came back three times, or a gamepad or XUSB companion was not made. Through 1.12.0 a create without its companion succeeded with a controller no game saw.
 
 **Fix**: the message names the check. Set `HIDMAESTRO_DIAG=1` to log each removal's outcome in `teardown_diag.log`. See [Registrations and removals](sdk/programs-side-by-side.md#registrations-and-removals).
 
@@ -118,14 +118,14 @@ set HIDMAESTRO_DIAG=1
 
 Common causes:
 
-- **xinputhid binding hung.** Xbox Series BT profiles need `xinputhid.sys` to bind on the HID child. If the kernel xinputhid allocator is in a stuck state from prior session residue, the bind never completes. Reboot fixes it (clears xinputhid kernel state). v1.3.2's 500ms `WaitForXInputSlotClaim` cap means the consumer no longer freezes for 15s on this case: the controller still creates, just may not have an XInput slot until xinputhid recovers on its own (typically next reboot).
-- **Empty registry shell.** Before v1.1.30 a removal could leave a software device half removed, and the next create of the same name reconnected to it, with no driver and no interface. v1.1.30 gave every create a name of its own, and since v1.1.31 a removal closes the software device (see [SwDevice and PnP](reference/swdevice-and-pnp.md#the-suffix-that-came-before)). If you hit it on a current build, capture `teardown_diag.log` and the registry state.
+- **xinputhid binding hung.** Xbox Series BT profiles need `xinputhid.sys` to bind on the HID child. If the kernel xinputhid allocator is in a stuck state from prior session residue, the bind never completes. Reboot fixes it (clears xinputhid kernel state). 1.3.2's 500ms `WaitForXInputSlotClaim` cap means the consumer no longer freezes for 15s on this case: the controller still creates, just may not have an XInput slot until xinputhid recovers on its own (typically next reboot).
+- **Empty registry shell.** Before 1.1.30 a removal could leave a software device half removed, and the next create of the same name reconnected to it, with no driver and no interface. 1.1.30 gave every create a name of its own, and since 1.1.31 a removal closes the software device (see [SwDevice and PnP](reference/swdevice-and-pnp.md#the-suffix-that-came-before)). If you hit it on a current build, capture `teardown_diag.log` and the registry state.
 
 ### Single Xbox Series BT create takes 13-14 seconds
 
 **Cause**: pre-v1.3.2 with `WaitForXInputSlotClaim = 15s` and xinputhid in a stuck state. The 15s wait burned even when the slot would never publish.
 
-**Fix**: upgrade to v1.3.2+. Cap is now 500 ms.
+**Fix**: upgrade to 1.3.2+. Cap is now 500 ms.
 
 ### XInput slot 1 is empty (slot-1-skip)
 
@@ -143,9 +143,9 @@ If you're on the latest build and still see slot-1-skip, the per-controller Cont
 
 ### Subsequent run after a fresh boot is fast (~2 s); same-boot relaunch is slow (65 s) and XInput loses visibility
 
-**Cause**: a build before v1.1.30. Its next create reconnected to the companion device the last run had half removed, an empty registry shell.
+**Cause**: a build before 1.1.30. Its next create reconnected to the companion device the last run had half removed, an empty registry shell.
 
-**Fix**: upgrade. Since v1.1.31 a removal closes the software device, and as of v1.8.0 the companion's name is the same on every life of its controller (see [SwDevice and PnP](reference/swdevice-and-pnp.md#the-suffix-that-came-before)). Verify by checking the companion's instance ID:
+**Fix**: upgrade. Since 1.1.31 a removal closes the software device, and since 1.8.0 the companion's name is the same on every life of its controller (see [SwDevice and PnP](reference/swdevice-and-pnp.md#the-suffix-that-came-before)). Verify by checking the companion's instance ID:
 
 ```cmd
 Get-PnpDevice -InstanceId 'SWD\HIDMAESTRO\*'
@@ -159,7 +159,7 @@ Get-PnpDevice -InstanceId 'SWD\HIDMAESTRO\*'
 
 **Fix**:
 
-- Set `HIDMAESTRO_DIAG=1` and read `%TEMP%\HIDMaestro\teardown_diag.log`, which records hmswd's exit code and output. As of v2.0.0 hmswd.exe keeps no self-log, run by the SDK or by hand, so `%TEMP%\HIDMaestro\hmswd_self.log` is never written, and neither is a per-create `hmswd_<enumerator>_<suffix>.log`.
+- Set `HIDMAESTRO_DIAG=1` and read `%TEMP%\HIDMaestro\teardown_diag.log`, which records hmswd's exit code and output. Since 2.0.0 hmswd.exe keeps no self-log, run by the SDK or by hand, so `%TEMP%\HIDMaestro\hmswd_self.log` is never written, and neither is a per-create `hmswd_<enumerator>_<suffix>.log`.
 - Reboot if the failure is "the device is busy" (a prior orphan is somehow still holding the slot).
 - Verify the current driver is signed and registered (`pnputil /enum-drivers | findstr hidmaestro`).
 
@@ -248,7 +248,7 @@ If you see input reaching the consumer (`SubmitState` is being polled by somethi
 
 ### An output handler throws and nothing seems to happen
 
-**Cause**: the nine events the SDK raises on its own threads (`OutputReceived`, `OutputDecoded`, `KeyboardLedsChanged`, a port's `OutputChanged`, the USB audio events and `HapticReceived`) run each handler in turn and drop what one throws, so the exception reaches no one. The next handler and the SDK's own handling still run. This is v2.0.0 behavior. Through v1.12.0 a throwing handler kept later handlers from running, and one on the audio pump, the thread pool or the VR haptic reader ended the program.
+**Cause**: the nine events the SDK raises on its own threads (`OutputReceived`, `OutputDecoded`, `KeyboardLedsChanged`, a port's `OutputChanged`, the USB audio events and `HapticReceived`) run each handler in turn and drop what one throws, so the exception reaches no one. The next handler and the SDK's own handling still run. This is 2.0.0 behavior. Through 1.12.0 a throwing handler kept later handlers from running, and one on the audio pump, the thread pool or the VR haptic reader ended the program.
 
 **Fix**: set `HIDMAESTRO_DIAG=1` and read `%TEMP%\HIDMaestro\teardown_diag.log`. Each dropped exception is written there as `a <event> handler threw <type>: <message>`. Catch inside the handler if the program needs to see it.
 
@@ -275,7 +275,7 @@ Console.WriteLine($"PID FFB enabled (load status: {bl.LoadStatus})");
 
 **Cause** (pre-v1.1.40): single-slot output channel coalesced bursts within 1-3 ms vs the SDK's 8 ms poll. Issue #16.
 
-**Fix**: upgrade to v1.1.40+. 64-slot ring buffer drains every slot per poll.
+**Fix**: upgrade to 1.1.40+. 64-slot ring buffer drains every slot per poll.
 
 ### Browser vibration doesn't reach my consumer
 
@@ -345,15 +345,15 @@ Both INFs should show the line. If missing, fix the INF and rebuild. Verify per-
 
 **Cause** (pre-v1.3.1): HID-children-first removal ordering. Each child's `WaitForDeviceRemoval` timed out at 2 s waiting for the SwD parent to release its lifetime lock.
 
-**Fix**: upgrade to v1.3.1+. SwD-first removal ordering closes the parent first; children cascade.
+**Fix**: upgrade to 1.3.1+. SwD-first removal ordering closes the parent first; children cascade.
 
 ### Dispose hangs on Xbox Series BT (~11 seconds pre-v1.3.1)
 
-Same root cause. The SwD-first ordering shortened it to ~500 ms, measured at v1.3.1.
+Same root cause. The SwD-first ordering shortened it to ~500 ms, measured at 1.3.1.
 
-### Disposing several controllers takes longer than on v1.12.0
+### Disposing several controllers takes longer than on 1.12.0
 
-**Cause**: as of v2.0.0 every devnode removal holds the machine-wide PnP lock from its call through its removal test, so removals run one at a time, in a program and across programs. A batch takes about the sum of its removals, where it took about the longest one, and each removal also waits up to 2 s for a late DEVICEINSTANCEREMOVED notification.
+**Cause**: since 2.0.0 every devnode removal holds the machine-wide PnP lock from its call through its removal test, so removals run one at a time, in a program and across programs. A batch takes about the sum of its removals, where it took about the longest one, and each removal also waits up to 2 s for a late DEVICEINSTANCEREMOVED notification.
 
 **Expected.** The lock keeps a program of this release from registering a device while another removes one, and the removals queue behind it.
 
@@ -361,13 +361,13 @@ Same root cause. The SwD-first ordering shortened it to ~500 ms, measured at v1.
 
 **Cause**: normal. The consumer process didn't run `Dispose`, or it exited normally while its exit handler's 10-second wait for a create in flight or the phantom cleanup ran out, a device did not leave, or another program held the PnP lock past what was left of those 10 seconds.
 
-**Fix**: the next sweep of any HIDMaestro program on the machine removes them: `InstallDriver`, a program's first create, or `RemoveAllVirtualControllers()`. A program built on HIDMaestro older than v1.12.0 leaves no sign of whether it still runs, so its devices stay until `HIDMaestroTest.exe cleanup` removes everything.
+**Fix**: the next sweep of any HIDMaestro program on the computer removes them: `InstallDriver`, a program's first create, or `RemoveAllVirtualControllers()`. A program built on HIDMaestro older than 1.12.0 leaves no sign of whether it still runs, so its devices stay until `HIDMaestroTest.exe cleanup` removes everything.
 
 ### `HMResourceInUseException` from `CreateController`
 
-**Cause**: another live controller holds what the create asked for: its identity key, in this program or another, or the ParentIdPrefix the key derives. When the identity key is held by a program on HIDMaestro 2.0.0 or later, the message and the exception's `OwnerProcessId`, `OwnerImagePath` and `OwnerSdkVersion` name it. The other refusals name the holder in the message at most, and leave those properties null. The same exception comes when no transport index is free, when a program built on v1.12.0 started on the create's index while it ran, when another program made one of the index's events first, and for a key that a context of the same process dropped without `Dispose` still holds, which the message says. As of v2.4.3 it also comes when a device that a closed program left under the key cannot be removed, unless that device has the new controller's own instance ID, and the message names the device. v2.4.2 threw it for some devices of another kind that a killed program left there, and said that a running program held them. A keyed create first waits up to 120 seconds when no running program's record lists the key, since another program's sweep may hold it while it removes a dead program's device. When the indices are taken by objects other programs made under HIDMaestro's names, the message counts them and names one.
+**Cause**: another live controller holds what the create asked for: its identity key, in this program or another, or the ParentIdPrefix the key derives. When the identity key is held by a program on HIDMaestro 2.0.0 or later, the message and the exception's `OwnerProcessId`, `OwnerImagePath` and `OwnerSdkVersion` name it. The other refusals name the holder in the message at most, and leave those properties null. The same exception comes when no transport index is free, when a program built on 1.12.0 started on the create's index while it ran, when another program made one of the index's events first, and for a key that a context of the same process dropped without `Dispose` still holds, which the message says. Since 2.4.3 it also comes when a device that a closed program left under the key cannot be removed, unless that device has the new controller's own instance ID, and the message names the device. 2.4.2 threw it for some devices of another kind that a killed program left there, and said that a running program held them. A keyed create first waits up to 120 seconds when no running program's record lists the key, since another program's sweep may hold it while it removes a dead program's device. When the indices are taken by objects other programs made under HIDMaestro's names, the message counts them and names one.
 
-**Fix**: dispose the holder first, or create with another identity key. Two programs that want the same key name the same device, and only one of them can have it. When a v1.12.0 program took the index during the create, create the controller again, and it takes another index. For a key a dropped context holds, dispose the context before dropping it, or use another key in that process. When a device a closed program left cannot be removed, a program usually has it open: close that program, or use another key. On v2.4.2, upgrade to v2.4.3.
+**Fix**: dispose the holder first, or create with another identity key. Two programs that want the same key name the same device, and only one of them can have it. When a 1.12.0 program took the index during the create, create the controller again, and it takes another index. For a key a dropped context holds, dispose the context before dropping it, or use another key in that process. When a device a closed program left cannot be removed, a program usually has it open: close that program, or use another key. On 2.4.2, upgrade to 2.4.3.
 
 ### `HMDriverVersionException` from `CreateController`
 
@@ -381,11 +381,11 @@ Same root cause. The SwD-first ordering shortened it to ~500 ms, measured at v1.
 
 **Fix**: `PHANTOM` entries don't occupy XInput slots, don't show in active-controller lists, and don't affect anything user-visible. The regression battery's PASS criterion ignores PHANTOMs.
 
-If they bother you cosmetically, `HIDMaestroTest.exe cleanup` clears them. As of v2.0.0 each process removes HIDMaestro's phantoms once, on a background thread, started by the first of `InstallDriver`, the first create and `RemoveAllVirtualControllers()`. Later calls remove none, and the next process's first cleanup removes what is left.
+If they bother you cosmetically, `HIDMaestroTest.exe cleanup` clears them. Since 2.0.0 each process removes HIDMaestro's phantoms once, on a background thread, started by the first of `InstallDriver`, the first create and `RemoveAllVirtualControllers()`. Later calls remove none, and the next process's first cleanup removes what is left.
 
 ### Another program's controllers disappeared
 
-**Cause**: a running program built on HIDMaestro 1.12.0 or older called `InstallDriver` or made its first create in its session. Each of those removes every HIDMaestro device on the machine, another program's included, and its `InstallDriver` replaces the installed driver with its own when the payload differs. A v1.12.0 program with no controller present leaves no sign, so its next create can also take a v2.0.0 program's low transport index, its `CreateControllerAt(index)` takes whatever index it is given, and it reaches index 64 with 65 controllers alive.
+**Cause**: a running program built on HIDMaestro 1.12.0 or older called `InstallDriver` or made its first create in its session. Each of those removes every HIDMaestro device on the computer, another program's included, and its `InstallDriver` replaces the installed driver with its own when the payload differs. A 1.12.0 program with no controller present leaves no sign, so its next create can also take a 2.0.0 program's low transport index, its `CreateControllerAt(index)` takes whatever index it is given, and it reaches index 64 with 65 controllers alive.
 
 **Fix**: programs built on HIDMaestro 1.x must move to 2.0.0. Programs on 2.0.0 remove only what exited programs left, and install their driver over any older one. See [Programs Side by Side](sdk/programs-side-by-side.md#programs-built-on-1x) and [Moving from 1.x](start/migration.md).
 

@@ -107,7 +107,7 @@ Detail: [SwDevice and PnP](swdevice-and-pnp.md).
 
 Embedded as a JSON resource inside `HIDMaestro.Core.dll`. 74 vendors across 60 folders, 1 to 46 profiles each, 103 of the profiles keyboards and mice. See [Profile System](../profiles/profile-system.md) for the schema and runtime classification.
 
-A profile can describe more than a report. As of v2.0.0 `extendedReport.ports` describes a report that carries several controllers, the top-level `protocol` describes the commands a USB/IP device answers and when it sends input, `stateBlock` and `inputReports` describe a device that builds its reports from its own state, and `usbConfiguration.winUsb` names the interface GUID a WinUSB binding registers. The SDK checks them when a file loads and compiles them once at create. The Wii U GameCube adapter and the Switch 2 Pro composite use them, and no SDK code names either device. A profile takes the feature answers, protocol and presentation it does not carry itself from a model it names with `deviceModelFrom`, or from the identity defaults. See [Device models](../profiles/profile-system.md#device-models-v200). See [Wii U GameCube Adapter](../sdk/gamecube-adapter.md) and [Profile System](../profiles/profile-system.md#devices-with-ports-and-protocols-v200).
+A profile can describe more than a report. As of v2.0.0 `extendedReport.ports` describes a report that carries several controllers, the top-level `protocol` describes the commands a USB/IP device answers and when it sends input, `stateBlock` and `inputReports` describe a device that builds its reports from its own state, and `usbConfiguration.winUsb` names the interface GUID a WinUSB binding registers. The SDK checks them when a file loads and compiles them once at create. The Wii U GameCube adapter and the Switch 2 Pro composite use them, and no SDK code names either device. A profile takes the feature answers, protocol and presentation it does not carry itself from a model it names with `deviceModelFrom`, or from the identity defaults. See [Device models](../profiles/profile-system.md#device-models). See [Wii U GameCube Adapter](../sdk/gamecube-adapter.md) and [Profile System](../profiles/profile-system.md#devices-with-ports-and-protocols).
 
 ---
 
@@ -115,7 +115,7 @@ A profile can describe more than a report. As of v2.0.0 `extendedReport.ports` d
 
 | Process | Privilege | Purpose |
 |---------|-----------|---------|
-| Consumer process | Admin (or non-admin for read-only operations) | Hosts `HIDMaestro.Core.dll`. Drives `SubmitState` from any thread. Several consumer processes can run on one machine (v2.0.0). |
+| Consumer process | Admin (or non-admin for read-only operations) | Hosts `HIDMaestro.Core.dll`. Drives `SubmitState` from any thread. Several consumer processes can run on one computer (2.0.0). |
 | `WUDFHost.exe` (main HID, per-controller) | LocalService | Hosts `HIDMaestro.dll`. Spawned by `WUDFRd.sys` per device instance. |
 | `WUDFHost.exe` (XUSB companion, per-controller) | LocalService | Hosts `HMXInput.dll`. Only spawned for non-xinputhid Xbox profiles. |
 | `hmswd.exe` (helper, transient) | Inherits caller's privilege (admin) | Calls `SwDeviceCreate`, returns instance ID, exits. Lifetime <1 s per invocation. |
@@ -190,9 +190,9 @@ Multiple `OutputReceived` invocations per wake are normal: PID FFB writes Set Ef
 
 | Group | Profiles | Device tree | Notes |
 |-------|----------|-------------|-------|
-| **Plain HID** | 311: DualSense, Logitech wheels, Thrustmaster HOTAS, and everything outside the Xbox families | `ROOT\HIDClass\<token>`, `ROOT\<Bluetooth name>\<token>` over Bluetooth (v2.4.2), or for a mouse `SWD\VID_vvvv&PID_pppp\<token>` or `SWD\<Bluetooth name>\<token>` (v2.4.3) | Lightest stack. No companion. |
+| **Plain HID** | 311: DualSense, Logitech wheels, Thrustmaster HOTAS, and everything outside the Xbox families | `ROOT\HIDClass\<token>`, `ROOT\<Bluetooth name>\<token>` over Bluetooth (2.4.2), or for a mouse `SWD\VID_vvvv&PID_pppp\<token>` or `SWD\<Bluetooth name>\<token>` (2.4.3) | Lightest stack. No companion. |
 | **Non-xinputhid Xbox** | 10: the Xbox 360 family | `ROOT\VID_045E&PID_*&IG_00\<token>` + `SWD\HIDMAESTRO\<token>` | Two device trees. XUSB companion. |
-| **xinputhid Xbox** | 12: Xbox One, Series, Elite and Adaptive, wired and Bluetooth | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>`, or over Bluetooth `SWD\<Bluetooth name>&IG_00\<token>` (v2.4.2) | xinputhid kernel filter binds upstream. SwD-enumerated parent. |
+| **xinputhid Xbox** | 12: Xbox One, Series, Elite and Adaptive, wired and Bluetooth | `SWD\HIDMAESTRO_VID_045E_PID_*&IG_00\<token>`, or over Bluetooth `SWD\<Bluetooth name>&IG_00\<token>` (2.4.2) | xinputhid kernel filter binds upstream. SwD-enumerated parent. |
 
 `<token>` is the controller's identity token, the same on every life of that controller: see [SwDevice and PnP](swdevice-and-pnp.md#stable-device-identity). `<Bluetooth name>` is what a real Bluetooth device has there: see [What moved to SWD](swdevice-and-pnp.md#what-moved-to-swd-vs-what-stayed). The other 11 profiles run on the USB/IP driver and are in none of the three groups.
 
@@ -286,7 +286,7 @@ For symmetry with PadForge's wiki, here's what's deliberately out of scope:
 | **The shared-memory wire format** | [Shared Memory Protocol](shared-memory-protocol.md) |
 | **How each downstream API sees the device** | [Cross-API Coverage](cross-api-coverage.md) |
 | **Multi-controller** | [Multi-Controller](multi-controller.md) |
-| **Several programs on one machine** | [Programs Side by Side](../sdk/programs-side-by-side.md) |
+| **Several programs on one computer** | [Programs Side by Side](../sdk/programs-side-by-side.md) |
 | **Create / dispose** | [Lifecycle and Teardown](lifecycle-and-teardown.md) |
 | **Driver install + signing** | [Driver Install and Signing](driver-install-and-signing.md) |
 | **Build + release** | [Build and Release](build-and-release.md) |
@@ -296,4 +296,4 @@ For symmetry with PadForge's wiki, here's what's deliberately out of scope:
 - Microsoft Learn topics on UMDF2 framework, HID Architecture, and the WUDFRd reflector. Search by topic name on [learn.microsoft.com](https://learn.microsoft.com/).
 - [Microsoft `vhidmini2` sample](https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2): the proven UMDF2 HID minidriver pattern.
 - [DsHidMini](https://github.com/nefarius/DsHidMini): Nefarius's UMDF2 + xinputhid project; the architectural ancestor.
-- [References](references.md): full source bibliography for every claim in this wiki.
+- [References](references.md): full source bibliography for every claim in these pages.

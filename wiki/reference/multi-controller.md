@@ -41,7 +41,7 @@ using var ctrl3 = ctx.CreateController(profile4);
 ctx.FinalizeNames();   // re-apply friendly names after PnP settles
 ```
 
-The method polls each HID child for `DN_STARTED` (driver fully bound) before re-applying. On fast machines exits in <100 ms; on slow machines adapts up to 5 s rather than failing from an insufficient fixed sleep.
+The method polls each HID child for `DN_STARTED` (driver fully bound) before re-applying. On fast computers exits in <100 ms; on slow computers adapts up to 5 s rather than failing from an insufficient fixed sleep.
 
 The proven pre-SDK test app (~v0.x) called this as "Phase 1.5: Finalizing device names". The functionality moved into the SDK; consumers should call it as their final create step.
 
@@ -98,7 +98,7 @@ Restart Chromium to clear stale slot caching when adding/removing controllers du
 
 These APIs see every controller HIDMaestro creates. 6 mixed = 6 visible. PadForge's bench tests have run 8+ controllers simultaneously through DI/HIDAPI without issue.
 
-The SDK side scales linearly: each additional controller adds one shared memory section (~17 KB), one WUDFHost process (~8 MB), and proportional cost to `SetupController` / `Dispose` / `FinalizeNames`. As of v2.0.0 a create also takes its ownership claims and a census of the owner records and present devices, and a dispose releases them.
+The SDK side scales linearly: each additional controller adds one shared memory section (~17 KB), one WUDFHost process (~8 MB), and proportional cost to `SetupController` / `Dispose` / `FinalizeNames`. Since 2.0.0 a create also takes its ownership claims and a census of the owner records and present devices, and a dispose releases them.
 
 ---
 
@@ -196,7 +196,7 @@ See [Testing and Verification](testing-and-verification.md) for the harness mech
 
 ## Performance at scale
 
-Measured before v2.0.0. The registration gate v2.0.0 adds before each devnode registration has not been timed on a live create.
+Measured before 2.0.0. The registration gate 2.0.0 adds before each devnode registration has not been timed on a live create.
 
 | Configuration | Cold start (1st run) | Warm start (subsequent) | Idle CPU |
 |---------------|---------------------|------------------------|----------|

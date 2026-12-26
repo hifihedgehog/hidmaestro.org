@@ -31,7 +31,7 @@ public enum HMOutputSource : byte
 
 Subscribe at any time after `HMContext.CreateController` returns. Unsubscribe before disposing the controller, or just rely on dispose to break the event-source link. Multiple subscribers work; each gets a copy of the invocation.
 
-### `OutputDecoded` (v1.3.5+)
+### `OutputDecoded`
 
 For profiles whose JSON declares an `extendedOutputReport` block (Sony BT family in v1.3.5; future profiles via JSON only), the SDK additionally raises a parsed-field event whenever an inbound output report matches the declared report ID:
 
@@ -115,7 +115,7 @@ Browser `put_Vibration` from Chromium dispatches `IOCTL_XUSB_SET_STATE` to the X
 
 ---
 
-## The 64-slot ring buffer (v1.1.40+)
+## The 64-slot ring buffer
 
 The output channel is a 64-slot ring on a per-controller pagefile-backed shared section. Wire format is `HIDMAESTRO_SHARED_OUTPUT`:
 
@@ -200,7 +200,7 @@ Dispose latency: cancel-token-driven. The output thread waits on the cancel hand
 
 ## Consumer decode patterns
 
-### Pattern: parsed-field subscription (v1.3.5+)
+### Pattern: parsed-field subscription
 
 For profiles with `extendedOutputReport`, the simplest path is to subscribe to `OutputDecoded` and read named values directly. No byte-offset knowledge in the consumer:
 

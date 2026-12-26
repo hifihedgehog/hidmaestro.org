@@ -133,7 +133,7 @@ Replacing `&` with `_` between VID and PID avoids the heuristic. The `&IG_00` su
 
 So we get the best of both: PnP enumerates the SWD parent (no `&` between VID and PID), and the HID-class libraries skip the inherited `&IG_00` substring on the children.
 
-A Bluetooth pad has no such name as of v2.4.2. The parent of `xbox-series-xs-bt` is `SWD\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\HM_0000`, which keeps every `&` a real pad's path has. It enumerates, because the revision and the address stand between the PID and `&IG_00`. A classic name has `_VID&` and `_PID&`, so it does not match either.
+A Bluetooth pad has no such name since 2.4.2. The parent of `xbox-series-xs-bt` is `SWD\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\HM_0000`, which keeps every `&` a real pad's path has. It enumerates, because the revision and the address stand between the PID and `&IG_00`. A classic name has `_VID&` and `_PID&`, so it does not match either.
 
 ---
 
@@ -239,9 +239,9 @@ Same args as `create`; the helper does the reconnect-then-downgrade-then-close d
 
 ---
 
-## SwD-first removal ordering (v1.3.1)
+## SwD-first removal ordering
 
-Two of the three architecture groups (Xbox 360 Wired and Xbox Series BT) own a SwDevice-enumerated parent. As of v2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
+Two of the three architecture groups (Xbox 360 Wired and Xbox Series BT) own a SwDevice-enumerated parent. Since 2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
 
 Pre-v1.3.1 disposal:
 
@@ -250,14 +250,14 @@ Pre-v1.3.1 disposal:
 3. Finally closed the SwDevice handle.
 4. Net cost: ~5,700 ms for Xbox 360 Wired, ~11,000 ms for Xbox Series BT, scaling worse with more children.
 
-v1.3.1 inverts the order:
+1.3.1 inverts the order:
 
 1. For any `SWD\` parent, **close the SwDevice handle FIRST** via `SwdDeviceFactory.Remove`.
 2. Block on `CM_NOTIFY_ACTION_DEVICEINSTANCEREMOVED` (a value of the `CM_NOTIFY_ACTION` enum on Microsoft Learn) for the parent: so callers know the kernel has actually propagated removal, not just that the handle closed.
 3. Mop up any HID children that survived the cascade. Usually none, because the SwD parent's release fires its children's removal in one cascade.
-4. Net cost, measured at v1.3.1: ~135 ms for Xbox 360 Wired, ~500 ms for Xbox Series BT.
+4. Net cost, measured at 1.3.1: ~135 ms for Xbox 360 Wired, ~500 ms for Xbox Series BT.
 
-Since v2.0.0 that wait is the removal test, which also requires the devnode out of the tree and, for an uninstall, its record gone, and each removal holds the machine-wide PnP lock through it. Removals therefore run one at a time. See [Registrations and removals](../sdk/programs-side-by-side.md#registrations-and-removals).
+Since 2.0.0 that wait is the removal test, which also requires the devnode out of the tree and, for an uninstall, its record gone, and each removal holds the machine-wide PnP lock through it. Removals therefore run one at a time. See [Registrations and removals](../sdk/programs-side-by-side.md#registrations-and-removals).
 
 A second optimization in the same change: when a HIDMAESTRO sweep walks registry entries that exist only as `PHANTOM` (registry residue from prior sessions, no live devnode), skip the `hmswd.exe` `SwDeviceCreate`-reconnect roundtrip entirely. Saves ~50-75 ms per stale entry and prevents creep across same-process recreation cycles.
 
@@ -287,11 +287,11 @@ SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0001   ← xinputhid path, different e
 ...
 ```
 
-The token is `HM_` plus the four-digit index for the default key, or `HM_` plus sixteen hex digits derived from a consumer identity key. It is the same on every life of that controller, which is the whole point of it. The per-call session-unique suffix that v1.1.30 through v1.7.3 used is gone as of v1.8.0.
+The token is `HM_` plus the four-digit index for the default key, or `HM_` plus sixteen hex digits derived from a consumer identity key. It is the same on every life of that controller, which is the whole point of it. The per-call session-unique suffix that 1.1.30 through 1.7.3 used is gone since 1.8.0.
 
 `FindExistingCompanion` walks `HKLM\SYSTEM\CurrentControlSet\Enum\SWD\HIDMAESTRO\` and matches devices whose `Device Parameters\ControllerIndex` value matches the controller we're operating on, so cleanup and teardown reach instances created by any session.
 
-For across-process matching (e.g. `RemoveAllVirtualControllers` from a fresh process sweeping orphans from a prior crashed session), the `HIDMAESTRO` enumerator name is the stable identifier. The sweep walks every `SWD\HIDMAESTRO*\*` entry regardless of token. The other enumerators are not HIDMaestro's alone: `ROOT\HIDClass`, `ROOT\VID_*&PID_*&IG_00`, the Bluetooth names (v2.4.2) and a mouse's `SWD\VID_vvvv&PID_pppp` (v2.4.3). There the sweep takes a device only when its hardware IDs name HIDMaestro.
+For across-process matching (e.g. `RemoveAllVirtualControllers` from a fresh process sweeping orphans from a prior crashed session), the `HIDMAESTRO` enumerator name is the stable identifier. The sweep walks every `SWD\HIDMAESTRO*\*` entry regardless of token. The other enumerators are not HIDMaestro's alone: `ROOT\HIDClass`, `ROOT\VID_*&PID_*&IG_00`, the Bluetooth names (2.4.2) and a mouse's `SWD\VID_vvvv&PID_pppp` (2.4.3). There the sweep takes a device only when its hardware IDs name HIDMaestro.
 
 ---
 

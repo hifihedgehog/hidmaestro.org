@@ -69,6 +69,17 @@ OPEN_GROUPS = 20
 _state: dict = {}
 # ---- Configuration ---------------------------------------------------------
 
+class _SiteFiles(logging.Filter):
+    """Drop MkDocs' warning about a link that leaves /docs/ for a file the site has."""
+
+    def filter(self, record):
+        link = re.search(r"contains a link '/([^'#?]+)", record.getMessage())
+        return not (link and (ROOT / link.group(1)).exists())
+
+
+logging.getLogger("mkdocs.structure.pages").addFilter(_SiteFiles())
+
+
 def on_config(config):
     _state.update(pictures={}, searched={})
 

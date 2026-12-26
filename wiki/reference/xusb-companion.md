@@ -83,7 +83,7 @@ The same string is **also** written per-instance by the SDK to the **main HID de
 WdfDeviceCreateDeviceInterface(device, &XUSB_GUID, NULL);
 ```
 
-As of v2.0.0 the companion registers the interface only when it holds its answers (see [Answers from the profile](#answers-from-the-profile-v200)), so a 1.x program's controller on the 2.0.0 companion gets no XInput from it.
+As of v2.0.0 the companion registers the interface only when it holds its answers (see [Answers from the profile](#answers-from-the-profile)), so a 1.x program's controller on the 2.0.0 companion gets no XInput from it.
 
 The INF adds no interface, as `xusb22.inf` adds none: the driver's own call above is the only registration, as `xusb22.sys` registers its own. Through v1.12.0 the INF also had an `AddInterface` entry, and it failed the install of a companion whose instance had carried the interface in an earlier life (`DIF_INSTALLINTERFACES`, `0xE0000225`). A keyless companion's fresh install, and a keyed companion's reinstall after a full cleanup, then waited about 25 seconds for the driver to register the interface, and Windows.Gaming.Input listed no gamepad for that life.
 
@@ -137,7 +137,7 @@ The companion shares the input + output sections with the main HID device (same 
 
 ---
 
-## Answers from the profile (v2.0.0)
+## Answers from the profile
 
 The companion's replies to `GET_INFORMATION`, `GET_INFORMATION_EX`, `GET_CAPABILITIES` and `GET_BATTERY_INFORMATION` are profile data. Their bytes are a wired gamepad's, in the model `profiles/models/xusb-companion.json` (`xusbAnswers`), and the profile's `xinput` block writes its values at the offsets the model names: `subType` (a name such as `wheel` or a number), `flags` (`ffb`, `wireless`, `voice`, `pmd`, `noNavigation`), `battery` (type and level), `information` (the IDs `GET_INFORMATION` carries) and `capabilities` (the IDs and flags of the 36-byte reply). The SDK compiles them into the controller's `XusbAnswers` value with `XusbCompanion` 1, and the companion reads them under the version contract, through the identity entry and the version section as the HID driver does (`driver/hm_contract.h`), and writes its own protocol fields at offsets 40 and 44. The rumble gate reads `XusbCompanion` at most every 500 ms.
 
@@ -223,7 +223,7 @@ SHORT lx = (SHORT)(gipBuf[0] | (gipBuf[1] << 8)) - 0x8000;
 // ... LX/LY/RX/RY same shape
 ```
 
-This is the v1.3.3 fix for issue #19 (Xbox 360 d-pad stuck on XInput). Pre-v1.3.3 the SDK never wrote the hat bits into `btnHigh`: XInput consumers hitting `xusb22` directly (SDL3 XInput backend, sample-quality XInput apps) saw no d-pad on Xbox 360 wired. HID-derived consumers (joy.cpl/DI, SDL3-HID, browsers via WGI) were unaffected because `BuildReportInto` correctly populated the descriptor's Hat Switch usage. v1.3.3 packs the hat into bits 2-5 of `btnHigh`; the companion's `IOCTL_XUSB_GET_STATE` handler unpacks back. See `HMController.cs:340-368` for the SDK side.
+This is the 1.3.3 fix for issue #19 (Xbox 360 d-pad stuck on XInput). Pre-v1.3.3 the SDK never wrote the hat bits into `btnHigh`: XInput consumers hitting `xusb22` directly (SDL3 XInput backend, sample-quality XInput apps) saw no d-pad on Xbox 360 wired. HID-derived consumers (joy.cpl/DI, SDL3-HID, browsers via WGI) were unaffected because `BuildReportInto` correctly populated the descriptor's Hat Switch usage. 1.3.3 packs the hat into bits 2-5 of `btnHigh`; the companion's `IOCTL_XUSB_GET_STATE` handler unpacks back. See `HMController.cs:340-368` for the SDK side.
 
 The Guide button (`HMButton.Guide` &rarr; bit 0x40 of `btnHigh`) is translated to the undocumented `XINPUT_GAMEPAD_GUIDE` (0x0400) bit returned by `XInputGetStateEx`.
 
@@ -341,7 +341,7 @@ For 6 controllers (any mix), expect 6-12 `WUDFHost.exe` processes: one per main 
 
 - [`docs/investigations/wgi-silent-sink-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04): full Ghidra decomp of `Windows.Gaming.Input.dll`'s `OnPnpDeviceAdded`, `IsDeviceOrAncestorFilteredBy`, and the `IOCTL_XUSB_WAIT_FOR_INPUT` 29-byte response format that backs every reverse-engineered claim on this page.
 - [`docs/investigations/issue3-dual-xinputhid-saturation-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04): the per-instance WUDFHost CPU-saturation investigation.
-- [HIDMaestro issue #19](https://github.com/hifihedgehog/HIDMaestro/issues/19): Xbox 360 d-pad XInput regression and v1.3.3 fix that motivated the current GIP `btnHigh` packing.
+- [HIDMaestro issue #19](https://github.com/hifihedgehog/HIDMaestro/issues/19): Xbox 360 d-pad XInput regression and 1.3.3 fix that motivated the current GIP `btnHigh` packing.
 - [`driver/companion.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/companion.c): the companion source itself.
 - [`driver/hidmaestro_xusb.inf`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hidmaestro_xusb.inf): the INF that registers the System-class device with the `xinputhid` UpperFilter tripwire.
 - [References](references.md): full source bibliography.

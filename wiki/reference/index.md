@@ -19,7 +19,7 @@
 - **[Lifecycle and teardown](lifecycle-and-teardown.md)**
   The order in which a controller is created and removed, and how long each step takes.
 - **[Driver install and signing](driver-install-and-signing.md)**
-  The packages, the certificate made on each machine, and the check that skips a finished install.
+  The packages, the certificate made on each computer, and the check that skips a finished install.
 
 </div>
 

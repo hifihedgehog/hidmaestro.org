@@ -133,7 +133,7 @@ drains one 10 ms period at a time ([issue #76](https://github.com/hifihedgehog/H
 Three other cases:
 
 - **An older one from HIDMaestro.** A computer that HIDMaestro put on usbip-win2 0.9.7.7
-  (through v1.8.1) or 0.9.7.5 (v1.9.0 and v1.9.1) moves to 0.9.8.1 with one driver update.
+  (through 1.8.1) or 0.9.7.5 (1.9.0 and 1.9.1) moves to 0.9.8.1 with one driver update.
   That happens in a Windows session where nothing has used the host controller yet,
   because a used one does not release its driver. Until then the older one keeps working.
   `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.

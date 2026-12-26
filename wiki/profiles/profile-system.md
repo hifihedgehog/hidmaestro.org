@@ -95,37 +95,37 @@ The `misc/` vendor catches everything else: arcade controllers, niche racing ped
 | Field | Type | Default | Meaning |
 |-------|------|---------|---------|
 | `manufacturerString` | string \| null | null | The string returned for manufacturer query. Defaults to `vendor` if null. |
-| `descriptor` | string \| null | null | HID report descriptor as a continuous hex string. Null = profile is a placeholder, not deployable. Spaces and dashes are ignored. A string with any other character that is not a hex digit, or an odd number of digits, refuses the file at load, and a profile built in code at create with `HMProfileException` (v2.0.0). |
+| `descriptor` | string \| null | null | HID report descriptor as a continuous hex string. Null = profile is a placeholder, not deployable. Spaces and dashes are ignored. A string with any other character that is not a hex digit, or an odd number of digits, refuses the file at load, and a profile built in code at create with `HMProfileException` (2.0.0). |
 | `inputReportSize` | int \| null | derived | Length on the wire of the input report a data-only frame fills, in bytes, the report ID's byte included. The driver sends that report at this length. When null, the report's own length in the descriptor. |
-| `dataReportId` | string \| null | null | v2.0.0. The input report a data-only frame fills, as a hex byte such as `"0x01"`, for a device where the SDK's own choice is wrong. Must name an input report the descriptor declares, and is refused beside an always-armed `extendedReport`. See [The report a data frame fills](#the-report-a-data-frame-fills-v200). |
+| `dataReportId` | string \| null | null | 2.0.0. The input report a data-only frame fills, as a hex byte such as `"0x01"`, for a device where the SDK's own choice is wrong. Must name an input report the descriptor declares, and is refused beside an always-armed `extendedReport`. See [The report a data frame fills](#the-report-a-data-frame-fills). |
 | `nativeDescriptor` | string \| null | null | The original physical device's descriptor before any HIDMaestro-side modifications. Kept as a record; not used at runtime. |
 | `deviceDescription` | string \| null | `productString` | The device node's name in Device Manager (its `FriendlyName`): on UMDF2 the root devnode, an xinputhid pad's software parent and the XUSB companion. Some catalog profiles (Logitech F310) carry a curated `deviceDescription` distinct from `productString`. `hidDeviceDescription` and `joystickName` default to it. |
-| `hidDeviceDescription` | string \| null | `deviceDescription` | v2.4.1. The name of the HID device under the device node, and of every node under it, on UMDF2. Windows.Gaming.Input reports it as the controller's name there. On USB/IP Windows names the HID device from its own INF. The Bluetooth Xbox profiles set HID-compliant game controller, and the wired Xbox One and Series profiles Xbox One Game Controller. |
-| `joystickName` | string \| null | `deviceDescription` | v2.4.1. The name Game Controllers (joy.cpl) shows. On both backends the SDK writes it as `OEMName` under `HKLM\SYSTEM\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_xxxx&PID_xxxx`, the HID device's VID and PID (`hidPid`, else `pid`), while the virtual lives, and puts back the value it found when the last virtual of the identity goes. Windows copies that name into the user's HKCU key while the user's key names nothing, and the release deletes the copy then, so the name does not stay as a real device's. Ignored for a keyboard, mouse or digitizer. |
-| `replacesJoystickNames` | string[] \| null | null | v2.4.1. Game Controllers names earlier HIDMaestro releases wrote for the VID and PID. Windows copies the HKLM `OEMName` into the user's HKCU key the first time Game Controllers shows a device the user's key names nothing for, keeps the copy and reads it ahead of HKLM. A create on either backend deletes the user's `OEMName` for the VID and PID when it is exactly one of these names, the value alone, so Windows copies the current name again. A value that differs from every one, or one an active `HMOemNameOverride` holds, stays, and nothing is put back later. Ignored for a keyboard, mouse or digitizer. |
-| `hidPid` | string \| null | `pid` | v2.4.1. The PID the device's HID device reports in its attributes, hex as `pid`, where it differs from the device's own. Windows' GIP driver makes the HID device of every wired Xbox One and Series pad as 045E:02FF, whatever the pad's own PID, and XInput, DirectInput, hidapi and SDL read that PID. On UMDF2 the driver reports it. On both backends `joystickName` and the GameInput table are written under it. The device node's hardware ID keeps `pid` or `driverPid`, and xinputhid binds there. Windows.Gaming.Input reads the HID device's IDs on UMDF2 and reports this PID there, where on USB/IP it reports the GIP device's, the pad's own. |
-| `hidVersionNumber` | int \| null | `versionNumber` | v2.4.1. The version the HID device reports with `hidPid`, 0 for the HID device Windows' GIP driver makes. The UMDF2 driver reports it. On USB/IP Windows' own drivers make the HID device and give it its version, so the field does nothing there. |
-| `hidProductString` | string \| null | `productString` | v2.4.1. The product string the HID device reports with `hidPid`. Windows names the HID device of every wired Xbox One and Series pad Controller (Xbox One For Windows). The UMDF2 driver reports it. On USB/IP Windows' own drivers name the HID device, so the field does nothing there. |
+| `hidDeviceDescription` | string \| null | `deviceDescription` | 2.4.1. The name of the HID device under the device node, and of every node under it, on UMDF2. Windows.Gaming.Input reports it as the controller's name there. On USB/IP Windows names the HID device from its own INF. The Bluetooth Xbox profiles set HID-compliant game controller, and the wired Xbox One and Series profiles Xbox One Game Controller. |
+| `joystickName` | string \| null | `deviceDescription` | 2.4.1. The name Game Controllers (joy.cpl) shows. On both backends the SDK writes it as `OEMName` under `HKLM\SYSTEM\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_xxxx&PID_xxxx`, the HID device's VID and PID (`hidPid`, else `pid`), while the virtual lives, and puts back the value it found when the last virtual of the identity goes. Windows copies that name into the user's HKCU key while the user's key names nothing, and the release deletes the copy then, so the name does not stay as a real device's. Ignored for a keyboard, mouse or digitizer. |
+| `replacesJoystickNames` | string[] \| null | null | 2.4.1. Game Controllers names earlier HIDMaestro releases wrote for the VID and PID. Windows copies the HKLM `OEMName` into the user's HKCU key the first time Game Controllers shows a device the user's key names nothing for, keeps the copy and reads it ahead of HKLM. A create on either backend deletes the user's `OEMName` for the VID and PID when it is exactly one of these names, the value alone, so Windows copies the current name again. A value that differs from every one, or one an active `HMOemNameOverride` holds, stays, and nothing is put back later. Ignored for a keyboard, mouse or digitizer. |
+| `hidPid` | string \| null | `pid` | 2.4.1. The PID the device's HID device reports in its attributes, hex as `pid`, where it differs from the device's own. Windows' GIP driver makes the HID device of every wired Xbox One and Series pad as 045E:02FF, whatever the pad's own PID, and XInput, DirectInput, hidapi and SDL read that PID. On UMDF2 the driver reports it. On both backends `joystickName` and the GameInput table are written under it. The device node's hardware ID keeps `pid` or `driverPid`, and xinputhid binds there. Windows.Gaming.Input reads the HID device's IDs on UMDF2 and reports this PID there, where on USB/IP it reports the GIP device's, the pad's own. |
+| `hidVersionNumber` | int \| null | `versionNumber` | 2.4.1. The version the HID device reports with `hidPid`, 0 for the HID device Windows' GIP driver makes. The UMDF2 driver reports it. On USB/IP Windows' own drivers make the HID device and give it its version, so the field does nothing there. |
+| `hidProductString` | string \| null | `productString` | 2.4.1. The product string the HID device reports with `hidPid`. Windows names the HID device of every wired Xbox One and Series pad Controller (Xbox One For Windows). The UMDF2 driver reports it. On USB/IP Windows' own drivers name the HID device, so the field does nothing there. |
 | `triggerMode` | string \| null | null | Profile-level annotation describing the descriptor's trigger encoding: `combined` (descriptor declares one Z axis carrying `LT - RT`), `separate` (descriptor declares independent Z + Rz), or null for non-gamepad. **Note:** every Xbox profile surfaces in DirectInput as 5 axes with combined Z regardless of this annotation: the velocity-usage trick + xinputhid synthesis collapse separate-trigger descriptors into the canonical `xusb22.sys` 5-axis shape. WGI / browser see separate triggers via Vx/Vy + GameInput registry mapping. |
-| `driverMode` | string \| null | null | `"xinputhid"` binds Microsoft's xinputhid filter for GIP-over-HID profiles like Xbox Series BT, One BT and Elite v2 BT. As of v2.0.0 it is the alias of the `xinput` block's `"via": "xinputhid"`, and `"xusb22"` an alias for the same path. A profile carries its `xinput` block, its `driverMode`, or neither. |
-| `xinput` | object \| null | null | v2.0.0. How the device reaches XInput, the presentation group of the device model. `via` is `"xusbCompanion"`, an XUSB companion devnode beside the HID device as xusb22 presents a wired Xbox 360 pad, or `"xinputhid"`. `subType`, `flags`, `battery`, `information` and `capabilities` set what the companion answers. An empty block means no XInput. See [XUSB Companion](../reference/xusb-companion.md#answers-from-the-profile-v200). |
-| `bluetoothTransport` | string \| null | `"classic"` | v2.0.0. For a Bluetooth profile, the hardware and compatible IDs of a real device of that transport: `"classic"` gives `BTHENUM\{00001124-...}` IDs, `"le"` gives `BTHLEDevice\{00001812-...}` IDs. See [Cross-API Coverage](../reference/cross-api-coverage.md#bluetooth-identity-v200). |
-| `bluetoothVendorIdSource` | string \| null | `"usb"` | v2.0.0. Who assigned the VID in the Bluetooth IDs: the USB-IF (`"usb"`, source 2) or the Bluetooth SIG (`"bluetooth"`, source 1, as the Luna's `_Dev_VID&010171` carries). |
-| `driverPid` | string \| null | null | PID override for hardware-ID matching only. The driver's INF-bind process matches against this PID; applications still see the real `pid` field via `HidD_GetAttributes`, or `hidPid` where the profile sets one (v2.4.1). Used for xinputhid-bound profiles where the real PID would be claimed by GameInput / HIDAPI: a sentinel like `0x0001` here makes those backends skip the device so SDL3 falls through to its XInput backend with the correct identity. |
-| `buttonMap` | int[] \| null | identity | Optional remapping table. Index = `HMButton` bit position; value = descriptor button index. Sony profiles use this to swap A/B/X/Y &harr; Cross/Circle/Square/Triangle. `-1` means "abstract bit not in this descriptor" (the bit is dropped, never identity-mapped). Values at or past the declared button count address the contiguous 1-bit vendor run continuing the button array, where the DualSense Edge's paddles and Fn buttons live on real hardware (v1.5.1, issue #48). |
+| `driverMode` | string \| null | null | `"xinputhid"` binds Microsoft's xinputhid filter for GIP-over-HID profiles like Xbox Series BT, One BT and Elite v2 BT. Since 2.0.0 it is the alias of the `xinput` block's `"via": "xinputhid"`, and `"xusb22"` an alias for the same path. A profile carries its `xinput` block, its `driverMode`, or neither. |
+| `xinput` | object \| null | null | 2.0.0. How the device reaches XInput, the presentation group of the device model. `via` is `"xusbCompanion"`, an XUSB companion devnode beside the HID device as xusb22 presents a wired Xbox 360 pad, or `"xinputhid"`. `subType`, `flags`, `battery`, `information` and `capabilities` set what the companion answers. An empty block means no XInput. See [XUSB Companion](../reference/xusb-companion.md#answers-from-the-profile). |
+| `bluetoothTransport` | string \| null | `"classic"` | 2.0.0. For a Bluetooth profile, the hardware and compatible IDs of a real device of that transport: `"classic"` gives `BTHENUM\{00001124-...}` IDs, `"le"` gives `BTHLEDevice\{00001812-...}` IDs. See [Cross-API Coverage](../reference/cross-api-coverage.md#bluetooth-identity). |
+| `bluetoothVendorIdSource` | string \| null | `"usb"` | 2.0.0. Who assigned the VID in the Bluetooth IDs: the USB-IF (`"usb"`, source 2) or the Bluetooth SIG (`"bluetooth"`, source 1, as the Luna's `_Dev_VID&010171` carries). |
+| `driverPid` | string \| null | null | PID override for hardware-ID matching only. The driver's INF-bind process matches against this PID; applications still see the real `pid` field via `HidD_GetAttributes`, or `hidPid` where the profile sets one (2.4.1). Used for xinputhid-bound profiles where the real PID would be claimed by GameInput / HIDAPI: a sentinel like `0x0001` here makes those backends skip the device so SDL3 falls through to its XInput backend with the correct identity. |
+| `buttonMap` | int[] \| null | identity | Optional remapping table. Index = `HMButton` bit position; value = descriptor button index. Sony profiles use this to swap A/B/X/Y &harr; Cross/Circle/Square/Triangle. `-1` means "abstract bit not in this descriptor" (the bit is dropped, never identity-mapped). Values at or past the declared button count address the contiguous 1-bit vendor run continuing the button array, where the DualSense Edge's paddles and Fn buttons live on real hardware (1.5.1, issue #48). |
 | `axisMap` | object \| null | heuristic | Axis semantic override. Keys are hex HID usage codes (`"0x32"` for Z); values are semantic names (`"leftStickX"`, `"rightTrigger"`). Sony profiles override `Z/Rz &rarr; rightStick`. |
-| `sdlMapping` | string \| null | null | v1.5.0+. SDL gamepad mapping body, everything after the GUID and name, trailing comma included. Set it for pads SDL reaches through DirectInput and has no database entry for, which SDL would otherwise expose as roleless joysticks. See [SDK Reference](../sdk/sdk-reference.md) for the consumer side. |
+| `sdlMapping` | string \| null | null | 1.5.0+. SDL gamepad mapping body, everything after the GUID and name, trailing comma included. Set it for pads SDL reaches through DirectInput and has no database entry for, which SDL would otherwise expose as roleless joysticks. See [SDK Reference](../sdk/sdk-reference.md) for the consumer side. |
 | `triggerButtons` | int[] \| null | null | Two-element array `[LT_button_index, RT_button_index]`. When triggers are nonzero, the corresponding buttons engage automatically (DS4/DualSense L2/R2 digital buttons). |
-| `extendedReport` | object \| null | null | v1.3.5+. Vendor-blob input layout. When present, `HMController.SubmitState` packs reports per the field list rather than via the descriptor-driven encoder. Used for profiles where the descriptor declares a single opaque vendor-defined field (Sony BT 0x31, future profiles with similar shape). See section below. |
-| `extendedOutputReport` | object \| null | null | v1.3.5+. Vendor-blob output layout. When present, the SDK decodes incoming output reports of the declared report ID and surfaces parsed-field events via `HMController.OutputDecoded`. Pairs with `HMOutputEncoder.Encode` for the inverse direction. |
-| `deviceModelFrom` | string \| null | null | v2.0.0. The device model the profile takes for the groups its own keys leave empty: a catalog profile's id, a model this release holds, or a model in the loaded directory's `models` folder. See [Device models](#device-models-v200). |
-| `deviceModel` | string \| null | null | v2.0.0. `"none"` takes no model, by name or by identity. No other value is accepted. |
-| `featureStubs`, `valueSources` | object \| null | null | The answers the device gives to GET_REPORT(Feature), with the value sources their patches read. On UMDF2, v2.0.0 compiles them into the controller's `FeatureAnswers` value. See [Composite USB Personas](../sdk/usb-audio-composite.md#profile-schema). |
-| `protocol` | object \| null | null | v2.0.0. A USB/IP device's registers, commands, replies and clock. See [`protocol`](#protocol). |
-| `stateBlock`, `inputReports`, `liveFeatureReports` | object \| null | null | v2.0.0. A device that builds its reports from its own state. See [Report programs](#report-programs-and-stream-v200). |
-| `stream` | object \| null | null | v2.0.0. The idle repeat: the last frame sent again at the device's period while the consumer is quiet. See [`stream`](#stream). |
-| `axisCenters` | object \| null | null | v2.0.0. The wire value a descriptor-path axis carries at the SDK's 0.5, keyed by HID usage name, such as `{"X": 127}`. See [Report field parameters](#report-field-parameters-v200). |
-| `extendedReport.ports`, `extendedOutputReport.ports` | object \| null | null | v2.0.0. A report that carries several controllers, one block per port. See [Devices with ports and protocols](#devices-with-ports-and-protocols-v200). |
+| `extendedReport` | object \| null | null | 1.3.5+. Vendor-blob input layout. When present, `HMController.SubmitState` packs reports per the field list rather than via the descriptor-driven encoder. Used for profiles where the descriptor declares a single opaque vendor-defined field (Sony BT 0x31, future profiles with similar shape). See section below. |
+| `extendedOutputReport` | object \| null | null | 1.3.5+. Vendor-blob output layout. When present, the SDK decodes incoming output reports of the declared report ID and surfaces parsed-field events via `HMController.OutputDecoded`. Pairs with `HMOutputEncoder.Encode` for the inverse direction. |
+| `deviceModelFrom` | string \| null | null | 2.0.0. The device model the profile takes for the groups its own keys leave empty: a catalog profile's id, a model this release holds, or a model in the loaded directory's `models` folder. See [Device models](#device-models). |
+| `deviceModel` | string \| null | null | 2.0.0. `"none"` takes no model, by name or by identity. No other value is accepted. |
+| `featureStubs`, `valueSources` | object \| null | null | The answers the device gives to GET_REPORT(Feature), with the value sources their patches read. On UMDF2, 2.0.0 compiles them into the controller's `FeatureAnswers` value. See [Composite USB Personas](../sdk/usb-audio-composite.md#profile-schema). |
+| `protocol` | object \| null | null | 2.0.0. A USB/IP device's registers, commands, replies and clock. See [`protocol`](#protocol). |
+| `stateBlock`, `inputReports`, `liveFeatureReports` | object \| null | null | 2.0.0. A device that builds its reports from its own state. See [Report programs](#report-programs-and-stream). |
+| `stream` | object \| null | null | 2.0.0. The idle repeat: the last frame sent again at the device's period while the consumer is quiet. See [`stream`](#stream). |
+| `axisCenters` | object \| null | null | 2.0.0. The wire value a descriptor-path axis carries at the SDK's 0.5, keyed by HID usage name, such as `{"X": 127}`. See [Report field parameters](#report-field-parameters). |
+| `extendedReport.ports`, `extendedOutputReport.ports` | object \| null | null | 2.0.0. A report that carries several controllers, one block per port. See [Devices with ports and protocols](#devices-with-ports-and-protocols). |
 | `backend` | string \| null | null | `"usbip"` runs the profile on the USB/IP transport instead of the UMDF2 driver, with `usbConfiguration` describing the whole USB device. See [Composite USB Personas](../sdk/usb-audio-composite.md#profile-schema). |
 | `notes` | string \| null | null | Implementation notes, descriptor provenance, quirks. Free-form. |
 
@@ -135,19 +135,19 @@ The full JSON Schema lives in `profiles/schema.json`.
 
 "Match the real device exactly" stops being a complete instruction when a manufacturer changes a string mid-life and leaves nothing on the wire to tell the revisions apart. A DualSense sold in 2020 reports `Wireless Controller`. One sold today reports `DualSense Wireless Controller`. Both report `bcdDevice` 0x0100 and the same 054C:0CE6, so no field a profile could branch on distinguishes them, and a profile serves one string or the other.
 
-HIDMaestro's rule for that case is that the current revision wins, since a consumer keyed to a retired string is already broken against real hardware a user can buy. As of v1.4.5 `dualsense` and `dualsense-composite` serve `DualSense Wireless Controller`. The launch string remains available on `dualsense-bt`, whose `dualsense-bt-full` sibling carries the current one, so both are reachable from the catalog and a consumer that needs the older identity can ask for it by profile id.
+HIDMaestro's rule for that case is that the current revision wins, since a consumer keyed to a retired string is already broken against real hardware a user can buy. Since 1.4.5 `dualsense` and `dualsense-composite` serve `DualSense Wireless Controller`. The launch string remains available on `dualsense-bt`, whose `dualsense-bt-full` sibling carries the current one, so both are reachable from the catalog and a consumer that needs the older identity can ask for it by profile id.
 
 Write the reasoning into `notes` when you make this call in a profile of your own. The next person to compare the profile against a descriptor dump will find the mismatch and needs to know it was a decision.
 
-### The report a data frame fills (v2.0.0)
+### The report a data frame fills
 
 A data-only frame, from `SubmitRawReport` or from `SubmitState` through the descriptor-driven encoder, goes out from the UMDF2 driver as one input report at one length. The SDK picks that report from its own parse of the descriptor: the first input report with game pad fields, or for a keyboard or mouse the descriptor's first input report. `inputReportSize`, when set, is that report's whole length on the wire, its ID byte included. The SDK writes the report ID and length into the controller's configuration, and the driver uses them only when they match the descriptor and length in use.
 
 When the SDK's choice is not the report the real device sends, `dataReportId` names the right one. A create refuses a `dataReportId` that names no input report of the descriptor, and one beside an `extendedReport` with `alwaysArmed`, whose report the data frames fill instead, before anything machine-wide. `HMProfileBuilder.FromProfile` copies it. `microsoft-designer-keyboard` sets `"0x01"`. Its descriptor declares a vendor report 0x27 as its first input report, and the real keyboard sends its keys as report 0x01 of 12 bytes: "Press A" is `01 00 04 00 00 00 00 00 00 00 00 00` in Android CTS's `microsoft_designer_keyboard_keyeventtests.json`, beside the register file the profile's descriptor comes from.
 
-Through v1.12.0 the driver took the first Report ID item of the descriptor's first Application Collection, whatever kind of report it named, and the SDK measured that report with a walk that kept no Push and Pop stack. Sixteen catalog profiles now send a different data report on a UMDF2 controller:
+Through 1.12.0 the driver took the first Report ID item of the descriptor's first Application Collection, whatever kind of report it named, and the SDK measured that report with a walk that kept no Push and Pop stack. Sixteen catalog profiles now send a different data report on a UMDF2 controller:
 
-| Profile | v1.12.0 | v2.0.0 |
+| Profile | 1.12.0 | 2.0.0 |
 |---|---|---|
 | `logitech-wingman-formula-gp` | 0x00, 3 bytes | 0x00, 5 bytes |
 | `gamecube-adapter-hid` | 0x11 (an output report), 1 byte | 0x21, 38 bytes |
@@ -163,7 +163,7 @@ Through v1.12.0 the driver took the first Report ID item of the descriptor's fir
 | `thrustmaster-t16000m` | 0x00, 10 bytes | 0x00, 9 bytes |
 | `vader-4-pro` | 0x00, 32 bytes | 0x00, 9 bytes |
 
-The last four carried `inputReportSize` values that disagreed with their own descriptors. `circuitpython-gamepad` and `pxn-vd6` counted the data bytes without the ID, one byte short of the declared report, which HID class rejects. `thrustmaster-t16000m` and `vader-4-pro` sent a report longer than any their descriptors declare. `switch2-pro-controller` sends every frame whole on its extended lane, so its change does not reach the wire. Two rows still do not match the device. `gamecube-adapter-hid`'s descriptor gives each of its ten Application collections Usage 0, as the real adapter's does, so Windows' HID parser refuses it (HIDP_GETCOLDESC_TOP_COLLECTION_USAGE, which S37 checks) and the device fails with Code 10 either way. `joycon-charging-grip` carries the Bluetooth Joy-Con descriptor, and a wired grip never sends 0x3F. `switch-pro` keeps 0x21 at 362 bytes, and every other UMDF2 profile keeps its report and length. A driver older than v2.0.0 ignores the SDK's choice, so these profiles keep their old reports on a 1.x driver, which a running 1.x program's `InstallDriver` puts back.
+The last four carried `inputReportSize` values that disagreed with their own descriptors. `circuitpython-gamepad` and `pxn-vd6` counted the data bytes without the ID, one byte short of the declared report, which HID class rejects. `thrustmaster-t16000m` and `vader-4-pro` sent a report longer than any their descriptors declare. `switch2-pro-controller` sends every frame whole on its extended lane, so its change does not reach the wire. Two rows still do not match the device. `gamecube-adapter-hid`'s descriptor gives each of its ten Application collections Usage 0, as the real adapter's does, so Windows' HID parser refuses it (HIDP_GETCOLDESC_TOP_COLLECTION_USAGE, which S37 checks) and the device fails with Code 10 either way. `joycon-charging-grip` carries the Bluetooth Joy-Con descriptor, and a wired grip never sends 0x3F. `switch-pro` keeps 0x21 at 362 bytes, and every other UMDF2 profile keeps its report and length. A driver older than 2.0.0 ignores the SDK's choice, so these profiles keep their old reports on a 1.x driver, which a running 1.x program's `InstallDriver` puts back.
 
 Four catalog descriptors held main items of tag 0, which HID 1.11 does not define, and now hold their sources' bytes:
 
@@ -180,7 +180,7 @@ Windows' own HID parser refused three catalog descriptors. HID class runs it at 
 
 `gamecube-adapter` and `gamecube-adapter-hid` stay refused, as the real adapter's descriptor is: each of their ten Application collections carries Usage 0, which hidparse refuses as a top-level collection without a usage (STATUS_COULD_NOT_INTERPRET, HIDP_GETCOLDESC_TOP_COLLECTION_USAGE). `joypad-gc-adapter` parses.
 
-Every descriptor walker in the SDK keeps HID 1.11's global item stack, Push and Pop. Battery scenario S37 checks the input, output and feature lengths the SDK reads for all 243 catalog report descriptors against hid-tools', and runs every one through the machine's own hidparse.sys, as HID class does at a device's start.
+Every descriptor walker in the SDK keeps HID 1.11's global item stack, Push and Pop. Battery scenario S37 checks the input, output and feature lengths the SDK reads for all 243 catalog report descriptors against hid-tools', and runs every one through the computer's own hidparse.sys, as HID class does at a device's start.
 
 ---
 
@@ -241,7 +241,7 @@ Pre-v1.3.5 the SDK couldn't pack these: it would fall back to whatever simpler i
 
 An unknown type, or an input semantic the type cannot read, refuses a profile file at load and a profile built in code at create, with the profile and the field's JSON path.
 
-### Report field parameters (v2.0.0)
+### Report field parameters
 
 As of v2.0.0 a field's wire form is set by parameters, never by a type named for a device. A parameter on a type that ignores it is refused.
 
@@ -288,7 +288,7 @@ Reason    extendedReport.fields[3] ('uint16-trigger').max is required. v1 wrote 
 
 Battery scenario S91 checks these refusals beside its golden reports.
 
-### Values on the wire (v2.0.0)
+### Values on the wire
 
 Every normalized value the SDK writes, on the descriptor path, the XUSB slice, the codec, both Switch packers and the output encoder, is `min + RoundHalfEven(v' x (max - min))` in double, where `v'` is the clamped input, or 1 minus it for an inverted field. Ties go to the even value. Through v1.12.0 the SDK truncated or multiplied in float, which sent a value a consumer normalized from a raw count back one count low on 32,895 of the 65,536 values of a 0..65535 axis and on 252 of 256 XInput trigger bytes. Now every raw value comes back as it went in, except on a 16-bit centered stick, where a consumer that normalizes in float gets 64 or 65 values just above the center back one count low.
 
@@ -298,13 +298,13 @@ Every normalized value the SDK writes, on the descriptor path, the XUSB slice, t
 
 Battery scenario S90 sends every raw value of every catalog conversion through the SDK's own code and requires it back.
 
-### Catalog profiles whose bytes changed (v2.0.0)
+### Catalog profiles whose bytes changed
 
 - `ps-move` presents the 178-byte descriptor a real Move serves over USB: a Game Pad with three top-level collections, so Windows creates three HID children, and its HID child's usage hardware ID is `UP:0001_U:0005`. Its input report is the Move's own. Cross is `HMButton.A`, Circle `B`, Square `X`, Triangle `Y`, Select `Back`, Start `Start`, PS `Guide` and Move `Misc1`, and the T trigger is the left trigger. Motion goes in `AccelGX/GY/GZ` and `GyroDpsX/Y/Z`. Its battery byte is 0xEE, or 0xEF with `BatteryFull`, and its manufacturer string is "Sony Computer Entertainment".
 - `xbox-360-flight-stick` presents the 127-byte joystick descriptor its notes cite: 8-bit Z and Rz ahead of its 16-bit axes, a 12-byte report. Its HID child's usage hardware ID is `UP:0001_U:0004`.
 - The nine Xbox 360 profiles whose manufacturer string was mangled read "©Microsoft Corporation". Nothing on the wire changes.
 
-Battery scenario S96 checks these against their sources. A program that stored the HID child path of `ps-move` or `xbox-360-flight-stick` sees a new device once. See [Moving from 1.x](../start/migration.md#bytes-on-the-wire).
+Battery scenario S96 checks these against their sources. A program that stored the HID child path of `ps-move` or `xbox-360-flight-stick` sees a new device once. See [Moving from 1.x](../start/migration.md#reports).
 
 `semantic` is the dictionary key consumers see in `OutputDecoded.Fields` and pass to `HMOutputEncoder.Encode`. Pick names per your domain.
 
@@ -356,13 +356,13 @@ A profile with neither `armOn` nor `alwaysArmed` never runs the codec on the inp
 
 Set `extendedReport` only when the descriptor's first declared input is an opaque vendor blob and the wire format requires firmware-convention byte placement. For controllers whose descriptors fully describe the input report (Xbox 360 wired, DualSense USB, Switch Pro, every plain-HID gamepad), the descriptor-driven encoder packs correctly without an `extendedReport` block: leave it null/unset.
 
-`extendedOutputReport` is independent: even when the input descriptor is fully self-describing, declaring an `extendedOutputReport` lets consumers use `HMOutputEncoder.Encode(profile, fields)` to produce wire-format bytes for driving real devices without inline byte-packing. v1.3.5 ships output blocks for DS5 USB (Report 0x02), DS5 Edge USB, DS4 v1/v2 USB (Report 0x05), in addition to BT output blocks for the DS5 family (Report 0x31) and DS4 BT (Report 0x11).
+`extendedOutputReport` is independent: even when the input descriptor is fully self-describing, declaring an `extendedOutputReport` lets consumers use `HMOutputEncoder.Encode(profile, fields)` to produce wire-format bytes for driving real devices without inline byte-packing. 1.3.5 ships output blocks for DS5 USB (Report 0x02), DS5 Edge USB, DS4 v1/v2 USB (Report 0x05), in addition to BT output blocks for the DS5 family (Report 0x31) and DS4 BT (Report 0x11).
 
-When `extendedReport` is set, the descriptor should declare the matching report ID first so the kernel HID stack delivers the right ID to consumers. The Sony BT profiles in v1.3.5 reorder their descriptors to put Report 0x31 (DS5 family) or Report 0x11 (DS4 family) INPUT before Report 1.
+When `extendedReport` is set, the descriptor should declare the matching report ID first so the kernel HID stack delivers the right ID to consumers. The Sony BT profiles in 1.3.5 reorder their descriptors to put Report 0x31 (DS5 family) or Report 0x11 (DS4 family) INPUT before Report 1.
 
 ---
 
-## Devices with ports and protocols (v2.0.0)
+## Devices with ports and protocols
 
 Some devices carry several controllers in one report, and some answer commands a host must send before they report at all. A profile describes both as data, and the SDK holds only mechanisms any profile can use. The Wii U GameCube adapter is built this way, and nothing in the SDK names it. See [Wii U GameCube Adapter](../sdk/gamecube-adapter.md) for the device and `profiles/nintendo/gamecube-adapter.json` for the whole profile.
 
@@ -491,7 +491,7 @@ The descriptor checks run at that point only for a profile with `protocol` or `w
 
 ---
 
-## Report programs and `stream` (v2.0.0)
+## Report programs and `stream`
 
 A device that builds its reports at send time splits into data. Four catalog profiles work this way: `switch-pro`, `switch-pro-usb`, `dualshock-3-full` and `switch2-pro-controller-composite`.
 
@@ -514,11 +514,11 @@ The build turns every catalog program and decoder into straight-line C#, and the
 
 `extendedReport.idleFrameIntervalMs` still loads as a stream of that period. 21 catalog profiles repeat at rest: the DualSense family at 1 ms (Edge), 1.25 ms (Bluetooth) and 4 ms (USB), the DualShock 4 USB family and `steam-deck` at 4 ms, `openffboard` at 101 ms and five Thrustmaster wheels at 250 ms, none of which repeated anything before 2.0.0, and `steam-controller-2`, `steam-deck-composite` and `steam-controller-composite`, which already did. A consumer that counts frames sees the repeats.
 
-Since v2.0.2 those three Valve profiles set `extendedReport.send` to `"clock"`: every report goes out on the device clock, one each `idleFrameIntervalMs` (4 ms on the Deck and the 2026 controller, 9 ms on the 2015 controller), carrying the consumer's latest frame, and a submit only stores it. `"submit"`, the default, sends each frame as the consumer submits it and repeats the last one while the consumer is quiet.
+Since 2.0.2 those three Valve profiles set `extendedReport.send` to `"clock"`: every report goes out on the device clock, one each `idleFrameIntervalMs` (4 ms on the Deck and the 2026 controller, 9 ms on the 2015 controller), carrying the consumer's latest frame, and a submit only stores it. `"submit"`, the default, sends each frame as the consumer submits it and repeats the last one while the consumer is quiet.
 
 ---
 
-## Device models (v2.0.0)
+## Device models
 
 A profile's device model is the behavior it gives beyond its reports, in three groups, each resolved at load on its own:
 
@@ -550,11 +550,11 @@ On UMDF2 the SDK compiles a profile's answers into the controller's `FeatureAnsw
 
 ## Three runtime architecture groups
 
-The profile fields determine which of three architecture groups the runtime instance lands in. USB/IP profiles (`"backend": "usbip"`), the composite personas and the GameCube adapter, are none of the three: see [Composite USB Personas](../sdk/usb-audio-composite.md). Disposal speed, device-tree shape, and downstream API mechanics all vary by group. See [Lifecycle and Teardown](../reference/lifecycle-and-teardown.md) for the per-group teardown latency table. The create and dispose times in the headings below were measured before v2.0.0.
+The profile fields determine which of three architecture groups the runtime instance lands in. USB/IP profiles (`"backend": "usbip"`), the composite personas and the GameCube adapter, are none of the three: see [Composite USB Personas](../sdk/usb-audio-composite.md). Disposal speed, device-tree shape, and downstream API mechanics all vary by group. See [Lifecycle and Teardown](../reference/lifecycle-and-teardown.md) for the per-group teardown latency table. The create and dispose times in the headings below were measured before 2.0.0.
 
 ### 1. Plain HID (~200 ms create, ~80 ms dispose)
 
-Profiles on HIDMaestro's UMDF2 driver with no XInput presentation. As of v2.0.0 that includes the nine Microsoft profiles that are no XInput device, the SideWinder Force Feedback 2 and eight keyboards and mice, which carry no `IG_` and no XUSB compatible IDs, so SDL now lists them. A USB profile's parent is `ROOT\HIDClass\<token>`. As of v2.4.2 a Bluetooth profile's has the name a real Bluetooth device has in place of `HIDClass`: `ROOT\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\<token>` for `dualsense-bt`. As of v2.4.3 a mouse's parent is a software device in a container of its own, `SWD\VID_vvvv&PID_pppp\<token>` for a USB mouse and `SWD\` with the Bluetooth name for a Bluetooth one. See [SwDevice and PnP](../reference/swdevice-and-pnp.md#what-moved-to-swd-vs-what-stayed) and [Keyboards and Mice](../sdk/keyboards-and-mice.md#what-windows-sees).
+Profiles on HIDMaestro's UMDF2 driver with no XInput presentation. Since 2.0.0 that includes the nine Microsoft profiles that are no XInput device, the SideWinder Force Feedback 2 and eight keyboards and mice, which carry no `IG_` and no XUSB compatible IDs, so SDL now lists them. A USB profile's parent is `ROOT\HIDClass\<token>`. Since 2.4.2 a Bluetooth profile's has the name a real Bluetooth device has in place of `HIDClass`: `ROOT\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\<token>` for `dualsense-bt`. Since 2.4.3 a mouse's parent is a software device in a container of its own, `SWD\VID_vvvv&PID_pppp\<token>` for a USB mouse and `SWD\` with the Bluetooth name for a Bluetooth one. See [SwDevice and PnP](../reference/swdevice-and-pnp.md#what-moved-to-swd-vs-what-stayed) and [Keyboards and Mice](../sdk/keyboards-and-mice.md#what-windows-sees).
 
 Includes DualSense, DualShock 4, all Logitech wheels, Thrustmaster HOTAS, flight sticks, pedals, arcade sticks, every keyboard and mouse, and most of the 344-profile catalog (311 profiles).
 
@@ -565,7 +565,7 @@ ROOT\HIDClass\<token>               ← UMDF2 driver (mshidumdf host)
 
 The child has its parent's name in its path, with `&ColNN` after the name when the descriptor has several top-level collections.
 
-Lightest stack. One `DIF_REMOVE` on the ROOT parent tears down the entire tree, and for a mouse the close of its software device does (v2.4.3). No XUSB companion device, no Microsoft upper filter.
+Lightest stack. One `DIF_REMOVE` on the ROOT parent tears down the entire tree, and for a mouse the close of its software device does (2.4.3). No XUSB companion device, no Microsoft upper filter.
 
 ### 2. Non-xinputhid Xbox (~200-700 ms create, ~135 ms dispose)
 
@@ -615,11 +615,11 @@ SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\<token>
         └─ 16-button HID synthesis
 ```
 
-This is the wired Xbox Series pad, `xbox-series-xs`. As of v2.4.2 a Bluetooth pad has the name of a real one: the parent of `xbox-series-xs-bt` is `SWD\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\<token>`.
+This is the wired Xbox Series pad, `xbox-series-xs`. Since 2.4.2 a Bluetooth pad has the name of a real one: the parent of `xbox-series-xs-bt` is `SWD\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\<token>`.
 
-Both sides fast post-v1.3.2. xinputhid is a Microsoft inbox kernel filter driver; we don't ship it. The SwD-first removal ordering in v1.3.1 closes the SwD parent first, and the children cascade automatically.
+Both sides fast post-v1.3.2. xinputhid is a Microsoft inbox kernel filter driver; we don't ship it. The SwD-first removal ordering in 1.3.1 closes the SwD parent first, and the children cascade automatically.
 
-> The 16-button synthesis is a **known trade-off**. Win11's xinputhid replaces the source descriptor's button declaration with a 15+ button Xbox One layout. This is incompatible with profiles that need the Xbox 360's 10-button fidelity through DirectInput (`btnfix.c` exists in the repo as an experimental approach but is incomplete: the trade-off stands as of v1.3.4). For Xbox 360 Wired the catalog profile uses driverMode=null + XUSB companion to keep 10 buttons through DI; for Xbox Series BT it accepts 16 buttons because the source descriptor already has 12 and the +4 are dead bits.
+> The 16-button synthesis is a **known trade-off**. Win11's xinputhid replaces the source descriptor's button declaration with a 15+ button Xbox One layout. This is incompatible with profiles that need the Xbox 360's 10-button fidelity through DirectInput (`btnfix.c` exists in the repo as an experimental approach but is incomplete: the trade-off stands since 1.3.4). For Xbox 360 Wired the catalog profile uses driverMode=null + XUSB companion to keep 10 buttons through DI; for Xbox Series BT it accepts 16 buttons because the source descriptor already has 12 and the +4 are dead bits.
 
 ---
 
@@ -667,7 +667,7 @@ foreach (var profile in ctx.AllProfiles)
     Console.WriteLine($"{profile.Id}: {profile.Name}");
 ```
 
-Profiles are loaded into the context's catalog. As of v2.0.0 they load strictly. A file that does not parse, a key the schema lacks, a key written twice, a value a check refuses, a removed spelling (`steamFirmwareStamp`, the `ds3-battery` type, `usbConfiguration.protocol`) and an id already loaded each refuse the file. None of them throws from the load. Each becomes an `HMProfileLoadIssue` in `HMContext.ProfileLoadIssues`, with `File`, `ProfileId`, `JsonPath` (as the file writes it, such as `$.protocol.rules[3].reply[1].length`), `Reason` and `Kind`: `Refused`, `NotAProfile` for a file with no `id`, or `ModelProblem` for a profile that loaded with a model problem. Files load in ordinal path order, and a repeated id refuses the later file and names the earlier one, so an edited copy of a catalog profile needs an id of its own. Schema files (`schema.json`) and the directory's top-level `models` folder are not read as profiles.
+Profiles are loaded into the context's catalog. Since 2.0.0 they load strictly. A file that does not parse, a key the schema lacks, a key written twice, a value a check refuses, a removed spelling (`steamFirmwareStamp`, the `ds3-battery` type, `usbConfiguration.protocol`) and an id already loaded each refuse the file. None of them throws from the load. Each becomes an `HMProfileLoadIssue` in `HMContext.ProfileLoadIssues`, with `File`, `ProfileId`, `JsonPath` (as the file writes it, such as `$.protocol.rules[3].reply[1].length`), `Reason` and `Kind`: `Refused`, `NotAProfile` for a file with no `id`, or `ModelProblem` for a profile that loaded with a model problem. Files load in ordinal path order, and a repeated id refuses the later file and names the earlier one, so an edited copy of a catalog profile needs an id of its own. Schema files (`schema.json`) and the directory's top-level `models` folder are not read as profiles.
 
 ### Checking a profile before you ship it
 
@@ -740,7 +740,7 @@ The modded profile isn't registered in the catalog: it's used directly for one `
 
 ## Catalog statistics
 
-As of v2.3.0:
+Since 2.3.0:
 
 | Metric | Count |
 |--------|-------|

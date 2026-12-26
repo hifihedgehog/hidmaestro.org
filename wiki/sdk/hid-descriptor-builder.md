@@ -85,7 +85,7 @@ For separate triggers on Xbox profiles, the catalog uses 8-bit Vx/Vy velocity us
 
 ---
 
-## `AddAxis(axis, bits, logicalMin, logicalMax)` (v1.3.8)
+## `AddAxis(axis, bits, logicalMin, logicalMax)`
 
 Adds an analog axis identified by HID usage. Covers everything outside the standard sticks-and-triggers layout: throttle sliders, rudders, separate brake/throttle/clutch pedals, steering wheels, flight-stick rudder pedals, and the rest of the `HMAxis` enum.
 
@@ -160,7 +160,7 @@ The Input item is `0x81 0x42` (Data, Var, Abs, **Null**) so values outside `Logi
 
 After the hat, the builder resets Physical Maximum (0) and Unit (None) so they don't bleed into subsequent items.
 
-> **v1.3.4 fix.** Pre-v1.3.4, `AddHat()` declared `LogicalMax = positions` (one too many; wasted one wire value). v1.3.4 corrects to `LogicalMax = positions - 1` matching Xbox 360 / standard HID convention. The on-wire byte values for the eight `HMHat` directions are unchanged (encoder writes 0..7 either way), but consumers that inspect the descriptor's LogicalMax now see the correct 7 instead of 8. Throws `ArgumentOutOfRangeException` for `positions < 4`.
+> **v1.3.4 fix.** Pre-v1.3.4, `AddHat()` declared `LogicalMax = positions` (one too many; wasted one wire value). 1.3.4 corrects to `LogicalMax = positions - 1` matching Xbox 360 / standard HID convention. The on-wire byte values for the eight `HMHat` directions are unchanged (encoder writes 0..7 either way), but consumers that inspect the descriptor's LogicalMax now see the correct 7 instead of 8. Throws `ArgumentOutOfRangeException` for `positions < 4`.
 
 ---
 
@@ -240,7 +240,7 @@ Signature is `AddRaw(byte[] bytes)`, not `params byte[]`, so callers pass an exp
 
 The builder doesn't track what `AddRaw` adds for purposes of `TotalInputBits`: if you append input items via raw bytes, `InputReportByteSize` and `FromDescriptorBuilder`'s wire-size derivation may be off. Use either fully-fluent or fully-raw construction; mixing requires manual `InputReportSize`.
 
-It does follow the Usage Page through `AddRaw` bytes, Push and Pop included (v2.0.0). A stick added after raw bytes that push, change the page and pop lands on the Generic Desktop page. Through v1.12.0 it landed on the Button page.
+It does follow the Usage Page through `AddRaw` bytes, Push and Pop included (2.0.0). A stick added after raw bytes that push, change the page and pop lands on the Generic Desktop page. Through 1.12.0 it landed on the Button page.
 
 ---
 

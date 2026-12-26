@@ -42,7 +42,7 @@ The velocity usages are emitted by appending raw bytes via `HidDescriptorBuilder
 - **Single-slot allocation contiguously from 0** for Xbox-family profiles.
 - **Separate triggers** (LT, RT independent).
 - **Correct button mapping** including Guide via `XInputGetStateEx` (the undocumented 0x0400 bit).
-- **D-pad** (fixed in v1.3.3: pre-v1.3.3 the SDK never wrote hat bits into the GIP buffer; consumers hitting `xusb22` directly missed the d-pad).
+- **D-pad** (fixed in 1.3.3: pre-v1.3.3 the SDK never wrote hat bits into the GIP buffer; consumers hitting `xusb22` directly missed the d-pad).
 - **Rumble passthrough** via `IOCTL_XUSB_SET_STATE` &rarr; `OutputReceived(HMOutputSource.XInput)`.
 
 ### How: two paths
@@ -61,11 +61,11 @@ Fix: assign explicit per-controller ContainerID via `SwDeviceCreate`. Slots fill
 
 The real Pro Controller's HID descriptor declares a report 0x30 layout that does not match the Nintendo full-mode bytes the controller actually streams, and real hardware hides this by streaming nothing until a host completes the 0x80 handshake. The virtual Pro streams immediately (so SDL's report-ID sniff locks full mode from the first read), which exposed the mismatch to descriptor-driven parsers: joy.cpl showed strobing buttons, wandering axes, and a spinning hat.
 
-Since v1.3.19 the pre-handshake stream is packed in the layout the descriptor declares (buttons at bytes 1-2, four 16-bit axes, hat nibble), so DirectInput consumers read a working pad, which is strictly better than real hardware's dead pre-handshake pad. The first Switch-protocol write (any 0x80 USB command or 0x01 subcommand) flips the stream permanently to the Nintendo layout. Note that Chromium-based browsers with an active gamepad service speak the Nintendo protocol and initialize the pad within milliseconds of arrival, exactly as they do to real hardware, after which DirectInput sees the same post-handshake stream real hardware produces.
+Since 1.3.19 the pre-handshake stream is packed in the layout the descriptor declares (buttons at bytes 1-2, four 16-bit axes, hat nibble), so DirectInput consumers read a working pad, which is strictly better than real hardware's dead pre-handshake pad. The first Switch-protocol write (any 0x80 USB command or 0x01 subcommand) flips the stream permanently to the Nintendo layout. Note that Chromium-based browsers with an active gamepad service speak the Nintendo protocol and initialize the pad within milliseconds of arrival, exactly as they do to real hardware, after which DirectInput sees the same post-handshake stream real hardware produces.
 
-Since v1.3.20 (issue #36) the responder's SPI analog-stick parameter block serves a ZERO stick dead zone (a real Pro reports ~150 counts, ~10% of the calibration range). Chromium's Nintendo driver reads the dead zone from that block and radially snaps both axes to center inside it, so the virtual pad now delivers the full linear range from center in every browser Gamepad API consumer. SDL and Steam's SDL lineage never read the parameter block (factory and user calibration only) and are unaffected. `switch_pro_check` asserts the zero on the wire so a future parameter-block refresh from hardware captures cannot silently reintroduce the dead band.
+Since 1.3.20 (issue #36) the responder's SPI analog-stick parameter block serves a ZERO stick dead zone (a real Pro reports ~150 counts, ~10% of the calibration range). Chromium's Nintendo driver reads the dead zone from that block and radially snaps both axes to center inside it, so the virtual pad now delivers the full linear range from center in every browser Gamepad API consumer. SDL and Steam's SDL lineage never read the parameter block (factory and user calibration only) and are unaffected. `switch_pro_check` asserts the zero on the wire so a future parameter-block refresh from hardware captures cannot silently reintroduce the dead band.
 
-Since v1.3.21 (issue #37) the virtual Pro ships the real BLUETOOTH descriptor, extracted byte-exact from a live Pro Controller's SDP cache. Report 0x3F is the only report DirectInput can parse (16 buttons, null-state hat, X/Y/Rx/Ry at 16 bits). The full-mode reports 0x21/0x30/0x31-0x33 are vendor blobs. Pre-handshake the pad sends genuine 12-byte 0x3F simple-mode frames, so joy.cpl reads a live pad through a report a real Pro actually declares rather than v1.3.19's synthetic layout. As of v2.0.0 the protocol is profile data the SDK runs, and 0x3F goes out when the state changes, before the handshake and after a host selects simple mode, as a real pad sends it. Full-mode 0x30 goes out every 15 ms on the device clock's grid. The first 0x01 subcommand flips the stream to the 49-byte Bluetooth full-mode 0x30, which DirectInput ignores entirely. The DInput view freezes at neutral exactly as a real Bluetooth Pro does once Steam or a browser owns it, so the v1.3.19 Chromium caveat is gone: post-handshake bytes can no longer reach descriptor-driven parsers at all. The 0x80 USB-init family is absent from the descriptor (writes fail at HidClass, as on real hardware), so SDL initializes over its Bluetooth path. The profile presents a Bluetooth bus and HID version 0 to match the live pad's enumeration.
+Since 1.3.21 (issue #37) the virtual Pro ships the real BLUETOOTH descriptor, extracted byte-exact from a live Pro Controller's SDP cache. Report 0x3F is the only report DirectInput can parse (16 buttons, null-state hat, X/Y/Rx/Ry at 16 bits). The full-mode reports 0x21/0x30/0x31-0x33 are vendor blobs. Pre-handshake the pad sends genuine 12-byte 0x3F simple-mode frames, so joy.cpl reads a live pad through a report a real Pro actually declares rather than 1.3.19's synthetic layout. Since 2.0.0 the protocol is profile data the SDK runs, and 0x3F goes out when the state changes, before the handshake and after a host selects simple mode, as a real pad sends it. Full-mode 0x30 goes out every 15 ms on the device clock's grid. The first 0x01 subcommand flips the stream to the 49-byte Bluetooth full-mode 0x30, which DirectInput ignores entirely. The DInput view freezes at neutral exactly as a real Bluetooth Pro does once Steam or a browser owns it, so the 1.3.19 Chromium caveat is gone: post-handshake bytes can no longer reach descriptor-driven parsers at all. The 0x80 USB-init family is absent from the descriptor (writes fail at HidClass, as on real hardware), so SDL initializes over its Bluetooth path. The profile presents a Bluetooth bus and HID version 0 to match the live pad's enumeration.
 
 ### The 4-slot cap
 
@@ -88,7 +88,7 @@ SDL3 detects gamepads through three backends with fallback: XInput, HIDAPI (libu
 ### What we deliver
 
 - **Correct identity** via `HidD_GetProductString` / `HidD_GetManufacturerString` / `HidD_GetSerialNumberString`.
-- **Bluetooth bus type** for BT-mode profiles, from the hardware and compatible IDs a real device of the profile's transport carries (see [Bluetooth identity](#bluetooth-identity-v200)).
+- **Bluetooth bus type** for BT-mode profiles, from the hardware and compatible IDs a real device of the profile's transport carries (see [Bluetooth identity](#bluetooth-identity)).
 - **Per-instance disambiguation.** Two virtual DualSense with the same VID:PID/ProductString get unique serials (`HM-CTL-0001`, `HM-CTL-0002`) so `hid_enumerate` doesn't bucket them as one device.
 
 ### Sony motion calibration (issue #43)
@@ -137,7 +137,7 @@ By using `VID_*&PID_*&IG_00` as the device enumerator, the HID child's device pa
 
 One string in a device path controls three different detection paths across three different libraries.
 
-### Bluetooth identity (v2.0.0)
+### Bluetooth identity
 
 SDL3 and hidapi read the bus as Bluetooth from `BTHENUM` or `BTHLEDEVICE` in the parent's compatible IDs, and as LE from the second (see HIDAPI's Windows backend at [`windows/hid.c`](https://github.com/libusb/hidapi/blob/master/windows/hid.c), `hid_internal_detect_bus_type`). A Bluetooth profile's parent carries the hardware and compatible IDs a real device of its transport carries, read from a present DualSense (classic) and Xbox Series pad (LE), and no bus type GUID, **without Bluetooth hardware** and **without a kernel bus driver**.
 
@@ -344,4 +344,4 @@ See [Testing and Verification](testing-and-verification.md) for the regression b
 - [SDL3](https://github.com/libsdl-org/SDL): XInput / RawInput / HIDAPI fallback hierarchy under `src/joystick/windows/`.
 - XInput documentation: search Microsoft Learn for "XInput Game Controller APIs". 4-slot cap, `XInputGetState` semantics.
 - [`docs/investigations/wgi-silent-sink-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04): Ghidra decomp of WGI's `OnPnpDeviceAdded` classifier and `IsDeviceOrAncestorFilteredBy`.
-- [References](references.md): full source bibliography for every claim in this wiki.
+- [References](references.md): full source bibliography for every claim in these pages.

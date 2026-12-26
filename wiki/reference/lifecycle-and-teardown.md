@@ -1,6 +1,6 @@
 # Lifecycle and Teardown
 
-The full create / dispose orchestration. Per-archetype create budget, the three wait gates (`WaitForHidChild`, `WaitForDeviceStarted`, `WaitForXInputSlotClaim`), the SwD-first removal ordering, the PnP lock and removal test (v2.0.0), batch teardown, and the sweep `InstallDriver` runs first, which since v2.0.0 removes only what programs that have exited left behind.
+The full create / dispose orchestration. Per-archetype create budget, the three wait gates (`WaitForHidChild`, `WaitForDeviceStarted`, `WaitForXInputSlotClaim`), the SwD-first removal ordering, the PnP lock and removal test (2.0.0), batch teardown, and the sweep `InstallDriver` runs first, which since 2.0.0 removes only what programs that have exited left behind.
 
 The mechanics here are what make multi-controller create / dispose / live-swap responsive enough for real consumer apps. The README's "Startup and Hot-Plug Timing" table summarizes the latencies; this page is the why.
 
@@ -87,7 +87,7 @@ After `SwDeviceCreate` (or `SetupDiCreateDeviceInfoW`) returns success, the devi
 
 ### Gate 1: `WaitForHidChild` (10 s)
 
-PnP creates the HID child node under the parent we just created. Polls `CM_Locate_DevNodeW` for the expected child instance ID. Typical: <100 ms warm. Slow machines (Atom Z8350): up to 2 s. Cap at 10 s.
+PnP creates the HID child node under the parent we just created. Polls `CM_Locate_DevNodeW` for the expected child instance ID. Typical: <100 ms warm. Slow computers (Atom Z8350): up to 2 s. Cap at 10 s.
 
 If this times out, `SetupController` throws `InvalidOperationException` and best-effort cleanup runs. Cause: usually a corrupt INF or DriverStore inconsistency: run `HIDMaestroTest cleanup` (or `RemoveAllVirtualControllers(HMCleanupScope.Everything, false)`), then `InstallDriver`, to repair.
 
@@ -97,7 +97,7 @@ Polls the HID child's `DEVPKEY_Device_DevNodeStatus` for `DN_STARTED`. The drive
 
 Without this gate, an immediate `SubmitState` after `CreateController` returns could land before the driver has opened the shared section: the seqno never increments and no input reaches the consumer.
 
-Both gates end within one 25 ms poll when the driver sets its error word, or when the devnode reports a failed start (problem 10, 31, 37, 39 or 43) while Windows has no device installation pending, and the create fails naming the device and the code. As of v2.0.0 a failed start is held while an installation is pending: a full cleanup removes the driver package, Windows flags each record that named it for reinstall, and a software parent revived from that record reports problem 18 and then 10 until the install Windows queued restarts it. A gate whose time runs out fails the create on any problem the devnode shows, 28 for a queued install that failed and 18 for one Windows put off included. The XUSB companion gets three waits for its interface, with a restart after each one that ends without it.
+Both gates end within one 25 ms poll when the driver sets its error word, or when the devnode reports a failed start (problem 10, 31, 37, 39 or 43) while Windows has no device installation pending, and the create fails naming the device and the code. Since 2.0.0 a failed start is held while an installation is pending: a full cleanup removes the driver package, Windows flags each record that named it for reinstall, and a software parent revived from that record reports problem 18 and then 10 until the install Windows queued restarts it. A gate whose time runs out fails the create on any problem the devnode shows, 28 for a queued install that failed and 18 for one Windows put off included. The XUSB companion gets three waits for its interface, with a restart after each one that ends without it.
 
 ### Gate 3: `WaitForXInputSlotClaim` (500 ms post-v1.3.2)
 
@@ -140,11 +140,11 @@ Cold-start (first run on machine, includes cert generation + signing + install):
 
 ## Per-step install breakdown
 
-Visible in stdout when `HMContext.InstallDriver` runs. The figures were measured before v2.0.0:
+Visible in stdout when `HMContext.InstallDriver` runs. The figures were measured before 2.0.0:
 
 | Step | Cost |
 |------|------|
-| Stage the embedded payload under `%ProgramFiles%\HIDMaestro\Staging` and verify each file's SHA-256 | not measured for v2.0.0 |
+| Stage the embedded payload under `%ProgramFiles%\HIDMaestro\Staging` and verify each file's SHA-256 | not measured for 2.0.0 |
 | Remove old packages (idempotent guard) | ~100 ms |
 | Sign DLLs and INFs | ~130 ms |
 | Generate `.cat` catalogs (largest single step, AV-sensitive) | ~840 ms |
@@ -212,21 +212,21 @@ The same removal is exposed publicly as `HMContext.RemoveAllVirtualControllers()
 
 For SwD-enumerated devices, step 4 uses the SwD-first ordering (see below). For plain HID devices, `DIF_REMOVE` and the per-device removal test are sufficient.
 
-Since v2.0.0 each removal holds the machine-wide PnP lock from its call through its removal test, so removals run one at a time, in a program and across programs, and no program of this release registers a device while another removes one. The test ends `Removed`, `GoneWithoutRemoved` (logged, never refused) or `NotGone` (the next registration of that id is refused). A parent removed with `SetupDiRemoveDevice` or `SwDeviceClose` gets its caller's budget, and every removal whose call finishes its work before it returns gets 2 s. See [Registrations and removals](../sdk/programs-side-by-side.md#registrations-and-removals).
+Since 2.0.0 each removal holds the machine-wide PnP lock from its call through its removal test, so removals run one at a time, in a program and across programs, and no program of this release registers a device while another removes one. The test ends `Removed`, `GoneWithoutRemoved` (logged, never refused) or `NotGone` (the next registration of that id is refused). A parent removed with `SetupDiRemoveDevice` or `SwDeviceClose` gets its caller's budget, and every removal whose call finishes its work before it returns gets 2 s. See [Registrations and removals](../sdk/programs-side-by-side.md#registrations-and-removals).
 
-### A removal no program can refuse (v2.0.0)
+### A removal no program can refuse
 
-A queried removal asks every program that has the device open, and one refusal stops it. Steam holds the PlayStation pads' HID children open, and through v1.12.0 its refusal (`PNP_VetoOutstandingOpen`) stopped a `Dispose` halfway: the class installer had already deleted the HID child's driver and service, Windows marked the record as needing a reboot, and every later HID child on that path failed its start with problem code 19.
+A queried removal asks every program that has the device open, and one refusal stops it. Steam holds the PlayStation pads' HID children open, and through 1.12.0 its refusal (`PNP_VetoOutstandingOpen`) stopped a `Dispose` halfway: the class installer had already deleted the HID child's driver and service, Windows marked the record as needing a reboot, and every later HID child on that path failed its start with problem code 19.
 
-Since v2.0.0 a `Dispose` of a ROOT device first makes that query itself, as Safely Remove Hardware does (`CM_Query_And_Remove_SubTreeW`), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the `Dispose` ask the driver to fail the device, through the remove events of driver protocol 5 ([UMDF2 Driver Internals](umdf2-driver-internals.md#failing-the-device-on-request-v200-protocol-5)). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the `Dispose` returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under `SWD\`, the xinputhid parents and as of v2.4.3 a mouse's, get neither the query nor the request. `SwDeviceClose` removes them, and no program can refuse that. A USB/IP persona is not asked.
+Since 2.0.0 a `Dispose` of a ROOT device first makes that query itself, as Safely Remove Hardware does (`CM_Query_And_Remove_SubTreeW`), before any record is touched. Every program that watches the device lets go: Windows' input stack for a keyboard, and a vendor's service that opens its own devices, such as Logitech's lighting service. A refusal changes nothing. Only when a program refuses does the `Dispose` ask the driver to fail the device, through the remove events of driver protocol 5 ([UMDF2 Driver Internals](umdf2-driver-internals.md#failing-the-device-on-request)). Windows then removes the device and its HID children by surprise removal, which asks no one, and the removals that follow find the children gone. A program that keeps reading the child sees its read fail, as after an unplug. Against one that never reads, Windows waits about 5 s before it refuses the query, the `Dispose` returns in about 7.5 s with no record left, and Windows finishes the removal when that program closes its handle. A watcher lets go later after a surprise removal than after a query, and a create of the same identity in that moment would get the old devnode back, which is why the query comes first. A driver older than protocol 5 does not answer, and the removal is queried as before. Software devices under `SWD\`, the xinputhid parents and since 2.4.3 a mouse's, get neither the query nor the request. `SwDeviceClose` removes them, and no program can refuse that. A USB/IP persona is not asked.
 
 A create at an identity whose previous device a program still holds open gets that devnode back, marked for removal and never started (`DN_WILL_BE_REMOVED`). The create stops waiting on that flag and fails within about 2 s, saying that a program still holds the device, and a create after the program lets go starts normally.
 
-A ROOT create also reads the HID child records under its identity's prefix. When one is out of the tree, names HIDMaestro and has no driver, as the refusal above left records through v1.12.0, the parent takes the next prefix of the identity, `1&hash&1` to `1&hash&3`, the counter Windows raises when it mints one, and its HID child starts on a path with no such record. The rival guard and the ParentIdPrefix written to the parent use the prefix taken, and sweeps count every identity's alternates as HIDMaestro's.
+A ROOT create also reads the HID child records under its identity's prefix. When one is out of the tree, names HIDMaestro and has no driver, as the refusal above left records through 1.12.0, the parent takes the next prefix of the identity, `1&hash&1` to `1&hash&3`, the counter Windows raises when it mints one, and its HID child starts on a path with no such record. The rival guard and the ParentIdPrefix written to the parent use the prefix taken, and sweeps count every identity's alternates as HIDMaestro's.
 
 ---
 
-## SwD-first removal ordering (v1.3.1)
+## SwD-first removal ordering
 
 Two of the three architecture groups own a SwDevice-enumerated parent: Xbox 360 Wired (XUSB companion is SwD) and Xbox Series BT (main HID is SwD). As of v2.4.3 a mouse's parent is one too. SwDevice lifetimes are anchored to the `HSWDEVICE` handle, **not** the PnP devnode: children of a SwD parent cannot fully unwind their query-remove cascade until the parent's handle drops its kernel refcount.
 
@@ -265,7 +265,7 @@ A second optimization in the same change: when a HIDMAESTRO sweep walks registry
 
 ## Per-archetype dispose latency
 
-Measured at v1.3.1, before v2.0.0. The 2.0.0 release notes compare 2.0.0's create and dispose times with 1.12.0's.
+Measured at 1.3.1, before 2.0.0. The 2.0.0 release notes compare 2.0.0's create and dispose times with 1.12.0's.
 
 | Profile group | Pre-v1.3.1 | Post-v1.3.1 |
 |---------------|-----------|------------|
@@ -275,7 +275,7 @@ Measured at v1.3.1, before v2.0.0. The 2.0.0 release notes compare 2.0.0's creat
 
 The plain HID path was already fast pre-v1.3.1 because there's no SwD parent. The two SwD-bearing groups got the dramatic improvement.
 
-Round-trip (dispose + recreate) latencies, measured before v2.0.0:
+Round-trip (dispose + recreate) latencies, measured before 2.0.0:
 
 | Profile pair | Latency |
 |--------------|---------|
@@ -284,7 +284,7 @@ Round-trip (dispose + recreate) latencies, measured before v2.0.0:
 | **DualSense ↔ Xbox Series BT** | ~650-1100 ms |
 | **Xbox Series BT ↔ Xbox 360 Wired** | ~750-1300 ms |
 
-Down from ~6.4 s and ~11 s respectively pre-v1.3.1. PadForge users reported create and swap as instantaneous on the v1.3.1 path, before v2.0.0.
+Down from ~6.4 s and ~11 s respectively pre-v1.3.1. PadForge users reported create and swap as instantaneous on the 1.3.1 path, before 2.0.0.
 
 ---
 
@@ -346,7 +346,7 @@ if (arr.Length == 1)
 
 Switching a slot's profile mid-session (`HMController.Dispose()` then `HMContext.CreateControllerAt(index, newProfile)`) is **synchronous** by design. Slot-allocation determinism requires the old devnode fully gone before the new one is created: otherwise the new device would race the old one's removal and might land in a slot the old one hasn't released yet.
 
-Round-trip latencies are the dispose + create numbers above. PadForge's user-perceived "switch slot 1 from DualSense to Xbox 360 Wired" was ~850 ms, measured before v2.0.0.
+Round-trip latencies are the dispose + create numbers above. PadForge's user-perceived "switch slot 1 from DualSense to Xbox 360 Wired" was ~850 ms, measured before 2.0.0.
 
 ---
 
@@ -377,7 +377,7 @@ PadForge does this compaction explicitly via the "bubble-up cascade" in its Step
 
 ## Force-kill recovery
 
-If the consumer process crashes without disposing controllers, the next sweep of any program on the machine removes them: the sweep at the start of `InstallDriver`, the one a program runs on its first create, or `RemoveAllVirtualControllers()`. The crashed program's ownership claim died with it, so its owner record proves it is gone. The sweep holds each dead group's index and identity claims until its devices, and the orphaned HID children it removes after them, are out of the device tree, so a restarted program cannot create over a device on its way out. A group whose claims another program holds is skipped, and a group the sweep cannot confirm gone keeps its configuration and its dead record for the next sweep. Typically:
+If the consumer process crashes without disposing controllers, the next sweep of any program on the computer removes them: the sweep at the start of `InstallDriver`, the one a program runs on its first create, or `RemoveAllVirtualControllers()`. The crashed program's ownership claim died with it, so its owner record proves it is gone. The sweep holds each dead group's index and identity claims until its devices, and the orphaned HID children it removes after them, are out of the device tree, so a restarted program cannot create over a device on its way out. A group whose claims another program holds is skipped, and a group the sweep cannot confirm gone keeps its configuration and its dead record for the next sweep. Typically:
 
 ```csharp
 // Process A creates 3 controllers, then crashes
@@ -387,20 +387,20 @@ ctx.InstallDriver();   // ← the sweep runs here and removes process A's device
 ctrl0 = ctx.CreateController(...);   // fresh state
 ```
 
-A program that exits normally without disposing has its devices removed by the SDK's own exit handler, which waits at most 10 seconds for the phantom cleanup and a create in flight, then removes them to the end, as `Dispose` does. When that wait runs out, a device does not leave, or another program holds the PnP lock past what is left of the 10 seconds, the devices stay until the next sweep, as a crashed program's do. A keyless program restarted after a crash gets its old transport index, and so its old identity, back only when no other program holds that index, and while a program built on v1.12.0 runs, only when the index is 64 or more.
+A program that exits normally without disposing has its devices removed by the SDK's own exit handler, which waits at most 10 seconds for the phantom cleanup and a create in flight, then removes them to the end, as `Dispose` does. When that wait runs out, a device does not leave, or another program holds the PnP lock past what is left of the 10 seconds, the devices stay until the next sweep, as a crashed program's do. A keyless program restarted after a crash gets its old transport index, and so its old identity, back only when no other program holds that index, and while a program built on 1.12.0 runs, only when the index is 64 or more.
 
 The regression battery's S12_ForceKill_Recovery and S17_ForceKill_MidCascade scenarios validate this end-to-end. See [Testing and Verification](testing-and-verification.md).
 
-### Composite personas are swept by a separate route (v1.4.5)
+### Composite personas are swept by a separate route
 
-The sweep walks the ROOT and SWD enumerators removing devices whose hardware IDs carry the `HIDMAESTRO` token. A [composite persona](../sdk/usb-audio-composite.md) carries no such token by design, because the USB Audio Class driver binds against an exact Sony identity, so the enumerator walk cannot reach one. Before v1.4.5 an orphaned persona survived the self-heal: a USB DualSense stayed enumerated with nothing left running to feed it.
+The sweep walks the ROOT and SWD enumerators removing devices whose hardware IDs carry the `HIDMAESTRO` token. A [composite persona](../sdk/usb-audio-composite.md) carries no such token by design, because the USB Audio Class driver binds against an exact Sony identity, so the enumerator walk cannot reach one. Before 1.4.5 an orphaned persona survived the self-heal: a USB DualSense stayed enumerated with nothing left running to feed it.
 
 `RemoveAllVirtualControllers` detaches personas from the emulated host controller first, then walks the enumerators. Two consequences worth knowing:
 
-- As of v2.0.0 it detaches only the personas of programs that have exited, matched by the server port each program's owner record names, and any import on the SDK's port ranges whose server no longer listens, which covers a v1.12.0 program that has exited. `RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInstall)` detaches every one, another live program's included.
+- Since 2.0.0 it detaches only the personas of programs that have exited, matched by the server port each program's owner record names, and any import on the SDK's port ranges whose server no longer listens, which covers a 1.12.0 program that has exited. `RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInstall)` detaches every one, another live program's included.
 - The detach runs before the walk, and before it detaches anything it disposes this process's own emulated devices to join their input pump threads. Those pumps map the shared input sections directly and take no part in the stop-event drain, so a pump still running when the sweep unmaps its section is an access violation on a background thread, not a leak. Consumers calling the public API get this ordering for free.
 
-**Sweeping with a live controller is safe as of v1.4.6.** Until then it was not: the sweep released every shared-memory mapping the process held without stopping a live `HMController`, whose output poll loop is canceled only by `Dispose`. The loop kept reading a view that had just been unmapped and the process died with `0xC0000005` on a thread unrelated to the call that was made ([#45](https://github.com/hifihedgehog/HIDMaestro/issues/45)).
+**Sweeping with a live controller is safe since 1.4.6.** Until then it was not: the sweep released every shared-memory mapping the process held without stopping a live `HMController`, whose output poll loop is canceled only by `Dispose`. The loop kept reading a view that had just been unmapped and the process died with `0xC0000005` on a thread unrelated to the call that was made ([#45](https://github.com/hifihedgehog/HIDMaestro/issues/45)).
 
 Poll threads now register with the shared-memory layer, and every unmap path cancels and joins them first, so this is handled inside the SDK rather than being a rule callers have to remember. Disposing controllers before a sweep is still the tidier shape, and on older versions it is the only safe one.
 
@@ -410,7 +410,7 @@ For deliberate cleanup (e.g. uninstalling HIDMaestro entirely), use:
 HIDMaestroTest.exe cleanup
 ```
 
-Which calls `RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInstall: false)`: every HIDMaestro device and import on the machine, then the driver packages. Don't reach for raw `pnputil /remove-device` or `devcon`: the cleanup command is the right interface.
+Which calls `RemoveAllVirtualControllers(HMCleanupScope.Everything, preserveInstall: false)`: every HIDMaestro device and import on the computer, then the driver packages. Don't reach for raw `pnputil /remove-device` or `devcon`: the cleanup command is the right interface.
 
 ---
 

@@ -145,7 +145,7 @@ ctrl.Dispose();
 HMOemNameOverride.Clear(profile.VendorId, profile.HidProductId);
 ```
 
-Pass `HidProductId` (v2.4.1), the PID the controller's HID device reports, which DirectInput and Game Controllers read. It is 0x02FF for the eight wired Xbox One and Series profiles and `ProductId` for every other profile.
+Pass `HidProductId` (2.4.1), the PID the controller's HID device reports, which DirectInput and Game Controllers read. It is 0x02FF for the eight wired Xbox One and Series profiles and `ProductId` for every other profile.
 
 For consumers that lock to single-instance execution (PadForge does), `RecoverOrphans` at startup plus a paired `Set`/`Clear` per virtual covers the full lifecycle.
 

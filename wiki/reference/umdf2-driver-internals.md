@@ -144,7 +144,7 @@ Called by the framework when PnP binds the driver to a device. Sequence:
    As of v2.0.0 `HidAttrPid` is no longer read. A profile's `driverPid` goes into the parent's hardware IDs, where xinputhid's INF matches it.
    - `ProductString` (REG_SZ)
    - `InputReportByteLength` (REG_DWORD) for buffer sizing.
-   - `FeatureAnswers` (REG_BINARY, v2.0.0): the controller's compiled feature answer table, read only under the version contract (see [Version announcement](#version-announcement-v200)). Without it the driver serves no feature answers.
+   - `FeatureAnswers` (REG_BINARY, v2.0.0): the controller's compiled feature answer table, read only under the version contract (see [Version announcement](#version-announcement)). Without it the driver serves no feature answers.
    - `InputReportId` (REG_BINARY, v2.0.0): the input report a data-only frame fills, in byte 0, its length as a 32-bit little-endian value in bytes 1-4, then the report descriptor the SDK read both from. The driver takes the ID only when that length equals the `InputReportByteLength` it has just read and the descriptor is the one in use, so a value a killed program left never pairs its ID with the length a v1.12.0 program writes for the same index. Without a value that passes, `EvtDeviceAdd` takes the first Report ID item of the descriptor's first Application Collection, as every earlier driver did.
 4. **Set HID device attributes** from the values just read.
 5. **Create the parallel default queue** with `EvtIoDeviceControl` for HID IOCTLs.
@@ -160,7 +160,7 @@ The input event may not exist yet when the device starts. The worker looks for i
 
 ## A devnode with no configuration
 
-As of v2.0.0 the drivers keep no default device. A devnode with no index, neither an identity entry nor a `ControllerIndex`, or with no `Controller<index>` key holding a descriptor, fails its start with STATUS_DEVICE_CONFIGURATION_ERROR. Through v1.12.0 both drivers started such a devnode as an Xbox 360 pad on `Controller0`, from a built-in descriptor.
+Since 2.0.0 the drivers keep no default device. A devnode with no index, neither an identity entry nor a `ControllerIndex`, or with no `Controller<index>` key holding a descriptor, fails its start with STATUS_DEVICE_CONFIGURATION_ERROR. Through 1.12.0 both drivers started such a devnode as an Xbox 360 pad on `Controller0`, from a built-in descriptor.
 
 ---
 
@@ -236,7 +236,7 @@ NTSTATUS HandleReadReport(WDFREQUEST Request, PDEVICE_CONTEXT ctx)
 }
 ```
 
-`CachedAfterDeliveredLocked` compares the two SeqNos by serial number arithmetic, so the frame after the counter wraps counts as new. Through v2.0.3 the test was `>`, which left that read parked until the next frame.
+`CachedAfterDeliveredLocked` compares the two SeqNos by serial number arithmetic, so the frame after the counter wraps counts as new. Through 2.0.3 the test was `>`, which left that read parked until the next frame.
 
 `ProcessSharedInput` (called by the worker thread on each `InputDataEvent` signal):
 
@@ -259,9 +259,9 @@ VOID ProcessSharedInput(PDEVICE_CONTEXT ctx)
 }
 ```
 
-With no read parked, the frame waits for the next `READ_REPORT`. Before v1.1.20 a frame completed every parked read. HidClass parks several, so a Raw Input reader got one press as several `WM_INPUT` messages ([issue #8](https://github.com/hifihedgehog/HIDMaestro/issues/8)).
+With no read parked, the frame waits for the next `READ_REPORT`. Before 1.1.20 a frame completed every parked read. HidClass parks several, so a Raw Input reader got one press as several `WM_INPUT` messages ([issue #8](https://github.com/hifihedgehog/HIDMaestro/issues/8)).
 
-Idle CPU per-controller: ~0.04% (was ~3% per controller pre-fix). The worker thread sleeps on `WaitForMultipleObjects(StopEvent, InputDataEvent, 500ms)`: the 500 ms timeout is a safety net. The worker then checks its exit flag, and after eight timeouts in a row it opens its handles again. Every input frame wakes a waiting worker. From 2.1.0 the worker counts itself in the signal section's `InputWaiters` before each wait and takes a frame handed over in `InputHandoff`, and a 2.1.0 SDK sets `InputDataEvent` only while a worker waits (see [Shared Memory Protocol](shared-memory-protocol.md#signal-section-v210)).
+Idle CPU per-controller: ~0.04% (was ~3% per controller pre-fix). The worker thread sleeps on `WaitForMultipleObjects(StopEvent, InputDataEvent, 500ms)`: the 500 ms timeout is a safety net. The worker then checks its exit flag, and after eight timeouts in a row it opens its handles again. Every input frame wakes a waiting worker. From 2.1.0 the worker counts itself in the signal section's `InputWaiters` before each wait and takes a frame handed over in `InputHandoff`, and a 2.1.0 SDK sets `InputDataEvent` only while a worker waits (see [Shared Memory Protocol](shared-memory-protocol.md#signal-section)).
 
 ---
 
@@ -311,15 +311,15 @@ Created in `EvtDeviceAdd` and joined when the device goes. Cancellation via `Set
 ## Sony feature reports and why calibration cannot be zeros
 
 The driver answers the Sony arm-handshake feature reads (`0x05`, `0x09`,
-`0x20`, `0x02`, `0xA3`) from the controller's `FeatureAnswers` table. As
-of v2.0.0 the answers are profile data: six models under
+`0x20`, `0x02`, `0xA3`) from the controller's `FeatureAnswers` table. Since
+2.0.0 the answers are profile data: six models under
 `profiles/models` hold each pad's table, the Sony profiles name theirs with
 `deviceModelFrom`, and the driver holds no Sony code and checks no VID. It
 serves the table only for a 2.0.0 SDK's controller (see
-[Version announcement](#version-announcement-v200)). Through v1.12.0 the
+[Version announcement](#version-announcement)). Through 1.12.0 the
 answers were code in `driver.c`, gated on VID `0x054C`.
 
-Those payloads were zero-filled until v1.4.4 (issue #43), and for the
+Those payloads were zero-filled until 1.4.4 (issue #43), and for the
 calibration reports that was a defect rather than a shortcut. **Calibration
 is a divisor, not decoration.** Every parser builds a sensitivity from the
 plus/minus pairs, so a zero blob yields a zero denominator:
@@ -335,13 +335,13 @@ plus/minus pairs, so a zero blob yields a zero denominator:
   and substitutes `S16_MAX`. The canonical driver defends against exactly
   what this driver used to emit.
 
-Since v1.10.0 the served payload is the identity calibration for the
+Since 1.10.0 the served payload is the identity calibration for the
 pads' own units, with field offsets verified against `hid-playstation.c`:
 bias at `buf[1..6]` (zero), plus/minus at `buf[7..18]` (plus and minus
 8000), speed at `buf[19..22]` (500 each), accel at `buf[23..34]` (plus and
 minus 8192). SDL and `hid-playstation.c` turn that into exactly 16 counts
 per degree per second and 8192 per g, the units the SDK's motion fields
-carry. The v1.4.4 payload, the neutral calibration from
+carry. The 1.4.4 payload, the neutral calibration from
 [WinUHid](https://github.com/cgutman/WinUHid) at plus and minus 10000,
 scaled rotation by 0.8 and acceleration by 0.82 in both.
 
@@ -352,7 +352,7 @@ roll-`. Readers that take absolute values, SDL's PS4 driver and
 `hid-playstation.c`, read one payload the same under both orders.
 DS4Windows subtracts the minus reference from the plus one as it stands,
 so the USB order served over Bluetooth gave it a negative yaw denominator
-and an inverted yaw. As of v2.0.0 the order is in the data: the two
+and an inverted yaw. Since 2.0.0 the order is in the data: the two
 DualShock 4 models hold report `0x05` in the Bluetooth order and the four
 DualSense models in the DualSense order. Over Bluetooth, reports `0x05`, `0x09`
 and `0x20` end with a CRC-32 seeded with `0xA3`. `hid-playstation.c`
@@ -372,12 +372,12 @@ Two sizing details worth keeping:
   CRC32 only when `hdev->bus == BUS_BLUETOOTH`, so USB paths, including
   every composite persona, never reach it.
 
-On USB/IP, `UsbipEmulatedDevice` answers from the same model (v2.0.0), so a
+On USB/IP, `UsbipEmulatedDevice` answers from the same model (2.0.0), so a
 consumer that reads calibration from a composite sees exactly what the plain
 profile serves. `sony_feature_gate_check` (battery scenario S46) drives the real
 UMDF2 path and computes the denominators the way SDL and Linux do.
 
-### Firmware info (`0x20`) is validated too, not just read (v1.4.6)
+### Firmware info (`0x20`) is validated too, not just read
 
 Calibration was not the only degenerate blob. Report `0x20`, the DS5
 firmware info, was zero-filled apart from one byte, on the reasoning that
@@ -427,11 +427,11 @@ Both lanes assert the 64 bytes against a literal spelled out in each probe
 (S43 for the composite backend, S46 for UMDF2), so neither backend can
 drift from it silently.
 
-### The DualShock 4's pairing read, `0x12` (v1.4.7)
+### The DualShock 4's pairing read, `0x12`
 
 The DS4's equivalent of `0x09`, and the one Sony read whose absence is
 fatal rather than cosmetic. Every USB DualShock 4 profile declares it at 16
-bytes and the driver did not serve it until v1.4.7, so a declared report
+bytes and the driver did not serve it until 1.4.7, so a declared report
 answered `STATUS_NOT_SUPPORTED`.
 
 `hid-playstation.c` requests it in `dualshock4_get_mac_address` on USB, and
@@ -446,7 +446,7 @@ It serves the same stable per-controller locally-administered address the
 `hid-playstation` takes the DS4's BT address from HIDP's `hdev->uniq`, and
 a real `dualshock-4-v2-bt` descriptor does not declare `0x12`.
 
-### Why the Edge needs its own firmware line (v1.4.7)
+### Why the Edge needs its own firmware line
 
 The `0x20` capture came from a base DualSense, and the gate then keyed on
 VendorID with no PID branch, so Edge personas served it verbatim and
@@ -489,7 +489,7 @@ The profile's `stateBlock` turns a normal `SubmitState` into the `0x30` body: la
 
 ---
 
-## Switch 2 Pro: no responder needed (v1.5.0)
+## Switch 2 Pro: no responder needed
 
 The Switch 2 Pro Controller (`057E:2069`) is a protocol device like its predecessor, but unlike the Switch Pro it does **not** need a driver-side responder, and that difference is worth understanding before anyone adds one.
 
@@ -499,7 +499,7 @@ The whole format was reconstructed from source rather than captured from hardwar
 
 **What SDL does with it, measured rather than assumed.** SDL routes this VID/PID to its own Switch 2 driver, and that driver is out of reach: `HIDAPI_DriverSwitch2_InitUSB` wants libusb or WinUSB on the controller's second interface, and `HIDAPI_DriverSwitch2_InitBluetooth` is an unimplemented stub upstream that returns "Nintendo Switch2 controllers not supported over Bluetooth". A UMDF2 HID profile presents one HID interface and can offer neither, so `InitDevice` fails.
 
-What happens next is the part the withdrawn first cut of v1.5.0 asserted without testing. SDL cleans the driver up, the pad falls through to SDL's Windows backend, and it does arrive at the joystick layer with all 21 buttons and 4 axes carrying live input. It is not promoted to the gamepad layer, though, because SDL synthesizes mappings only for its HIDAPI, RawInput, WGI and XInput devices, and this pad is too new for `SDL_gamepad_db.h`. The profile's `sdlMapping` field closes that: a consumer prepends the runtime GUID and registers it, and SDL then reports a full gamepad including GR, GL and C. Gyro, accelerometer and HD rumble stay unavailable through SDL, since those ride the switch2 driver. `test/probes/switch2_pro_sdl3_check` gates all of it against a real SDL3 with a Switch Pro virtual as the same-window positive control.
+What happens next is the part the withdrawn first cut of 1.5.0 asserted without testing. SDL cleans the driver up, the pad falls through to SDL's Windows backend, and it does arrive at the joystick layer with all 21 buttons and 4 axes carrying live input. It is not promoted to the gamepad layer, though, because SDL synthesizes mappings only for its HIDAPI, RawInput, WGI and XInput devices, and this pad is too new for `SDL_gamepad_db.h`. The profile's `sdlMapping` field closes that: a consumer prepends the runtime GUID and registers it, and SDL then reports a full gamepad including GR, GL and C. Gyro, accelerometer and HD rumble stay unavailable through SDL, since those ride the switch2 driver. `test/probes/switch2_pro_sdl3_check` gates all of it against a real SDL3 with a Switch Pro virtual as the same-window positive control.
 
 **Two encoder features exist because of this pad.** `stick12-pair` packs two 12-bit axes into three shared bytes, and it is one field rather than two because the middle byte carries X's high nibble alongside Y's low nibble. `DPAD_UP` / `DOWN` / `LEFT` / `RIGHT` are button-mask sentinels sourced from `HMHat`, because report `0x09` spells the d-pad as four discrete bits with no hat. Diagonals set both components.
 
@@ -527,7 +527,7 @@ The ring holds 64 packets, so a reader that falls further behind loses the oldes
 
 When `IOCTL_UMDF_HID_SET_FEATURE` arrives with Report ID 0x11 (PID Create New Effect), the driver:
 
-1. `EnsurePidStateMapping`: opens the PID state section R/W (the v1.1.39 fix; pre-v1.1.39 it was opened FILE_MAP_READ which AV'd inside the driver-side write).
+1. `EnsurePidStateMapping`: opens the PID state section R/W (the 1.1.39 fix; pre-v1.1.39 it was opened FILE_MAP_READ which AV'd inside the driver-side write).
 2. Reads `EbiAllocBitmap` atomically. Picks the lowest free bit of the first `Pool_MaxSimultaneousEffects`, or of all 32 with no pool published.
 3. `InterlockedOr(&bitmap, 1u << freeBit)` to claim the EBI, then increments `EbiAllocatedCount`.
 4. Acquires PID state's seqlock (increment SeqNo; +1 = mid-write, +2 = stable).
@@ -590,9 +590,9 @@ The section content is one virtual controller's HID state: not security-sensitiv
 
 ---
 
-## Version announcement (v2.0.0)
+## Version announcement
 
-At add, and each time the driver opens the input section, `AnnounceVersion` opens `Global\HIDMaestroVersion<N>`, the 64-byte section the SDK creates beside the input section, and writes its half: its version from the build's generated version header, its capabilities (0x7, the input acknowledgement's delivered and release bits and, as of v2.4.0, its wide frame bit), the oldest SDK protocol it serves, `HIDMAESTRO_DRIVER_PROTOCOL_MIN`, 4, a memory barrier, and last its protocol, `HIDMAESTRO_DRIVER_PROTOCOL`, 5. A reader that sees a nonzero protocol therefore sees the version that goes with it. The driver reads a controller's 2.0.0 values, `FeatureAnswers` and the cached input report IDs, only when the section holds protocol 4 and the identity tag of the devnode's own token. A devnode whose index's section carries another token's tag fails its start with STATUS_DEVICE_CONFIGURATION_ERROR, and a value the driver cannot read fails the start and is named in the section's error word. `HMController.DriverVersion` reads the result. The layout is in [Shared Memory Protocol](shared-memory-protocol.md#version-section-v200).
+At add, and each time the driver opens the input section, `AnnounceVersion` opens `Global\HIDMaestroVersion<N>`, the 64-byte section the SDK creates beside the input section, and writes its half: its version from the build's generated version header, its capabilities (0x7, the input acknowledgement's delivered and release bits and, as of v2.4.0, its wide frame bit), the oldest SDK protocol it serves, `HIDMAESTRO_DRIVER_PROTOCOL_MIN`, 4, a memory barrier, and last its protocol, `HIDMAESTRO_DRIVER_PROTOCOL`, 5. A reader that sees a nonzero protocol therefore sees the version that goes with it. The driver reads a controller's 2.0.0 values, `FeatureAnswers` and the cached input report IDs, only when the section holds protocol 4 and the identity tag of the devnode's own token. A devnode whose index's section carries another token's tag fails its start with STATUS_DEVICE_CONFIGURATION_ERROR, and a value the driver cannot read fails the start and is named in the section's error word. `HMController.DriverVersion` reads the result. The layout is in [Shared Memory Protocol](shared-memory-protocol.md#version-section).
 
 ---
 
@@ -608,11 +608,11 @@ When the device is removed (via `DIF_REMOVE` from the SDK or PnP), `EvtDeviceCon
 
 The framework calls `EvtDeviceContextCleanup` on the final reference release. WUDFHost may exit shortly after if no other devices are left in the host (per-instance host model).
 
-As of v2.0.0 both drivers let go of their index earlier, at `EvtDeviceSelfManagedIoFlush`, which the framework calls on a surprise removal and on a removal, never on a stop for a rebalance. The flush releases the sections and their views, the named events, the owner pipe, and the companion's pump thread and 8 ms timer. Through v1.12.0 they let go only in the context cleanup, which runs on `IRP_MN_REMOVE_DEVICE`. Windows sends that only once every handle to a surprise-removed device has closed, so a driver host whose device was surprise removed and never removed kept the index's output event and the companion's timer. The release clears each field it closes, so the cleanup after a flush finds nothing left. The HID driver purges its two queues first, since neither is power managed when it runs as a filter, so no I/O callback reads a view the release unmapped. A HID request to a surprise-removed device then fails in the framework with STATUS_INVALID_DEVICE_STATE instead of reaching the output ring.
+Since 2.0.0 both drivers let go of their index earlier, at `EvtDeviceSelfManagedIoFlush`, which the framework calls on a surprise removal and on a removal, never on a stop for a rebalance. The flush releases the sections and their views, the named events, the owner pipe, and the companion's pump thread and 8 ms timer. Through 1.12.0 they let go only in the context cleanup, which runs on `IRP_MN_REMOVE_DEVICE`. Windows sends that only once every handle to a surprise-removed device has closed, so a driver host whose device was surprise removed and never removed kept the index's output event and the companion's timer. The release clears each field it closes, so the cleanup after a flush finds nothing left. The HID driver purges its two queues first, since neither is power managed when it runs as a filter, so no I/O callback reads a view the release unmapped. A HID request to a surprise-removed device then fails in the framework with STATUS_INVALID_DEVICE_STATE instead of reaching the output ring.
 
-### Failing the device on request (v2.0.0, protocol 5)
+### Failing the device on request
 
-The input worker opens `Global\HIDMaestroRemoveEvent<N>` and `Global\HIDMaestroRemovedEvent<N>` with the input event and waits on the first after its other handles. The SDK signals it when a program refuses a `Dispose`'s removal query, and the worker then calls `WdfDeviceSetFailed(WdfDeviceFailedNoRestart)` and signals the second. Windows then removes the device and its HID children by surprise removal, as it removes an unplugged device, and asks no program that holds a child open. A queried removal asks every holder, and one refusal stops it. `IRP_MN_REMOVE_DEVICE` follows once the last handle closes, and the flush above releases the index before that. DsHidMini calls `WdfDeviceSetFailed` the same way, with `WdfDeviceFailedAttemptRestart` because it wants its device back. Microsoft documents both calls in "Handling an IRP_MN_SURPRISE_REMOVAL Request" and the `WdfDeviceSetFailed` reference. The SDK's side is in [Lifecycle and Teardown](lifecycle-and-teardown.md#a-removal-no-program-can-refuse-v200).
+The input worker opens `Global\HIDMaestroRemoveEvent<N>` and `Global\HIDMaestroRemovedEvent<N>` with the input event and waits on the first after its other handles. The SDK signals it when a program refuses a `Dispose`'s removal query, and the worker then calls `WdfDeviceSetFailed(WdfDeviceFailedNoRestart)` and signals the second. Windows then removes the device and its HID children by surprise removal, as it removes an unplugged device, and asks no program that holds a child open. A queried removal asks every holder, and one refusal stops it. `IRP_MN_REMOVE_DEVICE` follows once the last handle closes, and the flush above releases the index before that. DsHidMini calls `WdfDeviceSetFailed` the same way, with `WdfDeviceFailedAttemptRestart` because it wants its device back. Microsoft documents both calls in "Handling an IRP_MN_SURPRISE_REMOVAL Request" and the `WdfDeviceSetFailed` reference. The SDK's side is in [Lifecycle and Teardown](lifecycle-and-teardown.md#a-removal-no-program-can-refuse).
 
 ---
 

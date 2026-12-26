@@ -1,6 +1,6 @@
 # Touchscreens, Touchpads and Pens
 
-New in v2.4.0, a profile can be a touchscreen, a precision touchpad or a pen. Windows reads each one as it reads the hardware. It writes Device Mode 2 to a touchscreen, and Input Mode 3 to a touchpad once the touchpad's capabilities and certification reports pass, the step that makes it a precision touchpad.
+New in 2.4.0, a profile can be a touchscreen, a precision touchpad or a pen. Windows reads each one as it reads the hardware. It writes Device Mode 2 to a touchscreen, and Input Mode 3 to a touchpad once the touchpad's capabilities and certification reports pass, the step that makes it a precision touchpad.
 
 Source: the types in [`HMDigitizer.cs`](https://github.com/hifihedgehog/HIDMaestro/blob/master/sdk/HIDMaestro.Core/HMDigitizer.cs), the packer in [`Internal/DigitizerPacker.cs`](https://github.com/hifihedgehog/HIDMaestro/blob/master/sdk/HIDMaestro.Core/Internal/DigitizerPacker.cs), the three starters in [`HidDescriptorBuilder.cs`](https://github.com/hifihedgehog/HIDMaestro/blob/master/sdk/HIDMaestro.Core/HidDescriptorBuilder.cs), and the probe that verifies them, [`test/probes/digitizer_check`](https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes/digitizer_check).
 
@@ -82,8 +82,8 @@ If the program ends with contacts down, however it ends, the UMDF2 driver lifts 
 
 ## Reports longer than 80 bytes
 
-A touch report can be long: the Elan screen sends 116 bytes and the ten-contact starter 104. From v2.4.0 an input report of up to 1024 bytes goes whole on both drivers, through a second shared section, and a feature answer can be up to 1024 bytes, where it could be 64. A precision touchpad answers a 257-byte certification report. A UMDF2 driver older than 2.4.0 carries 80 bytes, so on one the SDK refuses a longer report with `NotSupportedException` before any byte goes. [Shared Memory Protocol](../reference/shared-memory-protocol.md) has the section's layout.
+A touch report can be long: the Elan screen sends 116 bytes and the ten-contact starter 104. From 2.4.0 an input report of up to 1024 bytes goes whole on both drivers, through a second shared section, and a feature answer can be up to 1024 bytes, where it could be 64. A precision touchpad answers a 257-byte certification report. A UMDF2 driver older than 2.4.0 carries 80 bytes, so on one the SDK refuses a longer report with `NotSupportedException` before any byte goes. [Shared Memory Protocol](../reference/shared-memory-protocol.md) has the section's layout.
 
 ## Verification
 
-Battery scenario S116 packs real touchscreens', touchpads' and pens' descriptors offline, then creates each kind on both backends, reads its reports back through Windows' HID parser, checks the Device Mode and Input Mode Windows writes, and kills a consumer with contacts down. On a machine whose console session is in use it sends contacts in range only, with no tip and no click.
+Battery scenario S116 packs real touchscreens', touchpads' and pens' descriptors offline, then creates each kind on both backends, reads its reports back through Windows' HID parser, checks the Device Mode and Input Mode Windows writes, and kills a consumer with contacts down. On a computer whose console session is in use it sends contacts in range only, with no tip and no click.

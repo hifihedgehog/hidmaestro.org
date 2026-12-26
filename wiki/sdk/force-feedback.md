@@ -217,7 +217,7 @@ The byte layouts match HID PID 1.0 §5 exactly; consumers typically port a small
 
 Pre-1.1.40 the output channel was a single slot, latest-write-wins. That coalesced `pid.dll`'s tight three-packet bursts within 1-3 ms vs the SDK's 8 ms poll interval: middle packets dropped, magnitude never reached the consumer. Issue #16.
 
-v1.1.40+ uses a **64-slot ring with monotonic seqlock per slot**. Writer (driver) increments a global Head counter, writes `slot[(Head-1) % N]`, readers track LastSeen and process slots from `LastSeen+1` to `Head`. The SDK's reader drains every slot the driver has written since it last looked, in monotonic SeqNo order, so all three packets of a Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start burst surface in the right order.
+1.1.40+ uses a **64-slot ring with monotonic seqlock per slot**. Writer (driver) increments a global Head counter, writes `slot[(Head-1) % N]`, readers track LastSeen and process slots from `LastSeen+1` to `Head`. The SDK's reader drains every slot the driver has written since it last looked, in monotonic SeqNo order, so all three packets of a Set Effect &rarr; Set Constant Force &rarr; Effect Operation Start burst surface in the right order.
 
 Ring depth is 64 slots × 256-byte payload. If the consumer's handler stalls while the driver writes more than 64 packets, the oldest get overwritten. **Keep the handler cheap**: no synchronous I/O, no long locks. See [Output Passthrough](output-passthrough.md) for the wire format.
 
@@ -306,7 +306,7 @@ PASS exit code 0; FAIL exit code 1 with leftover instance IDs printed.
 
 - **Effect mixing is consumer-side.** The SDK surfaces decoded packets but doesn't synthesize a final force value. Multi-effect mixing, condition-effect dispatch, and gain application are the consumer's job.
 - **Vendor-specific FFB extensions.** Logitech G HUB / Thrustmaster TARGET / SimuCUBE Bridge protocols are vendor-private. HIDMaestro carries the standard PID 1.0 reports; vendor extensions need per-controller decoder work in the consumer.
-- **No haptics-only output channel.** The PID 1.0 spec is rumble + force feedback; modern haptics (DualSense adaptive triggers, DualSense lightbar) ship as Output reports outside the PID block. The SDK still surfaces them via `OutputReceived` with `Source = HidOutput` and the relevant Report ID, but decoding is profile-specific.
+- **No haptics-only output channel.** The PID 1.0 spec is rumble + force feedback; haptics (DualSense adaptive triggers, DualSense lightbar) ship as Output reports outside the PID block. The SDK still surfaces them via `OutputReceived` with `Source = HidOutput` and the relevant Report ID, but decoding is profile-specific.
 - **Auth chips are out of scope.** Some platforms (PS4/PS5 online, Switch Online) require cryptographic authentication. HIDMaestro cannot replicate authentication chips. PID FFB still works for offline games.
 
 ---

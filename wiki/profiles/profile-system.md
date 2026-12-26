@@ -172,7 +172,7 @@ length of that report.
 
 ---
 
-## When two revisions disagree
+## <a id="when-hardware-revisions-disagree"></a>When two revisions disagree
 
 Makers change a device during its life. A DualSense from 2020 calls itself
 "Wireless Controller", and one made today "DualSense Wireless Controller", with the same IDs and

@@ -118,7 +118,7 @@ not close up. When slot 1 of three is removed, the others stay 0 and 2, and the 
 
 ---
 
-## When a program ends
+## <a id="force-kill-recovery"></a>When a program ends
 
 A program that ends without `Dispose` has its controllers removed by the SDK as it exits. That waits
 at most 10 s for work in progress.

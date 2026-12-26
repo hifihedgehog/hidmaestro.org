@@ -97,7 +97,7 @@ Battery scenarios S74 and S75 run one small program, published both ways. Each l
 the catalog, installs the driver, creates a DualShock 4 on the UMDF2 driver and a
 DualSense with sound on USB/IP, sends input, reads it back, writes an output report,
 waits for `OutputReceived` and disposes. On ARM64 both controllers run on USB/IP.
-[Build and release](../reference/build-and-release.md#nativeaot-trimming-and-single-file)
+[Build and release](../reference/build-and-release.md#nativeaot-trimming-and-single-files)
 has the project settings.
 
 ## Catalogs and signatures

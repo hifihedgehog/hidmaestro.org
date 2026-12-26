@@ -182,7 +182,7 @@ The driver writes each packet to a ring of 64 places in shared memory and signal
 which wakes the SDK's reader. [Shared memory protocol](../reference/shared-memory-protocol.md)
 has the layout, [UMDF2 driver internals](../reference/umdf2-driver-internals.md) and
 [XUSB companion](../reference/xusb-companion.md) the requests that fill it, and
-[Cross-API coverage](../reference/cross-api-coverage.md) the way of a browser's vibration.
+[What each API sees](../reference/cross-api-coverage.md#browsers) the way of a browser's vibration.
 
 ---
 

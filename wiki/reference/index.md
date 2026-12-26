@@ -27,10 +27,12 @@
 
 ## What programs see
 
-- **[Cross-API coverage](cross-api-coverage.md)**
-  DirectInput, XInput, SDL3, browsers and Windows.Gaming.Input on the same controller.
+- **[What each API sees](cross-api-coverage.md)**
+  XInput, DirectInput, SDL, browsers and Windows.Gaming.Input on the same controller.
 - **[Several controllers](multi-controller.md)**
   Slots, order and limits when more than one controller runs.
+- **[How programs share a computer](coexistence.md)**
+  The claims, numbers, cleanup rules and locks between programs.
 
 </div>
 
@@ -43,7 +45,7 @@
 - **[Testing and verification](testing-and-verification.md)**
   The 115 scenarios, and how to run them.
 - **[References](references.md)**
-  The specifications, headers and projects behind the facts in these pages.
+  The specifications, documents and projects that the facts in these pages come from.
 
 </div>
 

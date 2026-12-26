@@ -69,8 +69,8 @@ using var ctrl1 = ctx.CreateController(x360);
 ```
 
 `CreateController` returns once Windows has started the device, and, for an Xbox
-controller, once XInput has given it a slot. A DualShock 4 takes about 220 ms on a
-laptop with a Ryzen 9 9955HX3D.
+controller, once XInput has given it a slot. A DualShock 4 takes about 0.2 seconds and an
+Xbox 360 controller about 0.4.
 
 `ctrl0` is the DualSense in slot 0 of your context, and `ctrl1` the Xbox 360
 controller in slot 1. XInput counts Xbox controllers alone, so the Xbox 360 controller

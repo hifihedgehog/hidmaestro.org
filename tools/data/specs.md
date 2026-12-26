@@ -119,7 +119,7 @@ The median of 10,000 single presses on a Lenovo Legion Pro 7, from SubmitState u
 On the UMDF2 driver a report goes from your program to the driver through memory that both see, and every submit wakes the driver at once. There is no socket and no fixed interval in the way. The USB/IP driver uses a connection that never leaves the PC.
 
 ## From start to first controller
-A program has its first controller about half a second after it starts, when the driver is in place. InstallDriver() sees that in 40 to 60 ms, and creating a DualShock 4 takes about 220 ms.
+A program has its first controller about half a second after it starts, when the driver is in place. InstallDriver() sees that in 40 to 60 ms, creating a DualShock 4 takes about 0.2 seconds, and an Xbox 360 controller about 0.4.
 
 ## After a crash
 When a program is closed by force, its next start removes what it left and has a controller again in about 2.3 seconds, measured with the kind that takes longest to remove.

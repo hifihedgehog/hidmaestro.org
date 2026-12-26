@@ -212,7 +212,7 @@ completely, use [`HMUninstall`](../start/removing-hidmaestro.md).
 
 A program that ends without disposing has its controllers removed as it exits, within
 10 seconds. When a program is killed, the next one that starts removes them
-([How programs share a computer](../reference/coexistence.md#exit-and-the-phantom-cleanup)).
+([How programs share a computer](../reference/coexistence.md#when-a-program-ends)).
 
 ---
 

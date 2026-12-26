@@ -158,7 +158,7 @@
 ctx.LoadDefaultProfiles();</code></pre><p>All <span data-fact="profiles">344</span> device profiles load from the DLL.</p></li>
           <li class="s2"><pre><code>ctx.InstallDriver();</code></pre><p>The driver signs and installs itself, without a reboot. When it is there already, this line takes 40 to 60 ms.</p></li>
           <li class="s3"><pre><code><i>using var</i> pad = ctx.CreateController(
-    ctx.GetProfile(<b>"xbox-360-wired"</b>)!);</code></pre><p>Windows gets an Xbox 360 controller, about 220 ms later.</p></li>
+    ctx.GetProfile(<b>"xbox-360-wired"</b>)!);</code></pre><p>Windows gets an Xbox 360 controller, about 0.4 seconds later.</p></li>
           <li class="s4"><pre><code>pad.SubmitState(<i>new</i> <u>HMGamepadState</u> {
     Buttons = <u>HMButton</u>.A });</code></pre><p>A goes down. The game can read it about <span data-fact="latency">82 µs</span> after the call.</p></li>
         </ol>

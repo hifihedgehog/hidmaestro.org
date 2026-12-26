@@ -14,7 +14,7 @@
 </div>
 
 On a Lenovo Legion Pro 7 this takes 82 µs until XInput reads a button. That is the middle of
-twelve runs ([Performance](https://hidmaestro.org/performance/)).
+twelve runs ([Performance](https://hidmaestro.org/performance.html)).
 
 Rumble, lights and force feedback come back the same way. The driver puts the game's report into a
 ring in shared memory, and a thread of the SDK raises `OutputReceived` in your program.

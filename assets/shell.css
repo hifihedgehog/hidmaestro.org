@@ -1,0 +1,233 @@
+/* =====================================================================
+   HIDMaestro site: what every page shares. The colors, the type, the header
+   and the footer of the home page, the specifications, the performance page,
+   the press page and the documentation.
+
+   DESIGN.md explains the choices. The colors are the family's, the same as
+   on padforge.org.
+
+   The header reads its colors from --sh-* so that a page with a light
+   scheme (the documentation) can set its own.
+   ===================================================================== */
+
+:root {
+    /* Surfaces */
+    --ground:    #0a0e15;
+    --band:      #0f1520;
+    --card:      #121925;
+    --raised:    #18202e;
+    --lift:      #212c3d;
+    --segment:   #263142;
+    --field:     #0d131d;
+
+    /* Lines */
+    --edge:      #263142;
+    --edge-top:  #2c374a;
+    --line:      #2a3546;
+    --line-soft: #1e2734;
+
+    /* Text */
+    --text-1:    #eef2f7;
+    --text-sub:  #cfd7e3;
+    --text-2:    #a9b4c4;
+    --text-3:    #8693a6;
+
+    /* Ember: what is live or picked, and the seam */
+    --ember:     #ff6b2c;
+    --ember-lift:#ff8450;
+    --ember-press:#e85f25;
+    --ember-ink: #160a03;
+
+    /* Focus */
+    --focus:     #7cc7ea;
+
+    --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* The page's side margin and the height of the header. */
+    --gutter: clamp(20px, 4.45vw, 64px);
+    --sh-h: 52px;
+}
+
+/* ── Header ───────────────────────────────────────────────────────── */
+
+.sh {
+    --sh-ground: rgba(10, 14, 21, 0.76);
+    --sh-solid:  #0a0e15;
+    --sh-line:   #1e2734;
+    --sh-text:   #eef2f7;
+    --sh-soft:   #a9b4c4;
+
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: var(--sh-h);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--sh-soft);
+    transition: transform 0.45s var(--ease);
+}
+/* The glass is a layer of its own: a filter on .sh itself would make it the
+   frame of the menu that opens under it. */
+.sh::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sh-ground);
+    border-bottom: 1px solid var(--sh-line);
+    -webkit-backdrop-filter: saturate(1.5) blur(18px);
+    backdrop-filter: saturate(1.5) blur(18px);
+    transition: opacity 0.35s var(--ease);
+}
+/* Over the first picture of a page the header has no ground of its own. */
+.sh.sh-clear::before { opacity: 0; }
+.sh.sh-away { transform: translateY(-101%); }
+.sh.sh-away:focus-within { transform: none; }
+
+.sh-in {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    width: min(100% - 2 * var(--gutter), 1440px);
+    margin-inline: auto;
+}
+.sh a { color: inherit; text-decoration: none; }
+.sh .sh-mark { flex: none; display: flex; align-items: center; gap: 9px; border-radius: 8px; font-size: 16px; font-weight: 600; letter-spacing: -0.012em; color: var(--sh-text); }
+.sh-mark img { display: block; width: 28px; height: 28px; }
+
+.sh-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.sh-links a { padding: 9px 12px; border-radius: 8px; white-space: nowrap; transition: color 0.2s; }
+.sh-links a:hover, .sh-links a[aria-current] { color: var(--sh-text); }
+
+.sh .sh-get {
+    flex: none;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--ember);
+    color: var(--ember-ink);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.sh .sh-get:hover { background: var(--ember-lift); }
+.sh .sh-get:active { background: var(--ember-press); }
+
+/* Under 900 px the links move into a sheet. It is a plain <details>, so it
+   opens without a script. */
+.sh-menu { display: none; }
+.sh-menu summary {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -10px;
+    border-radius: 10px;
+    color: var(--sh-text);
+    cursor: pointer;
+    list-style: none;
+}
+.sh-menu summary::-webkit-details-marker { display: none; }
+.sh-menu svg { width: 22px; height: 22px; }
+.sh-menu nav {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
+    padding: 10px var(--gutter) 22px;
+    background: var(--sh-solid);
+    border-bottom: 1px solid var(--sh-line);
+}
+.sh-menu nav a {
+    display: block;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--sh-line);
+    font-size: 17px;
+    color: var(--sh-text);
+}
+.sh-menu nav a:last-child { border-bottom: 0; }
+
+@media (max-width: 900px) {
+    .sh-links { display: none; }
+    .sh-menu { display: block; }
+    .sh-in { gap: 10px; }
+    .sh .sh-get { margin-left: auto; }
+}
+@media (max-width: 344px) {
+    .sh-in { gap: 6px; }
+    .sh .sh-get { padding: 9px 12px; }
+}
+
+/* ── Skip link ────────────────────────────────────────────────────── */
+.sh-skip {
+    position: fixed;
+    z-index: 80;
+    left: 16px;
+    top: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--text-1);
+    color: var(--ground);
+    font: 600 15px/1.2 var(--font);
+    text-decoration: none;
+    transform: translateY(-70px);
+    opacity: 0;
+}
+.sh-skip:focus { transform: none; opacity: 1; }
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.sf {
+    --sf-line: #1e2734;
+    --sf-text: #cfd7e3;
+    --sf-soft: #a9b4c4;
+    --sf-dim:  #8693a6;
+
+    padding: 56px 0 64px;
+    border-top: 1px solid var(--sf-line);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--sf-soft);
+}
+.sf-in { width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; }
+.sf a { color: inherit; text-decoration: none; }
+.sf a:hover { color: var(--sf-text); text-decoration: underline; text-underline-offset: 3px; }
+.sf-cols { display: grid; grid-template-columns: minmax(max-content, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
+.sf-brand { display: flex; align-items: flex-start; gap: 12px; color: var(--sf-text); }
+.sf-brand img { display: block; width: 32px; height: 32px; }
+.sf-brand p { margin: 0; font: 600 17px/1.35 var(--font); letter-spacing: -0.01em; white-space: nowrap; }
+.sf-cols h2 { margin: 0 0 10px; font: 600 13px/1.4 var(--font); color: var(--sf-text); letter-spacing: 0; }
+.sf-cols ul { margin: 0; padding: 0; list-style: none; }
+.sf-cols li { margin: 0; }
+.sf-cols li a { display: inline-block; padding: 5px 0; }
+.sf-fine {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sf-line);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--sf-dim);
+    columns: 2;
+    column-gap: 48px;
+}
+.sf-fine p { margin: 0 0 8px; break-inside: avoid; }
+.sf-fine a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+    .sf-cols { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+    .sf-brand { grid-column: 1 / -1; }
+    .sf-fine { columns: 1; }
+    .sf li a { padding: 7px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sh, .sh::before { transition: none; }
+}
+@media (forced-colors: active) {
+    .sh .sh-get { border: 1px solid; margin: -1px; }
+}
+@media print { .sh, .sh-skip { display: none; } }

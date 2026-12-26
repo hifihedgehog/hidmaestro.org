@@ -1,613 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HIDMaestro: Virtual controllers with real identity</title>
-    <meta name="description" content="User-mode virtual game controllers, keyboards, mice, touchscreens and pens for x64 and ARM64 Windows. Pick a device profile. Every gaming API sees the exact identity of real hardware, down to the bus type, at ~35 µs measured latency.">
-    <meta name="keywords" content="HIDMaestro, virtual controller, virtual keyboard, virtual mouse, UMDF2, DirectInput, XInput, SDL3, gamepad emulation, HID descriptor, controller emulation, ARM64, Windows on Arm, ViGEmBus alternative, vJoy alternative, VIIPER alternative">
-    <meta property="og:title" content="HIDMaestro: Virtual controllers with real identity">
-    <meta property="og:description" content="User-mode virtual game controllers, keyboards, mice, touchscreens and pens for x64 and ARM64 Windows. Pick a device profile. Every gaming API sees the exact identity of real hardware, down to the bus type.">
-    <meta property="og:image" content="https://hidmaestro.org/assets/logo.png">
-    <meta property="og:url" content="https://hidmaestro.org">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HIDMaestro: Virtual controllers with real identity">
-    <meta name="twitter:description" content="User-mode virtual game controllers, keyboards, mice, touchscreens and pens for x64 and ARM64 Windows. Pick a device profile. Every gaming API sees the exact identity of real hardware.">
-    <meta name="twitter:image" content="https://hidmaestro.org/assets/logo.png">
-    <link rel="icon" type="image/png" href="assets/icon.png">
-    <link rel="stylesheet" href="style.css?v=13">
-    <link rel="stylesheet" href="perf.css?v=3">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="perf.js?v=1" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIDMaestro: virtual controllers with real identity</title>
+<meta name="description" content="Create virtual controllers, keyboards, mice, touchscreens and pens on Windows from C#. Every gaming API sees the exact identity of the real device. Free, with the MIT license.">
+<link rel="canonical" href="https://hidmaestro.org/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/">
+<meta property="og:title" content="HIDMaestro: virtual controllers with real identity">
+<meta property="og:description" content="Create virtual controllers on Windows from C#. Every gaming API sees the exact identity of the real device. Free, with the MIT license.">
+<meta property="og:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIDMaestro: virtual controllers with real identity">
+<meta name="twitter:description" content="Create virtual controllers on Windows from C#. Every gaming API sees the exact identity of the real device. Free, with the MIT license.">
+<meta name="twitter:image" content="https://hidmaestro.org/assets/social/hidmaestro.jpg">
+<meta name="twitter:image:alt" content="A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="/assets/hero/dualsense-half-900.avif 900w, /assets/hero/dualsense-half-1400.avif 1400w, /assets/hero/dualsense-half-2200.avif 2200w, /assets/hero/dualsense-half-3200.avif 3200w"
+      imagesizes="(max-width: 900px) 128vw, 80vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script>
+/* Known before the first picture is drawn: whether anything may move, and
+   whether it is Christmas (December 24 through January 6 by the reader's own
+   clock, or ?season=christmas and ?season=none at any time). */
+(function (c, d, asked) {
+    var m = d.getMonth(), day = d.getDate();
+    c.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : innerHeight < 520 ? "low" : "move");
+    if (asked ? asked[1] === "christmas" : (m === 11 && day > 23) || (m === 0 && day < 7)) c.add("christmas");
+})(document.documentElement.classList, new Date(), /[?&]season=(\w+)/.exec(location.search));
+</script>
+<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/edge.js?v=1" defer></script>
+<script src="/assets/home.js?v=1" defer></script>
 </head>
-<body>
+<body class="home">
 
-<!-- ═══════════════ NAV ═══════════════ -->
-<nav class="nav" id="nav">
-    <div class="container-wide nav-in">
-        <a class="nav-brand" href="#top"><img src="assets/logo-light.png" alt="" width="27" height="27">HIDMaestro</a>
-        <div class="nav-links">
-            <a href="#identity">Identity</a>
-            <a href="#latency">Latency</a>
-            <a href="#performance">Performance</a>
-            <a href="#apis">Every API</a>
-            <a href="#compare">Compare</a>
-            <a href="specs.html">Specifications</a>
-            <a href="/docs/">Docs</a>
-        </div>
-        <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Download</a>
-    </div>
-</nav>
+<!-- Figures that change with a release stand once each in _facts.json.
+     tools/stamp_facts.py writes them into every data-fact element. -->
 
-<!-- ═══════════════ HERO ═══════════════ -->
-<header class="hero" id="top">
-    <div class="hero-inner">
-        <p class="kicker reveal" style="text-align:center">The engine inside PadForge</p>
-        <h1 class="display-xl hero-title reveal" data-d="1">Virtual controllers.<br>Real <em>identity</em>.</h1>
-        <p class="lede lede-center hero-lede reveal" data-d="2">
-            Pick a controller profile. Every gaming API sees the
-            exact identity of real hardware, down to the bus type.
-        </p>
-        <div class="hero-cta reveal" data-d="3">
-            <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">Download latest release</a>
-            <a href="/docs/" class="btn btn-ghost">Read the docs</a>
-        </div>
-        <div class="hero-new-row reveal" data-d="4">
-            <a class="hero-new" href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.3" target="_blank" rel="noopener"><b>New in v2.4.3</b><span>Virtual mice keep their clicks while you type</span></a>
-        </div>
-    </div>
+<a class="sh-skip" href="#main">Skip to the content</a>
 
-    <div class="hero-stage stage reveal" data-d="3">
-        <div class="rig rig-soft">
-            <div class="rig-in">
-                <img class="zoom" src="assets/screenshot-xbox-series-bt.png" alt="A virtual Xbox Series X|S Bluetooth controller shown identically in Device Manager, joy.cpl, Chrome Gamepad Tester, and PadForge/SDL3" fetchpriority="high">
-            </div>
-        </div>
-    </div>
-
-    <div class="container reveal" data-d="4">
-        <div class="trust">
-            <div class="trust-item"><span>The engine inside <a href="https://padforge.org/" target="_blank" rel="noopener"><b>PadForge</b></a></span></div>
-            <div class="trust-item"><span><b>344</b> device profiles</span></div>
-            <div class="trust-item"><span><b>~35 &micro;s</b> measured latency</span></div>
-            <div class="trust-item"><span><b>MIT licensed.</b> Commercial use welcome.</span></div>
-        </div>
-    </div>
+<header class="sh" data-clear>
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
 </header>
 
-<!-- ═══════════════ THE MANIFEST ═══════════════
-     Sparse everywhere else, deliberately loaded here. The message of this
-     section is the length of the list: the scroll itself is the argument
-     that this is a platform, not a shim.                               -->
-<section class="section section-alt" id="manifest">
-    <div class="container-wide">
-        <div class="mf-layout">
-            <div class="mf-copy">
-                <p class="kicker reveal">What it is</p>
-                <h2 class="display-l reveal" data-d="1">There are shims.<br>And there is <em>HIDMaestro</em>.</h2>
-                <p class="lede reveal" data-d="2">
-                    A C# SDK and a matching user-mode driver. Your code picks a
-                    profile, and the game on the other side sees the real thing.
-                </p>
-                <a href="specs.html" class="btn btn-ghost reveal" data-d="3" style="margin-top:2rem">See all 37 capabilities</a>
-            </div>
+<main id="main">
 
-            <div class="manifest reveal" data-d="1">
-                <div class="mf"><b>Exact hardware identity</b><span>VID/PID, strings, descriptors, layout, and the bus type itself</span></div>
-                <div class="mf"><b>344 device profiles</b><span>Xbox 360 to HOTAS to keyboards, every one a JSON file</span></div>
-                <div class="mf"><b>Devices are JSON</b><span>No device-specific code: reports, protocols and answers are profile data</span></div>
-                <div class="mf"><b>~35 &micro;s measured latency</b><span>10,000 iterations, reproducible with one command</span></div>
-                <div class="mf"><b>Every gaming API at once</b><span>DirectInput, XInput, SDL3, browser, WGI, RawInput</span></div>
-                <div class="mf"><b>Keyboards and mice</b><span>51 keyboards and 52 mice, and every report arrives</span></div>
-                <div class="mf"><b>Touchscreens, touchpads and pens</b><span>Windows takes each as that kind of device, on both drivers</span></div>
-                <div class="mf"><b>Removes itself</b><span>One tool or one call takes the driver, devices, certificate and files</span></div>
-                <div class="mf"><b>Programs side by side</b><span>Two apps that embed HIDMaestro, each keeping its own controllers</span></div>
-                <div class="mf"><b>A Wii U GameCube adapter</b><span>Four ports for Dolphin, Slippi and SDL, described by one profile</span></div>
-                <div class="mf"><b>NativeAOT and single-file</b><span>The catalog loads in AOT and trimmed apps for x64 and ARM64</span></div>
-                <div class="mf"><b>Every profile on ARM64 Windows</b><span>Each controller a USB device that Windows' own drivers bind</span></div>
-                <div class="mf"><b>Valve personas Steam recognizes</b><span>The Steam Deck and both Steam Controllers, filed as Valve hardware</span></div>
-                <div class="mf"><b>A Switch Pro that answers back</b><span>The Nintendo handshake, answered over real Bluetooth</span></div>
-                <div class="mf"><b>A Switch 2 Pro with motion</b><span>Gyro and accelerometer for Steam and SDL</span></div>
-                <div class="mf"><b>Pressure-sensitive DualShock 3</b><span>The form PCSX2 and RPCS3 read button pressure from</span></div>
-                <div class="mf"><b>Controller audio and haptics</b><span>The pad's speaker, microphone, and voice-coil endpoints</span></div>
-                <div class="mf"><b>Virtual VR controllers</b><span>Two hands SteamVR promotes to real roles</span></div>
-                <div class="mf"><b>Force feedback answered</b><span>HID PID for DirectInput games, rumble raised to your code</span></div>
-                <div class="mf"><b>Self-bootstrapping install</b><span>No EV certificate, no test-signing mode, no reboot</span></div>
-                <div class="mf"><b>Hot-plug, no reboot</b><span>Create, live-swap, and remove, with no leftover devices</span></div>
-                <div class="mf"><b>Six-plus controllers at once</b><span>Correct per-controller order on every API</span></div>
-                <div class="mf"><b>A 115-scenario battery</b><span>Stock SDL and the Steam client are among the judges</span></div>
-            </div>
+<!-- One shot. A controller stands half in lines of light and half solid. The
+     seam goes on until it is whole, and then the programs that look at it say
+     what they read. assets/edge.js draws the seam and assets/home.js leads
+     it. Without the scripts, with reduced motion and wherever nobody scrolls
+     through it, it is two still pictures. -->
+<div class="film" id="top" data-scene="copy:.01-.15 whole:.03-.36 shift:.14-.46 say:.34-.52 rows:.4-.8">
+  <div class="film-stage">
+
+    <section class="hero" aria-labelledby="hero-h" data-snow data-star="87 19">
+      <div class="rig" id="rig">
+        <picture class="rig-half">
+          <source type="image/avif" srcset="/assets/hero/dualsense-half-900.avif 900w, /assets/hero/dualsense-half-1400.avif 1400w, /assets/hero/dualsense-half-2200.avif 2200w, /assets/hero/dualsense-half-3200.avif 3200w" sizes="(max-width: 900px) 128vw, 80vw">
+          <img src="/assets/hero/dualsense-half.jpg" width="1400" height="788" alt="A DualSense. Its left half is drawn in thin lines of light, its right half is solid, and a hot edge runs between them" fetchpriority="high">
+        </picture>
+        <picture class="rig-real" aria-hidden="true">
+          <source type="image/avif" srcset="/assets/hero/dualsense-real-1000.avif 1000w, /assets/hero/dualsense-real-1600.avif 1600w, /assets/hero/dualsense-real-2400.avif 2400w" sizes="(max-width: 900px) 128vw, 80vw">
+          <img src="/assets/hero/dualsense-real.jpg" width="1600" height="900" alt="" loading="lazy">
+        </picture>
+        <canvas id="rigSeam" aria-hidden="true"></canvas>
+        <p class="rig-name" id="rigName"><b>DualSense</b><span>054C:0CE6, USB</span></p>
+      </div>
+      <div class="film-copy" id="heroCopy">
+        <h1 class="t-hero" id="hero-h"><span>Virtual controllers.</span> <span>Real identity.</span></h1>
+        <div class="film-side">
+          <p class="xmas-line">Merry Christmas. It’s free.</p>
+          <p class="t-lede">Pick a controller in C#. Every gaming API on Windows sees the exact identity of the real one, down to the bus.</p>
+          <p class="actions" data-hold>
+            <a class="btn btn-ember" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download the SDK</a>
+            <a class="btn btn-steel" href="/docs/">Read the docs</a>
+          </p>
+          <p class="fine">Version <span data-fact="version">2.4.3</span>. Windows 10 and 11 on x64, Windows 11 on ARM64. Free, MIT license.</p>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
 
-<div class="chapter chapter-ember">
-    <h2>IDENTITY</h2>
-    <p>The game sees the controller you chose, down to the bus.</p>
+    <section class="reads" id="apis" aria-labelledby="reads-h">
+      <picture class="reads-still">
+        <source type="image/avif" srcset="/assets/hero/dualsense-real-1000.avif 1000w, /assets/hero/dualsense-real-1600.avif 1600w, /assets/hero/dualsense-real-2400.avif 2400w" sizes="(max-width: 900px) 128vw, 60vw">
+        <img src="/assets/hero/dualsense-real.jpg" width="1600" height="900" alt="A white DualSense, whole and solid" id="readsStill" loading="lazy">
+      </picture>
+      <div class="reads-copy" id="readsCopy">
+        <h2 class="t-1" id="reads-h"><span>One device.</span> <span>Every gaming API.</span></h2>
+        <p class="t-lede">Each program looks in its own way, and all of them find the controller you picked, at the same time.</p>
+<!-- READINGS:BEGIN, written by tools/build_catalog.py -->
+<dl class="reads-list" id="readsList">
+  <div style="--i:0"><dt>HID class</dt><dd><b>DualSense Wireless Controller</b><span>054C:0CE6, USB</span></dd></div>
+  <div style="--i:1"><dt>SDL3</dt><dd><b>DualSense Wireless Controller</b><span>054C:0CE6, type PS5</span></dd></div>
+  <div style="--i:2"><dt>Chrome</dt><dd><b>DualSense Wireless Controller</b><span>STANDARD GAMEPAD Vendor: 054c Product: 0ce6</span></dd></div>
+  <div style="--i:3"><dt>Windows.Gaming.Input</dt><dd><b>15 buttons, 6 axes, 1 hat</b><span>054C:0CE6</span></dd></div>
+  <div style="--i:4"><dt>XInput</dt><dd><b>–</b><span>Not listed. XInput knows Xbox controllers only</span></dd></div>
+</dl>
+<script type="application/json" id="readsData">[{"pic":"dualsense","id":"dualsense","short":"DualSense","name":"DualSense (PS5)","ids":"054C:0CE6","bus":"USB","rows":[["HID class","DualSense Wireless Controller","054C:0CE6, USB"],["SDL3","DualSense Wireless Controller","054C:0CE6, type PS5"],["Chrome","DualSense Wireless Controller","STANDARD GAMEPAD Vendor: 054c Product: 0ce6"],["Windows.Gaming.Input","15 buttons, 6 axes, 1 hat","054C:0CE6"],["XInput",null,"Not listed. XInput knows Xbox controllers only"]]},{"pic":"robot","id":"xbox-series-xs-bt","short":"Xbox Series X|S","name":"Xbox Series X|S Controller (Bluetooth)","ids":"045E:0B13","bus":"Bluetooth","rows":[["HID class","Xbox Wireless Controller","045E:0B13, Bluetooth LE"],["SDL3","Xbox Series X Controller","045E:0B13, type Xbox One"],["Chrome","HID-compliant game controller","STANDARD GAMEPAD Vendor: 045e Product: 0b13"],["Windows.Gaming.Input","14 buttons, 6 axes","045E:0B13"],["XInput","Gamepad","045E:0B13"]]},{"pic":"switch2pro","id":"switch2-pro-controller","short":"Switch 2 Pro","name":"Nintendo Switch 2 Pro Controller","ids":"057E:2069","bus":"USB","rows":[["HID class","Pro Controller","057E:2069, USB"],["SDL3","Pro Controller","057E:2069"],["Chrome","Pro Controller","Vendor: 057e Product: 2069"],["Windows.Gaming.Input","21 buttons, 4 axes","057E:2069"],["XInput",null,"Not listed. XInput knows Xbox controllers only"]]},{"pic":"dualshock4","id":"dualshock-4-v2","short":"DualShock 4","name":"DualShock 4 v2 (CUH-ZCT2)","ids":"054C:09CC","bus":"USB","rows":[["HID class","Wireless Controller","054C:09CC, USB"],["SDL3","PS4 Controller","054C:09CC, type PS4"],["Chrome","Wireless Controller","STANDARD GAMEPAD Vendor: 054c Product: 09cc"],["Windows.Gaming.Input","14 buttons, 6 axes, 1 hat","054C:09CC"],["XInput",null,"Not listed. XInput knows Xbox controllers only"]]},{"pic":"steamcontroller","id":"steam-controller-2","short":"Steam Controller","name":"Steam Controller (2026)","ids":"28DE:1302","bus":"USB","rows":[["HID class","Steam Controller","28DE:1302, USB"],["SDL3","Steam Controller","28DE:1302, type Steam"],["Chrome",null,"Not listed"],["Windows.Gaming.Input",null,"Not listed"],["XInput",null,"Not listed. XInput knows Xbox controllers only"]]},{"pic":"xbox360","id":"xbox-360-wired","short":"Xbox 360","name":"Xbox 360 Controller (Wired)","ids":"045E:028E","bus":"USB","rows":[["HID class","Controller (XBOX 360 For Windows)","045E:028E, USB"],["SDL3","Xbox 360 Controller","045E:028E, type Xbox 360"],["Chrome","Xbox 360 Controller","XInput STANDARD GAMEPAD"],["Windows.Gaming.Input","14 buttons, 6 axes","045E:028E"],["XInput","Gamepad","045E:028E"]]},{"pic":"ds3","id":"dualshock-3-full","short":"DualShock 3","name":"DualShock 3 (SIXAXIS): Full","ids":"054C:0268","bus":"USB","rows":[["HID class","PLAYSTATION(R)3 Controller","054C:0268, USB"],["SDL3","PLAYSTATION(R)3 Controller","054C:0268, type PS3"],["Chrome","PLAYSTATION(R)3 Controller","Vendor: 054c Product: 0268"],["Windows.Gaming.Input","24 buttons, 8 axes, 1 hat","054C:0268"],["XInput",null,"Not listed. XInput knows Xbox controllers only"]]}]</script>
+<!-- READINGS:END -->
+        <p class="fine">Read from the live device before every release. DirectInput, Raw Input and Steam see it too. <a href="/docs/reference/cross-api-coverage/">What each API gets</a></p>
+      </div>
+      <fieldset class="picks" id="padPicks">
+        <legend class="vh">The controller</legend>
+        <label><input type="radio" name="pad" value="0" checked><span>DualSense</span></label>
+        <label><input type="radio" name="pad" value="1"><span>Xbox Series X|S</span></label>
+        <label><input type="radio" name="pad" value="2"><span>Switch 2 Pro</span></label>
+        <label><input type="radio" name="pad" value="3"><span>DualShock 4</span></label>
+        <label><input type="radio" name="pad" value="4"><span>Steam Controller</span></label>
+        <label><input type="radio" name="pad" value="5"><span>Xbox 360</span></label>
+        <label><input type="radio" name="pad" value="6"><span>DualShock 3</span></label>
+      </fieldset>
+    </section>
+  </div>
 </div>
 
-<!-- ═══════════════ MOMENT: IDENTITY ═══════════════ -->
-<section class="section" id="identity">
-    <div class="container-wide">
-        <div class="moment moment-split">
-            <div class="moment-copy">
-                <p class="kicker reveal">Identity</p>
-                <h2 class="display-m reveal" data-d="1">Not a lookalike. The same device.</h2>
-                <p class="lede reveal" data-d="2">
-                    A Bluetooth controller reports as Bluetooth, not as a USB device
-                    wearing its name. SDL3 matches it, Steam recognizes it, Chrome
-                    identifies it, joy.cpl shows the right name.
-                </p>
-
-                <div class="details reveal" data-d="3">
-                    <details class="detail">
-                        <summary>Xbox to HOTAS, out of the box</summary>
-                        <div class="detail-body">Embedded profiles across 74 vendors: Xbox 360, Xbox Series, DualSense, Thrustmaster, Logitech, flight sticks, racing wheels, and more. Every controller is a JSON file, down to its report fields, ports and commands. Adding support for a new one means writing JSON, not modifying code.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Steam sees a Steam Deck</summary>
-                        <div class="detail-body">Three composite personas present the whole USB device a real Valve controller presents: the Steam Deck's controller with all five interfaces from a real unit's lsusb dump, the wired 2015 Steam Controller with every descriptor verbatim, and the 2026 Steam Controller. Steam files them under its own hardware rather than Generic DirectInput, and each packs its own wire format cross-checked against SDL's decoders.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>A Switch Pro that answers back</summary>
-                        <div class="detail-body">The Switch Pro Controller is not a passive device: hosts drive a Nintendo subcommand handshake and stall without a device that answers. HIDMaestro answers it from the profile's data over the real Bluetooth wire, with a descriptor extracted byte-exact from a live Pro's SDP cache: SPI calibration reads, input-mode switch, and full-mode reports with gyro and accel every 15 ms on the device's own clock. switch-pro-usb is the same pad on its USB descriptor. SDL3 and Steam Input bind it as a real Bluetooth Pro Controller with motion and rumble.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>The speaker, the mic, and the actuators</summary>
-                        <div class="detail-body">A real USB DualSense is a four-interface composite, and three profiles present all four. Windows gets the pad's own Speakers and Headset Microphone endpoints, and the 4-channel stream behind them carries the speaker on channels 1 and 2 and the voice-coil actuators on 3 and 4. That stream is the only path on Windows by which a game hands a controller its authored haptic waveforms. It reaches your code as UsbAudio.Output with each channel's role named. Nothing extra to install: the USB transport ships inside the DLL and deploys itself the first time you create one.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Your controller, or one that never existed</summary>
-                        <div class="detail-body">Clone a DualSense and ship a 16-button variant that Windows, Steam, and games still see as a DualSense. Build a flight stick, racing wheel, or arcade panel from scratch with arbitrary VID/PID, axis count, button count, and resolution. Or point HMDeviceExtractor at any controller you have plugged in and get a ready-to-deploy profile back.</div>
-                    </details>
-                </div>
-            </div>
-            <div class="moment-media stage reveal" data-d="2">
-                <div class="rig rig-r"><div class="rig-in">
-                    <img class="zoom" src="assets/screenshot-dualsense.png" alt="A virtual DualSense shown identically in Device Manager, joy.cpl, Chrome Gamepad Tester, and PadForge/SDL3" loading="lazy">
-                </div>
-                <div class="rig-chip" style="right:5%; bottom:12%"><b>Four windows,</b> <i>one device</i></div>
-                </div>
-            </div>
-        </div>
+<!-- The five lines. The light walks down the code as the reader scrolls, and
+     the controller beside it does what each line says. -->
+<section class="code" id="code" aria-labelledby="code-h">
+  <div class="code-track" data-lead=".25" data-scene="s1:.02-.08 s2:.2-.26 s3:.38-.44 s4:.72-.78 drawn:.4-.54 solid:.52-.72 down:.76-.8">
+    <div class="code-stage">
+      <div class="code-copy">
+        <h2 class="t-1" id="code-h">Five lines of C#.</h2>
+        <ol class="steps">
+          <li class="s1"><pre><code><i>using var</i> ctx = <i>new</i> <u>HMContext</u>();
+ctx.LoadDefaultProfiles();</code></pre><p>All <span data-fact="profiles">344</span> device profiles load from the DLL.</p></li>
+          <li class="s2"><pre><code>ctx.InstallDriver();</code></pre><p>The driver signs and installs itself, without a reboot. When it is there already, this line takes 40 to 60 ms.</p></li>
+          <li class="s3"><pre><code><i>using var</i> pad = ctx.CreateController(
+    ctx.GetProfile(<b>"xbox-360-wired"</b>)!);</code></pre><p>Windows gets an Xbox 360 controller, about 220 ms later.</p></li>
+          <li class="s4"><pre><code>pad.SubmitState(<i>new</i> <u>HMGamepadState</u> {
+    Buttons = <u>HMButton</u>.A });</code></pre><p>A goes down. The game can read it about <span data-fact="latency">35 µs</span> after the call.</p></li>
+        </ol>
+        <p class="more"><a href="/docs/start/quickstart/">Quickstart<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+      </div>
+      <div class="code-art">
+        <picture class="code-light" aria-hidden="true">
+          <source type="image/avif" srcset="/assets/hero/xbox360-light-1000.avif 1000w, /assets/hero/xbox360-light-1600.avif 1600w, /assets/hero/xbox360-light-2400.avif 2400w" sizes="(max-width: 900px) 128vw, 66vw">
+          <img src="/assets/hero/xbox360-light.jpg" width="1600" height="900" alt="" loading="lazy">
+        </picture>
+        <picture class="code-real" aria-hidden="true">
+          <source type="image/avif" srcset="/assets/hero/xbox360-real-1000.avif 1000w, /assets/hero/xbox360-real-1600.avif 1600w, /assets/hero/xbox360-real-2400.avif 2400w" sizes="(max-width: 900px) 128vw, 66vw">
+          <img src="/assets/hero/xbox360-real.jpg" width="1600" height="900" alt="" loading="lazy">
+        </picture>
+        <canvas id="codeSeam" aria-hidden="true"></canvas>
+        <picture class="code-down">
+          <source type="image/avif" srcset="/assets/code/pressed-1000.avif 1000w, /assets/code/pressed-1600.avif 1600w, /assets/code/pressed-2400.avif 2400w" sizes="(max-width: 900px) 128vw, 66vw">
+          <img src="/assets/code/pressed.jpg" width="1600" height="900" alt="A white Xbox 360 controller with its green A button pressed and lit" loading="lazy">
+        </picture>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ═══════════════ STAT MOMENT ═══════════════ -->
-<section class="section-tight section-alt">
-    <div class="container">
-        <div class="stat-grid">
-            <div class="stat reveal"><div class="stat-n">344</div><div class="stat-l">Device profiles</div></div>
-            <div class="stat reveal" data-d="2"><div class="stat-n">~35<em>&micro;s</em></div><div class="stat-l">Median single-press</div></div>
-            <div class="stat reveal" data-d="3"><div class="stat-n">115</div><div class="stat-l">Battery scenarios</div></div>
-            <div class="stat reveal" data-d="4"><div class="stat-n">0</div><div class="stat-l">Kernel drivers of its own</div></div>
-        </div>
+<!-- The seating chart: one light for each profile. The search lights the seats
+     that fit. tools/build_catalog.py writes the seats. -->
+<section class="hall" id="devices" aria-labelledby="hall-h">
+  <div class="wrap hall-top">
+    <h2 class="t-1" id="hall-h">An orchestra of <span data-fact="profiles">344</span>.</h2>
+    <p class="t-lede">Every seat is a real device in one JSON file, from a DualSense to a flight yoke. Type one and see where it sits.</p>
+    <div class="find">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="vh" for="hallQ">Search for a device</label>
+      <input id="hallQ" type="search" autocomplete="off" spellcheck="false" placeholder="DualSense, G923, 046D…">
     </div>
+  </div>
+  <div class="hall-floor" id="hallFloor" data-lead=".92" data-scene="tune:.02-.72">
+<!-- CHART:BEGIN, written by tools/build_catalog.py -->
+<svg class="chart" id="chart" viewBox="0 0 1312 656" role="img" aria-label="A seating chart around a conductor with one light for each of the 344 devices: 51 keyboards, 52 mice, 101 gamepads, 86 wheels and pedals, 28 flight, 26 more. 247 are lit, and 97 wait for a descriptor.">
+  <g style="--r:0"><path class="lit" d="M506 589h0M750 481h0M529 519h0M806 588h0M612 455h0M581 468h0M645 448h0M512 555h0M550 492h0M679 450h0M774 505h0M797 547h0"/><path class="dark" d="M717 463a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:1"><path class="lit" d="M468 582h0M761 441h0M498 495h0M845 585h0M621 412h0M558 436h0M589 421h0M655 409h0M474 548h0M520 467h0M688 412h0M834 533h0M810 488h0"/><path class="dark" d="M726 424a4 4 0 1 0 8 0a4 4 0 1 0-8 0M783 462a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:2"><path class="lit" d="M428 593h0M881 564h0M566 389h0M458 485h0M432 558h0M799 420h0M478 456h0M863 502h0M598 378h0M536 404h0M631 371h0M440 524h0M501 430h0M665 370h0M698 374h0M845 471h0"/><path class="dark" d="M736 386a4 4 0 1 0 8 0a4 4 0 1 0-8 0M820 444a4 4 0 1 0 8 0a4 4 0 1 0-8 0M767 401a4 4 0 1 0 8 0a4 4 0 1 0-8 0M872 538a4 4 0 1 0 8 0a4 4 0 1 0-8 0M880 601a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:3"><path class="lit" d="M389 604h0M419 476h0M543 356h0M391 569h0M574 344h0M809 380h0M437 446h0M836 401h0M900 489h0M607 336h0M513 372h0M640 331h0M397 534h0M458 418h0M674 332h0M708 336h0M484 394h0M408 500h0"/><path class="dark" d="M745 348a4 4 0 1 0 8 0a4 4 0 1 0-8 0M916 561a4 4 0 1 0 8 0a4 4 0 1 0-8 0M776 362a4 4 0 1 0 8 0a4 4 0 1 0-8 0M856 426a4 4 0 1 0 8 0a4 4 0 1 0-8 0M876 453a4 4 0 1 0 8 0a4 4 0 1 0-8 0M919 599a4 4 0 1 0 8 0a4 4 0 1 0-8 0M909 524a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:4"><path class="lit" d="M490 341h0M350 597h0M388 451h0M352 562h0M848 359h0M406 421h0M358 527h0M428 394h0M936 475h0M583 301h0M616 295h0M551 311h0M520 324h0M650 292h0M369 493h0M453 369h0M717 298h0M684 293h0M916 436h0"/><path class="dark" d="M754 310a4 4 0 1 0 8 0a4 4 0 1 0-8 0M786 323a4 4 0 1 0 8 0a4 4 0 1 0-8 0M955 559a4 4 0 1 0 8 0a4 4 0 1 0-8 0M816 339a4 4 0 1 0 8 0a4 4 0 1 0-8 0M869 382a4 4 0 1 0 8 0a4 4 0 1 0-8 0M892 408a4 4 0 1 0 8 0a4 4 0 1 0-8 0M958 596a4 4 0 1 0 8 0a4 4 0 1 0-8 0M945 511a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:5"><path class="lit" d="M468 309h0M311 608h0M348 442h0M312 573h0M858 319h0M366 412h0M316 538h0M885 340h0M386 383h0M560 267h0M593 259h0M497 292h0M660 253h0M324 503h0M409 357h0M694 255h0M435 333h0M727 260h0M980 480h0M951 419h0M336 470h0"/><path class="dark" d="M763 271a4 4 0 1 0 8 0a4 4 0 1 0-8 0M961 445a4 4 0 1 0 8 0a4 4 0 1 0-8 0M795 284a4 4 0 1 0 8 0a4 4 0 1 0-8 0M994 556a4 4 0 1 0 8 0a4 4 0 1 0-8 0M524 278a4 4 0 1 0 8 0a4 4 0 1 0-8 0M622 254a4 4 0 1 0 8 0a4 4 0 1 0-8 0M906 364a4 4 0 1 0 8 0a4 4 0 1 0-8 0M826 300a4 4 0 1 0 8 0a4 4 0 1 0-8 0M928 390a4 4 0 1 0 8 0a4 4 0 1 0-8 0M997 594a4 4 0 1 0 8 0a4 4 0 1 0-8 0M987 516a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:6"><path class="lit" d="M272 601h0M317 417h0M273 566h0M505 245h0M869 278h0M536 233h0M278 531h0M335 387h0M896 299h0M356 359h0M569 224h0M445 277h0M474 260h0M986 402h0M602 218h0M636 215h0M286 496h0M946 346h0M379 333h0M297 463h0M669 214h0M404 308h0M703 217h0M967 373h0M736 223h0"/><path class="dark" d="M773 233a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1031 535a4 4 0 1 0 8 0a4 4 0 1 0-8 0M805 246a4 4 0 1 0 8 0a4 4 0 1 0-8 0M998 431a4 4 0 1 0 8 0a4 4 0 1 0-8 0M918 321a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1035 572a4 4 0 1 0 8 0a4 4 0 1 0-8 0M835 261a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1013 466a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1024 502a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1036 610a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:7"><path class="lit" d="M233 612h0M278 408h0M234 577h0M452 228h0M482 213h0M237 541h0M295 378h0M907 258h0M314 349h0M243 507h0M336 321h0M545 190h0M578 182h0M513 200h0M423 245h0M1079 607h0M645 175h0M252 472h0M360 296h0M679 176h0M713 179h0M1078 570h0M386 272h0M1003 356h0M264 439h0M746 185h0"/><path class="dark" d="M782 195a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1070 532a4 4 0 1 0 8 0a4 4 0 1 0-8 0M814 207a4 4 0 1 0 8 0a4 4 0 1 0-8 0M875 239a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1035 418a4 4 0 1 0 8 0a4 4 0 1 0-8 0M930 279a4 4 0 1 0 8 0a4 4 0 1 0-8 0M845 222a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1017 384a4 4 0 1 0 8 0a4 4 0 1 0-8 0M955 303a4 4 0 1 0 8 0a4 4 0 1 0-8 0M608 177a4 4 0 1 0 8 0a4 4 0 1 0-8 0M978 328a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1049 453a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1061 489a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:8"><path class="lit" d="M194 605h0M247 384h0M195 570h0M490 167h0M198 535h0M918 217h0M264 353h0M945 238h0M284 324h0M205 500h0M306 297h0M522 156h0M971 260h0M554 147h0M459 180h0M429 196h0M588 141h0M655 136h0M621 137h0M213 465h0M329 271h0M225 432h0M355 247h0M689 137h0M722 141h0M1117 567h0M1038 338h0M756 147h0"/><path class="dark" d="M396 213a4 4 0 1 0 8 0a4 4 0 1 0-8 0M791 157a4 4 0 1 0 8 0a4 4 0 1 0-8 0M823 169a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1109 530a4 4 0 1 0 8 0a4 4 0 1 0-8 0M855 183a4 4 0 1 0 8 0a4 4 0 1 0-8 0M885 199a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1072 405a4 4 0 1 0 8 0a4 4 0 1 0-8 0M991 285a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1014 311a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1086 440a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1097 476a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1114 604a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1052 367a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:9"><path class="lit" d="M155 616h0M208 375h0M155 581h0M158 545h0M913 168h0M224 344h0M942 187h0M163 510h0M243 314h0M970 207h0M264 286h0M996 230h0M515 117h0M547 109h0M392 172h0M483 128h0M1120 409h0M421 156h0M581 103h0M648 97h0M614 99h0M170 476h0M287 259h0M180 442h0M311 234h0M682 98h0M715 101h0M749 106h0M1064 307h0M1156 564h0M1083 335h0M782 113h0M192 408h0M338 211h0"/><path class="dark" d="M359 191a4 4 0 1 0 8 0a4 4 0 1 0-8 0M816 125a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1100 374a4 4 0 1 0 8 0a4 4 0 1 0-8 0M848 137a4 4 0 1 0 8 0a4 4 0 1 0-8 0M880 152a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1148 527a4 4 0 1 0 8 0a4 4 0 1 0-8 0M447 141a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1016 254a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1039 280a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1153 602a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1129 444a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1139 480a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g style="--r:10"><path class="lit" d="M169 366h0M116 609h0M117 574h0M428 108h0M459 95h0M119 538h0M185 334h0M953 147h0M981 166h0M203 304h0M1007 188h0M223 276h0M124 503h0M245 248h0M132 469h0M491 84h0M1193 543h0M524 74h0M557 67h0M369 141h0M398 124h0M691 59h0M624 59h0M590 62h0M658 58h0M268 222h0M141 435h0M293 198h0M153 401h0M725 62h0M758 68h0M1079 262h0M1099 289h0M791 75h0M320 175h0"/><path class="dark" d="M337 159a4 4 0 1 0 8 0a4 4 0 1 0-8 0M826 87a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1137 361a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1184 506a4 4 0 1 0 8 0a4 4 0 1 0-8 0M858 99a4 4 0 1 0 8 0a4 4 0 1 0-8 0M889 113a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1029 211a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1052 236a4 4 0 1 0 8 0a4 4 0 1 0-8 0M919 129a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1152 395a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1114 318a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1192 580a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1165 431a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1176 467a4 4 0 1 0 8 0a4 4 0 1 0-8 0M1192 618a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g>
+  <g class="names"><text x="90" y="497" text-anchor="end"><tspan class="n">Keyboards</tspan> <tspan>51</tspan></text><text x="206" y="240" text-anchor="end"><tspan class="n">Mice</tspan> <tspan>52</tspan></text><text x="550" y="33" text-anchor="middle"><tspan class="n">Gamepads</tspan> <tspan>101</tspan></text><text x="1015" y="150" text-anchor="start"><tspan class="n">Wheels and pedals</tspan> <tspan>86</tspan></text><text x="1195" y="401" text-anchor="start"><tspan class="n">Flight</tspan> <tspan>28</tspan></text><text x="1228" y="559" text-anchor="start"><tspan class="n">More</tspan> <tspan>26</tspan></text></g>
+  <g id="chartHits"></g>
+</svg>
+<ul class="chart-list"><li><b>51</b> Keyboards</li><li><b>52</b> Mice</li><li><b>101</b> Gamepads</li><li><b>86</b> Wheels and pedals</li><li><b>28</b> Flight</li><li><b>26</b> More</li></ul>
+<!-- CHART:END -->
+    <img class="hall-maestro" src="/assets/maestro.png" width="480" height="525" alt="" loading="lazy">
+    <p class="hall-tip" id="hallTip" hidden></p>
+  </div>
+  <div class="wrap hall-foot">
+    <div id="hallFound" class="found" role="status" aria-live="polite"></div>
+    <p class="hall-note"><span data-fact="ready">247</span> of them deploy as they are. The open seats are <span data-fact="waits">97</span> devices whose names and IDs are in place and whose descriptor still has to be read from the hardware.</p>
+    <p class="more hall-more"><a href="/docs/profiles/catalog/">The whole list<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a> <a href="/docs/profiles/profile-extractor/">Read your own device<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+  </div>
 </section>
 
-<!-- ═══════════════ ADOPTION ═══════════════ -->
-<div class="chapter chapter-ember" id="adopted">
-    <h2>ADOPTED</h2>
-    <p>PadForge drives the whole surface. Other projects build on the parts they need.</p>
-</div>
+<section class="chapters" id="chapters" aria-labelledby="ch-h">
+  <div class="wrap">
+    <h2 class="t-1" id="ch-h">It answers back.</h2>
+    <div class="tiles">
 
-<section class="section">
-    <div class="container">
-        <div class="mf-layout">
-            <div class="mf-copy">
-                <h2 class="reveal">Other people ship it.</h2>
-                <p class="reveal" data-d="1"><a href="https://padforge.org/" target="_blank" rel="noopener"><b>PadForge</b></a> uses HIDMaestro for virtual controller output. It is built on this SDK end to end and drives more of the surface than any other consumer: every profile family, live profile swapping, multi-controller slots, force feedback, controller audio and haptics, the Valve personas, and the virtual VR controllers. Its Softpedia listing is an Editor's Pick at 5.0 out of 5.</p>
-                <a href="https://padforge.org/" target="_blank" rel="noopener" class="btn btn-ghost reveal" data-d="2" style="margin-top:1.5rem">See it running in PadForge</a>
-            </div>
+      <article class="tile tile-rumble">
+        <div class="tile-copy">
+          <h3>Rumble reaches your code</h3>
+          <p>What a game sends to the controller arrives as an event, about 0.15 ms after it is sent: rumble, force feedback, trigger effects and lights.</p>
+          <p class="more"><a href="/docs/sdk/output-passthrough/">Output<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/tiles/rumble-900.avif 900w, /assets/tiles/rumble-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 660px">
+          <img src="/assets/tiles/rumble.jpg" width="1600" height="1000" alt="A controller that shakes, with its outline drawn in light on both sides of it" loading="lazy">
+        </picture>
+      </article>
 
-            <div class="manifest reveal" data-d="1">
+      <article class="tile tile-audio">
+        <div class="tile-copy">
+          <h3>A speaker and a microphone</h3>
+          <p>Windows gets the DualSense’s own speaker and headset microphone. The sound that a game writes for its haptics reaches your code with them.</p>
+          <p class="more"><a href="/docs/sdk/usb-audio-composite/">Controller audio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/tiles/audio-900.avif 900w, /assets/tiles/audio-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 660px">
+          <img src="/assets/tiles/audio.jpg" width="1600" height="1000" alt="Rings of light spread from the speaker of a white DualSense" loading="lazy">
+        </picture>
+      </article>
+
+      <article class="tile tile-desk">
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/tiles/desk-900.avif 900w, /assets/tiles/desk-1600.avif 1600w, /assets/tiles/desk-2560.avif 2560w" sizes="(max-width: 900px) 140vw, 1312px">
+          <img src="/assets/tiles/desk.jpg" width="1600" height="750" alt="A keyboard and a mouse on a dark desk. Their left halves are drawn in lines of light and their right halves are solid" loading="lazy">
+        </picture>
+        <div class="tile-copy">
+          <h3>Keyboards and mice</h3>
+          <p>51 keyboards and 52 mice, each with its maker’s IDs. Every key, every click and every step of the wheel arrives.</p>
+          <p class="more"><a href="/docs/sdk/keyboards-and-mice/">Keyboards and mice<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="tile tile-touch">
+        <div class="tile-copy">
+          <h3>Touchscreens, touchpads and pens</h3>
+          <p>Windows takes each one as that kind of device: ten fingers on a screen, a precision touchpad, a pen with pressure and tilt.</p>
+          <p class="more"><a href="/docs/sdk/touch-and-pen/">Touch and pen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/tiles/touch-900.avif 900w, /assets/tiles/touch-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 660px">
+          <img src="/assets/tiles/touch.jpg" width="1600" height="1000" alt="A tablet, half drawn in light and half solid, with rings where fingers touch it" loading="lazy">
+        </picture>
+      </article>
+
+      <article class="tile tile-hands">
+        <div class="tile-copy">
+          <h3>Two hands for SteamVR</h3>
+          <p>A left and a right hand with SteamVR’s own hand roles. They are there while your program runs.</p>
+          <p class="more"><a href="/docs/sdk/vr-controllers/">VR controllers<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/tiles/hands-900.avif 900w, /assets/tiles/hands-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 660px">
+          <img src="/assets/tiles/hands.jpg" width="1600" height="1000" alt="A left and a right VR controller drawn in lines of light" loading="lazy">
+        </picture>
+      </article>
+
+      <article class="tile tile-deck">
+        <div class="tile-copy">
+          <h3>Steam sees a Steam Deck</h3>
+          <p>The Steam Deck and both Steam Controllers arrive with every interface of the real device, and Steam files them under Valve’s own hardware.</p>
+          <p class="more"><a href="/docs/sdk/usb-audio-composite/">Composite devices<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <picture class="tile-art">
+          <source type="image/avif" srcset="/assets/tiles/deck-900.avif 900w, /assets/tiles/deck-1600.avif 1600w, /assets/tiles/deck-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 860px">
+          <img src="/assets/tiles/deck.jpg" width="1600" height="750" alt="A Steam Deck, its left half drawn in light and its right half solid" loading="lazy">
+        </picture>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- One frame of a game and one input, to the same scale. -->
+<section class="speed" id="latency" aria-labelledby="speed-h">
+  <div class="wrap">
+    <h2 class="speed-h" id="speed-h"><span class="speed-n"><span data-fact="latency-n">35</span> µs</span> <span class="t-1">from your call to the game.</span></h2>
+    <div class="ruler" data-lead=".9" data-scene="grow:.05-.75" role="img" aria-label="A bar as long as one frame at 240 Hz, 4,167 microseconds. HIDMaestro’s 35 microseconds are its first 0.8 percent">
+      <div class="ruler-bar"><i class="ruler-in"></i></div>
+      <div class="ruler-words"><span>One input, <b>35 µs</b></span><span>One frame at 240 Hz, <b>4,167 µs</b></span></div>
+    </div>
+    <div class="speed-foot">
+      <p>The median of 10,000 single presses, from <code>SubmitState</code> until XInput reads the button. One command measures it on your PC: <code>HIDMaestroTest.exe latency xbox-360-wired</code>.</p>
+      <p class="more"><a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md">How it is measured<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a> <a href="/performance.html">20 paths, release by release<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="clean wrap" id="install" aria-labelledby="clean-h">
+  <div class="clean-copy">
+    <h2 class="t-1" id="clean-h">Easy on the PC.</h2>
+    <p class="t-lede">HIDMaestro’s own code runs in user mode, where a bug cannot crash Windows. Your users see no setup of its own.</p>
+    <p class="more"><a href="/docs/start/platform-support/">Platform support<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
+  </div>
+  <ul class="from">
+    <li>Install <span>one call, no reboot</span></li>
+    <li>Update <span>the newest driver wins</span></li>
+    <li>Share <span>programs side by side</span></li>
+    <li>Remove <span>one program takes it all</span></li>
+  </ul>
+</section>
+
 <!-- ADOPT:BEGIN, written by tools/build_adopters.py from _adopters.json -->
-                <div class="mf"><b><a href="https://padforge.org/" target="_blank" rel="noopener">PadForge</a></b><span>The flagship. Every capability this SDK ships, in one app</span></div>
-                <div class="mf"><b><a href="https://github.com/AlkaidLab/foundation-sunshine" target="_blank" rel="noopener">foundation-sunshine</a></b><span>A Sunshine fork whose DualSense support is built on HIDMaestro</span></div>
-                <div class="mf"><b><a href="https://github.com/Nonary/Vibepollo" target="_blank" rel="noopener">Vibepollo</a></b><span>A Sunshine fork whose DualSense over USB/IP draws on HIDMaestro's composite descriptors</span></div>
-                <div class="mf"><b><a href="https://github.com/qiin2333/sunshine-control-panel" target="_blank" rel="noopener">Sunshine Control Panel</a></b><span>Installs Foundation Sunshine's DualSense sidecar, HIDMaestro Core included</span></div>
-                <div class="mf"><b><a href="https://kitsuneinput.com/app" target="_blank" rel="noopener">Kitsune Input</a></b><span>A DualSense bridge app whose virtual gamepad is derived from HIDMaestro</span></div>
-                <div class="mf"><b><a href="https://github.com/HandHeldLegend/hhl-gamepad-link" target="_blank" rel="noopener">HHL Gamepad WLAN</a></b><span>HandHeld Legend's app for HOJA gamepads over WLAN, on a pinned HIDMaestro</span></div>
-                <div class="mf"><b><a href="https://github.com/muchimi/JoystickGremlinEx" target="_blank" rel="noopener">JoystickGremlinEx</a></b><span>A flight-sim remapper driving the SDK from Python over pythonnet</span></div>
-                <div class="mf"><b><a href="https://github.com/RamazanKara/Rubylight" target="_blank" rel="noopener">Rubylight</a></b><span>A Moonlight streaming host whose DualSense haptics draw on HIDMaestro's composite descriptors</span></div>
-                <div class="mf"><b><a href="https://github.com/TheRealFame/Nearcade" target="_blank" rel="noopener">Nearcade</a></b><span>Pins the SDK as a submodule for its remote-play bridge</span></div>
-                <div class="mf"><b><a href="https://github.com/4zyz4/GKME" target="_blank" rel="noopener">GKME</a></b><span>An Android phone as a Windows gamepad, crediting HIDMaestro as its driver framework</span></div>
-                <div class="mf"><b><a href="https://github.com/x-iso/FlexInput" target="_blank" rel="noopener">FlexInput</a></b><span>Uses HIDMaestro as its default virtual-device backend</span></div>
-                <div class="mf"><b><a href="https://github.com/dumbie/DirectXInput" target="_blank" rel="noopener">DirectXInput</a></b><span>Its source drives Xbox pads, keyboards and mice through HIDMaestro</span></div>
-                <div class="mf"><b><a href="https://github.com/shiftedx/dualsense-command" target="_blank" rel="noopener">dualsense-command</a></b><span>Bundles the runtime in its bridge installers</span></div>
-                <div class="mf"><b><a href="specs.html#adopters">49 more projects</a></b><span>Phone gamepads, controller bridges, CAD input, keyboards and test tools</span></div>
-                <!-- ADOPT:END -->
-            </div>
-        </div>
+<!-- ADOPT:END -->
+
+<section class="get" id="download" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 class="t-hero" id="get-h">Build on it.</h2>
+    <p class="t-lede">Free for your project and for your product, with the MIT license. HIDMaestro will never become paid, freemium or early access behind a paywall.</p>
+    <div class="get-pair">
+      <article>
+        <h3>HIDMaestro SDK</h3>
+        <p>Version <span data-fact="version">2.4.3</span>. One DLL holds the drivers and every profile. The ZIP adds a test program, the profile reader and the uninstaller.</p>
+        <p>Windows 10 or 11 on x64, or Windows 11 on ARM64. .NET 10, and administrator rights to create a device.</p>
+        <p class="actions"><a class="btn btn-ember" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download the SDK</a><a class="btn btn-steel" href="/docs/start/installation/">Installation</a></p>
+      </article>
+      <article>
+        <h3>Not a developer?</h3>
+        <p>PadForge is a free app built on HIDMaestro. It turns the controller you own into the one your game expects.</p>
+        <p class="actions"><a class="btn btn-steel" href="https://padforge.org/">Get PadForge</a></p>
+      </article>
     </div>
-</section>
-
-<div class="chapter chapter-raised">
-    <h2>SPEED</h2>
-    <p>Shared memory on one machine, measured in microseconds.</p>
-</div>
-
-<!-- ═══════════════ MOMENT: LATENCY (flipped split) ═══════════════ -->
-<section class="section" id="latency">
-    <div class="container-wide">
-        <div class="moment moment-split flip">
-            <div class="moment-copy">
-                <p class="kicker reveal">Latency</p>
-                <h2 class="display-m reveal" data-d="1">Lower latency, measured.</h2>
-                <p class="lede reveal" data-d="2">
-                    Real propagation over 10,000 single-press iterations, reproducible
-                    with one command. <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md" target="_blank" rel="noopener" style="color:var(--ember-hot); border-bottom:1px solid var(--ember-ring)">See the methodology</a>.
-                </p>
-
-                <div class="figs reveal" data-d="2" style="margin-top:2.4rem">
-                    <div>
-                        <div class="fig-n">35<em>&micro;s</em></div>
-                        <div class="fig-l">Median single-press input</div>
-                    </div>
-                    <div>
-                        <div class="fig-n">0.15<em>ms</em></div>
-                        <div class="fig-l">Rumble and FFB, event-driven</div>
-                    </div>
-                </div>
-
-                <div class="details reveal" data-d="3">
-                    <details class="detail">
-                        <summary>No socket. No batching cap.</summary>
-                        <div class="detail-body">Standard profiles on x64 use shared memory between the SDK and UMDF2 drivers, with input and output signaled per packet. Composite profiles, and every profile on ARM64, use the bundled USB/IP transport over a local loopback connection.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>VIIPER's number excludes its own network</summary>
-                        <div class="detail-body">VIIPER's published Windows figure, 168 &micro;s, is localhost-only. Running it over an actual network, the thing the project is named for, adds roughly 1 to 5 ms on wired LAN or 10 to 50 ms over Wi-Fi on top of that figure, a caveat its docs mention only in passing. It also batches reports every millisecond, capping the update rate at 1000 Hz. HIDMaestro's input is event-driven with no fixed cap.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Networking belongs in the application</summary>
-                        <div class="detail-body">Standard profiles keep controller traffic in shared memory. Composite profiles use local USB/IP. Applications can add network sharing above the SDK, as PadForge does with Remote Link.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Live in about half a second</summary>
-                        <div class="detail-body">When the installed driver already matches, InstallDriver() completes in ~40-60 ms and a consumer goes from process start to a live controller in about half a second: 553 ms at the median for a DualShock 4 on v2.0.0, against 725 ms on v1.12.0. If the consuming app is force-closed mid-session, the next launch evicts the orphaned devices and has the first controller live again in ~2.3 s, measured with an Xbox Series BT profile in the mix, the deepest teardown stack.</div>
-                    </details>
-                </div>
-            </div>
-            <div class="moment-media reveal" data-d="2">
-                <figure class="shot chart-shot">
-                    <img class="zoom" src="assets/latency-chart.svg" alt="Input latency, lower is better: HIDMaestro 0.035 ms versus VIIPER at 0.168 ms localhost, 1 to 5 ms over wired LAN, and 10 to 50 ms over Wi-Fi" loading="lazy">
-                    <figcaption>The network bars use the optimistic end of each LAN range. Even granting VIIPER the best case, its Wi-Fi path runs hundreds of times longer than HIDMaestro's shared-memory path.</figcaption>
-                </figure>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PERF:BEGIN, written by tools/build_perf.py from _perf.json -->
-<section class="section section-alt" id="performance">
-    <div class="container">
-        <div class="perf-head">
-            <p class="kicker reveal">Performance</p>
-            <h2 class="display-m reveal" data-d="1">Measured, release over release.</h2>
-            <p class="lede reveal" data-d="2">
-                Time relative to 1.12.0. Lower is faster. Each step is the side-by-side comparison
-                published with that release. <a href="performance.html">All 20 paths, slower steps included</a>.
-            </p>
-        </div>
-        <div class="perf-grid perf-grid-3 reveal" data-d="2">
-<article class="perf-card" id="m-start-ds4">
-    <h3 class="perf-title">Process start to the first controller, DualShock 4</h3>
-    <p class="perf-now"><b>79%</b> of 1.12.0's time</p>
-    <div class="perf-plot" role="img" tabindex="0" aria-label="Process start to the first controller, DualShock 4, time relative to 1.12.0: 1.12.0 at 100%, 2.0.0 at 76%, 2.0.1 at 76%, 2.0.2 at 76%, 2.1.0 at 76%, 2.3.0 at 79%, 2.4.0 at 79%, 2.4.1 at 79%, 2.4.2 at 79%." data-points="[{&quot;r&quot;:&quot;1.12.0&quot;,&quot;v&quot;:&quot;100%, the baseline&quot;,&quot;s&quot;:&quot;&quot;},{&quot;r&quot;:&quot;2.0.0&quot;,&quot;v&quot;:&quot;76% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 1.12.0: 724.6 to 552.6 ms (-23.7%)&quot;},{&quot;r&quot;:&quot;2.0.1&quot;,&quot;v&quot;:&quot;76% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.0: 520.5 to 515.3 ms (-1.0%)&quot;},{&quot;r&quot;:&quot;2.0.2&quot;,&quot;v&quot;:&quot;76% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.1: 526.0 to 527.3 ms (+0.2%)&quot;},{&quot;r&quot;:&quot;2.1.0&quot;,&quot;v&quot;:&quot;76% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.3: 524.0 to 520.3 ms (-0.7%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.3.0&quot;,&quot;v&quot;:&quot;79% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.2.0: 424.9 to 441.3 ms (+3.9%, slower at the median)&quot;},{&quot;r&quot;:&quot;2.4.0&quot;,&quot;v&quot;:&quot;79% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.3.0: 500.6 to 500.9 ms (+0.1%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.1&quot;,&quot;v&quot;:&quot;79% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.4.0: 498.1 to 498.7 ms (+0.1%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.2&quot;,&quot;v&quot;:&quot;79% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.4.1: 470.8 to 472.3 ms (+0.3%, slower at the median)&quot;}]"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="120" x2="300" y2="120" vector-effect="non-scaling-stroke"/><line x1="0" y1="70" x2="300" y2="70" vector-effect="non-scaling-stroke"/><line class="base" x1="0" y1="20" x2="300" y2="20" vector-effect="non-scaling-stroke"/><polyline points="0,20 37.5,43.74 75,44.5 112.5,44.31 150,44.31 187.5,41.39 225,41.39 262.5,41.39 300,41.14" vector-effect="non-scaling-stroke"/></svg><span class="perf-tick" style="top:100%">0%</span><span class="perf-tick" style="top:58.33%">50%</span><span class="perf-tick base" style="top:16.67%">100%</span><span class="perf-rel" style="left:0%">1.12.0</span><span class="perf-rel thin-off mid" style="left:12.5%">2.0.0</span><span class="perf-rel mid" style="left:25%">2.0.1</span><span class="perf-rel thin-off mid" style="left:37.5%">2.0.2</span><span class="perf-rel mid" style="left:50%">2.1.0</span><span class="perf-rel thin-off mid" style="left:62.5%">2.3.0</span><span class="perf-rel mid" style="left:75%">2.4.0</span><span class="perf-rel thin-off mid" style="left:87.5%">2.4.1</span><span class="perf-rel" style="left:100%">2.4.2</span><span class="perf-pt" style="left:0%;top:16.67%"></span><span class="perf-pt" style="left:12.5%;top:36.45%"></span><span class="perf-pt" style="left:25%;top:37.08%"></span><span class="perf-pt" style="left:37.5%;top:36.93%"></span><span class="perf-pt" style="left:50%;top:36.93%"></span><span class="perf-pt" style="left:62.5%;top:34.49%"></span><span class="perf-pt" style="left:75%;top:34.49%"></span><span class="perf-pt" style="left:87.5%;top:34.49%"></span><span class="perf-pt now" style="left:100%;top:34.28%"></span></div>
-    <details class="perf-values">
-        <summary>Measured values, in ms</summary>
-        <table><thead><tr><th>Step</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.0">1.12.0 to 2.0.0</a></td><td>724.6<span>824.8</span></td><td>552.6<span>653.0</span></td><td>-23.7%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.1">2.0.0 to 2.0.1</a></td><td>520.5<span>652.4</span></td><td>515.3<span>668.4</span></td><td>-1.0%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.2">2.0.1 to 2.0.2</a></td><td>526.0<span>692.6</span></td><td>527.3<span>688.5</span></td><td>+0.2%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.1.0">2.0.3 to 2.1.0</a></td><td>524.0<span>666.3</span></td><td>520.3<span>646.2</span></td><td>-0.7%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.3.0">2.2.0 to 2.3.0</a></td><td>424.9<span>442.8</span></td><td>441.3<span>460.6</span></td><td>+3.9%, slower at the median</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.0">2.3.0 to 2.4.0</a></td><td>500.6<span>522.8</span></td><td>500.9<span>526.3</span></td><td>+0.1%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.1">2.4.0 to 2.4.1</a></td><td>498.1<span>527.4</span></td><td>498.7<span>524.1</span></td><td>+0.1%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.2">2.4.1 to 2.4.2</a></td><td>470.8<span>492.5</span></td><td>472.3<span>490.1</span></td><td>+0.3%, slower at the median</td></tr></tbody></table>
-        <p>Medians, with the 95th percentile under each. A step that its release's notes read as level is plotted flat.</p>
+    <details class="fold give">
+      <summary>Coming from HIDMaestro 1.x?</summary>
+      <div><p>Programs built on 1.x have to move to 2.0 or newer, because an older program removes every HIDMaestro device on the PC when it starts. <a href="/docs/start/migration/">The migration guide</a> has every change, from 1.x to <span data-fact="version">2.4.3</span>.</p></div>
     </details>
-</article>
-<article class="perf-card" id="m-read-ds4">
-    <h3 class="perf-title"><code>SubmitState</code> to a game&#x27;s <code>ReadFile</code>, DualShock 4</h3>
-    <p class="perf-now"><b>77%</b> of 1.12.0's time</p>
-    <div class="perf-plot" role="img" tabindex="0" aria-label="SubmitState to a game&#x27;s ReadFile, DualShock 4, time relative to 1.12.0: 1.12.0 at 100%, 2.0.0 at 74%, 2.0.1 at 74%, 2.0.2 at 77%, 2.1.0 at 77%, 2.3.0 at 77%, 2.4.0 at 77%, 2.4.1 at 77%, 2.4.2 at 77%." data-points="[{&quot;r&quot;:&quot;1.12.0&quot;,&quot;v&quot;:&quot;100%, the baseline&quot;,&quot;s&quot;:&quot;&quot;},{&quot;r&quot;:&quot;2.0.0&quot;,&quot;v&quot;:&quot;74% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 1.12.0: 65.5 to 48.7 µs (-25.6%)&quot;},{&quot;r&quot;:&quot;2.0.1&quot;,&quot;v&quot;:&quot;74% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.0: 42.3 to 42.1 µs (-0.5%)&quot;},{&quot;r&quot;:&quot;2.0.2&quot;,&quot;v&quot;:&quot;77% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.1: 44.0 to 46.0 µs (+4.5%)&quot;},{&quot;r&quot;:&quot;2.1.0&quot;,&quot;v&quot;:&quot;77% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.3: 39.1 to 41.2 µs (+5.4%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.3.0&quot;,&quot;v&quot;:&quot;77% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.2.0: 31.1 to 32.6 µs (+4.8%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.0&quot;,&quot;v&quot;:&quot;77% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.3.0: 32.4 to 34.0 µs (+4.9%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.1&quot;,&quot;v&quot;:&quot;77% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.4.0: 31.6 to 34.9 µs (+10.4%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.2&quot;,&quot;v&quot;:&quot;77% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.4.1: 43.7 to 42.4 µs (-3.0%, level at the median, plotted flat)&quot;}]"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="120" x2="300" y2="120" vector-effect="non-scaling-stroke"/><line x1="0" y1="70" x2="300" y2="70" vector-effect="non-scaling-stroke"/><line class="base" x1="0" y1="20" x2="300" y2="20" vector-effect="non-scaling-stroke"/><polyline points="0,20 37.5,45.65 75,46 112.5,42.64 150,42.64 187.5,42.64 225,42.64 262.5,42.64 300,42.64" vector-effect="non-scaling-stroke"/></svg><span class="perf-tick" style="top:100%">0%</span><span class="perf-tick" style="top:58.33%">50%</span><span class="perf-tick base" style="top:16.67%">100%</span><span class="perf-rel" style="left:0%">1.12.0</span><span class="perf-rel thin-off mid" style="left:12.5%">2.0.0</span><span class="perf-rel mid" style="left:25%">2.0.1</span><span class="perf-rel thin-off mid" style="left:37.5%">2.0.2</span><span class="perf-rel mid" style="left:50%">2.1.0</span><span class="perf-rel thin-off mid" style="left:62.5%">2.3.0</span><span class="perf-rel mid" style="left:75%">2.4.0</span><span class="perf-rel thin-off mid" style="left:87.5%">2.4.1</span><span class="perf-rel" style="left:100%">2.4.2</span><span class="perf-pt" style="left:0%;top:16.67%"></span><span class="perf-pt" style="left:12.5%;top:38.04%"></span><span class="perf-pt" style="left:25%;top:38.33%"></span><span class="perf-pt" style="left:37.5%;top:35.53%"></span><span class="perf-pt" style="left:50%;top:35.53%"></span><span class="perf-pt" style="left:62.5%;top:35.53%"></span><span class="perf-pt" style="left:75%;top:35.53%"></span><span class="perf-pt" style="left:87.5%;top:35.53%"></span><span class="perf-pt now" style="left:100%;top:35.53%"></span></div>
-    <details class="perf-values">
-        <summary>Measured values, in µs</summary>
-        <table><thead><tr><th>Step</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.0">1.12.0 to 2.0.0</a></td><td>65.5<span>107.6</span></td><td>48.7<span>87.8</span></td><td>-25.6%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.1">2.0.0 to 2.0.1</a></td><td>42.3<span>85.5</span></td><td>42.1<span>93.8</span></td><td>-0.5%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.2">2.0.1 to 2.0.2</a></td><td>44.0<span>83.5</span></td><td>46.0<span>80.2</span></td><td>+4.5%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.1.0">2.0.3 to 2.1.0</a></td><td>39.1<span>94.5</span></td><td>41.2<span>93.5</span></td><td>+5.4%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.3.0">2.2.0 to 2.3.0</a></td><td>31.1<span>44.2</span></td><td>32.6<span>46.4</span></td><td>+4.8%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.0">2.3.0 to 2.4.0</a></td><td>32.4<span>44.8</span></td><td>34.0<span>47.2</span></td><td>+4.9%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.1">2.4.0 to 2.4.1</a></td><td>31.6<span>51.8</span></td><td>34.9<span>51.0</span></td><td>+10.4%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.2">2.4.1 to 2.4.2</a></td><td>43.7<span>62.4</span></td><td>42.4<span>64.4</span></td><td>-3.0%, level at the median, plotted flat</td></tr></tbody></table>
-        <p>Medians, with the 95th percentile under each. A step that its release's notes read as level is plotted flat.</p>
+    <details class="fold">
+      <summary>Where is the tip jar?</summary>
+      <div>
+        <p><b>There is no tip jar.</b> Knowing HIDMaestro is useful is reward enough. If you insist on giving something, give it to a charity instead and bless humanity. Short of one you already trust, <a href="https://philanthropies.churchofjesuschrist.org/humanitarian-services">Humanitarian Services of The Church of Jesus Christ of Latter-day Saints</a> puts it to work directly, and <a href="https://give.org">give.org</a> grades charities against twenty standards if you would rather choose your own.</p>
+        <p>The upstream projects HIDMaestro is built on have earned it as much as anyone. They made all of this possible.</p>
+        <p>Anonymously, preferably. Not at all is fine too, and nothing here changes either way.</p>
+      </div>
     </details>
-</article>
-<article class="perf-card" id="m-submit-x360">
-    <h3 class="perf-title"><code>SubmitState</code>, Xbox 360</h3>
-    <p class="perf-now"><b>72%</b> of 1.12.0's time</p>
-    <div class="perf-plot" role="img" tabindex="0" aria-label="SubmitState, Xbox 360, time relative to 1.12.0: 1.12.0 at 100%, 2.0.0 at 92%, 2.0.1 at 92%, 2.0.2 at 85%, 2.1.0 at 24%, 2.3.0 at 72%, 2.4.0 at 72%, 2.4.1 at 72%, 2.4.2 at 72%." data-points="[{&quot;r&quot;:&quot;1.12.0&quot;,&quot;v&quot;:&quot;100%, the baseline&quot;,&quot;s&quot;:&quot;&quot;},{&quot;r&quot;:&quot;2.0.0&quot;,&quot;v&quot;:&quot;92% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 1.12.0: 687.4 to 633.0 ns (-7.9%)&quot;},{&quot;r&quot;:&quot;2.0.1&quot;,&quot;v&quot;:&quot;92% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.0: 744.9 to 744.4 ns (-0.1%)&quot;},{&quot;r&quot;:&quot;2.0.2&quot;,&quot;v&quot;:&quot;85% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.1: 855.7 to 792.4 ns (-7.4%)&quot;},{&quot;r&quot;:&quot;2.1.0&quot;,&quot;v&quot;:&quot;24% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.0.3: 649.3 to 180.6 ns (-72.2%, faster at the median)&quot;},{&quot;r&quot;:&quot;2.3.0&quot;,&quot;v&quot;:&quot;72% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.2.0: 168.2 to 512.2 ns (+204.5%, slower at the median)&quot;},{&quot;r&quot;:&quot;2.4.0&quot;,&quot;v&quot;:&quot;72% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.3.0: 561.9 to 558.1 ns (-0.7%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.1&quot;,&quot;v&quot;:&quot;72% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.4.0: 559.2 to 563.3 ns (+0.7%, level at the median, plotted flat)&quot;},{&quot;r&quot;:&quot;2.4.2&quot;,&quot;v&quot;:&quot;72% of 1.12.0&#x27;s time&quot;,&quot;s&quot;:&quot;From 2.4.1: 503.4 to 508.6 ns (+1.0%, level at the median, plotted flat)&quot;}]"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="120" x2="300" y2="120" vector-effect="non-scaling-stroke"/><line x1="0" y1="70" x2="300" y2="70" vector-effect="non-scaling-stroke"/><line class="base" x1="0" y1="20" x2="300" y2="20" vector-effect="non-scaling-stroke"/><polyline points="0,20 37.5,27.91 75,27.98 112.5,34.78 150,96.3 187.5,47.82 225,47.82 262.5,47.82 300,47.82" vector-effect="non-scaling-stroke"/></svg><span class="perf-tick" style="top:100%">0%</span><span class="perf-tick" style="top:58.33%">50%</span><span class="perf-tick base" style="top:16.67%">100%</span><span class="perf-rel" style="left:0%">1.12.0</span><span class="perf-rel thin-off mid" style="left:12.5%">2.0.0</span><span class="perf-rel mid" style="left:25%">2.0.1</span><span class="perf-rel thin-off mid" style="left:37.5%">2.0.2</span><span class="perf-rel mid" style="left:50%">2.1.0</span><span class="perf-rel thin-off mid" style="left:62.5%">2.3.0</span><span class="perf-rel mid" style="left:75%">2.4.0</span><span class="perf-rel thin-off mid" style="left:87.5%">2.4.1</span><span class="perf-rel" style="left:100%">2.4.2</span><span class="perf-pt" style="left:0%;top:16.67%"></span><span class="perf-pt" style="left:12.5%;top:23.26%"></span><span class="perf-pt" style="left:25%;top:23.31%"></span><span class="perf-pt" style="left:37.5%;top:28.99%"></span><span class="perf-pt" style="left:50%;top:80.25%"></span><span class="perf-pt" style="left:62.5%;top:39.85%"></span><span class="perf-pt" style="left:75%;top:39.85%"></span><span class="perf-pt" style="left:87.5%;top:39.85%"></span><span class="perf-pt now" style="left:100%;top:39.85%"></span></div>
-    <details class="perf-values">
-        <summary>Measured values, in ns</summary>
-        <table><thead><tr><th>Step</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.0">1.12.0 to 2.0.0</a></td><td>687.4<span>704.7</span></td><td>633.0<span>801.4</span></td><td>-7.9%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.1">2.0.0 to 2.0.1</a></td><td>744.9<span>799.3</span></td><td>744.4<span>800.8</span></td><td>-0.1%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.2">2.0.1 to 2.0.2</a></td><td>855.7<span>1,255.6</span></td><td>792.4<span>1,108.2</span></td><td>-7.4%</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.1.0">2.0.3 to 2.1.0</a></td><td>649.3<span>823.8</span></td><td>180.6<span>186.4</span></td><td>-72.2%, faster at the median</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.3.0">2.2.0 to 2.3.0</a></td><td>168.2<span>231.3</span></td><td>512.2<span>647.4</span></td><td>+204.5%, slower at the median</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.0">2.3.0 to 2.4.0</a></td><td>561.9<span>751.3</span></td><td>558.1<span>732.5</span></td><td>-0.7%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.1">2.4.0 to 2.4.1</a></td><td>559.2<span>644.4</span></td><td>563.3<span>655.3</span></td><td>+0.7%, level at the median, plotted flat</td></tr><tr><td><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.2">2.4.1 to 2.4.2</a></td><td>503.4<span>602.0</span></td><td>508.6<span>575.2</span></td><td>+1.0%, level at the median, plotted flat</td></tr></tbody></table>
-        <p>Medians, with the 95th percentile under each. A step that its release's notes read as level is plotted flat.</p>
-    </details>
-</article>
-        </div>
-    </div>
-</section>
-<!-- PERF:END -->
-
-<div class="chapter chapter-steel">
-    <h2>EVERYWHERE</h2>
-    <p>One device, and every API Windows has sees it at once.</p>
-</div>
-
-<!-- ═══════════════ MOMENT: EVERY API (centered, full bleed) ═══════════════ -->
-<section class="section section-alt" id="apis">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Every API</p>
-            <h2 class="display-l reveal" data-d="1">One device.<br>Every gaming API.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                DirectInput sees correct axes and buttons. XInput sees separate
-                triggers in one slot. The browser sees a STANDARD GAMEPAD. WGI sees
-                one Gamepad. All at the same time.
-            </p>
-        </div>
-        <div class="shot-bleed stage reveal" data-d="1">
-            <div class="rig rig-soft"><div class="rig-in">
-                <img class="zoom" src="assets/screenshot-xbox-360-wired.png" alt="A virtual Xbox 360 Wired controller shown identically in Device Manager, joy.cpl, Chrome Gamepad Tester, and PadForge/SDL3" loading="lazy">
-            </div>
-            <div class="rig-chip" style="right:4%; top:10%"><b>Same VID, same name,</b> <i>same bus</i></div>
-            </div>
-        </div>
-
-        <div class="details reveal" data-d="2" style="max-width:760px; margin-inline:auto">
-            <details class="detail">
-                <summary>115 regression scenarios</summary>
-                <div class="detail-body">A 115-scenario regression battery covers DirectInput, XInput, SDL3, stock upstream SDL, the Steam client and its firmware updater, the browser Gamepad API, WGI, Raw Input for every catalog keyboard and mouse, programs running side by side as separate processes, NativeAOT and single-file apps, Dolphin, Slippi and SDL reading the GameCube adapter persona, the battery reply a pad gives XInput, the driver catalogs for both architectures, the device identity of every family across nine lives, and a full removal of HIDMaestro inside Windows Sandbox. A real Xbox Series X|S Bluetooth controller tested side by side shows byte-identical behavior across the HID class APIs.</div>
-            </details>
-            <details class="detail">
-                <summary>Six pads, every API, correct order</summary>
-                <div class="detail-body">No hard limit on simultaneous virtual controllers. Tested with 6 mixed types, correct per-controller ordering across every API. XInput caps Xbox-family profiles at its own 4 slots; non-Xbox profiles run beyond it.</div>
-            </details>
-            <details class="detail">
-                <summary>Create, swap, and remove live</summary>
-                <div class="detail-body">Create and remove controllers on the fly, about 200 ms for a single controller as measured before v2.0.0. Live-swap a controller's profile mid-session. No reboots, no leftover devices.</div>
-            </details>
-            <details class="detail">
-                <summary>FFB games get their answers</summary>
-                <div class="detail-body">HID PID 1.0 answers for DirectInput force-feedback games, plus rumble and haptic output events the consumer routes to real hardware. The driver accepts the writes and raises them to your application in real time.</div>
-            </details>
-            <details class="detail">
-                <summary>Two hands for SteamVR</summary>
-                <div class="detail-body">An embedded OpenVR driver presents a left and a right hand to SteamVR. The hands hold real SteamVR hand roles, serve the modern input system through a full input profile, and serve legacy GetControllerState readers through a shipped legacy binding. Controllers exist only while a consumer is live, so an idle machine shows no phantom devices.</div>
-            </details>
-        </div>
-    </div>
+  </div>
 </section>
 
-<!-- ═══════════════ MOMENT: THREE CALLS ═══════════════ -->
-<section class="section" id="code">
-    <div class="container-wide">
-        <div class="moment moment-split">
-            <div class="moment-copy">
-                <p class="kicker reveal">Three calls</p>
-                <h2 class="display-m reveal" data-d="1">The whole lifecycle is one page of C#.</h2>
-                <p class="lede reveal" data-d="2">
-                    Reference one DLL, install the driver, create a controller. The game
-                    on the other side sees an Xbox 360 pad indistinguishable from the
-                    real thing.
-                </p>
-                <div class="details reveal" data-d="3">
-                    <details class="detail">
-                        <summary>Reference the SDK</summary>
-                        <div class="detail-body">One DLL, HIDMaestro.Core.dll, with the 344-profile catalog and both drivers, UMDF2 and USB/IP, embedded for x64 and ARM64. Grab it from a release ZIP or build from source.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Install the driver</summary>
-                        <div class="detail-body">InstallDriver() is self-bootstrapping: it creates a locally trusted certificate, signs the driver, and installs it. No EV certificate, no test-signing mode, no reboot. When the installed driver already matches, the call completes in ~40-60 ms. Only one program deploys at a time. An older driver is upgraded whatever runs on it, and a newer one is never downgraded.</div>
-                    </details>
-                    <details class="detail">
-                        <summary>Create and drive</summary>
-                        <div class="detail-body">Pick a profile, call CreateController, submit input. A single controller went live in about 200 ms when measured before v2.0.0. Dispose it and the device disappears, with no leftover PnP state.</div>
-                    </details>
-                </div>
-            </div>
-            <div class="moment-media reveal" data-d="2">
-                <div class="code-panel">
-<pre><span class="ck">using var</span> ctx = <span class="ck">new</span> <span class="ct">HMContext</span>();
-ctx.LoadDefaultProfiles();
-ctx.InstallDriver();
-<span class="ck">using var</span> ctrl = ctx.CreateController(
-    ctx.GetProfile(<span class="cs">"xbox-360-wired"</span>)!);
-ctrl.SubmitState(<span class="ck">new</span> <span class="ct">HMGamepadState</span> { Buttons = <span class="ct">HMButton</span>.A });</pre>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="faq wrap" id="faq" aria-labelledby="faq-h">
+  <h2 class="t-1" id="faq-h">Questions people ask.</h2>
+  <div class="folds">
+<!-- FAQ:BEGIN, written by tools/build_specs.py from _faq.json -->
+<!-- FAQ:END -->
+  </div>
 </section>
 
-<!-- ═══════════════ COMPARE ═══════════════ -->
-<section class="section section-alt" id="compare">
-    <div class="container">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">Compare</p>
-            <h2 class="display-l reveal" data-d="1">How it stacks up.</h2>
-            <p class="lede lede-center reveal" data-d="2">
-                Against the tools people usually reach for. Every row is a
-                capability you can check yourself.
-            </p>
-        </div>
-        <div class="cmp-wrap reveal" data-d="1">
-            <div class="cmp-scroll">
-                <table class="cmp">
-                    <thead>
-                        <tr>
-                            <th scope="col">Capability</th>
-                            <th scope="col" class="us">HIDMaestro</th>
-                            <th scope="col">libvirtualhid</th>
-                            <th scope="col">VIIPER</th>
-                            <th scope="col">ViGEmBus</th>
-                            <th scope="col">vJoy</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Exact identity, incl. Bluetooth bus</td><td class="us">Yes, 344 profiles, the Bluetooth bus on x64</td><td>7 built in, PlayStation in USB framing on Windows</td><td>USB only</td><td>2 fixed types</td><td>Fixed identity</td></tr>
-                        <tr><td>Touchscreens, touchpads and pens</td><td class="us">HID devices on both drivers, the touchpad a precision touchpad</td><td>Touch and pen by pointer injection, no HID device, no touchpad</td><td>None</td><td>None</td><td>None</td></tr>
-                        <tr><td>DualSense speaker, haptics and microphone</td><td class="us">Yes, the composite persona</td><td>No, HID only</td><td>No, HID only</td><td>No DualSense</td><td>No DualSense</td></tr>
-                        <tr><td>Windows on ARM64</td><td class="us">Yes, every profile</td><td>No, AMD64 only</td><td>Yes</td><td>Yes</td><td>No, x86 and x64</td></tr>
-                        <tr><td>Add a new device</td><td class="us">JSON, or capture one you own</td><td>Write C++ with its descriptor</td><td>Write Go per device</td><td>N/A</td><td>N/A</td></tr>
-                        <tr><td>Local single-press latency</td><td class="us">~35 &micro;s measured</td><td>Not published</td><td>168 &micro;s published</td><td>N/A</td><td>N/A</td></tr>
-                        <tr><td>Price and license</td><td class="us">Free, MIT</td><td>MIT library, source-available driver, a paid machine license for driver-backed devices</td><td>Free, GPL-3.0</td><td>Free, BSD-3-Clause</td><td>Free, MIT</td></tr>
-                        <tr><td>Status</td><td class="us">Active</td><td>Active</td><td>Active</td><td>Retired</td><td>Stale</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="spec-cta reveal" data-d="2" style="margin-top:2.5rem">
-            <div>
-                <h3>The full specification</h3>
-                <p>Every capability HIDMaestro ships, grouped and stated plainly, including the complete comparison table and the questions people ask.</p>
-            </div>
-            <a href="specs.html" class="btn btn-ghost">View specifications</a>
-        </div>
-    </div>
+<section class="invite wrap" aria-label="An invitation">
+  <div class="invite-panel">
+    <p class="invite-kicker">An invitation</p>
+    <blockquote class="invite-verse">
+      <p>“And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins.”</p>
+      <cite>2 Nephi 25:26</cite>
+    </blockquote>
+    <p class="invite-testimony">Glory, honor, and praise to the Lord Jesus Christ, the source of all truth and salvation, forever and ever.</p>
+    <p class="invite-link">You are warmly invited to visit <a href="https://www.comeuntochrist.org">ComeUntoChrist.org</a> and learn more about Him and The Church of Jesus Christ of Latter-day Saints.</p>
+  </div>
 </section>
 
-<!-- ═══════════════ GALLERY ═══════════════ -->
-<section class="section" id="screenshots">
-    <div class="container-wide">
-        <div class="section-head section-head-c">
-            <p class="kicker reveal">See it</p>
-            <h2 class="display-l reveal" data-d="1">The same controller,<br>everywhere Windows looks.</h2>
-        </div>
-        <div class="gal">
-            <figure class="reveal"><img class="zoom" src="assets/screenshot-xbox-series-bt.png" alt="Xbox Series BT" loading="lazy"><figcaption><b>Xbox Series X|S Bluetooth</b>Device Manager, joy.cpl, Chrome Gamepad Tester, and PadForge/SDL3.</figcaption></figure>
-            <figure class="reveal" data-d="1"><img class="zoom" src="assets/screenshot-xbox-360-wired.png" alt="Xbox 360 Wired" loading="lazy"><figcaption><b>Xbox 360 Wired</b>One XInput slot, separate triggers, ten buttons.</figcaption></figure>
-            <figure class="reveal" data-d="2"><img class="zoom" src="assets/screenshot-dualsense.png" alt="DualSense PS5" loading="lazy"><figcaption><b>DualSense</b>Sony's identity, straight through to the browser.</figcaption></figure>
-        </div>
-    </div>
-</section>
+</main>
 
-<!-- ═══════════════ DOWNLOAD ═══════════════ -->
-<section class="section dl" id="download">
-    <div class="container dl-inner">
-        <h2 class="display-l reveal">Built to be built on.</h2>
-        <p class="lede lede-center reveal" data-d="1" style="margin-top:1.4rem">
-            A developer platform: a C# SDK and a matching user-mode driver. Clone
-            the repo or grab a release. MIT licensed, free forever.
-        </p>
-        <div class="hero-cta reveal" data-d="2" style="margin-top:2.4rem">
-            <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">Download latest release</a>
-            <a href="https://github.com/hifihedgehog/HIDMaestro" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
-        </div>
-        <p class="dl-arch reveal" data-d="3">v2.0.1 adds <b>HIDMaestroUninstall.exe</b> to each ZIP. It removes HIDMaestro from a computer and needs no .NET runtime. <a href="docs/start/removing-hidmaestro/">Read what it removes and what stays</a>.</p>
-        <p class="dl-arch reveal" data-d="3">Programs built on HIDMaestro 1.x must move to 2.0.0. <a href="docs/start/migration/">Read what changes</a>.</p>
-        <p class="dl-arch reveal" data-d="3">v2.3.0 runs every profile on <b>ARM64 Windows</b>, each controller a USB device on HIDMaestro's USB/IP driver. Each release has an x64 ZIP and an ARM64 ZIP, and HIDMaestro.Core.dll is the same file in both. <a href="docs/start/platform-support/">Read what was measured on each</a>.</p>
-        <p class="dl-arch reveal" data-d="3">v2.4.0 adds <b>touchscreens, precision touchpads and pens</b> on both drivers, and Windows takes each as that kind of device. <a href="docs/sdk/touch-and-pen/">Read how to build one</a>.</p>
-        <div class="dl-meta reveal" data-d="3">
-            <span>One DLL</span><span>x64 and ARM64</span><span>MIT</span>
-        </div>
-        <div class="details reveal" data-d="3" style="max-width:720px; margin:2.6rem auto 0; text-align:left">
-            <details class="detail">
-                <summary>Prerequisites</summary>
-                <div class="detail-body">Windows 10/11 on x64 or Windows 11 on ARM64, .NET 10, and administrator privileges for virtual device creation. Source builds need Visual Studio C++ tools for x64 and ARM64 and Windows SDK/WDK 10.0.26100.0. <a href="docs/start/platform-support/">Platform support and validation</a>.</div>
-            </details>
-            <details class="detail">
-                <summary>Not a developer?</summary>
-                <div class="detail-body">If you want to use HIDMaestro through a UI instead of code, install <a href="https://padforge.org/" target="_blank" rel="noopener" style="color:var(--ember-hot)">PadForge</a>. It wraps this SDK with a full input-mapping app.</div>
-            </details>
-        </div>
-        <div class="give reveal" data-d="4">
-            <p><b>There is no tip jar.</b> Knowing HIDMaestro is useful is reward enough. If you insist on giving something, give it to a charity instead and bless humanity. Short of one you already trust, <a href="https://philanthropies.churchofjesuschrist.org/humanitarian-services" target="_blank" rel="noopener">Humanitarian Services of The Church of Jesus Christ of Latter-day Saints</a> puts it to work directly, and <a href="https://give.org" target="_blank" rel="noopener">give.org</a> grades charities against twenty standards if you would rather choose your own.</p>
-            <p>The upstream projects HIDMaestro is built on have earned it as much as anyone. They made all of this possible.</p>
-            <p class="give-small">Anonymously, preferably. Not at all is fine too, and nothing here changes either way.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════ INVITATION ═══════════════ -->
-<section class="section invite" aria-label="An invitation">
-    <div class="container">
-        <div class="invite-panel reveal">
-            <p class="kicker">An invitation</p>
-            <blockquote class="invite-verse">
-                <p>&ldquo;And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins.&rdquo;</p>
-                <cite>2 Nephi 25:26</cite>
-            </blockquote>
-            <p class="invite-testimony">Glory, honor, and praise to the Lord Jesus Christ, the source of all truth and salvation, forever and ever.</p>
-            <p class="invite-link">You are warmly invited to visit <a href="https://www.comeuntochrist.org" target="_blank" rel="noopener">ComeUntoChrist.org</a> and learn more about Him and The Church of Jesus Christ of Latter-day Saints.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════ FOOTER ═══════════════ -->
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-    <button class="lb-close" id="lbClose" aria-label="Close">&#10005;</button>
-    <img id="lbImg" src="" alt="">
-    <div class="lb-cap" id="lbCap"></div>
-</div>
-
-<footer class="footer">
-    <div class="container">
-        <div class="footer-grid">
-            <a class="footer-brand" href="#top"><img src="assets/logo-light.png" alt="" width="26" height="26">HIDMaestro</a>
-            <div class="footer-links"><a href="/">Home</a><a href="/press/">Press</a><a href="/performance.html">Performance</a><a href="/specs.html">Specifications</a><a href="/docs/">Documentation</a><a href="https://github.com/hifihedgehog/HIDMaestro" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/hifihedgehog/HIDMaestro/issues" target="_blank" rel="noopener">Issues</a></div>
-        </div>
-        <div class="footer-note">
-            <span>Licensed under <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener" style="color:var(--text-2)">MIT License</a></span>
-            <span>The engine inside PadForge</span>
-        </div>
-    </div>
-</footer>
-
-<script>
-(function () {
-    "use strict";
-
-    /* Reveal on scroll. Staggering lives in CSS via data-d so the
-       observer stays a one-liner. */
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-    /* Nav: solidify on scroll, and hide when traveling down so the
-       product owns the viewport. */
-    var nav = document.getElementById("nav"), last = 0;
-    addEventListener("scroll", function () {
-        var y = scrollY;
-        nav.classList.toggle("stuck", y > 40);
-        nav.classList.toggle("hide", y > 560 && y > last + 4);
-        last = y;
-    }, { passive: true });
-
-    /* ── Lightbox ────────────────────────────────────────────────── */
-    var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"),
-        lbCap = document.getElementById("lbCap"), lastFocus = null;
-    function openLb(img) {
-        lastFocus = document.activeElement;
-        lbImg.src = img.currentSrc || img.src;
-        lbImg.alt = img.alt || "";
-        lbCap.textContent = img.alt || "";
-        lb.classList.add("on");
-        document.body.style.overflow = "hidden";
-        document.getElementById("lbClose").focus();
-    }
-    function closeLb() {
-        lb.classList.remove("on");
-        document.body.style.overflow = "";
-        if (lastFocus) lastFocus.focus();
-    }
-    document.querySelectorAll("img.zoom").forEach(function (img) {
-        img.tabIndex = 0;
-        img.setAttribute("role", "button");
-        img.addEventListener("click", function () { openLb(img); });
-        img.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(img); }
-        });
-    });
-    document.getElementById("lbClose").addEventListener("click", closeLb);
-    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && lb.classList.contains("on")) closeLb();
-    });
-})();
-</script>
+<!-- FOOT:BEGIN, written by tools/build_specs.py -->
+<!-- FOOT:END -->
 
 </body>
 </html>

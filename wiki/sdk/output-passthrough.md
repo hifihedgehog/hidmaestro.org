@@ -1,4 +1,6 @@
-# Output Passthrough
+# Output passthrough
+
+*How rumble, lights, trigger effects and force feedback travel from the game to your program, byte for byte.*
 
 How rumble, haptics, force feedback, adaptive trigger config, LED color, and any other host-to-device data reaches the consumer. The driver captures the bytes; the SDK surfaces them via `HMController.OutputReceived` events; the consumer decodes per the active profile.
 
@@ -364,3 +366,7 @@ Vendor-specific output reports (Logitech rotation calibration, DualSense lightba
 - [XUSB Companion](../reference/xusb-companion.md): how `IOCTL_XUSB_SET_STATE` becomes an `HMOutputSource.XInput` packet.
 - [UMDF2 Driver Internals](../reference/umdf2-driver-internals.md): how `IOCTL_UMDF_HID_SET_OUTPUT_REPORT` becomes an `HMOutputSource.HidOutput` packet.
 - [Cross-API Coverage](../reference/cross-api-coverage.md): per-API browser vibration / WGI dispatch path.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

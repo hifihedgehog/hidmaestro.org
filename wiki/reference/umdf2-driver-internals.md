@@ -1,4 +1,6 @@
-# UMDF2 Driver Internals
+# UMDF2 driver internals
+
+*How `HIDMaestro.dll` answers Windows' HID requests: the dispatch table, the device context, the worker thread and the reasons behind each.*
 
 `HIDMaestro.dll` is a UMDF2 lower filter driver under `mshidumdf.sys`. This page documents the driver's responsibilities, the IOCTL dispatch table, the device context, the worker thread, the seqno-gated `READ_REPORT` path, and the empirical reasons each design choice exists. UMDF2 framework reference: search Microsoft Learn for "User-Mode Driver Framework version 2".
 
@@ -693,3 +695,7 @@ The version contract both drivers read is in `hm_contract.h`.
 - HID architecture: search Microsoft Learn for "HID Architecture".
 - [`docs/investigations/issue3-dual-xinputhid-saturation-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/issue3-dual-xinputhid-saturation-2026-04): the WUDFHost saturation root cause.
 - [References](references.md): full source bibliography.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

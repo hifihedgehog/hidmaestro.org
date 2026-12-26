@@ -2,7 +2,7 @@
 
 *From a copy of the source to a DualSense and an Xbox 360 controller in `joy.cpl`, with input going out and rumble coming back.*
 
-![An Xbox Series controller, its left half drawn in lines of light and its right half real](/assets/hero/robot-half.jpg)
+![An Xbox 360 controller, its left half drawn in lines of light and its right half real](/assets/hero/xbox360-half.jpg)
 
 Build HIDMaestro once with `scripts\build_all.cmd` ([Installation](installation.md)).
 Then open a terminal as administrator and run the demo:

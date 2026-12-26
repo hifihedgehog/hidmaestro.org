@@ -1,4 +1,6 @@
-# OEM Name Override
+# OEM name override
+
+*Give a virtual controller the name you want in `joy.cpl` and in DirectInput games, and get the old name back afterward.*
 
 `HMOemNameOverride` overrides the label `joy.cpl` and DirectInput consumers show for a given USB VID:PID. Use it when you want a HIDMaestro virtual (or any device sharing that VID:PID) to display a specific name in `joy.cpl` and DirectInput, overriding any Windows-shipped pre-populated label.
 
@@ -204,3 +206,7 @@ The full sequence lives in `OemNameOverrideStore.cs`. The API surface is `HMOemN
 - [SDK Reference](sdk-reference.md): the raw `HMOemNameOverride` API surface in context.
 - [Quickstart](../start/quickstart.md): usage in the example/SdkDemo walkthrough (Step 0 + Step 3a).
 - [`docs/oem-name-override.md`](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/oem-name-override.md): the long-form rationale doc shipped in the repo.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

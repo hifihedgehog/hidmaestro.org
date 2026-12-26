@@ -1,5 +1,7 @@
 # References
 
+*The specifications, headers and projects behind the facts in these pages.*
+
 Authoritative sources for every load-bearing claim in these pages. Each entry covers a specific topic plus the wiki pages that cite it.
 
 A note on linking: this page deliberately avoids deep `learn.microsoft.com` URLs that may have moved during one of Microsoft's documentation reshuffles. For Microsoft-published material, the topic, header, or symbol name is cited verbatim: search Microsoft Learn for the exact symbol and the page is one click away. GitHub repos and stable spec roots are linked directly.
@@ -219,3 +221,7 @@ If a claim is contested and none of the above apply, file an issue: [github.com/
 - [Glossary](../start/glossary.md): one-line definitions for every term.
 - [Architecture Overview](architecture-overview.md): the assembled architecture every other page refers back to.
 - [HIDMaestro README](https://github.com/hifihedgehog/HIDMaestro/blob/master/README.md): the primary author-curated summary.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

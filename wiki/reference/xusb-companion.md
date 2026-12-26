@@ -1,4 +1,6 @@
-# XUSB Companion
+# XUSB companion
+
+*`HMXInput.dll`, the second driver of an Xbox 360 profile, gives it the interface that XInput reads.*
 
 `HMXInput.dll` is a UMDF2 function driver that registers the XUSB device interface for profiles whose `xinput` block names `"via": "xusbCompanion"`: the ten Xbox 360 profiles, and a profile made outside the catalog that takes `xbox-360-wired`'s presentation from the identity defaults (VID 045E with "xbox" in its id, name or product string).
 
@@ -345,3 +347,7 @@ For 6 controllers (any mix), expect 6-12 `WUDFHost.exe` processes: one per main 
 - [`driver/companion.c`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/companion.c): the companion source itself.
 - [`driver/hidmaestro_xusb.inf`](https://github.com/hifihedgehog/HIDMaestro/blob/master/driver/hidmaestro_xusb.inf): the INF that registers the System-class device with the `xinputhid` UpperFilter tripwire.
 - [References](references.md): full source bibliography.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

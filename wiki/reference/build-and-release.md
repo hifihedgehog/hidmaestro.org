@@ -1,5 +1,7 @@
 # Build and release
 
+*From the source to the release ZIPs, for x64 and ARM64.*
+
 HIDMaestro builds and ships for x64 and ARM64 from one source tree. See [platform support](../start/platform-support.md).
 
 ## Prerequisites
@@ -115,3 +117,7 @@ The build downloads the pinned usbip-win2 0.9.8.1 installers, the x64 one from t
 The build unpacks the host controller's INF, SYS and CAT from those installers with a pinned unpacker, checks each file against UsbipPackage.json, and embeds them per architecture, unmodified. Since 2.0.1 the installers are not embedded, which brought `HIDMaestro.Core.dll` from 63.1 MB to 18.1 MB. The license notice embedded beside the files names both installers, their hashes and the hash of every file unpacked from them.
 
 At run time the SDK checks the staged files again and installs the host controller from them through Windows' driver update, only where no host controller is present. The same files move a computer from an older transport to 0.9.8.1. It never runs usbip-win2's installer or its uninstaller, which removes the shared root-hub filter. See [Driver Install and Signing](driver-install-and-signing.md#usbip-transport).
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

@@ -1,4 +1,6 @@
-# Testing and Verification
+# Testing and verification
+
+*The 115 scenarios a release runs on each test computer, the checks beside them, and how to run both.*
 
 The regression battery has 115 scenarios, S01 to S85 and S87 to S116, covering lifecycle, input and output formats, consumer APIs, USB/IP, VR, device identity, the driver catalogs, the Sony reports against the programs that read them, programs side by side, NativeAOT apps, the GameCube adapter persona, the SDK's rounding, profiles and device models as data, the report programs, the protocol engine, a second device on the Switch Pro's mechanisms, the catalog's capture fidelity, removing HIDMaestro from a computer, every profile on both backends, and touchscreens, touchpads and pens. scripts/verify.py provides additional cross-API checks on a live deployment. Report the actual result for each computer. An unavailable fixture is not a passing test.
 
@@ -365,3 +367,7 @@ At the v2.4.2 gate the battery took 46 minutes on the Legion Pro 7 laptop, which
 ## ARM64 and USB/IP validation
 
 The 2.4.3 battery ran on two systems. On the Legion Pro 7 laptop all 115 scenarios passed, and on the ARM64 Surface Pro 111 passed and 4 skipped. The 2.4.2 battery ran on four systems. On the Legion Pro 7 laptop all 115 passed, S73 and S101's removal in Windows Sandbox among them. On the desktop PC and on the PCG02 GLE stick PC, 110 passed and 5 skipped on the UMDF2 driver, and on the ARM64 Surface Pro 111 passed and 4 skipped, with the checks that need a Steam client, a desktop session or Windows Sandbox left out. On those three S101 removed HIDMaestro from each computer itself. See [platform support](../start/platform-support.md#validation) for the gate result, the ARM64 driver catalog, and the usbip-win2 0.9.8.1 transport.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

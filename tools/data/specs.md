@@ -54,7 +54,7 @@ Nintendo's four-port adapter for Dolphin and Slippi, each port with its own conn
 The Deck's controller with all five interfaces of a real unit. Steam files it under Valve's own hardware, with gyro, trackpads and the Deck's button pictures. Its reports leave every 4 ms on a clock of their own, whatever rate your program submits at.
 
 ## Both Steam Controllers
-The wired one from 2015, with every descriptor from a real unit, and the one from 2026. Motion goes in as g and degrees per second, and each virtual unit has a serial number of its own, so Steam keeps separate settings for it. With Steam on the PC the 2026 controller reports the firmware that Steam's updater carries, and no update is offered.
+The wired one from 2015, with every descriptor from a real unit, and the one from 2026. Motion goes in as g and degrees per second, and each virtual unit has a serial number of its own, so Steam keeps separate settings for it. With Steam on the PC the 2026 controller reports the firmware that Steam's updater carries, and no update is offered. See [Steam Deck and Steam Controllers](/docs/sdk/steam-devices/).
 
 ## Xbox, from the 360 to the Series
 The wired, wireless and Bluetooth pads. Each takes one XInput slot with two separate triggers, and Windows.Gaming.Input reads one gamepad. On the USB/IP driver Windows binds its own Xbox drivers to them, the same ones a real pad gets.

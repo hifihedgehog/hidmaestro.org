@@ -1,4 +1,6 @@
-# Contributing Profiles
+# Contributing profiles
+
+*Send in the profile of a controller you own, and everyone who uses HIDMaestro can create it.*
 
 This is the **user-facing** page for submitting a controller profile to the catalog. The catalog ships with HIDMaestro and gets pulled into every consumer (PadForge, anyone else integrating the SDK), so contributing your device's profile means every HIDMaestro user can emulate it without owning one themselves.
 
@@ -174,3 +176,7 @@ The maintainer doesn't ask for a CLA. The license box is the contract.
 - [Profile System](profile-system.md): the schema the JSON conforms to.
 - [Profile contribution issue template](https://github.com/hifihedgehog/HIDMaestro/issues/new?template=profile-contribution.yml): the form to fill out.
 - [Latest release](https://github.com/hifihedgehog/HIDMaestro/releases/latest): download the extractor.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

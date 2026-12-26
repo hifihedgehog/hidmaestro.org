@@ -1,5 +1,7 @@
 # SwDevice and PnP
 
+*How a virtual controller comes to exist in Windows, and why it keeps the same identity every time.*
+
 The PnP machinery behind every HIDMaestro virtual controller. This page covers the SWD migration story (why HIDMaestro can't use `SetupDiCreateDeviceInfoW` for everything), the slot-1-skip ContainerID fix, the stable device identity that keeps a controller's paths the same on every life, and why `hmswd.exe` exists as a separate native executable.
 
 If you have skimmed the README's "Techniques" section, this is the long-form. The README compresses years of debugging into ~10 paragraphs; this page expands them with the empirical evidence and the alternative paths that didn't work.
@@ -313,3 +315,7 @@ The Win32 PnP API symbols below are documented on [learn.microsoft.com](https://
 - `SW_DEVICE_LIFETIME`: `SWDeviceLifetimeParentPresent` vs `Handle` lifetime.
 - `CM_NOTIFY_ACTION`: the `DEVICEINSTANCEREMOVED` action used as the kernel-side removal guarantee.
 - [References](references.md): full source bibliography.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

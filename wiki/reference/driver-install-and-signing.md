@@ -1,4 +1,6 @@
-# Driver installation and signing
+# Driver install and signing
+
+*What `InstallDriver` puts on a computer: the driver packages, the certificate made there, and the check that skips a finished install.*
 
 Standard profiles use HIDMaestro's UMDF2 DLLs and a locally trusted signing certificate. Composite profiles use bundled Microsoft-signed USB/IP kernel-driver packages.
 
@@ -89,3 +91,7 @@ KMDF's `VerifierOn` and `VerboseOn` values, which usbip-win2 0.9.7.5's INF write
 Battery scenario S73 runs the install in Windows Sandbox. It finds one host controller with HIDMaestro's stamp, the package in the driver store and an install record, and no usbip2_filter package or service, Apps entry, program folder, task, shortcut or KMDF debug value. A planted usbip-win2 uninstall entry is left as it was and its uninstaller never runs. Composite personas carry input over that install with no filter on the root hub, and a second sandbox runs the usbip-win2 part of a removal.
 
 See [platform support](../start/platform-support.md) for the version choice and validation limits.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

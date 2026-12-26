@@ -1,4 +1,6 @@
-# Lifecycle and Teardown
+# Lifecycle and teardown
+
+*What happens when a controller is created and when it goes, in which order, and how long each step takes.*
 
 The full create / dispose orchestration. Per-archetype create budget, the three wait gates (`WaitForHidChild`, `WaitForDeviceStarted`, `WaitForXInputSlotClaim`), the SwD-first removal ordering, the PnP lock and removal test (2.0.0), batch teardown, and the sweep `InstallDriver` runs first, which since 2.0.0 removes only what programs that have exited left behind.
 
@@ -440,3 +442,7 @@ The cleanup command does the right thing because:
 - [Driver Install and Signing](driver-install-and-signing.md): the InstallDriver step.
 - [Testing and Verification](testing-and-verification.md): the regression battery that validates this end-to-end.
 - [Troubleshooting](../troubleshooting.md): lifecycle-related symptoms and fixes.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

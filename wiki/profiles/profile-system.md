@@ -1,4 +1,6 @@
-# Profile System
+# Profile system
+
+*Every device HIDMaestro can be is a JSON file. This page explains each field, how a file is checked, and how it becomes a device.*
 
 Every device HIDMaestro can emulate is a JSON file in `profiles/<vendor>/<slug>.json`. 344 ship in the embedded catalog across 74 vendors, counting the distinct `vendor` values with Logitech (Saitek), Generic/Arduino, PXN/Lite Star and Sony Interactive Entertainment under their parent brands and Generic left out (Microsoft, Sony, Nintendo, Logitech, Thrustmaster, Fanatec, MOZA, SimuCUBE, VKB, VIRPIL, WinWing, Honeycomb, Hori, 8BitDo, Razer, Steelseries, Valve, Corsair, Keychron, Cherry, and 54 more). 51 are keyboards and 52 are mice. Runtime-built profiles authored via `HMProfileBuilder` use the identical schema and run through identical machinery.
 
@@ -767,3 +769,7 @@ The largest vendor folders are Logitech (46), Microsoft (32), misc (32, the catc
 - [Cross-API Coverage](../reference/cross-api-coverage.md): the per-API translation a profile drives at runtime.
 - [Lifecycle and Teardown](../reference/lifecycle-and-teardown.md): per-architecture-group teardown latencies.
 - [`profiles/schema.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/schema.json): the canonical JSON Schema.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

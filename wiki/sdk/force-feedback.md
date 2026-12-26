@@ -1,4 +1,6 @@
-# Force Feedback
+# Force feedback
+
+*HID PID 1.0 force feedback for DirectInput games, from the descriptor to the effect packets your program receives.*
 
 HID PID 1.0 force feedback for DirectInput consumers (specification at [usb.org/document-library](https://www.usb.org/document-library); search "HID PID 1.0"). End-to-end: descriptor authoring, the four shared-section reports, driver-side EBI auto-allocation, and the canonical packet ordering DirectInput8 / SharpDX / `pid.dll` send.
 
@@ -327,3 +329,7 @@ PASS exit code 0; FAIL exit code 1 with leftover instance IDs printed.
 - [HIDMaestro issue #16](https://github.com/hifihedgehog/HIDMaestro/issues/16): the pid.dll `PID_EffectOperation+0x52` AV.
 - [`test/regression/regression_battery.ps1`](https://github.com/hifihedgehog/HIDMaestro/blob/master/test/regression/regression_battery.ps1): scenarios S24-S26 validate the FFB round-trip end-to-end.
 - [References](../reference/references.md): full source bibliography.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

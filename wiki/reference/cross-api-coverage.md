@@ -1,4 +1,6 @@
-# Cross-API Coverage
+# Cross-API coverage
+
+*One virtual controller, read by DirectInput, XInput, SDL3, browsers and Windows.Gaming.Input, and what each of them needs.*
 
 How a single HIDMaestro virtual device reaches DirectInput, XInput, SDL3 / HIDAPI, browser Gamepad, and Windows.Gaming.Input simultaneously, and the tricks each path requires. Most user-mode virtual-controller projects get one or two of these APIs right; HIDMaestro targets all five.
 
@@ -345,3 +347,7 @@ See [Testing and Verification](testing-and-verification.md) for the regression b
 - XInput documentation: search Microsoft Learn for "XInput Game Controller APIs". 4-slot cap, `XInputGetState` semantics.
 - [`docs/investigations/wgi-silent-sink-2026-04/`](https://github.com/hifihedgehog/HIDMaestro/tree/master/docs/investigations/wgi-silent-sink-2026-04): Ghidra decomp of WGI's `OnPnpDeviceAdded` classifier and `IsDeviceOrAncestorFilteredBy`.
 - [References](references.md): full source bibliography for every claim in these pages.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

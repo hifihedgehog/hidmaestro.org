@@ -1,5 +1,7 @@
 # Glossary
 
+*The terms these pages use, most of them from Windows internals and the HID specification, with what they mean in HIDMaestro.*
+
 Terms that show up across these pages. Most are Windows-internal or HID-spec lingo with HIDMaestro-specific meaning attached.
 
 ## Driver framework / kernel
@@ -107,3 +109,7 @@ Terms that show up across these pages. Most are Windows-internal or HID-spec lin
 - [Architecture Overview](../reference/architecture-overview.md): how all of the above pieces fit together.
 - [Cross-API Coverage](../reference/cross-api-coverage.md): which terms apply at which downstream consumer.
 - [Profile System](../profiles/profile-system.md): how `driverMode`, `connection`, and VID determine the runtime path.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

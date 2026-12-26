@@ -1,4 +1,6 @@
-# Custom Profiles
+# Custom profiles
+
+*Three ways to build a controller the catalog lacks: change a copy, start from nothing, or take another device's identity.*
 
 Three patterns for building controllers that aren't in the 344-profile catalog: clone-and-modify, build-from-scratch, and spoof. All three use `HMProfileBuilder` plus optionally `HidDescriptorBuilder`. Resulting profiles deploy through the same `HMContext.CreateController` path as catalog entries with no special-casing.
 
@@ -383,3 +385,7 @@ The regression battery's S21-S23 scenarios cover runtime-built custom profiles e
 - [Force Feedback](../sdk/force-feedback.md): the FFB descriptor + publish/read protocol.
 - [OEM Name Override](../sdk/oem-name-override.md): relabel `joy.cpl` without changing VID:PID.
 - [Contributing Profiles](contributing-profiles.md): submit a custom profile back to the catalog.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

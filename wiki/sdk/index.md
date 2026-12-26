@@ -4,11 +4,23 @@
 
 <div class="pf-cards pf-cards--large" markdown>
 
+- ![](/assets/tiles/rumble.jpg)
+
+    **[Rumble, lights and trigger effects](output-passthrough.md)**
+
+    Everything a game sends to the controller, as events in your program.
+
 - ![](/assets/tiles/audio.jpg)
 
     **[Controllers with sound](usb-audio-composite.md)**
 
     Speaker, haptics and microphone of the DualSense, the DualSense Edge and the DualShock 4.
+
+- ![](/assets/tiles/deck.jpg)
+
+    **[Steam Deck and Steam Controllers](steam-devices.md)**
+
+    Valve's own hardware, with every interface and answer Steam asks for.
 
 - ![](/assets/tiles/desk.jpg)
 

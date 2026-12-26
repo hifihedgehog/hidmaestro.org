@@ -1,4 +1,6 @@
-# Shared Memory Protocol
+# Shared memory protocol
+
+*The memory sections and events between the SDK and the drivers, byte by byte.*
 
 The wire format of the five pagefile-backed shared memory sections HIDMaestro uses for cross-process communication between the SDK (consumer process) and the driver (`HIDMaestro.dll` in WUDFHost) plus the XUSB companion (`HMXInput.dll` in another WUDFHost). All five are RAM-only: no disk I/O.
 
@@ -440,3 +442,7 @@ DirectInput, SDL3 / HIDAPI, browser RawInput-fallback, and WGI all see the new b
 - [Output Passthrough](../sdk/output-passthrough.md): the consumer-side API on top of the output ring.
 - [Force Feedback](../sdk/force-feedback.md): the consumer-side API on top of the PID state section.
 - [SDK Reference](../sdk/sdk-reference.md): the public API surface that hides all of this.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

@@ -1,5 +1,7 @@
 # Troubleshooting
 
+*What you see, what causes it and what to do, from the driver install to the last controller removed.*
+
 Symptom &rarr; cause &rarr; fix table for everything that's gone wrong in HIDMaestro deployments. Organized by phase: install, create, runtime input, output / FFB, multi-controller, teardown, and Windows-side state.
 
 If you're not sure where to start, run the test app's cleanup command and try again:
@@ -471,3 +473,7 @@ Include:
 - [Cross-API Coverage](reference/cross-api-coverage.md): per-API browser vibration / WGI / XInput dispatch paths.
 - [Testing and Verification](reference/testing-and-verification.md): how to reproduce a regression locally with `regression_battery.ps1`.
 - [Glossary](start/glossary.md): term definitions for the unfamiliar.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

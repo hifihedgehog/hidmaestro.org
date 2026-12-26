@@ -1,4 +1,6 @@
-# Profile Extractor
+# Profile extractor
+
+*A small Windows tool that reads any HID device plugged into the computer and writes its HIDMaestro profile.*
 
 `HIDMaestroProfileExtractor.exe` is a standalone WPF tool that produces a HIDMaestro profile JSON from any HID device currently plugged into Windows. It ships in every release ZIP under `HIDMaestroProfileExtractor/`. No admin required, no live input capture, no gameplay involvement: the tool reads only the cached HID descriptor Windows has already parsed.
 
@@ -183,3 +185,7 @@ PadForge uses the API path: its Devices page shows every connected HID device an
 - [Custom Profiles](custom-profiles.md): deploy an extracted profile via `HMContext.CreateController`.
 - [Profile System](profile-system.md): the JSON schema the extractor emits.
 - [SDK Reference](../sdk/sdk-reference.md): the `HMDeviceExtractor` API in context.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

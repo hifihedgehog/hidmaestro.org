@@ -1,4 +1,6 @@
-# SDK Reference
+# SDK reference
+
+*Every public type in `HIDMaestro.Core.dll`: what each call does, which threads may call it and what it throws.*
 
 The full public surface of `HIDMaestro.Core.dll`. Five primary types: `HMContext` (process-wide entry point), `HMController` (live virtual device), `HMProfile` (immutable profile handle), `HMProfileBuilder` (custom-profile builder), and `HMGamepadState` (abstract input frame). Plus `HidDescriptorBuilder`, `HMDeviceExtractor`, `HMOemNameOverride`, the PID FFB output types, the port types of devices that carry several controllers, `HMBuildInfo`, and the SDK's exceptions.
 
@@ -1072,3 +1074,7 @@ A handler may dispose its own controller. `HMController.Dispose` called from tha
 - [Programs Side by Side](programs-side-by-side.md): ownership claims, transport indices and sweeps across programs.
 - [Custom Profiles](../profiles/custom-profiles.md): `HMProfileBuilder` patterns end-to-end.
 - [Profile System](../profiles/profile-system.md): the JSON schema `HMProfile` corresponds to.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

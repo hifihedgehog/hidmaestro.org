@@ -1,4 +1,6 @@
-# Architecture Overview
+# Architecture overview
+
+*Each part of HIDMaestro, what it owns, and the way of one input from `SubmitState` to the game.*
 
 The 30,000-foot view of HIDMaestro: every component, what it owns, and how data flows from a consumer's `SubmitState` call to a game seeing input. Use this page as the starting point for the architecture chapter; the deep-dive subpages cover one component each.
 
@@ -297,3 +299,7 @@ For symmetry with PadForge's wiki, here's what's deliberately out of scope:
 - [Microsoft `vhidmini2` sample](https://github.com/microsoft/Windows-driver-samples/tree/main/hid/vhidmini2): the proven UMDF2 HID minidriver pattern.
 - [DsHidMini](https://github.com/nefarius/DsHidMini): Nefarius's UMDF2 + xinputhid project; the architectural ancestor.
 - [References](references.md): full source bibliography for every claim in these pages.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

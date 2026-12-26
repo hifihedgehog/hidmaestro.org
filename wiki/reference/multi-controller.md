@@ -1,4 +1,6 @@
-# Multi-Controller
+# Several controllers
+
+*What happens when more than one controller runs: slots, names, order, and the limits of each API.*
 
 Up to N virtual controllers running simultaneously. Verified working with 6 mixed (2× Xbox Series BT + 2× Xbox 360 Wired + 2× DualSense) on the development laptop, a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D, and on an Intel Atom Z8350 fixture. The SDK sets no limit. Downstream APIs set their own, such as XInput's four slots.
 
@@ -229,3 +231,7 @@ See [Testing and Verification](testing-and-verification.md).
 - [Lifecycle and Teardown](lifecycle-and-teardown.md): create / dispose mechanics that scale.
 - [Cross-API Coverage](cross-api-coverage.md): per-API ordering and slot caps.
 - [Testing and Verification](testing-and-verification.md): the multi-controller regression scenarios.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

@@ -1,4 +1,6 @@
-# HID Descriptor Builder
+# HID descriptor builder
+
+*Describe a controller in sticks, buttons and triggers, and `HidDescriptorBuilder` writes the report descriptor.*
 
 `HidDescriptorBuilder` is the fluent API for constructing valid HID report descriptors from semantic building blocks. The user describes what they want (sticks, buttons, hat, triggers, FFB) and the builder emits the correct HID descriptor bytes. No hex authoring, no byte counting, no aligning report sizes by hand.
 
@@ -340,3 +342,7 @@ USB-IF specs are at [usb.org/document-library](https://www.usb.org/document-libr
 - [HIDMaestro issue #16](https://github.com/hifihedgehog/HIDMaestro/issues/16): the empirical pid.dll AV report.
 - [HIDMaestro issue #6](https://github.com/hifihedgehog/HIDMaestro/issues/6): the Chromium phantom-axis trap that motivates `AddButtons` round-up and `AddTrigger` byte-alignment validation.
 - [References](../reference/references.md): full source bibliography.
+
+---
+
+*Last updated for HIDMaestro 2.4.3.*

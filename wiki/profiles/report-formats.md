@@ -56,8 +56,9 @@ that its descriptor calls vendor data. This is part of its profile:
 - `semantic` is the value of `HMGamepadState` that goes there.
 - Bytes that no field covers are zero.
 
-The descriptor has to declare a report with this ID and this length. The check of a profile does
-not compare the two, so do that yourself.
+The descriptor has to declare an input report with this ID and this length, byte 0 included.
+Windows hands a program only the reports the descriptor declares. A controller whose report has
+another ID, or one byte more or less, appears and never moves.
 
 ### What a field holds
 

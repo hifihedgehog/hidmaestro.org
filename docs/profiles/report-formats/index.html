@@ -2241,8 +2241,9 @@ that its descriptor calls vendor data. This is part of its profile:</p>
 <li><code>semantic</code> is the value of <code>HMGamepadState</code> that goes there.</li>
 <li>Bytes that no field covers are zero.</li>
 </ul>
-<p>The descriptor has to declare a report with this ID and this length. The check of a profile does
-not compare the two, so do that yourself.</p>
+<p>The descriptor has to declare an input report with this ID and this length, byte 0 included.
+Windows hands a program only the reports the descriptor declares. A controller whose report has
+another ID, or one byte more or less, appears and never moves.</p>
 <h3 id="what-a-field-holds">What a field holds<a class="headerlink" href="#what-a-field-holds" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"type";--c3:"semantic"'>
 <thead>

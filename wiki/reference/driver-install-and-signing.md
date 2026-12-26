@@ -50,7 +50,7 @@ Installing and creating virtual devices requires administrator privileges. Readi
 
 ## Which driver a computer runs
 
-Several programs that embed HIDMaestro 2.0.0 can share a computer. Every driver deploy holds the machine-wide deploy lock, `HIDMaestro.Admin\Deploy`, for one call, and re-reads the installed state once it holds it. The lock is a mutex in a private namespace that only an elevated program can create or open, so no other program can take it first. The USB/IP transport's install holds a lock of its own, `HIDMaestro.Admin\Transport` (see [USB/IP transport](#usbip-transport)). [Programs Side by Side](../sdk/programs-side-by-side.md#machine-wide-locks) lists every lock. The installed version is the newest `DriverVer` among the `hidmaestro.inf` packages in the driver store. Stamps compare by release version first, then build date, then build number.
+Several programs that embed HIDMaestro 2.0.0 can share a computer. Every driver deploy holds the machine-wide deploy lock, `HIDMaestro.Admin\Deploy`, for one call, and re-reads the installed state once it holds it. The lock is a mutex in a private namespace that only an elevated program can create or open, so no other program can take it first. The USB/IP transport's install holds a lock of its own, `HIDMaestro.Admin\Transport` (see [USB/IP transport](#usbip-transport)). [Programs Side by Side](coexistence.md#machine-wide-locks) lists every lock. The installed version is the newest `DriverVer` among the `hidmaestro.inf` packages in the driver store. Stamps compare by release version first, then build date, then build number.
 
 | Installed driver | `InstallDriver` | `HMContext.LastDriverInstall` |
 |---|---|---|

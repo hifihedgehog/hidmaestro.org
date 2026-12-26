@@ -14,7 +14,7 @@ For per-controller PnP machinery, see [SwDevice and PnP](swdevice-and-pnp.md). F
 
 `CreateController` takes the lowest free slot in its context, first-fit with no upper bound. Slots are dense in normal operation: 0, 1, 2, 3 for four sequential creates, and after the controller in slot 1 is disposed, the next create lands in slot 1. For deterministic slots, use `CreateControllerAt(index, profile)`, which keeps its contract of one controller per slot per context.
 
-As of v2.0.0 a controller also holds a machine-wide transport index, `HMController.TransportIndex`. It is the slot number when no other program uses that index, and otherwise the lowest free one, so a program running alone gets the numbers every earlier release gave it, except that a keyed create whose identity a dead program's device still carries lands on that device's index, and an index whose names another program took first is skipped. While a program built on v1.12.0 runs, every create starts at index 64, slot 0 on 64 and slot 1 on 65, and a keyless controller's paths and container id, and every controller's HID serial and MAC bytes, move with the index. See [Programs Side by Side](../sdk/programs-side-by-side.md#transport-index). Through v1.12.0 the slot was the only index, and two programs that each created a first controller both got index 0 and wrote each other's sections and keys. Two contexts in one process collided the same way.
+As of v2.0.0 a controller also holds a machine-wide transport index, `HMController.TransportIndex`. It is the slot number when no other program uses that index, and otherwise the lowest free one, so a program running alone gets the numbers every earlier release gave it, except that a keyed create whose identity a dead program's device still carries lands on that device's index, and an index whose names another program took first is skipped. While a program built on v1.12.0 runs, every create starts at index 64, slot 0 on 64 and slot 1 on 65, and a keyless controller's paths and container id, and every controller's HID serial and MAC bytes, move with the index. See [Programs Side by Side](coexistence.md#transport-index). Through v1.12.0 the slot was the only index, and two programs that each created a first controller both got index 0 and wrote each other's sections and keys. Two contexts in one process collided the same way.
 
 The transport index drives:
 
@@ -23,7 +23,7 @@ The transport index drives:
 - The `ControllerIndex` the driver reads from its device key, and the serial number string (`HM-CTL-<N>` zero-padded to 4 digits).
 - The default identity of a controller created without an identity key, and with it the ContainerID GUID's last 16 bits (`{48494430-...-4F000000<idx:X4>}`).
 
-The devnode instance names and the ContainerID derive from the identity key when the caller passes one, and from the transport index otherwise, so a controller created with a key comes back at the same paths across processes. A keyless controller can land on another transport index, and so another identity, when another program holds its slot's index. See [SwDevice and PnP](swdevice-and-pnp.md#stable-device-identity) and [Programs Side by Side](../sdk/programs-side-by-side.md#transport-index).
+The devnode instance names and the ContainerID derive from the identity key when the caller passes one, and from the transport index otherwise, so a controller created with a key comes back at the same paths across processes. A keyless controller can land on another transport index, and so another identity, when another program holds its slot's index. See [SwDevice and PnP](swdevice-and-pnp.md#stable-device-identity) and [Programs Side by Side](coexistence.md#transport-index).
 
 ---
 
@@ -153,7 +153,7 @@ ctx.DisposeControllersInParallel(
 
 The per-controller HID orphan sweep is suppressed during the batch and run **once at the end** instead of per-controller. A batch of several controllers takes about the sum of their removals, where before v2.0.0 it took about the longest one, so what the batch path saves is the repeated orphan sweep.
 
-Before v2.0.0, with the removals overlapping, 4-6 mixed controllers took 1.5-4 s end to end. No figure for v2.0.0 exists. See [Lifecycle and Teardown](lifecycle-and-teardown.md) and [Registrations and removals](../sdk/programs-side-by-side.md#registrations-and-removals).
+Before v2.0.0, with the removals overlapping, 4-6 mixed controllers took 1.5-4 s end to end. No figure for v2.0.0 exists. See [Lifecycle and Teardown](lifecycle-and-teardown.md) and [Registrations and removals](coexistence.md#registrations-and-removals).
 
 ---
 

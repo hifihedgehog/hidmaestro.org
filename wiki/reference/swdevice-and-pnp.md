@@ -259,7 +259,7 @@ Pre-v1.3.1 disposal:
 3. Mop up any HID children that survived the cascade. Usually none, because the SwD parent's release fires its children's removal in one cascade.
 4. Net cost, measured at 1.3.1: ~135 ms for Xbox 360 Wired, ~500 ms for Xbox Series BT.
 
-Since 2.0.0 that wait is the removal test, which also requires the devnode out of the tree and, for an uninstall, its record gone, and each removal holds the machine-wide PnP lock through it. Removals therefore run one at a time. See [Registrations and removals](../sdk/programs-side-by-side.md#registrations-and-removals).
+Since 2.0.0 that wait is the removal test, which also requires the devnode out of the tree and, for an uninstall, its record gone, and each removal holds the machine-wide PnP lock through it. Removals therefore run one at a time. See [Registrations and removals](coexistence.md#registrations-and-removals).
 
 A second optimization in the same change: when a HIDMAESTRO sweep walks registry entries that exist only as `PHANTOM` (registry residue from prior sessions, no live devnode), skip the `hmswd.exe` `SwDeviceCreate`-reconnect roundtrip entirely. Saves ~50-75 ms per stale entry and prevents creep across same-process recreation cycles.
 

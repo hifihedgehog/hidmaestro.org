@@ -1,11 +1,16 @@
-site_name: HIDMaestro Documentation
+# The documentation: hidmaestro.org/docs/, from wiki/.
+#
+#   python -m mkdocs build --strict          into docs/, to publish
+#   python -m mkdocs build -d <folder>       to look at
+#
+# The addresses of the pages are fixed: the README, the release notes and other
+# people's pages link to them. A page may change its group here, never its file.
+site_name: HIDMaestro documentation
 site_url: https://hidmaestro.org/docs/
 site_description: >-
-  HIDMaestro creates virtual game controllers that look like real hardware
-  to Windows. These docs cover everything from the SDK quickstart to wire
-  protocols.
-repo_url: https://github.com/hifihedgehog/HIDMaestro
-repo_name: hifihedgehog/HIDMaestro
+  Create your first virtual controller on Windows, find every method of the
+  SDK, and read how the drivers work inside.
+repo_url: ""
 edit_uri: ""
 
 docs_dir: wiki
@@ -17,47 +22,93 @@ exclude_docs: |
 
 theme:
   name: material
+  # The header, the navigation, the article's foot, the site's foot and the
+  # scripts. The style sheet is wiki/stylesheets/extra.css.
   custom_dir: wiki/overrides
-  # The header follows the scheme, so overrides/partials/logo.html shows
-  # the dark mark on the light pane and the light mark on the dark one.
-  logo: assets/logo.png
+  # English, in the documentation's own words where they differ from the theme's
+  # (wiki/overrides/partials/languages/hidmaestro.html).
+  language: hidmaestro
+  logo: assets/icon.png
   favicon: assets/icon.png
-  # No web font: the docs use the system's Segoe UI Variable, as PadForge
-  # and the landing page do (stylesheets/extra.css). Material's own Google
-  # Fonts loader stays off, and wiki/overrides/main.html loads nothing.
+  # No web font: the docs use the system's Segoe UI Variable, as the site does
+  # (stylesheets/extra.css). The theme's own Google Fonts loader stays off,
+  # and wiki/overrides/main.html loads nothing.
   font: false
-  # Both schemes take PadForge's app brushes, set in stylesheets/extra.css.
+  icon:
+    previous: material/arrow-left
+    next: material/arrow-right
+    admonition:
+      note: material/information-outline
+      abstract: material/text-long
+      info: material/information-outline
+      tip: material/lightbulb-on-outline
+      success: material/check-circle-outline
+      question: material/help-circle-outline
+      warning: material/alert-outline
+      failure: material/close-circle-outline
+      danger: material/alert-octagon-outline
+      bug: material/bug-outline
+      example: material/flask-outline
+      quote: material/format-quote-close
+  # The reader's system chooses the first one shown.
   palette:
-    # Light
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-night
-        name: Dark mode
-    # Dark
+        name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-sunny
-        name: Light mode
+        name: Switch to light mode
   features:
     - navigation.tabs
-    - navigation.sections
+    - navigation.indexes
+    - navigation.path
     - navigation.top
     - navigation.footer
-    - navigation.indexes
     - toc.follow
     - search.suggest
     - search.highlight
     - content.code.copy
     - content.tabs.link
 
+extra:
+  repository: https://github.com/hifihedgehog/HIDMaestro
+  # The picture a link to these pages shows.
+  preview:
+    address: https://hidmaestro.org/assets/social/hidmaestro.jpg
+    alt: A DualSense, its left half drawn in thin lines of light and its right half solid. Virtual controllers. Real identity.
+  # The last lines of every page, the same as on the site.
+  fine_print:
+    - HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.
+    - The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader. The Xbox 360 controller and the Steam Deck are from <a href="https://github.com/Valkirie/HandheldCompanion">Handheld Companion</a>, and the Steam Controllers from <a href="https://gitlab.steamos.cloud/SteamHardware/SteamController">Valve’s published CAD</a>, both <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+    - All other product names and designs belong to their owners. None of these companies makes or endorses HIDMaestro.
+  scope: /docs/
+  generator: false
+
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - path: assets/javascripts/docs.js
+    defer: true
+
+hooks:
+  - tools/docs_hooks.py
+
+plugins:
+  - search:
+      # Words end at a blank, a line, a mark, a bracket, a quote or a slash, and
+      # at a dot that has no number behind it. So "SubmitState" is found where
+      # the page has `ctrl.SubmitState(in state)`, and "what's" with either
+      # apostrophe. search.js parts the question at the same marks.
+      separator: "[\\s\\-,:;!?=()\\[\\]{}\"“”'’`/\\\\]+|\\.(?!\\d)"
 
 markdown_extensions:
   - admonition
@@ -65,58 +116,86 @@ markdown_extensions:
   - md_in_html
   - tables
   - toc:
+      title: On this page
       permalink: true
+      toc_depth: 3
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.highlight:
-      anchor_linenums: true
+      # The block says its language, so that tools/docs_hooks.py knows a drawing
+      # from code.
+      pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.tabbed:
       alternate_style: true
+  # Straight quotes in the pages, curly ones on the site. Dashes and dots
+  # stay as they are typed.
+  - smarty:
+      smart_quotes: true
+      smart_dashes: false
+      smart_ellipses: false
+
+# A dead link, a dead anchor or a page nobody can reach fails the build.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: relative_to_docs
+    unrecognized_links: warn
 
 nav:
   - Home: index.md
   - Start:
       - start/index.md
       - Installation: start/installation.md
-      - Removing HIDMaestro: start/removing-hidmaestro.md
-      - Platform support: start/platform-support.md
       - Quickstart: start/quickstart.md
       - Glossary: start/glossary.md
+      - Platform support: start/platform-support.md
+      - Removing HIDMaestro: start/removing-hidmaestro.md
       - Moving from 1.x: start/migration.md
   - SDK:
       - sdk/index.md
-      - SDK Reference: sdk/sdk-reference.md
-      - VR Controllers: sdk/vr-controllers.md
-      - HID Descriptor Builder: sdk/hid-descriptor-builder.md
-      - Force Feedback: sdk/force-feedback.md
-      - Output Passthrough: sdk/output-passthrough.md
-      - Composite USB Personas: sdk/usb-audio-composite.md
-      - DualShock 3 and Pressure: sdk/dualshock-3.md
-      - Switch 2 Pro with Motion: sdk/switch2-pro.md
-      - Keyboards and Mice: sdk/keyboards-and-mice.md
-      - Touchscreens, Touchpads and Pens: sdk/touch-and-pen.md
-      - Wii U GameCube Adapter: sdk/gamecube-adapter.md
-      - Programs Side by Side: sdk/programs-side-by-side.md
-      - OEM Name Override: sdk/oem-name-override.md
+      - The API:
+          - SDK reference: sdk/sdk-reference.md
+          - Output passthrough: sdk/output-passthrough.md
+          - Force feedback: sdk/force-feedback.md
+          - HID descriptor builder: sdk/hid-descriptor-builder.md
+          - OEM name override: sdk/oem-name-override.md
+          - Programs side by side: sdk/programs-side-by-side.md
+      - Devices:
+          - Controllers with sound: sdk/usb-audio-composite.md
+          - DualShock 3 and pressure: sdk/dualshock-3.md
+          - Switch 2 Pro with motion: sdk/switch2-pro.md
+          - Wii U GameCube adapter: sdk/gamecube-adapter.md
+          - Keyboards and mice: sdk/keyboards-and-mice.md
+          - Touchscreens, touchpads and pens: sdk/touch-and-pen.md
+          - VR controllers: sdk/vr-controllers.md
   - Profiles:
       - profiles/index.md
-      - Profile System: profiles/profile-system.md
-      - Custom Profiles: profiles/custom-profiles.md
-      - Profile Extractor: profiles/profile-extractor.md
-      - Contributing Profiles: profiles/contributing-profiles.md
+      - Every profile: profiles/catalog.md
+      - Profile system: profiles/profile-system.md
+      - Custom profiles: profiles/custom-profiles.md
+      - Profile extractor: profiles/profile-extractor.md
+      - Contributing profiles: profiles/contributing-profiles.md
   - Troubleshooting: troubleshooting.md
-  - Technical Reference:
+  - Technical reference:
       - reference/index.md
-      - Architecture Overview: reference/architecture-overview.md
-      - UMDF2 Driver Internals: reference/umdf2-driver-internals.md
-      - XUSB Companion: reference/xusb-companion.md
-      - SwDevice and PnP: reference/swdevice-and-pnp.md
-      - Shared Memory Protocol: reference/shared-memory-protocol.md
-      - Cross-API Coverage: reference/cross-api-coverage.md
-      - Multi-Controller: reference/multi-controller.md
-      - Lifecycle and Teardown: reference/lifecycle-and-teardown.md
-      - Driver Install and Signing: reference/driver-install-and-signing.md
-      - Build and Release: reference/build-and-release.md
-      - Testing and Verification: reference/testing-and-verification.md
-      - References: reference/references.md
+      - How it is built:
+          - Architecture overview: reference/architecture-overview.md
+          - UMDF2 driver internals: reference/umdf2-driver-internals.md
+          - XUSB companion: reference/xusb-companion.md
+          - Shared memory protocol: reference/shared-memory-protocol.md
+          - SwDevice and PnP: reference/swdevice-and-pnp.md
+          - Lifecycle and teardown: reference/lifecycle-and-teardown.md
+          - Driver install and signing: reference/driver-install-and-signing.md
+      - What programs see:
+          - Cross-API coverage: reference/cross-api-coverage.md
+          - Multi-controller: reference/multi-controller.md
+      - Working on HIDMaestro:
+          - Build and release: reference/build-and-release.md
+          - Testing and verification: reference/testing-and-verification.md
+          - References: reference/references.md

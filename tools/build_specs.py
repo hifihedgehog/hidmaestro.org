@@ -213,7 +213,8 @@ LOST = """<!DOCTYPE html>
 <title>Page not found | HIDMaestro</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0e15">
-<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/shell.css?v=%(v)s">
 <link rel="stylesheet" href="/assets/site.css?v=%(v)s">

@@ -1,0 +1,24 @@
+{% if "\u003ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+{% endif %}
+{{ page.content }}
+{% set hide = page.meta.hide if page.meta and page.meta.hide else [] %}
+{% if "footer" not in hide and (page.previous_page or page.next_page) %}
+  <nav class="pf-next" aria-label="Previous and next page">
+    {% if page.previous_page %}
+      <a class="pf-next__link pf-next__link--previous" href="{{ page.previous_page.url | url }}" rel="prev">
+        <span class="pf-next__way">Previous</span>
+        <span class="pf-next__title">{{ page.previous_page.title }}</span>
+      </a>
+    {% endif %}
+    {% if page.next_page %}
+      <a class="pf-next__link pf-next__link--next" href="{{ page.next_page.url | url }}" rel="next">
+        <span class="pf-next__way">Next</span>
+        <span class="pf-next__title">{{ page.next_page.title }}</span>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% if page.meta and page.meta.pf_updated %}
+  <p class="pf-updated">Last updated for {{ page.meta.pf_updated }}</p>
+{% endif %}

@@ -1,47 +1,72 @@
 /* =====================================================================
-   HIDMaestro docs, in the PadForge 6 look that padforge.org/DESIGN.md
-   sets for the family. Both color schemes take PadForge's app brushes:
-   the dark scheme the app's dark theme, the light scheme its light one,
-   each value named beside it. One family, the system's Segoe UI Variable
-   (Text for text, Display from 18px up). Code stays in a monospace face
-   because it is code. Labels are words in the body face, never
-   monospace capitals. Ember marks a link and the page you are on, cold
-   blue marks focus. Copied from padforge.org/wiki/stylesheets/extra.css,
-   with the logo that follows the scheme at the end.
+   The look of the documentation, in both color schemes. The dark one has the
+   colors of hidmaestro.org, the light one their counterparts for paper-white
+   pages. The values are the family's, the same as on padforge.org. One
+   family of type, the system's Segoe UI Variable (Text for text, Display
+   from 18px up). Code stays in a monospace face because it is code. Labels
+   are words in the body face. Ember marks a link and the page you are on,
+   cold blue marks focus.
+
+   The root is 20px at every window size, so 0.6rem is the 12px floor and
+   0.85rem the 17px of the reading text.
    ===================================================================== */
 
 :root {
   --md-text-font: "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto;
   --md-code-font: "Cascadia Mono", "Cascadia Code", Consolas;
   --pf-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --pf-header: 2.6rem;      /* the bar at the top */
+  --pf-gutter: clamp(1rem, 4.45vw, 3.2rem); /* the page's side margin */
+  --pf-column: 35rem;       /* the reading column */
+  --pf-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ---- Light scheme: the app's light brushes ---- */
+/* ---- Light scheme ---- */
 [data-md-color-scheme="default"] {
   color-scheme: light;
-  --pf-page: #ffffff;        /* SteelFieldBrush, light */
-  --pf-pane: #f3f4f7;        /* SteelPaneBrush, light */
-  --pf-pane-line: #d6d8de;   /* SteelPaneLineBrush, light */
-  --pf-card: #f3f4f7;        /* SteelPaneBrush, light: a card on the white page */
-  --pf-admonition: #ffffff;  /* SteelFieldBrush, light: a note keeps the page white under its links */
-  --pf-placeholder: #44536b; /* TextFillColorSecondaryBrush, light */
-  --pf-card-edge: #c9cdd6;   /* SteelPillLineBrush, light */
-  --pf-raised: #e4e7ee;      /* SteelRaisedBrush, light */
-  --pf-raised-lift: #d9dde6; /* SteelLiftBrush, light */
-  --pf-line: #c9cdd6;        /* SteelLineBrush, light */
-  --pf-line-soft: #d6d8de;   /* SteelLineSoftBrush, light */
-  --pf-well: #eef0f4;        /* SteelWellBrush, light */
-  --pf-text-1: #1a2433;      /* TextFillColorPrimaryBrush, light */
-  --pf-text-2: #44536b;      /* TextFillColorSecondaryBrush, light */
-  --pf-text-3: #6b7a94;      /* TextFillColorTertiaryBrush, light: marks and edges only, under 4.5:1 as text */
-  --pf-ember: #ff6b2c;       /* EmberBrush: fills only, too light for text on white */
-  --pf-ember-text: #c24a12;  /* EmberTextBrush, light */
-  --pf-ember-ink: #160a03;   /* EmberInkBrush */
-  --pf-ember-lift: #ff8450;  /* EmberLiftBrush */
-  --pf-link-hover: #9a3a10;  /* LinkHoverBrush, light */
-  --pf-cold: #1e6e9f;        /* ColdBrush, light */
-  --pf-wait: #8f6200;        /* WaitBrush, light */
+  --pf-page: #ffffff;
+  --pf-pane: #f3f4f7;
+  --pf-pane-line: #d6d8de;
+  --pf-card: #f3f4f7;
+  --pf-card-lift: #eceef2;
+  --pf-admonition: #f3f4f7;
+  --pf-placeholder: #44536b;
+  --pf-card-edge: #c9cdd6;
+  --pf-raised: #e4e7ee;
+  --pf-raised-lift: #d9dde6;
+  --pf-field: #ffffff;
+  --pf-segment: #d9dde6;
+  --pf-selected: #1a2433;
+  --pf-line: #c9cdd6;
+  --pf-line-soft: #d6d8de;
+  --pf-row-line: #dde1e8;  /* between the rows of a table */
+  --pf-well: #eef0f4;
+  --pf-text-1: #1a2433;
+  --pf-text-sub: #2d394b;  /* the reading text */
+  --pf-text-2: #44536b;
+  --pf-text-3: #6b7a94;
+  --pf-ember: #ff6b2c;
+  --pf-ember-text: #b8430d;
+  --pf-ember-ink: #160a03;
+  --pf-ember-lift: #ff8450;
+  --pf-ember-pick: #fff1e9;  /* the page you are on */
+  --pf-ember-edge: #f0b79c;
+  --pf-link: #b8430d;
+  --pf-link-line: rgba(194, 74, 18, 0.35);
+  --pf-link-hover: #9a3a10;
+  --pf-cold: #1e6e9f;
+  --pf-cold-tint: rgba(30, 110, 159, 0.10);
+  --pf-wait: #8f6200;
+  --pf-wait-well: #fff6df;
+  --pf-wait-edge: #e8ce8a;
+  --pf-danger: #9a3a10;
+  --pf-danger-edge: #f0b79c;
+  --pf-danger-well: #fff1e9;
   --pf-hl-tint: rgba(194, 74, 18, 0.12);
+  --pf-text-fine: #5a6880;  /* the last lines */
+  --pf-glass: rgba(243, 244, 247, 0.82);  /* the header */
+  --pf-veil: rgba(26, 36, 51, 0.45);
+  --pf-shadow: 0 1px 2px rgba(26, 36, 51, 0.06), 0 12px 32px -12px rgba(26, 36, 51, 0.22);
 
   --md-default-bg-color: var(--pf-page);
   --md-default-bg-color--light: rgba(255, 255, 255, 0.7);
@@ -58,23 +83,22 @@
   --md-primary-bg-color--light: var(--pf-text-2);
   --md-accent-fg-color: var(--pf-link-hover);
   --md-accent-fg-color--transparent: rgba(194, 74, 18, 0.1);
-  --md-typeset-color: var(--pf-text-1);
-  --md-typeset-a-color: var(--pf-ember-text);
-  --md-typeset-table-color: var(--pf-line-soft);
+  --md-typeset-color: var(--pf-text-sub);
+  --md-typeset-a-color: var(--pf-link);
+  --md-typeset-table-color: var(--pf-row-line);
   --md-typeset-table-color--light: rgba(26, 36, 51, 0.03);
   --md-code-bg-color: var(--pf-well);
   --md-code-fg-color: var(--pf-text-1);
-  --md-admonition-bg-color: var(--pf-page);
-  --md-admonition-fg-color: var(--pf-text-1);
+  --md-admonition-bg-color: var(--pf-admonition);
+  --md-admonition-fg-color: var(--pf-text-sub);
   --md-footer-bg-color: var(--pf-pane);
-  --md-footer-bg-color--dark: #e9ebf0;   /* SteelWindowBrush, light */
+  --md-footer-bg-color--dark: #e9ebf0;
   --md-footer-fg-color: var(--pf-text-1);
   --md-footer-fg-color--light: var(--pf-text-2);
   --md-footer-fg-color--lighter: var(--pf-text-2);
-
-  /* Code colors from the app's light brushes */
-  --md-code-hl-keyword-color: var(--pf-cold);
-  --md-code-hl-string-color: var(--pf-wait);
+  /* Code */
+  --md-code-hl-keyword-color: #1a628f;
+  --md-code-hl-string-color: #7d5600;
   --md-code-hl-number-color: var(--pf-link-hover);
   --md-code-hl-constant-color: var(--pf-link-hover);
   --md-code-hl-special-color: var(--pf-link-hover);
@@ -87,33 +111,52 @@
   --md-code-hl-variable-color: var(--pf-text-1);
 }
 
-/* ---- Dark scheme: the app's dark brushes ---- */
+/* ---- Dark scheme ---- */
 [data-md-color-scheme="slate"] {
   color-scheme: dark;
-  --pf-page: #0b1018;        /* ApplicationBackgroundBrush, the page */
-  --pf-pane: #0a0e16;        /* SteelPaneBrush */
-  --pf-pane-line: #161e2b;   /* SteelPaneLineBrush */
-  --pf-card: #121925;        /* CardBackgroundFillColorDefaultBrush */
-  --pf-card-edge: #263142;   /* SteelPillLineBrush */
-  --pf-raised: #18202e;      /* SteelRaisedBrush */
-  --pf-raised-lift: #212c3d; /* SteelLiftBrush */
-  --pf-line: #2a3546;        /* SteelLineBrush */
-  --pf-line-soft: #1e2734;   /* SteelLineSoftBrush */
-  --pf-well: #121925;        /* CardBackgroundFillColorDefaultBrush: code sits on a card */
-  --pf-text-1: #eef2f7;      /* TextFillColorPrimaryBrush */
-  --pf-text-sub: #cfd7e3;    /* SubRowTextBrush */
-  --pf-text-2: #a9b4c4;      /* TextFillColorSecondaryBrush */
-  --pf-text-3: #8693a6;      /* TextFillColorTertiaryBrush */
-  --pf-ember: #ff6b2c;       /* EmberBrush */
-  --pf-ember-text: #ff6b2c;  /* EmberTextBrush */
-  --pf-ember-ink: #160a03;   /* EmberInkBrush */
-  --pf-ember-lift: #ff8450;  /* EmberLiftBrush */
-  --pf-link-hover: #ffb08a;  /* LinkHoverBrush */
-  --pf-cold: #7cc7ea;        /* ColdBrush */
-  --pf-wait: #f2b84b;        /* WaitBrush */
-  --pf-hl-tint: rgba(255, 107, 44, 0.10);  /* EmberTintBrush */
-  --pf-admonition: #121925; /* CardBackgroundFillColorDefaultBrush */
-  --pf-placeholder: #8693a6; /* TextFillColorTertiaryBrush */
+  --pf-page: #0a0e15;
+  --pf-pane: #0a0e16;
+  --pf-pane-line: #161e2b;
+  --pf-card: #121925;
+  --pf-card-lift: #161e2b;
+  --pf-card-edge: #263142;
+  --pf-raised: #18202e;
+  --pf-raised-lift: #212c3d;
+  --pf-field: #0d131d;
+  --pf-segment: #263142;
+  --pf-selected: #ffffff;
+  --pf-line: #2a3546;
+  --pf-line-soft: #1e2734;
+  --pf-row-line: #1e2734;  /* between the rows of a table */
+  --pf-well: #121925;
+  --pf-text-1: #eef2f7;
+  --pf-text-sub: #cfd7e3;  /* the reading text */
+  --pf-text-2: #a9b4c4;
+  --pf-text-3: #8693a6;
+  --pf-ember: #ff6b2c;
+  --pf-ember-text: #ff6b2c;
+  --pf-ember-ink: #160a03;
+  --pf-ember-lift: #ff8450;
+  --pf-ember-pick: #1d1611;  /* the page you are on */
+  --pf-ember-edge: #4a2c1a;
+  --pf-link: #ff8a57;
+  --pf-link-line: rgba(255, 138, 87, 0.38);
+  --pf-link-hover: #ffb08a;
+  --pf-cold: #7cc7ea;
+  --pf-cold-tint: rgba(124, 199, 234, 0.10);
+  --pf-wait: #f2b84b;
+  --pf-wait-well: #17150f;
+  --pf-wait-edge: #3d3220;
+  --pf-danger: #ffb08a;
+  --pf-danger-edge: #7a3a1a;
+  --pf-danger-well: #1d1611;
+  --pf-hl-tint: rgba(255, 107, 44, 0.10);
+  --pf-admonition: #121925;
+  --pf-placeholder: #8693a6;
+  --pf-text-fine: #8693a6;  /* the last lines */
+  --pf-glass: rgba(10, 14, 21, 0.76);  /* the header */
+  --pf-veil: rgba(5, 7, 11, 0.72);
+  --pf-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
 
   --md-default-bg-color: var(--pf-page);
   --md-default-bg-color--light: rgba(11, 16, 24, 0.54);
@@ -130,26 +173,25 @@
   --md-primary-bg-color--light: var(--pf-text-2);
   --md-accent-fg-color: var(--pf-link-hover);
   --md-accent-fg-color--transparent: rgba(255, 107, 44, 0.1);
-  --md-typeset-color: var(--pf-text-1);
-  --md-typeset-a-color: var(--pf-ember-text);
-  --md-typeset-table-color: var(--pf-line-soft);
+  --md-typeset-color: var(--pf-text-sub);
+  --md-typeset-a-color: var(--pf-link);
+  --md-typeset-table-color: var(--pf-row-line);
   --md-typeset-table-color--light: rgba(238, 242, 247, 0.03);
   --md-code-bg-color: var(--pf-well);
   --md-code-fg-color: var(--pf-text-sub);
-  --md-admonition-bg-color: var(--pf-card);
-  --md-admonition-fg-color: var(--pf-text-1);
+  --md-admonition-bg-color: var(--pf-admonition);
+  --md-admonition-fg-color: var(--pf-text-sub);
   --md-footer-bg-color: var(--pf-pane);
-  --md-footer-bg-color--dark: #070a10;   /* SteelWindowBrush */
+  --md-footer-bg-color--dark: #070a10;
   --md-footer-fg-color: var(--pf-text-1);
   --md-footer-fg-color--light: var(--pf-text-2);
   --md-footer-fg-color--lighter: var(--pf-text-3);
-
-  /* Code colors from the app's dark brushes */
+  /* Code */
   --md-code-hl-keyword-color: var(--pf-cold);
   --md-code-hl-string-color: var(--pf-wait);
-  --md-code-hl-number-color: #ff8a57;    /* EmberHotBrush */
-  --md-code-hl-constant-color: #ff8a57;  /* EmberHotBrush */
-  --md-code-hl-special-color: #ff8a57;   /* EmberHotBrush */
+  --md-code-hl-number-color: #ff8a57;
+  --md-code-hl-constant-color: #ff8a57;
+  --md-code-hl-special-color: #ff8a57;
   --md-code-hl-function-color: var(--pf-text-1);
   --md-code-hl-name-color: var(--pf-text-sub);
   --md-code-hl-operator-color: var(--pf-text-2);
@@ -159,94 +201,508 @@
   --md-code-hl-variable-color: var(--pf-text-sub);
 }
 
-:focus-visible { outline: 2px solid var(--pf-cold); outline-offset: 2px; }
+/* ---- The page ---- */
 
-/* ---- Header and tabs: the app's pane, a line under it ---- */
+/* The theme grows the root on a wide window. Here the text keeps its size
+   and the room goes to the margins. */
+html { font-size: 125%; }
+@media screen and (min-width: 100em) { html { font-size: 125%; } }
 
-.md-header,
-.md-tabs {
-  background-color: var(--pf-pane);
-  color: var(--pf-text-1);
+/* Side margin and width are those of hidmaestro.org (assets/shell.css), so
+   the mark, the tabs, the list of pages and the footer stand on one line. */
+.md-grid { width: min(100% - 2 * var(--pf-gutter), 72rem); max-width: none; }
+.md-main__inner { margin-top: 0; }
+
+:focus-visible { outline: 2px solid var(--pf-cold); outline-offset: 2px; border-radius: 4px; }
+/* The theme draws some rings in its accent, which is ember here. */
+.md-nav__link.focus-visible, .md-typeset :is(a, summary).focus-visible { outline-color: var(--pf-cold); outline-offset: 2px; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
 }
 
-.md-header { box-shadow: 0 1px 0 var(--pf-pane-line); }
-.md-header--shadow { box-shadow: 0 1px 0 var(--pf-pane-line), 0 8px 24px -12px rgba(0, 0, 0, 0.35); }
-.md-tabs { border-bottom: 1px solid var(--pf-pane-line); }
+.md-icon svg { height: 1rem; width: 1rem; }
 
-.md-header__title,
-.md-header__topic {
-  font-family: var(--pf-display);
+/* ---- Header: the one of hidmaestro.org ---- */
+
+.md-header, .md-header--shadow { background: none; color: var(--pf-text-2); box-shadow: none; font-size: 0.7rem; }
+/* The glass is a layer of its own: a filter on the header itself would make
+   it the frame of the search dialog. */
+.md-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--pf-glass);
+  border-bottom: 1px solid var(--pf-line-soft);
+  -webkit-backdrop-filter: saturate(1.5) blur(18px);
+  backdrop-filter: saturate(1.5) blur(18px);
+}
+.md-header__inner { --gap: 0.7rem; height: var(--pf-header); padding: 0; gap: var(--gap); }
+.md-header .md-search { margin-left: calc(-1 * var(--gap)); }
+.md-header__button { flex: none; margin: 0; border-radius: 0.5rem; color: var(--pf-text-2); transition: color 0.2s, background-color 0.2s; }
+.md-header__button:hover { opacity: 1; color: var(--pf-text-1); }
+.md-header__button.md-icon:not([hidden]), .md-header__option > .md-header__button.md-icon:not([hidden]) { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; }
+.md-header__option { display: block; }
+[data-md-toggle=search]:checked ~ .md-header .md-header__option { max-width: 100%; opacity: 1; }
+.md-header__option:has(.md-option:focus-visible) > label { outline: 2px solid var(--pf-cold); outline-offset: -2px; }
+.pf-header-space { flex: 1 1 0; }
+
+.pf-mark { flex: none; display: flex; align-items: center; gap: 0.45rem; border-radius: 0.4rem; font-size: 0.8rem; font-weight: 600; letter-spacing: -0.012em; color: var(--pf-text-1); }
+.pf-mark img { width: 1.4rem; height: 1.4rem; }
+[data-md-color-scheme="default"] .pf-on-dark, [data-md-color-scheme="slate"] .pf-on-light { display: none; }
+
+/* The site's links and the download. */
+.pf-site-link { flex: none; padding: 0.45rem 0; margin: 0 0.25rem; border-radius: 0.4rem; white-space: nowrap; transition: color 0.2s; }
+.pf-site-link:hover, .pf-site-link[aria-current] { color: var(--pf-text-1); }
+.pf-get {
+  flex: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--pf-ember);
+  color: var(--pf-ember-ink);
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  line-height: 1.2;
+  transition: background-color 0.2s;
+}
+.pf-get:hover { background: var(--pf-ember-lift); }
+.pf-get:focus-visible { border-radius: 999px; }
+
+/* The search button. */
+.pf-search-pill svg { display: block; width: 1rem; height: 1rem; fill: currentcolor; }
+@media screen and (min-width: 60em) {
+  .md-header__button.pf-search-pill:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 12.4rem;
+    height: 1.75rem;
+    box-sizing: border-box;
+    padding: 0 0.4rem 0 0.6rem;
+    background: var(--pf-field);
+    border: 1px solid var(--pf-line);
+    border-radius: 999px;
+    color: var(--pf-placeholder);
+    font-size: 0.65rem;
+  }
+  .md-header__button.pf-search-pill:hover { border-color: var(--pf-text-3); color: var(--pf-text-2); }
+  .pf-search-pill__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+  .pf-search-pill svg { width: 0.85rem; height: 0.85rem; }
+}
+@media screen and (max-width: 59.984375em) {
+  .md-header__button.pf-search-pill:not([hidden]) { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; }
+  .pf-search-pill__text, .pf-search-pill .pf-key { display: none; }
+}
+/* The search reads its index with a script. */
+.no-js .md-header__button.pf-search-pill:not([hidden]) { display: none; }
+
+/* The menu button, where the list of pages is not on the page. */
+.pf-menu.md-header__button { margin-right: -0.5rem; }
+@media screen and (min-width: 76.25em) { .md-header__button.pf-menu:not([hidden]) { display: none; } }
+.pf-menu svg { width: 1.1rem; height: 1.1rem; }
+
+@media screen and (max-width: 76.234375em) {
+  .pf-site-link--docs { display: none; }
+}
+@media screen and (min-width: 60em) and (max-width: 67.5em) {
+  .md-header__button.pf-search-pill:not([hidden]) { width: 9rem; }
+}
+@media screen and (max-width: 56.234375em) {
+  .pf-site-link { display: none; }
+  .md-header__inner { --gap: 0.5rem; }
+}
+@media screen and (max-width: 34.984375em) {
+  .md-header .pf-get { display: none; }
+  .md-header__inner { --gap: 0rem; }
+}
+@media screen and (max-width: 21.875em) { .md-header__option { display: none; } }
+
+.pf-key {
+  display: inline-block;
+  min-width: 1rem;
+  box-sizing: border-box;
+  padding: 0 0.25rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 5px;
+  background: var(--pf-raised);
+  color: var(--pf-text-2);
+  font: 600 0.6rem/0.9rem var(--md-text-font-family);
+  text-align: center;
 }
 
+/* ---- Tabs ---- */
+
+.md-tabs { background: none; color: var(--pf-text-1); border-bottom: 1px solid var(--pf-line-soft); }
+[dir=ltr] .md-tabs__list { margin-left: -0.6rem; }
+.md-tabs__item { height: 2.3rem; padding: 0 0.6rem; }
 .md-tabs__link {
+  margin-top: 0;
+  height: 100%;
+  align-items: center;
   font-family: var(--md-text-font-family);
   font-weight: 600;
   font-size: 0.7rem;
   color: var(--pf-text-2);
   opacity: 1;
+  outline-offset: -4px;
 }
-.md-tabs__link:hover { color: var(--pf-text-1); }
+.md-tabs__link:hover, .md-tabs__link:focus { color: var(--pf-text-1); }
 /* The section you are in is the picked one: its name, and an ember line. */
-.md-tabs__item--active .md-tabs__link { color: var(--pf-text-1); }
-.md-tabs__item--active { box-shadow: inset 0 -2px 0 var(--pf-ember); }
+.md-tabs__item--active .md-tabs__link { color: var(--pf-text-1); box-shadow: inset 0 -2px 0 var(--pf-ember); }
 
-/* The drawer's title on a phone sits on the pane, as the header does. */
-.md-nav--primary .md-nav__title[for=__drawer] { background-color: var(--pf-pane); color: var(--pf-text-1); }
+/* ---- Search: a dialog over the page, cold at focus ---- */
 
-/* The repository facts are text, so 12px at the least. */
-.md-source__facts { font-size: 0.6rem; }
-
-/* ---- Search: a pill on the field steel, cold at focus ---- */
-
-@media screen and (min-width: 60em) {
-  .md-search__form {
-    background-color: var(--md-default-bg-color);
-    border: 1px solid var(--pf-line);
-    border-radius: 0.9rem;
-    transition: border-color 0.2s, border-radius 0.2s;
-  }
-  .md-search__form:hover { background-color: var(--md-default-bg-color); border-color: var(--pf-text-3); }
-  .md-search__input { color: var(--pf-text-1); }
-  .md-search__input::placeholder { color: var(--pf-placeholder); }
-  .md-search__icon[for=__search] { color: var(--pf-text-2); }
-  [data-md-toggle=search]:checked ~ .md-header .md-search__form {
-    border-color: var(--pf-cold);
-    border-radius: 0.5rem 0.5rem 0 0;
-  }
-  .md-search__output { border: 1px solid var(--pf-card-edge); border-top: 0; border-radius: 0 0 0.5rem 0.5rem; }
-}
+.md-search__form { box-shadow: none; }
+.md-search__input { color: var(--pf-text-1); font-family: var(--md-text-font-family); }
+.md-search__input::placeholder, .md-search__input ~ .md-search__icon { color: var(--pf-placeholder); }
+.md-search__suggest { color: var(--pf-text-3); }
+[data-md-color-scheme="default"] .md-search__suggest { color: #7f8ba0; }
 .md-search__scrollwrap, .md-search-result__meta { background-color: var(--pf-card); }
-.md-search-result__meta { color: var(--pf-text-2); font-size: 0.65rem; }
+.md-search-result__meta { color: var(--pf-text-2); font-size: 0.65rem; border-bottom: 1px solid var(--pf-line-soft); }
 .md-search-result__item { box-shadow: 0 -1px var(--pf-line-soft); }
-.md-search-result__link:hover, .md-search-result__link:focus { background-color: var(--pf-raised); }
-.md-search-result mark { color: var(--pf-ember-text); }
-.md-search-result__article h1, .md-search-result__article h2 { font-family: var(--pf-display); }
+.md-search-result__article { padding-top: 0.15rem; padding-bottom: 0.15rem; }
+.md-search-result__article--document:has(> h1:only-of-type:last-child) { padding-bottom: 0; }
+.md-search-result__link:hover, .md-search-result__link:focus,
+.md-search-result__more > summary:hover > div, .md-search-result__more > summary:focus > div { background-color: var(--pf-raised); }
+.md-search-result__more[open] > summary { background-color: var(--pf-card); }
+.md-search-result .md-typeset { color: var(--pf-text-2); font-size: 0.65rem; line-height: 1.5; }
+.md-search-result .md-typeset h1, .md-search-result .md-typeset h2 { font-family: var(--md-text-font-family); font-weight: 600; letter-spacing: 0; color: var(--pf-text-1); }
+.md-search-result .md-typeset h1 { font-size: 0.8rem; margin: 0.5rem 0 0.2rem; }
+.md-search-result .md-typeset h2 { font-size: 0.7rem; margin: 0.2rem 0; }
+.md-search-result .md-typeset p { margin: 0.25rem 0; }
+.md-search-result mark { color: var(--pf-link); text-decoration: none; }
+.md-search-result__terms { font-style: normal; }
+.md-search-result__icon { display: none; }
+/* The list can be scrolled by keyboard, so it takes the focus. Closed, it does
+   not. */
+[data-md-toggle=search]:not(:checked) ~ .md-header .md-search__scrollwrap { visibility: hidden; }
+/* Two lines of a match are enough to choose by. Of a list these are the first
+   two points with the word in them, without their numbers. The row of a table
+   is a point here (tools/docs_hooks.py). */
+.md-search-result__article :is(p, li) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.md-search-result__article > :is(p, ul, ol) ~ :is(p, ul, ol) { display: none; }
+[dir] .md-search-result__article.md-typeset :is(ul, ol) { margin: 0.25rem 0; padding: 0; list-style: none; }
+[dir] .md-search-result .md-search-result__article.md-typeset li { min-height: 0; margin: 0 0 0.15rem !important; padding: 0; }
+[dir] .md-search-result__article.md-typeset li::before { content: none; }
+.md-search-result .md-typeset li:not(:has(mark)), .md-search-result .md-typeset li:has(mark) ~ li:has(mark) ~ li { display: none; }
+@media screen and (min-width: 60em) {
+  .md-search { position: static; padding: 0; }
+  .md-search__overlay { background-color: var(--pf-veil); }
+  .md-search__inner,
+  [data-md-toggle=search]:checked ~ .md-header .md-search__inner {
+    float: none;
+    position: fixed;
+    z-index: 3;
+    top: 4.6rem;
+    left: 50%;
+    width: min(34rem, calc(100vw - 3rem));
+    padding: 0;
+  }
+  .md-search__inner {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -0.4rem);
+    transition: opacity 0.12s, transform 0.2s var(--pf-ease);
+  }
+  [data-md-toggle=search]:checked ~ .md-header .md-search__inner {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+  .md-search__form,
+  .md-search__form:hover,
+  [data-md-toggle=search]:checked ~ .md-header .md-search__form {
+    height: 2.8rem;
+    background-color: var(--pf-card);
+    border: 1px solid var(--pf-cold);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 0 0 3px var(--pf-cold-tint);
+  }
+  .md-search__input { font-size: 0.9rem; color: var(--pf-text-1); outline: none; }
+  [dir=ltr] .md-search__input, [dir=ltr] .md-search__suggest { padding-left: 2.6rem; padding-right: 2.4rem; font-size: 0.9rem; }
+  [data-md-toggle=search]:checked ~ .md-header .md-search__input::placeholder { color: var(--pf-placeholder); }
+  .md-search__icon[for=__search] { top: 0.85rem; }
+  [dir=ltr] .md-search__icon[for=__search] { left: 0.9rem; }
+  .md-search__input + .md-search__icon { color: var(--pf-text-2); }
+  .md-search__options { top: 0.8rem; }
+  .md-search__output {
+    top: 2.8rem;
+    border: 1px solid var(--pf-card-edge);
+    border-top: 0;
+    box-shadow: var(--pf-shadow);
+    overflow: hidden;
+  }
+  [dir] .md-search__output { border-radius: 0 0 14px 14px; }
+  [data-md-toggle=search]:checked ~ .md-header .md-search__output { box-shadow: var(--pf-shadow); }
+  .md-search__scrollwrap { width: 100%; }
+  [data-md-toggle=search]:checked ~ .md-header .md-search__scrollwrap { max-height: min(32rem, calc(100vh - 10rem)); }
+  [dir=ltr] .md-search-result__meta, [dir=ltr] .md-search-result__article, [dir=ltr] .md-search-result__more > summary > div { padding-left: 1.1rem; padding-right: 1.1rem; }
+}
+@media screen and (max-width: 59.984375em) {
+  .md-search__form, [data-md-toggle=search]:checked ~ .md-header .md-search__form { height: 2.6rem; background-color: var(--pf-card); border-bottom: 1px solid var(--pf-cold); }
+  [data-md-toggle=search]:checked ~ .md-header .md-search__form { border-radius: 0; }
+  .md-search__input { height: 2.6rem; font-size: 0.85rem; outline: none; }
+  [dir=ltr] .md-search__input, [dir=ltr] .md-search__suggest { padding-left: 3rem; font-size: 0.85rem; }
+  .md-search__icon[for=__search], .md-search__options { top: 0.7rem; }
+  .md-search__output { top: 2.6rem; }
+  .md-search__overlay { background-color: var(--pf-card); }
+  [dir=ltr] .md-search-result__meta, [dir=ltr] .md-search-result__article, [dir=ltr] .md-search-result__more > summary > div { padding-left: 1rem; padding-right: 1rem; }
+}
 
 /* ---- Navigation: the page you are on is picked, in ember ---- */
 
-.md-nav__link--active, .md-nav__link--active code { color: var(--md-typeset-a-color); font-weight: 600; }
-.md-nav__title { color: var(--pf-text-2); }
+.md-nav { font-size: 0.7rem; line-height: 1.35; }
+.md-nav__title { color: var(--pf-text-2); font-weight: 600; }
+.md-nav__link { color: var(--pf-text-2); transition: color 0.12s, background-color 0.12s; }
+.md-nav__link[href]:hover, .md-nav__link[href]:focus, .md-nav__link[for]:hover, .md-nav__link[for]:focus { color: var(--pf-text-1); }
+.md-nav__item .md-nav__link--active, .md-nav__link--active, .md-nav__link--active code { color: var(--pf-ember-text); font-weight: 600; }
+.md-nav__link.focus-visible { outline-offset: -1px; }
+.md-sidebar__scrollwrap { scrollbar-color: var(--pf-line) transparent; }
+.md-sidebar__scrollwrap:hover, .md-sidebar__scrollwrap:focus-within { scrollbar-color: var(--pf-text-3) transparent; }
+
+.pf-drawer-head, .pf-drawer-foot { display: none; }
+
+@media screen and (min-width: 76.25em) {
+  /* A name's ground reaches past its words, so the list starts that much
+     further out and the words stand under the mark. */
+  .md-sidebar { width: clamp(12.8rem, 17vw, 15rem); padding: 1.6rem 0 1.2rem; top: var(--pf-header); }
+  .md-sidebar--primary { margin-left: -0.6rem; }
+  .md-sidebar--secondary { width: clamp(11.2rem, 14vw, 13.2rem); }
+  .md-sidebar__scrollwrap { margin: 0; }
+  [dir=ltr] .md-sidebar__inner { padding-right: 0.4rem; }
+  /* A page outside the sections: its contents stand where the list is. */
+  .md-sidebar--primary[hidden] ~ .md-sidebar--secondary { order: 0; width: clamp(12.2rem, 17vw, 14.4rem); }
+
+  .md-nav, .md-nav--primary .md-nav { margin-bottom: 0; }
+  .md-nav--primary .md-nav__list { padding: 0; }
+  [dir=ltr] .md-nav--primary .md-nav__list, [dir=ltr] .md-nav--lifted > .md-nav__list { padding-left: 0; }
+  .md-nav--primary .md-nav__item > .md-nav__link { margin: 0; }
+  [dir=ltr] .md-nav--primary .md-nav__item > .md-nav__link { margin-right: 0; }
+  .md-nav--primary .md-nav__link { margin-top: 0; padding: 0.3rem 0.6rem; border-radius: 0.4rem; }
+  .md-nav--primary .md-nav__link[href]:hover, .md-nav--primary label.md-nav__link:hover { background: var(--pf-card-lift); }
+  .md-nav--primary a.md-nav__link--active,
+  .md-nav--primary a.md-nav__link--active[href]:hover { background: var(--pf-ember-pick); color: var(--pf-ember-text); }
+
+  /* The section's name on top is a link to its first page. */
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    position: static;
+    padding: 0;
+    margin-bottom: 0.45rem;
+    box-shadow: none;
+    background: none;
+  }
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link .md-nav__link { padding-top: 0; padding-bottom: 0; line-height: 1rem; font-weight: 600; color: var(--pf-text-1); }
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link a.md-nav__link--active,
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link a.md-nav__link[href]:hover { background: none; color: var(--pf-ember-text); }
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link label { display: none; }
+  [dir=ltr] .md-nav--lifted > .md-nav__list > .md-nav__item > .md-nav:not(.md-nav--secondary) { margin-left: 0; }
+
+  /* A group that opens. */
+  .md-nav__item--nested > label.md-nav__link { align-items: center; color: var(--pf-text-1); }
+  .md-nav__item--nested > .md-nav[data-md-level="2"] > .md-nav__list { margin: 0 0 0.3rem 0.6rem; padding-left: 0.35rem !important; border-left: 1px solid var(--pf-line-soft); }
+  .md-nav__icon { height: 0.8rem; width: 0.8rem; color: var(--pf-text-3); }
+  .md-nav__icon:hover { background: none; }
+  .md-nav__toggle ~ .md-nav { grid-template-rows: minmax(0, 0fr); }
+  .md-nav__toggle:checked ~ .md-nav { grid-template-rows: minmax(0, 1fr); }
+
+  /* A group of a short section stands open under its name. */
+  .md-nav__item--section .md-nav__item--section { margin: 1rem 0 0; }
+  .md-nav__item--section .md-nav__item--section > label.md-nav__link { padding-bottom: 0.2rem; font-size: 0.65rem; font-weight: 600; color: var(--pf-text-3); }
+  [dir=ltr] .md-nav__item--section .md-nav__item--section > .md-nav { margin-left: 0; }
+  .md-nav__item--section .md-nav__item--section > .md-nav > .md-nav__list { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  [data-md-color-scheme="default"] .md-nav__item--section .md-nav__item--section > label.md-nav__link { color: var(--pf-text-2); }
+}
+
+/* The contents of the page, on a thin rail. */
+@media screen and (min-width: 60em) {
+  .md-nav--secondary { font-size: 0.65rem; }
+  .md-nav--secondary .md-nav__title { padding: 0 0 0.45rem 0.75rem; background: none; box-shadow: none; position: static; color: var(--pf-text-1); font-size: 0.65rem; line-height: 1rem; }
+  [dir=ltr] .md-nav--secondary .md-nav__list { padding: 0; }
+  .md-nav--secondary > .md-nav__list { border-left: 1px solid var(--pf-line-soft); }
+  .md-nav--secondary .md-nav__link { margin: 0; padding: 0.2rem 0 0.2rem 0.75rem; }
+  [dir=ltr] .md-nav--secondary .md-nav__item > .md-nav__link { margin-right: 0; }
+  .md-nav--secondary .md-nav .md-nav__link { padding-left: 1.4rem; }
+  .md-nav--secondary .md-nav__link--passed { color: var(--pf-text-2); }
+  .md-nav--secondary .md-nav__link--active { position: relative; font-weight: 600; }
+  .md-nav--secondary .md-nav__link--active::before { content: ""; position: absolute; left: -1px; top: 0.15rem; bottom: 0.15rem; width: 2px; background: var(--pf-ember); border-radius: 2px; }
+  .md-nav--secondary .md-nav { margin: 0; font-size: inherit; }
+}
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-sidebar--secondary { padding: 1.6rem 0 1.2rem; top: var(--pf-header); width: 11.2rem; }
+  .md-sidebar--secondary .md-sidebar__scrollwrap { margin: 0; }
+}
+
+/* The drawer on a phone and a tablet, from the side its button is on. */
+@media screen and (max-width: 76.234375em) {
+  [dir=ltr] .md-sidebar--primary {
+    left: auto;
+    right: 0;
+    width: min(18rem, 88vw);
+    background-color: var(--pf-pane);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.25s var(--pf-ease), visibility 0s 0.25s;
+  }
+  [dir=ltr] [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary { transform: none; visibility: visible; box-shadow: var(--pf-shadow); transition: transform 0.35s var(--pf-ease), visibility 0s; }
+  .md-overlay { background-color: var(--pf-veil); }
+  .md-nav--primary, .md-nav--primary .md-nav { background-color: var(--pf-pane); }
+
+  .pf-drawer-head {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    height: 2.8rem;
+    padding: 0 0.5rem 0 1rem;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--pf-pane-line);
+    font-size: 0.7rem;
+  }
+  .pf-drawer-head__name { color: var(--pf-text-1); font-weight: 600; }
+  .pf-drawer-head__close { display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--pf-text-2); cursor: pointer; }
+  .pf-drawer-head__close:hover { color: var(--pf-text-1); }
+  .md-nav--primary label.md-nav__title:focus-visible { outline-offset: -3px; }
+
+  .md-nav--primary > .md-nav__title[for=__drawer] { display: none; }
+  .md-nav--primary > .md-nav__list { flex: 1; min-height: 0; }
+  /* A deeper level slides in under the head, which stays. */
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav { top: 2.8rem; height: calc(100% - 2.8rem); }
+  .md-nav--primary .md-nav__title { height: auto; padding: 0.7rem 1rem 0.7rem 2.3rem; line-height: 1.4; font-size: 0.75rem; background: none; border-bottom: 1px solid var(--pf-pane-line); color: var(--pf-text-1); }
+  .md-nav--primary .md-nav__title .md-nav__icon { top: 0.5rem; left: 0.7rem; }
+  .md-nav--primary .md-nav__title ~ .md-nav__list { background: none; box-shadow: none; }
+  .md-nav--primary .md-nav__list { padding: 0.4rem 0.4rem 1rem; box-sizing: border-box; overflow-y: auto; }
+  .md-nav--primary .md-nav__item { border-top: 0; font-size: 0.75rem; }
+  .md-nav--primary .md-nav__link { padding: 0.5rem 0.6rem; border-radius: 0.4rem; color: var(--pf-text-sub); }
+  .md-nav--primary .md-nav__link > .md-nav__link { padding: 0; }
+  .md-nav--primary .md-nav__link .md-nav__icon { height: 1rem; width: 1rem; font-size: 1rem; color: var(--pf-text-3); }
+  .md-nav--primary .md-nav__item--active > .md-nav__link { color: var(--pf-text-1); font-weight: 600; }
+  .md-nav--primary .md-nav__item--active > a.md-nav__link--active,
+  .md-nav--primary .md-nav__item--active > label.md-nav__link--active { background: var(--pf-ember-pick); color: var(--pf-ember-text); }
+  /* The contents of a page are in the page, not a level of the drawer. */
+  .md-nav--primary .md-nav--secondary, .md-nav--primary label.md-nav__link[for=__toc] { display: none; }
+  .md-nav--primary label.md-nav__link[for=__toc] + .md-nav__link { display: flex; }
+
+  .pf-drawer-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.8rem 1rem; border-top: 1px solid var(--pf-pane-line); font-size: 0.7rem; color: var(--pf-text-2); }
+  .pf-drawer-foot a:hover { color: var(--pf-text-1); }
+  .pf-drawer-foot .pf-get { margin-left: auto; color: var(--pf-ember-ink); }
+  .pf-drawer-foot .pf-get:hover { color: var(--pf-ember-ink); }
+}
+
+/* ---- Where the page is ---- */
+
+.md-path { margin: 0; padding-top: 1.6rem; overflow: visible; font-size: 0.65rem; line-height: 1rem; }
+.md-path__list { flex-wrap: wrap; }
+.md-path__item, .md-path__link, .pf-path__group { color: var(--pf-text-2); }
+.md-path__link:hover, .md-path__link:focus { color: var(--pf-link-hover); }
+.md-path__item:not(:first-child)::before { background-color: var(--pf-text-3); height: 0.75rem; width: 0.75rem; }
+.md-path__item:not(:first-child) { align-items: center; }
+
+/* The page's sections, for a window without room for the rail. */
+.md-typeset .pf-contents { margin: 0 0 1.6rem; padding: 0; background: none; font-size: 0.75rem; }
+.md-typeset .pf-contents > summary { margin: 0; padding: 0.6rem 2.4rem 0.6rem 0.9rem; }
+.md-typeset .pf-contents > summary::before { display: none; }
+.md-typeset .pf-contents > summary::after { top: 0.7rem; }
+.md-typeset .pf-contents[open] { padding-bottom: 0.5rem; }
+.md-typeset .pf-contents > ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-contents li { margin: 0 !important; }
+.md-typeset .pf-contents li a { display: block; padding: 0.4rem 0.9rem; color: var(--pf-text-sub); text-decoration: none; }
+.md-typeset .pf-contents li a:hover { color: var(--pf-link-hover); }
+@media screen and (min-width: 60em) { .md-typeset .pf-contents { display: none; } }
 
 /* ---- Typography ---- */
+
+.md-content__inner { margin: 0; padding-top: 0.5rem; }
+.md-content__inner::before { display: none; }
+/* Without the line that says where the page is, the title keeps its place. */
+.md-content > .md-content__inner:first-child { padding-top: 1.6rem; }
+@media screen and (min-width: 60em) { .md-content__inner, .md-path { margin-right: 2rem; } }
+@media screen and (min-width: 76.25em) {
+  .md-path,
+  .md-sidebar--primary ~ .md-content > .md-content__inner,
+  [dir=ltr] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner { margin-left: clamp(2rem, 3vw, 3.2rem); }
+  /* The front page has neither list beside it. */
+  .md-sidebar--primary[hidden] ~ .md-sidebar--secondary[hidden] ~ .md-content > * { margin-left: 0; margin-right: 0; }
+}
+.md-sidebar--secondary[hidden] ~ .md-content > * { margin-right: 0; }
+/* The first page of a section: its foot is as wide as its cards. */
+.md-sidebar--secondary[hidden] ~ .md-content .pf-next { max-width: none; }
+.md-content__inner > * { max-width: var(--pf-column); }
+/* Words keep to the column. A picture, a table, a drawing and code take the
+   room beside it. */
+.md-content__inner > :is(.pf-figure, .pf-table-frame, .pf-tree, .pf-flow, .highlight, .tabbed-set) { max-width: 100%; }
+
+.md-typeset { font-size: 0.85rem; line-height: 1.62; }
+.md-typeset p { margin: 0 0 1em; text-wrap: pretty; }
+.md-typeset strong { font-weight: 600; color: var(--pf-text-1); }
 
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3 {
   font-family: var(--pf-display);
-  letter-spacing: -0.012em;
+  color: var(--pf-text-1);
+  text-wrap: balance;
 }
+.md-typeset h1 { font-size: clamp(1.75rem, 1.3rem + 2.2vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin: 0.35rem 0 0.7rem; }
+.md-typeset h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.22; margin: 2.6rem 0 0.6rem; }
+.md-typeset h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.008em; line-height: 1.32; margin: 1.9rem 0 0.4rem; }
+.md-typeset h2 + h3 { margin-top: 1rem; }
+.md-typeset h4 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0; color: var(--pf-text-1); margin: 1.4rem 0 0.3rem; }
+.md-typeset h5, .md-typeset h6 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--pf-text-2); margin: 1.2rem 0 0.3rem; }
+.md-typeset :target { --md-scroll-margin: calc(var(--pf-header) + 1rem); }
 
-.md-typeset h1 { font-weight: 700; color: var(--pf-text-1); }
-.md-typeset h2 { font-weight: 600; color: var(--pf-text-1); }
-.md-typeset h3 { font-weight: 600; color: var(--pf-text-1); }
-.md-typeset h4, .md-typeset h5, .md-typeset h6 { font-weight: 600; color: var(--pf-text-1); }
-.md-typeset a:hover, .md-typeset a:focus { color: var(--pf-link-hover); }
-/* A link set in code sits on the code's well, a step darker than the page. */
-[data-md-color-scheme="default"] .md-typeset a code { color: var(--pf-link-hover); }
+/* The opening paragraph. */
+.md-typeset .pf-lede { font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.05rem); line-height: 1.5; color: var(--pf-text-2); margin: 0 0 1.5rem; text-wrap: pretty; }
 
-/* ---- Buttons: the app's pills ---- */
+/* A rule and the heading after it are one break. */
+.md-typeset hr { border: 0; border-top: 1px solid var(--pf-line-soft); margin: 2.6rem 0 0; }
+.md-typeset hr + h2 { margin-top: 1.7rem; }
+.md-typeset hr + * { margin-top: 1.7rem; }
+
+.md-typeset a { color: var(--pf-link); text-decoration: underline; text-decoration-color: var(--pf-link-line); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.md-typeset a:hover, .md-typeset a:focus { color: var(--pf-link-hover); text-decoration-color: currentcolor; }
+.md-typeset a code { color: inherit; }
+
+/* The mark beside a heading that gives its address. */
+.md-typeset .headerlink { position: relative; display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.35em; font-size: 0.75em; vertical-align: -0.02em; overflow: hidden; text-decoration: none; text-indent: -10em; color: var(--pf-text-3); }
+.md-typeset .headerlink::before { content: ""; position: absolute; inset: 0; background: currentcolor; -webkit-mask: var(--pf-anchor) center / contain no-repeat; mask: var(--pf-anchor) center / contain no-repeat; }
+.md-typeset .headerlink:hover, .md-typeset :target > .headerlink { color: var(--pf-link); }
+:root { --pf-anchor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.900H7A3.100 3.100 0 0 1 3.900 12M8 13h8v-2H8zm9-6h-4v1.900h4a3.100 3.100 0 0 1 0 6.200h-4V17h4a5 5 0 0 0 0-10"/></svg>'); }
+
+/* Lists. A numbered list is a set of steps. */
+.md-typeset ul, .md-typeset ol { margin: 0 0 1em; }
+.md-typeset li { margin-bottom: 0.4em !important; }
+.md-typeset ul > li::marker { color: var(--pf-text-3); }
+[dir=ltr] .md-typeset ol:not([class]) > li { position: relative; list-style: none; margin-left: 0; padding-left: 1.75rem; margin-bottom: 0.7em !important; }
+[dir=ltr] .md-typeset ol:not([class]) { margin-left: 0; }
+.md-typeset ol:not([class]) > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  top: 0.12rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  box-sizing: border-box;
+  border: 1px solid var(--pf-line);
+  border-radius: 999px;
+  background: var(--pf-raised);
+  color: var(--pf-text-1);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: calc(1.15rem - 2px);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset ol:not([class]) ol:not([class]) > li::before { content: counter(list-item, lower-alpha); }
+.md-typeset ol li > p, .md-typeset ul li > p { margin: 0 0 0.5em; }
+
+.md-typeset kbd { border: 1px solid var(--pf-line); border-radius: 5px; box-shadow: none; background: var(--pf-raised); color: var(--pf-text-1); font-family: var(--md-text-font-family); font-size: 0.8em; font-weight: 600; padding: 0.05em 0.45em; vertical-align: baseline; }
+.md-typeset mark { background: var(--pf-hl-tint); }
+
+/* ---- Buttons ---- */
 
 .md-typeset .md-button {
   border-radius: 999px;
@@ -254,17 +710,19 @@
   background: var(--pf-raised);
   color: var(--pf-text-1);
   font-weight: 600;
-  padding: 0.55em 1.5em;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  padding: 0.55rem 1.2rem;
+  text-decoration: none;
   transition: background-color 0.15s, border-color 0.15s;
 }
-
 .md-typeset .md-button:hover,
 .md-typeset .md-button:focus {
   background: var(--pf-raised-lift);
   border-color: var(--pf-line);
   color: var(--pf-text-1);
 }
-
+.md-typeset .md-button:focus-visible { border-radius: 999px; }
 .md-typeset .md-button--primary,
 .md-typeset .md-button--primary:hover,
 .md-typeset .md-button--primary:focus {
@@ -276,185 +734,358 @@
 
 /* ---- Code: a card, the code face kept ---- */
 
-.md-typeset pre > code {
-  border-radius: 8px;
-  border: 1px solid var(--pf-card-edge);
+.md-typeset code { font-size: 0.86em; border-radius: 5px; padding: 0.1em 0.35em; }
+/* Light letters on a dark ground look heavier than they are. */
+[data-md-color-scheme="slate"] .md-typeset code { font-weight: 340; }
+[data-md-color-scheme="slate"] .md-typeset :is(strong, h1, h2, h3, h4, h5, h6, th) code { font-weight: 600; }
+/* Joints where a long name may break. A wide page needs them for the longest
+   names of a table only. In a table a name never breaks elsewhere. */
+@media screen and (min-width: 45em) { .md-typeset :is(code:not(.pf-long, .pf-tree *, .pf-facts *), h1, h2, h3, h4, h5, h6) wbr { display: none; } }
+/* The card is around the lines, so the edge that says there is more fades the
+   lines and not the card. */
+.md-typeset pre { margin: 1.2em 0; line-height: 1.55; overflow: hidden; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-well); }
+.md-typeset pre > code { font-size: 0.7rem; padding: 0.8rem 1rem; border-radius: 0; background: none; }
+/* Code or a table that scrolls has the focus: the ring is around
+   the whole card, and the table's edge does not fade it. */
+.md-typeset pre:has(> :focus-visible) { outline: 2px solid var(--pf-cold); outline-offset: 2px; }
+.md-typeset pre > code:focus-visible { outline: none; }
+.md-typeset .pf-table-frame:focus-visible { -webkit-mask-image: none; mask-image: none; }
+.md-typeset .highlight { margin: 1.2em 0; }
+.md-typeset .highlight > pre { margin: 0; }
+.highlight span.filename { margin-top: 0; font-family: var(--md-text-font-family); font-size: 0.7rem; font-weight: 600; border: 1px solid var(--pf-card-edge); border-bottom: 0; border-radius: 12px 12px 0 0; }
+.md-typeset .highlight span.filename + pre { border-radius: 0 0 12px 12px; }
+.md-code__nav { background: none; top: 0.45rem; right: 0.5rem; padding: 0; }
+:hover > .md-code__nav { background: none; }
+.md-code__button { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 0.4rem; color: var(--pf-text-3); background: var(--pf-well); }
+.md-code__button:hover { color: var(--pf-text-1); background: var(--pf-raised); }
+@media screen and (max-width: 44.984375em) {
+  .md-content__inner > .highlight { margin: 1.2em 0; }
+  .md-content__inner > .highlight > pre > code { border-radius: 0; }
 }
-.md-typeset :not(pre) > code { border-radius: 4px; }
 
-/* ---- Tables: a card with its edge, the header row on raised steel ---- */
+/* A drawing made of characters keeps its lines whole: the type shrinks to the
+   room there is, down to 11px, and from there it scrolls. --wide is its widest
+   line in letters. The lines stand as close as the font has them, so that an
+   upright line goes through. */
+.pf-drawing { container-type: inline-size; }
+.pf-drawing .md-code__nav { display: none; }
+.md-typeset .pf-drawing pre { line-height: 1.17; }
+.md-typeset .pf-drawing pre > code { font-size: clamp(0.55rem, (100cqw - 2rem - 2px) / (var(--wide) * 0.6), 0.7rem); }
 
-.md-typeset table:not([class]) {
-  border-radius: 12px;
-  box-shadow: none;
-  border: 1px solid var(--pf-card-edge);
-  font-size: 0.7rem;
-  font-variant-numeric: tabular-nums;
-  background-color: var(--pf-page);
+/* ---- Trees and flows: the card of the code, words that wrap ---- */
+
+.md-typeset .pf-tree, .md-typeset .pf-flow { margin: 1.2em 0; border: 1px solid var(--pf-card-edge); border-radius: 12px; background: var(--pf-well); }
+
+/* A tree: every name on its branch, the notes in a column of their own, on a
+   narrow page under the name. --name is the width of the names in letters. */
+.md-typeset .pf-tree { container-type: inline-size; padding: 0.7rem 1rem 0.75rem; font-size: 0.7rem; line-height: 1.45; }
+.md-typeset .pf-tree ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-tree ul ul { margin-left: 0.35rem; padding-left: 0.95rem; }
+.md-typeset .pf-tree li { position: relative; margin: 0 !important; }
+.md-typeset .pf-tree ul ul > li::before { content: ""; position: absolute; left: -0.95rem; top: 0; width: 0.6rem; height: 0.68rem; border: solid var(--pf-line); border-width: 0 0 1px 1px; border-bottom-left-radius: 4px; }
+.md-typeset .pf-tree ul ul > li:not(:last-child)::after { content: ""; position: absolute; left: -0.95rem; top: 0; bottom: 0; border-left: 1px solid var(--pf-line); }
+.md-typeset .pf-tree__row { padding: 0.17rem 0; }
+.md-typeset .pf-tree code { padding: 0; background: none; color: var(--pf-text-1); font-size: 0.68rem; overflow-wrap: anywhere; word-break: normal; }
+.md-typeset .pf-tree li:has(> ul) > .pf-tree__row > code { font-weight: 600; }
+.md-typeset .pf-tree__row > span { display: block; color: var(--pf-text-2); }
+@container (min-width: 32rem) {
+  .md-typeset .pf-tree__row:has(> span) { display: grid; grid-template-columns: minmax(0, 1fr) calc(100cqw - 2rem - var(--name) * 0.41rem); gap: 0 1rem; align-items: baseline; }
 }
 
-.md-typeset table:not([class]) th {
-  background-color: var(--pf-raised);
-  color: var(--pf-text-1);
-  font-weight: 600;
+/* A flow: the stages on one line that runs down, an arrow into each. */
+.md-typeset .pf-flow { padding: 1rem 1.2rem 0.4rem; font-size: 0.76rem; line-height: 1.55; }
+.md-typeset .pf-flow ol.pf-flow__steps { margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-flow code { padding: 0; background: none; }
+.md-typeset .pf-flow__steps > li { position: relative; margin: 0 !important; padding: 0 0 0.75rem 1.5rem; }
+.md-typeset .pf-flow__steps > li::before { content: ""; position: absolute; left: 0; top: 0.34rem; width: 0.5rem; height: 0.5rem; box-sizing: border-box; border: 2px solid var(--pf-text-3); border-radius: 50%; }
+.md-typeset .pf-flow__steps > li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 1.05rem; bottom: -0.22rem; width: 0.5rem; background: var(--pf-line); -webkit-mask: var(--pf-way) bottom / 0.5rem 0.4rem no-repeat, linear-gradient(#000, #000) center / 1px 100% no-repeat; mask: var(--pf-way) bottom / 0.5rem 0.4rem no-repeat, linear-gradient(#000, #000) center / 1px 100% no-repeat; }
+.md-typeset .pf-flow__steps > li > :is(ul, ol) { margin: 0.2rem 0 0; color: var(--pf-text-2); }
+.md-typeset .pf-flow__steps > li > p { margin: 0 0 0.2rem; }
+.md-typeset .pf-flow :is(ul, ol) { margin-bottom: 0; }
+.md-typeset .pf-flow li li { margin-bottom: 0.15em !important; }
+.md-typeset .pf-flow li li > :is(ul, ol) { margin-top: 0.1rem; }
+:root { --pf-way: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 8"><path d="M1 1.500 5 6.500 9 1.500" fill="none" stroke="black" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg>'); }
+
+/* ---- Facts: where a part stands and what it is, under its heading ---- */
+
+.md-typeset .pf-facts { margin: 0 0 1.3em; font-size: 0.74rem; line-height: 1.5; }
+.md-typeset .pf-facts dl { margin: 0; }
+.md-typeset .pf-facts { --names: 6.8rem; }
+.md-typeset .pf-facts dl > div { display: grid; grid-template-columns: var(--names) minmax(0, 1fr); padding: 0.12rem 0; }
+.md-typeset .pf-facts dt { padding-right: 0.8rem; color: var(--pf-text-2); }
+.md-typeset .pf-facts dd { margin: 0; }
+.md-typeset .pf-facts p { margin: 0; padding: 0.12rem 0 0.12rem var(--names); }
+@media screen and (max-width: 44.984375em) { .md-typeset .pf-facts { --names: 5.6rem; } }
+.md-typeset .pf-facts code { padding: 0; background: none; word-break: normal; overflow-wrap: anywhere; }
+
+/* ---- Tables: rows between lines, no box ---- */
+
+/* The 4 px at the left are for the focus ring of a link in the first column. */
+.md-typeset .pf-table-frame { position: relative; max-width: calc(100% + 4px); margin: 1.1em 0 1.5em -4px; padding-left: 4px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--pf-line) transparent; }
+.md-typeset .pf-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.md-typeset .pf-table th,
+.md-typeset .pf-table td { padding: 0.55rem 0.9rem 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--pf-row-line); }
+/* The ground behind code reaches past its words. */
+.md-typeset .pf-table th:last-child,
+.md-typeset .pf-table td:last-child { padding-right: 0.3rem; }
+.md-typeset .pf-table th { padding-top: 0.3rem; padding-bottom: 0.45rem; border-bottom-color: var(--pf-line); font-size: 0.65rem; font-weight: 600; color: var(--pf-text-2); white-space: nowrap; }
+.md-typeset .pf-table tbody tr:last-child td { border-bottom-color: transparent; }
+.md-typeset .pf-table td > :last-child { margin-bottom: 0; }
+.md-typeset .pf-table td[align=center], .md-typeset .pf-table th[align=center], .md-typeset .pf-table [style*="center"] { text-align: center; }
+.md-typeset .pf-table td[align=right], .md-typeset .pf-table th[align=right], .md-typeset .pf-table [style*="right"] { text-align: right; }
+.md-typeset .pf-table code { font-size: 0.9em; }
+.md-typeset .pf-table :is(a, code) { word-break: normal; }
+/* The first column names the row. */
+.md-typeset .pf-table td:first-child { color: var(--pf-text-1); }
+.md-typeset .pf-table--2 td:first-child { width: 32%; }
+.md-typeset .pf-table--3 td:first-child { width: 24%; }
+.md-typeset .pf-table--4, .md-typeset .pf-table--5 { min-width: 30rem; }
+.md-typeset .pf-table--many { min-width: 32rem; }
+.md-typeset .pf-table--short td:first-child { white-space: nowrap; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .pf-table th, .md-typeset .pf-table--short td:first-child { white-space: normal; }
+  /* Three columns or more are read row by row: the row's name, then each value
+     beside the name of its column, and a long one under it. */
+  .md-typeset .pf-table--rows { display: block; min-width: 0; }
+  .md-typeset .pf-table--rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .md-typeset .pf-table--rows tbody { display: block; }
+  .md-typeset .pf-table--rows tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--pf-row-line); }
+  .md-typeset .pf-table--rows tr:first-child { border-top: 1px solid var(--pf-line); }
+  .md-typeset .pf-table--rows td { display: flow-root; width: auto; padding: 0.1rem 0.3rem 0.1rem 7rem; border: 0; text-align: left; }
+  .md-typeset .pf-table--rows td:empty { display: none; }
+  .md-typeset .pf-table--rows td::before { content: var(--name, ""); float: left; box-sizing: border-box; width: 6.4rem; margin-left: -7rem; color: var(--pf-text-2); overflow-wrap: anywhere; }
+  .md-typeset .pf-table--rows td:nth-child(2) { --name: var(--c2); }
+  .md-typeset .pf-table--rows td:nth-child(3) { --name: var(--c3); }
+  .md-typeset .pf-table--rows td:nth-child(4) { --name: var(--c4); }
+  .md-typeset .pf-table--rows td:nth-child(5) { --name: var(--c5); }
+  .md-typeset .pf-table--rows td:nth-child(6) { --name: var(--c6); }
+  .md-typeset .pf-table--rows td:nth-child(7) { --name: var(--c7); }
+  .md-typeset .pf-table--rows td:nth-child(8) { --name: var(--c8); }
+  .md-typeset .pf-table--rows td:nth-child(9) { --name: var(--c9); }
+  .md-typeset .pf-table--rows td:is([data-long~="2"] :nth-child(2), [data-long~="3"] :nth-child(3), [data-long~="4"] :nth-child(4), [data-long~="5"] :nth-child(5), [data-long~="6"] :nth-child(6), [data-long~="7"] :nth-child(7), [data-long~="8"] :nth-child(8), [data-long~="9"] :nth-child(9)) { padding-left: 0; }
+  .md-typeset .pf-table--rows td:is([data-long~="2"] :nth-child(2), [data-long~="3"] :nth-child(3), [data-long~="4"] :nth-child(4), [data-long~="5"] :nth-child(5), [data-long~="6"] :nth-child(6), [data-long~="7"] :nth-child(7), [data-long~="8"] :nth-child(8), [data-long~="9"] :nth-child(9))::before { display: block; float: none; width: auto; margin: 0; font-size: 0.65rem; }
+  .md-typeset .pf-table--rows td:first-child { width: auto; padding: 0 0.3rem 0.15rem 0; font-weight: 600; }
+  .md-typeset .pf-table--rows td:first-child::before { content: none; }
 }
+/* More to the right than the frame shows. */
+.pf-more { -webkit-mask-image: linear-gradient(to left, transparent, #000 2.5rem); mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
 
-.md-typeset table:not([class]) td { border-top-color: var(--pf-line-soft); }
-.md-typeset table:not([class]) code { font-size: 0.875em; }
-
-/* ---- Admonitions: a card with one colored mark on its edge ---- */
+/* ---- Callouts: a card with one colored mark ---- */
 
 .md-typeset .admonition,
 .md-typeset details {
+  position: relative;
+  margin: 1.4em 0;
+  padding: 0.75rem 1rem 0.75rem 2.6rem;
+  border: 1px solid var(--pf-card-edge);
   border-radius: 12px;
   box-shadow: none;
-  border: 1px solid var(--pf-card-edge);
-  border-left: 3px solid var(--pf-cold);
   background-color: var(--pf-admonition);
-  font-size: 0.75rem;
+  color: var(--pf-text-sub);
+  font-size: 0.78rem;
+  line-height: 1.55;
 }
+.md-typeset .admonition:focus-within, .md-typeset details:focus-within { box-shadow: none; }
 .md-typeset .admonition-title,
-.md-typeset summary { font-weight: 600; }
-
-.md-typeset .admonition.note, .md-typeset details.note,
-.md-typeset .admonition.info, .md-typeset details.info,
-.md-typeset .admonition.abstract, .md-typeset details.abstract,
-.md-typeset .admonition.tip, .md-typeset details.tip,
-.md-typeset .admonition.question, .md-typeset details.question,
-.md-typeset .admonition.example, .md-typeset details.example,
-.md-typeset .admonition.quote, .md-typeset details.quote,
-.md-typeset .admonition.success, .md-typeset details.success { border-color: var(--pf-card-edge); border-left-color: var(--pf-cold); }
-.md-typeset .admonition.warning, .md-typeset details.warning { border-color: var(--pf-card-edge); border-left-color: var(--pf-wait); }
-.md-typeset .admonition.danger, .md-typeset details.danger,
-.md-typeset .admonition.failure, .md-typeset details.failure,
-.md-typeset .admonition.bug, .md-typeset details.bug { border-color: var(--pf-card-edge); border-left-color: var(--pf-ember); }
-
+.md-typeset summary,
 .md-typeset .admonition > .admonition-title,
-.md-typeset details > summary { background-color: var(--pf-raised); }
+.md-typeset details > summary { position: static; margin: 0 0 0.15rem; padding: 0; background: none; border: 0; font-weight: 600; color: var(--pf-text-1); }
 .md-typeset .admonition > .admonition-title::before,
-.md-typeset details > summary::before { background-color: var(--pf-cold); }
-.md-typeset .warning > .admonition-title::before,
-.md-typeset .warning > summary::before { background-color: var(--pf-wait); }
-.md-typeset .danger > .admonition-title::before, .md-typeset .danger > summary::before,
-.md-typeset .failure > .admonition-title::before, .md-typeset .failure > summary::before,
-.md-typeset .bug > .admonition-title::before, .md-typeset .bug > summary::before { background-color: var(--pf-ember-text); }
+.md-typeset details > summary::before { top: 0.8rem; left: 0.95rem; width: 1rem; height: 1rem; background-color: var(--pf-cold); }
+html .md-typeset .admonition > :last-child, html .md-typeset details > :last-child { margin-bottom: 0; }
+.md-typeset .admonition > p:not(.admonition-title), .md-typeset details > p { margin-bottom: 0.6em; }
 
-/* ---- Home hero ---- */
+.md-typeset .admonition:is(.warning), .md-typeset details:is(.warning) { background: var(--pf-wait-well); border-color: var(--pf-wait-edge); }
+.md-typeset :is(.warning) > .admonition-title::before, .md-typeset :is(.warning) > summary::before { background-color: var(--pf-wait); }
+.md-typeset .admonition:is(.danger, .failure, .bug), .md-typeset details:is(.danger, .failure, .bug) { background: var(--pf-danger-well); border-color: var(--pf-danger-edge); }
+.md-typeset :is(.danger, .failure, .bug) > .admonition-title::before, .md-typeset :is(.danger, .failure, .bug) > summary::before { background-color: var(--pf-danger); }
+.md-typeset .admonition:is(.note, .info, .abstract, .tip, .question, .example, .quote, .success),
+.md-typeset details:is(.note, .info, .abstract, .tip, .question, .example, .quote, .success) { border-color: var(--pf-card-edge); }
 
-.pf-hero {
-  padding: clamp(1.5rem, 5vw, 3.5rem) 0 clamp(1rem, 3vw, 2rem);
-  text-align: center;
-}
+/* Something that opens. */
+.md-typeset details { padding: 0 1rem 0 2.6rem; }
+.md-typeset details > summary { margin: 0 -1rem 0 -2.6rem; padding: 0.7rem 2.4rem 0.7rem 2.6rem; border-radius: 11px; min-height: 0; }
+.md-typeset details > summary:hover { background: var(--pf-card-lift); }
+.md-typeset details > summary::after { top: 0.8rem; right: 0.8rem; color: var(--pf-text-3); }
+.md-typeset details[open] { padding-bottom: 0.8rem; }
 
-/* The page's name above its headline: a word in the body face. */
-.pf-kicker {
-  font-family: var(--md-text-font-family);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--pf-ember-text);
-  margin-bottom: 0.4rem;
-}
+.md-typeset blockquote { margin: 1.4em 0; padding-left: 1rem; border-left: 2px solid var(--pf-line); color: var(--pf-text-2); }
 
-.pf-hero h1 {
-  font-size: clamp(2rem, 5.5vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.04;
-  margin: 0.2em auto 0.4em;
-  max-width: 18ch;
-}
+/* ---- Tabs inside a page ---- */
 
-.pf-hero .pf-lede {
-  max-width: 34rem;
-  margin: 0 auto 1.4rem;
-  font-size: 0.85rem;
-  color: var(--pf-text-2);
-}
+.md-typeset .tabbed-labels { align-self: flex-start; box-shadow: none; gap: 2px; padding: 2px; background: var(--pf-field); border: 1px solid var(--pf-line); border-radius: 999px; }
+.js .md-typeset .tabbed-labels::before { display: none; }
+.md-typeset .tabbed-labels > label, .md-typeset .tabbed-labels--linked > label > a { border: 0; border-radius: 999px; font-size: 0.7rem; font-weight: 600; line-height: 1; padding: 0.45rem 0.9rem; color: var(--pf-text-2); }
+.md-typeset .tabbed-labels--linked > label { padding: 0; }
+.md-typeset .tabbed-labels--linked > label > a { text-decoration: none; }
 
-.pf-hero .md-button { margin: 0.2rem 0.3rem; }
+/* ---- Pictures: renders of the site on their own dark ground ---- */
 
-/* ---- Home cards: the six paths ---- */
+.md-typeset .pf-figure { width: auto; margin: 1.8em 0; text-align: left; }
+.md-typeset .pf-figure img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--pf-card-edge); border-radius: 16px; background: #0a0e15; box-sizing: border-box; }
+.md-typeset figcaption,
+.md-typeset .pf-figure figcaption { max-width: none; margin: 0.7rem 0 0; font-size: 0.7rem; font-style: normal; line-height: 1.45; color: var(--pf-text-2); text-align: left; }
 
-.pf-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 0.8rem;
-  margin: 1.6rem 0;
-}
+/* ---- Cards: a picture, a name that is the link, one line ---- */
 
-.pf-cards > a {
-  display: block;
-  padding: 1.1rem 1.2rem 1.2rem;
+.md-typeset .pf-cards { max-width: none; margin: 1.2rem 0 2.6rem; }
+.md-typeset .pf-cards > :is(ul, ol) { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-cards > :is(ul, ol) > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  padding: 0.85rem 1rem 0.95rem;
   background: var(--pf-card);
   border: 1px solid var(--pf-card-edge);
-  border-radius: 12px;
-  color: var(--pf-text-1);
-  transition: border-color 0.15s, background-color 0.15s;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.md-typeset .pf-cards li:hover { background: var(--pf-card-lift); border-color: var(--pf-line); }
+.md-typeset .pf-cards li > p { margin: 0; font-size: 0.72rem; line-height: 1.5; color: var(--pf-text-2); text-wrap: pretty; }
+.md-typeset .pf-cards strong { display: block; margin-bottom: 0.2rem; font-family: var(--pf-display); font-size: 0.85rem; line-height: 1.3; text-wrap: balance; }
+/* The whole card is the link. */
+.md-typeset .pf-cards strong a { color: var(--pf-text-1); text-decoration: none; }
+.md-typeset .pf-cards strong a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 13px; }
+.md-typeset .pf-cards strong a:focus-visible { outline: none; }
+.md-typeset .pf-cards strong a:focus-visible::after { outline: 2px solid var(--pf-cold); outline-offset: -2px; }
+
+/* Large ones, for the main tasks. */
+.md-typeset .pf-cards--large > :is(ul, ol) { gap: 1.1rem; }
+.md-typeset .pf-cards--large > :is(ul, ol) > li { padding: 1rem 1.2rem 1.2rem; border-radius: 16px; }
+.md-typeset .pf-cards--large strong { font-size: 1rem; }
+.md-typeset .pf-cards--large strong a::after { border-radius: 15px; }
+.md-typeset .pf-cards--large li > p { font-size: 0.75rem; }
+/* Three in a row, four as two and two or in one row, one below the other on
+   a phone. */
+@media screen and (min-width: 40em) { .md-typeset .pf-cards > :is(ul, ol) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 60em) {
+  .md-typeset .pf-cards:not(.pf-cards--two) > :is(ul, ol) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md-typeset .pf-cards--large > :is(ul, ol):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 76.25em) { .md-typeset .pf-cards:not(.pf-cards--large) > :is(ul, ol):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* The picture of a card is a render, whose ground is the darkest of the site. */
+.md-typeset .pf-card-picture { display: block; aspect-ratio: 16 / 10; margin: -0.85rem -1rem 0.85rem; background: #0a0e15; border-bottom: 1px solid var(--pf-card-edge); overflow: hidden; }
+.md-typeset .pf-cards--large .pf-card-picture { margin: -1rem -1.2rem 1rem; }
+.md-typeset .pf-card-picture picture { display: block; height: 100%; }
+.md-typeset .pf-card-picture img { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; transition: transform 0.6s var(--pf-ease); }
+.md-typeset .pf-cards li:hover .pf-card-picture img { transform: scale(1.025); }
+/* Steps: the name carries the number. */
+.md-typeset .pf-steps { counter-reset: step; }
+.md-typeset .pf-steps > li { counter-increment: step; }
+.md-typeset .pf-steps strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }
+.md-typeset .pf-steps strong::before { content: counter(step); flex: none; width: 1.25rem; box-sizing: border-box; border: 1px solid var(--pf-line); border-radius: 999px; background: var(--pf-raised); font-size: 0.7rem; line-height: calc(1.25rem - 2px); text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---- The first page of a section: groups of pages, their name beside them ---- */
+
+.md-typeset .pf-index { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 2rem; max-width: none; padding: 1.7rem 0 1.4rem; border-top: 1px solid var(--pf-line-soft); }
+.md-typeset .pf-index > h2 { margin: 0.45rem 0 0; font-size: 0.95rem; letter-spacing: -0.005em; line-height: 1.35; }
+.md-typeset .pf-index > ul { display: grid; align-content: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: 0.15rem 1rem; margin: 0; padding: 0; list-style: none; }
+.md-typeset .pf-index li { position: relative; margin: 0 !important; padding: 0.45rem 0.7rem 0.55rem; border-radius: 0.5rem; font-size: 0.7rem; line-height: 1.5; color: var(--pf-text-2); text-wrap: pretty; transition: background-color 0.15s; }
+.md-typeset .pf-index li:hover { background: var(--pf-card); }
+.md-typeset .pf-index li strong { display: block; font-size: 0.78rem; line-height: 1.4; }
+.md-typeset .pf-index li strong a { color: var(--pf-text-1); text-decoration: none; }
+.md-typeset .pf-index li:hover strong a { color: var(--pf-link-hover); }
+.md-typeset .pf-index li strong a::after { content: ""; position: absolute; inset: 0; border-radius: 0.5rem; }
+.md-typeset .pf-index li strong a:focus-visible { outline: none; }
+.md-typeset .pf-index li strong a:focus-visible::after { outline: 2px solid var(--pf-cold); outline-offset: -2px; }
+.md-typeset .pf-index + :not(.pf-index) { margin-top: 0; padding-top: 2.2rem; border-top: 1px solid var(--pf-line-soft); max-width: none; }
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .pf-index { display: block; padding: 1.4rem 0 1rem; }
+  .md-typeset .pf-index > ul { margin: 0.5rem -0.7rem 0; }
 }
 
-.pf-cards > a:hover,
-.pf-cards > a:focus {
-  background: var(--pf-raised);
-  border-color: var(--pf-line);
-  color: var(--pf-text-1);
+/* ---- The front page of a site ---- */
+
+/* The picture's own ground is the site's darkest. On the dark page it melts
+   into it, on the light one the whole head is a dark panel. */
+.md-typeset .pf-hero { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: none; min-height: 23rem; margin: 0; padding: 1.6rem 0; }
+.md-typeset .pf-hero > * { position: relative; }
+.md-typeset .pf-hero h1 { max-width: 9.6em; margin: 0 0 0.9rem; font-size: clamp(2rem, 1.1rem + 2.6vw, 2.9rem); line-height: 1.04; letter-spacing: -0.03em; }
+.md-typeset .pf-hero .pf-lede { max-width: 25rem; margin: 0 0 1.6rem; }
+.md-typeset .pf-hero p:has(.md-button) { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+.md-typeset .pf-hero .headerlink { display: none; }
+.md-typeset .pf-hero .pf-hero__picture { order: 1; position: absolute; inset: 0 -4% 0 auto; width: 60%; margin: 0; pointer-events: none; }
+.md-typeset .pf-hero > :not(.pf-hero__picture) { z-index: 1; }
+.md-typeset .pf-hero__picture picture, .md-typeset .pf-hero__picture img { display: block; width: 100%; height: 100%; margin: 0; }
+.md-typeset .pf-hero__picture img { object-fit: contain; object-position: 100% 50%; }
+[data-md-color-scheme="slate"] .md-typeset .pf-hero__picture img { mix-blend-mode: lighten; }
+.md-main { overflow-x: clip; }
+
+[data-md-color-scheme="default"] .md-typeset .pf-hero { min-height: 24rem; margin-top: 1.6rem; padding: 2.4rem 3.2rem; border-radius: 20px; background: #0a0e15; color: #a9b4c4; overflow: hidden; }
+[data-md-color-scheme="default"] .md-typeset .pf-hero h1 { color: #eef2f7; }
+[data-md-color-scheme="default"] .md-typeset .pf-hero .pf-lede { color: #a9b4c4; }
+[data-md-color-scheme="default"] .md-typeset .pf-hero .md-button:not(.md-button--primary) { background: #18202e; border-color: #2a3546; color: #eef2f7; }
+[data-md-color-scheme="default"] .md-typeset .pf-hero .md-button:not(.md-button--primary):hover { background: #212c3d; }
+
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .pf-hero { min-height: 0; padding: 1.2rem 0 0; }
+  .md-typeset .pf-hero h1 { font-size: clamp(1.8rem, 1rem + 4vw, 2.6rem); }
+  .md-typeset .pf-hero .pf-hero__picture { position: static; width: auto; margin: 0.6rem calc(50% - 50vw) 0; }
+  [data-md-color-scheme="default"] .md-typeset .pf-hero { min-height: 0; margin-top: 1rem; padding: 1.8rem 1.4rem 0.6rem; border-radius: 16px; }
+  [data-md-color-scheme="default"] .md-typeset .pf-hero .pf-hero__picture { margin: 0.6rem -1.4rem 0; }
 }
 
-.pf-eyebrow {
-  display: block;
-  font-family: var(--md-text-font-family);
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: var(--pf-text-2);
-  margin-bottom: 0.35rem;
+/* ---- The foot of an article ---- */
+
+.md-typeset .pf-next { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 3.2rem 0 0; }
+.md-typeset .pf-next__link { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.75rem 1rem 0.8rem; border: 1px solid var(--pf-card-edge); border-radius: 12px; text-decoration: none; transition: background-color 0.15s, border-color 0.15s; }
+.md-typeset .pf-next__link:hover { background: var(--pf-card); border-color: var(--pf-line); }
+.md-typeset .pf-next__link--next { grid-column: 2; text-align: right; }
+.md-typeset .pf-next__way { font-size: 0.65rem; color: var(--pf-text-2); }
+.md-typeset .pf-next__title { font-weight: 600; font-size: 0.8rem; line-height: 1.35; color: var(--pf-text-1); }
+.md-typeset .pf-updated { margin: 1.2rem 0 0; font-size: 0.65rem; color: var(--pf-text-2); }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .pf-next { grid-template-columns: 1fr; }
+  .md-typeset .pf-next__link--next { grid-column: 1; text-align: left; }
 }
 
-.pf-cards h3 {
-  margin: 0 0 0.35rem 0;
-  font-family: var(--pf-display);
-  font-weight: 600;
-  color: var(--pf-text-1);
-  font-size: 0.95rem;
+/* ---- The foot of the site: the one of hidmaestro.org ---- */
+
+.md-footer { margin-top: 3rem; background: none; border-top: 1px solid var(--pf-line-soft); color: var(--pf-text-2); font-size: 0.7rem; line-height: 1.55; }
+.pf-foot { padding: 2.8rem 0 3.2rem; }
+.pf-foot__columns { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 1.6rem; }
+.pf-foot__brand { display: flex; align-items: flex-start; gap: 0.6rem; color: var(--pf-text-sub); }
+.pf-foot__brand img { display: block; width: 1.6rem; height: 1.6rem; }
+.pf-foot__brand p { margin: 0; font-size: 0.85rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.pf-foot h2 { margin: 0 0 0.5rem; font-size: 0.65rem; font-weight: 600; line-height: 1.4; color: var(--pf-text-sub); }
+.pf-foot ul { margin: 0; padding: 0; list-style: none; }
+.pf-foot li a { display: inline-block; padding: 0.25rem 0; }
+.pf-foot a:hover { color: var(--pf-text-1); text-decoration: underline; text-underline-offset: 0.2em; }
+.pf-foot__fine { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--pf-line-soft); columns: 2; column-gap: 2.4rem; font-size: 0.625rem; line-height: 1.6; color: var(--pf-text-fine); }
+.pf-foot__fine p { margin: 0 0 0.4rem; break-inside: avoid; }
+.pf-foot__fine a { text-decoration: underline; text-underline-offset: 0.2em; }
+@media screen and (max-width: 56.234375em) {
+  .pf-foot__columns { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 1.2rem; }
+  .pf-foot__brand { grid-column: 1 / -1; }
+  .pf-foot__fine { columns: 1; }
+  .pf-foot li a { padding: 0.35rem 0; }
 }
 
-.pf-cards > a:hover h3 { color: var(--pf-text-1); }
+/* ---- Small parts of the theme ---- */
 
-.pf-cards p {
-  margin: 0;
-  font-size: 0.7rem;
-  color: var(--pf-text-2);
+.md-top { top: calc(var(--pf-header) + 0.8rem); background: var(--pf-raised); border: 1px solid var(--pf-line); box-shadow: var(--pf-shadow); color: var(--pf-text-1); font-size: 0.65rem; font-weight: 600; padding: 0.35rem 0.8rem; }
+.md-top:hover, .md-top:focus { background: var(--pf-raised-lift); color: var(--pf-text-1); }
+.md-dialog { background: var(--pf-segment); color: var(--pf-selected); border-radius: 10px; }
+.md-dialog__inner { color: inherit; }
+.md-skip { background: var(--pf-ember); color: var(--pf-ember-ink); border-radius: 999px; font-size: 0.7rem; font-weight: 600; padding: 0.4rem 0.9rem; }
+
+/* Windows' high contrast colors take every ground away. A line says there what
+   is picked and what is a button, and a sign cut from a mask takes the color of
+   the text. */
+@media (forced-colors: active) {
+  .pf-get { margin: -1px; border: 1px solid; }
+  .md-tabs__item--active .md-tabs__link { border-bottom: 3px solid Highlight; }
+  .md-nav__link--active { text-decoration: underline; text-underline-offset: 0.3em; }
+  .md-search-result mark { background: Highlight; color: HighlightText; }
+  .md-nav__icon::after, .md-path__item::before, .md-code__button::after, .md-typeset :is(.admonition-title, summary)::before,
+  .md-typeset summary::after, .md-typeset .headerlink::before, .md-typeset .pf-flow__steps > li::after { background-color: CanvasText !important; }
 }
 
-.product-footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem 1.5rem;
-  padding: 1.2rem .6rem;
-  color: var(--md-footer-fg-color);
-  font-size: .75rem;
+@media print {
+  .pf-next, .pf-foot, .pf-table-frame { display: block; }
+  .pf-next { display: none; }
+  .md-typeset .pf-cards li, .md-typeset .pf-figure, .md-typeset .pf-table tr { break-inside: avoid; }
 }
-.product-footer-nav a:hover { color: var(--pf-link-hover); }
-.product-footer-nav a:focus-visible {
-  outline: 2px solid var(--pf-cold);
-  outline-offset: 5px;
-}
-
-/* Tutorial videos: the column's full width, the frame's own proportions. */
-.md-typeset .pf-video { width: 100%; margin: 1.6em 0; }
-.md-typeset .pf-video video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--pf-card-edge); background: #000; }
-.md-typeset .pf-video figcaption { max-width: none; margin-top: 0.6em; font-size: 0.75rem; color: var(--pf-text-2); }
-
-/* The header follows the scheme, so the logo does: the dark mark on the
-   light pane, the light mark on the dark one (overrides/partials/logo.html).
-   Scoped to Material's two logo buttons, the header's and the drawer's,
-   whose img rules set display: block and outrank a bare class. */
-.md-header__button.md-logo img.hm-logo-light,
-.md-nav__button.md-logo img.hm-logo-light { display: none; }
-[data-md-color-scheme="slate"] .md-header__button.md-logo img.hm-logo-dark,
-[data-md-color-scheme="slate"] .md-nav__button.md-logo img.hm-logo-dark { display: none; }
-[data-md-color-scheme="slate"] .md-header__button.md-logo img.hm-logo-light,
-[data-md-color-scheme="slate"] .md-nav__button.md-logo img.hm-logo-light { display: block; }
-
-/* The drawer's repository bar on ember with ember ink, as the primary
-   button is. Material colors it with the header's text, which is dark on
-   the light scheme's rust and light on the dark scheme's ember. */
-.md-nav__source { background-color: var(--pf-ember); color: var(--pf-ember-ink); }

@@ -1,0 +1,25 @@
+{% import "partials/nav-item.html" as item with context %}
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  {# The drawer's head on a phone and a tablet. #}
+  <div class="pf-drawer-head">
+    <span class="pf-drawer-head__name">Documentation</span>
+    <label class="md-icon pf-drawer-head__close" for="__drawer" title="Close">
+      {% include ".icons/material/close.svg" %}
+    </label>
+  </div>
+  <label class="md-nav__title" for="__drawer">{{ config.site_name }}</label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+  {# The site's own links, which the header of a narrow window leaves out. #}
+  <div class="pf-drawer-foot">
+    <a href="/">Home</a>
+    <a href="/specs.html">Specifications</a>
+    <a href="/press/">Press</a>
+    <a href="{{ config.extra.repository }}">GitHub</a>
+    <a class="pf-get" href="{{ config.extra.repository }}/releases/latest">Download</a>
+  </div>
+</nav>

@@ -1,0 +1,90 @@
+{#- The theme's nav-item.html, cut to what these sites use, with one thing
+    more: the groups of a short section stand open under a heading
+    (nav_item.pf_open, from tools/docs_hooks.py). -#}
+{% macro render_content(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  <span class="md-ellipsis">
+    {{ ref.title }}
+  </span>
+{% endmacro %}
+{% macro render(nav_item, path, level, parent) %}
+  {% set class = "md-nav__item" %}
+  {% if nav_item.active %}
+    {% set class = class ~ " md-nav__item--active" %}
+  {% endif %}
+  {% if nav_item.children %}
+    {% set _ = namespace(index = none) %}
+    {% for item in nav_item.children %}
+      {% if item.is_index and _.index is none %}
+        {% set _.index = item %}
+      {% endif %}
+    {% endfor %}
+    {% set index = _.index %}
+    {% if (level == 1 and nav_item.active) or (level == 2 and parent.active and nav_item.pf_open) %}
+      {% set class = class ~ " md-nav__item--section" %}
+      {% set is_section = true %}
+    {% endif %}
+    <li class="{{ class }} md-nav__item--nested">
+      {% set checked = "checked" if nav_item.active %}
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="{{ path }}" {{ checked }}>
+      {% if not index %}
+        <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" {% if not is_section %}tabindex="0"{% endif %}>
+          {{ render_content(nav_item) }}
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      {% else %}
+        {% set class = "md-nav__link--active" if index == page %}
+        <div class="md-nav__link md-nav__container">
+          <a href="{{ index.url | url }}" class="md-nav__link {{ class }}" {% if index == page %}aria-current="page"{% endif %}>
+            {{ render_content(index, nav_item) }}
+          </a>
+          {% if nav_item.children | length > 1 %}
+            <label class="md-nav__link {{ class }}" for="{{ path }}" id="{{ path }}_label" {% if not is_section %}tabindex="0"{% endif %} aria-label="Pages of {{ nav_item.title | e }}">
+              <span class="md-nav__icon md-icon"></span>
+            </label>
+          {% endif %}
+        </div>
+      {% endif %}
+      <nav class="md-nav" data-md-level="{{ level }}" aria-label="{{ nav_item.title | e }}">
+        <label class="md-nav__title" for="{{ path }}">
+          <span class="md-nav__icon md-icon"></span>
+          {{ nav_item.title }}
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          {% for item in nav_item.children %}
+            {% if not index or item != index %}
+              {{ render(item, path ~ "_" ~ loop.index, level + 1, nav_item) }}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+    </li>
+  {% elif nav_item == page %}
+    <li class="{{ class }}">
+      {% set toc = page.toc %}
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      {% set first = toc | first %}
+      {% if first and first.level == 1 %}
+        {% set toc = first.children %}
+      {% endif %}
+      {% if toc %}
+        <label class="md-nav__link md-nav__link--active" for="__toc" title="On this page">
+          {{ render_content(nav_item) }}
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      {% endif %}
+      <a href="{{ nav_item.url | url }}" class="md-nav__link md-nav__link--active" aria-current="page">
+        {{ render_content(nav_item) }}
+      </a>
+      {% if toc %}
+        {% include "partials/toc.html" %}
+      {% endif %}
+    </li>
+  {% else %}
+    <li class="{{ class }}">
+      <a href="{{ nav_item.url | url }}" class="md-nav__link">
+        {{ render_content(nav_item) }}
+      </a>
+    </li>
+  {% endif %}
+{% endmacro %}

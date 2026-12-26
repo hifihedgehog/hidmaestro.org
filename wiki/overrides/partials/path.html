@@ -1,0 +1,16 @@
+{#- Where the page is, above its title. A group of the sidebar has no page of
+    its own, so it is a word here and not a link. -#}
+{% if page.ancestors %}
+  <nav class="md-path" aria-label="Breadcrumb">
+    <ol class="md-path__list">
+      {% for section in page.ancestors | reverse %}
+        {% set index = (section.children | first) %}
+        {% if index.is_index and index != page %}
+          <li class="md-path__item"><a href="{{ index.url | url }}" class="md-path__link">{{ section.title }}</a></li>
+        {% elif not index.is_index %}
+          <li class="md-path__item"><span class="pf-path__group">{{ section.title }}</span></li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

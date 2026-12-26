@@ -89,7 +89,8 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:description" content="%(description)s">
 <meta name="twitter:image" content="%(image)s">
 <meta name="twitter:image:alt" content="%(alt)s">
-<link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 %(styles)s
 <script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "move");</script>

@@ -1,5 +1,31 @@
 {% extends "base.html" %}
 
-{# The docs use the system's own Segoe UI Variable, as the app and the
-   site do, so no web font loads. stylesheets/extra.css sets the faces. #}
+{# The front page is named after the documentation, every other page after itself. #}
+{% set name = config.site_name if not page or page.is_homepage else (page.title | striptags) ~ " - HIDMaestro" %}
+{% block htmltitle %}<title>{{ name }}</title>{% endblock %}
+
+{# The docs use the system's own Segoe UI Variable, as the site does, so no web
+   font loads. stylesheets/extra.css sets the faces. #}
 {% block fonts %}{% endblock %}
+
+{% block extrahead %}
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  {% set picture = config.extra.preview %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HIDMaestro">
+  <meta property="og:title" content="{{ name | e }}">
+  <meta property="og:description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
+  {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:image" content="{{ picture.address }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ picture.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ picture.address }}">
+  <meta name="twitter:image:alt" content="{{ picture.alt }}">
+  {# The page under the pointer is fetched before the click. #}
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/docs/*"}, {"not": {"href_matches": "/docs/*.*"}}]}, "eagerness": "moderate"}]}</script>
+{% endblock %}

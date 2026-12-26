@@ -113,7 +113,7 @@ Each haptic pulse that a game plays reaches your code with the hand it was meant
 # Speed {speed}
 
 ## {latency} from your call to the game
-The median of 10,000 single presses, from SubmitState until XInput reads the button, with no sample over a millisecond. One command measures it on your PC: HIDMaestroTest.exe latency xbox-360-wired. [How it is measured](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md) is written down.
+The median of 10,000 single presses on a Lenovo Legion Pro 7, from SubmitState until XInput reads the button. It is the middle one of twelve runs, and no press in them took a millisecond. One command measures it on your PC: HIDMaestroTest.exe latency xbox-360-wired. [How it is measured](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md) is written down.
 
 ## Shared memory
 On the UMDF2 driver a report goes from your program to the driver through memory that both see, and every submit wakes the driver at once. There is no socket and no fixed interval in the way. The USB/IP driver uses a connection that never leaves the PC.

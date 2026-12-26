@@ -40,7 +40,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 - hidmaestro-how-it-works | How it works | Input goes one way, and what a game sends back comes the other way. | A diagram: your program on the left, HIDMaestro in the middle and the programs that read the controller on the right
 - hidmaestro-vr-controllers | VR controllers | A left and a right hand for SteamVR. | Two VR controllers, one drawn in light, one solid
 =
-- hidmaestro-latency | 35 µs in a frame | One input beside one frame at 240 frames a second. | The words 35 µs from your call to the game, over a bar in which the 35 µs are a thin glowing line
+- hidmaestro-latency | 82 µs in a frame | One input beside one frame at 240 frames a second. | The words 82 µs from your call to the game, over a bar in which the 82 µs are a thin glowing line
 - hidmaestro-performance | Every release beside the one before | 20 timed paths from 1.12.0 to 2.4.2, with 1.12.0 as 100%. | A chart with 20 lines over eight releases, most of them falling below 100 percent
 
 # Facts
@@ -55,7 +55,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 | Profiles | {profiles}, from {vendors} vendors | {ready} can be created as they are. {waits} carry names and IDs and wait for a descriptor |
 | Programs read | The name, the IDs, the layout and the bus of the real device | In DirectInput, XInput, SDL3, Raw Input, GameInput, Windows.Gaming.Input, Steam and browsers |
 | Comes back | Rumble, force feedback, trigger effects, lights and sound | As events, about 0.15 ms after the game writes |
-| Latency | {latency} | The median of 10,000 button presses, from the program's call until XInput reads the button |
+| Latency | {latency} | The median of 10,000 button presses on a Lenovo Legion Pro 7, from the program's call until XInput reads the button |
 | At once | No fixed limit | XInput itself reads four |
 | Drivers | Two | HIDMaestro's own runs in user mode. Controllers with sound, and every device on ARM64, use the host controller of usbip-win2, a signed kernel-mode driver that HIDMaestro carries |
 | Users install | Nothing | The drivers come out of the program. Creating a device takes administrator rights |

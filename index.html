@@ -159,7 +159,7 @@ ctx.LoadDefaultProfiles();</code></pre><p>All <span data-fact="profiles">344</sp
           <li class="s3"><pre><code><i>using var</i> pad = ctx.CreateController(
     ctx.GetProfile(<b>"xbox-360-wired"</b>)!);</code></pre><p>Windows gets an Xbox 360 controller, about 220 ms later.</p></li>
           <li class="s4"><pre><code>pad.SubmitState(<i>new</i> <u>HMGamepadState</u> {
-    Buttons = <u>HMButton</u>.A });</code></pre><p>A goes down. The game can read it about <span data-fact="latency">35 µs</span> after the call.</p></li>
+    Buttons = <u>HMButton</u>.A });</code></pre><p>A goes down. The game can read it about <span data-fact="latency">82 µs</span> after the call.</p></li>
         </ol>
         <p class="more"><a href="/docs/start/quickstart/">Quickstart<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
       </div>
@@ -307,13 +307,13 @@ ctx.LoadDefaultProfiles();</code></pre><p>All <span data-fact="profiles">344</sp
 <!-- One frame of a game and one input, to the same scale. -->
 <section class="speed" id="latency" aria-labelledby="speed-h">
   <div class="wrap">
-    <h2 class="speed-h" id="speed-h"><span class="speed-n"><span data-fact="latency-n">35</span> µs</span> <span class="t-1">from your call to the game.</span></h2>
-    <div class="ruler" data-pass=".95-.5" data-scene="grow:0-1" role="img" aria-label="A bar as long as one frame at 240 Hz, 4,167 microseconds. HIDMaestro’s 35 microseconds are its first 0.8 percent">
+    <h2 class="speed-h" id="speed-h"><span class="speed-n"><span data-fact="latency-n">82</span> µs</span> <span class="t-1">from your call to the game.</span></h2>
+    <div class="ruler" data-pass=".95-.5" data-scene="grow:0-1" role="img" aria-label="A bar as long as one frame at 240 Hz, 4,167 microseconds. HIDMaestro’s 82 microseconds are its first 2 percent">
       <div class="ruler-bar"><i class="ruler-in"></i></div>
-      <div class="ruler-words"><span>One input, <b>35 µs</b></span><span>One frame at 240 Hz, <b>4,167 µs</b></span></div>
+      <div class="ruler-words"><span>One input, <b>82 µs</b></span><span>One frame at 240 Hz, <b>4,167 µs</b></span></div>
     </div>
     <div class="speed-foot">
-      <p>The median of 10,000 single presses, from <code>SubmitState</code> until XInput reads the button. One command measures it on your PC: <code>HIDMaestroTest.exe latency xbox-360-wired</code>.</p>
+      <p>The median of 10,000 single presses on a Lenovo Legion Pro 7, from <code>SubmitState</code> until XInput reads the button. One command measures it on your PC: <code>HIDMaestroTest.exe latency xbox-360-wired</code>.</p>
       <p class="more"><a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md">How it is measured<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a> <a href="/performance.html">20 paths, release by release<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
     </div>
   </div>

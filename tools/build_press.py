@@ -293,7 +293,7 @@ def fact_sheet(top, date):
         out += ["", "", title, "-" * len(title), wrap(plain(text))]
     first, _, steps = S["Try it"].partition("\n1. ")
     out += ["", "", "Try it", "------", wrap(plain(first))] + [wrap(plain(l[3:]), l[:3], "   ") for l in ("1. " + steps).splitlines()]
-    out += ["", "", "Pictures", "--------", wrap(plain(S["Credit"]))] + [""] + [wrap("%s. %s" % (p["title"], p["caption"]), p["file"] + ".jpg\n    ", "    ").replace("\n     ", "\n    ", 1) for p in PICS]
+    out += ["", "", "Pictures", "--------", wrap(plain(S["Credit"]))] + [""] + ["%s.jpg\n%s" % (p["file"], wrap("%s. %s" % (p["title"], p["caption"]), "    ", "    ")) for p in PICS]
     out += ["", "", "Models and parts", "----------------",
             wrap("The controllers in the pictures are 3D models by hado (https://www.cgtrader.com/designers/hado) and 3doverstock (https://www.cgtrader.com/designers/3doverstock), bought on CGTrader under its Royalty Free License. The keyboard, the mouse, the tablet, the pen and the VR controllers are HIDMaestro's own."),
             wrap("HIDMaestro's user-mode driver follows the approach of DsHidMini by Nefarius Software Solutions (https://github.com/nefarius/DsHidMini). Its USB/IP devices use the host controller of usbip-win2 by Vadym Hrynchyshyn (https://github.com/vadimgrn/usbip-win2)."),

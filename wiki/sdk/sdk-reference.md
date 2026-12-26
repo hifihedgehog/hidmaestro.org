@@ -376,8 +376,11 @@ public struct HMGamepadState
 
 ### Axes
 
-Every axis goes from 0 to 1. A stick rests at 0.5, a trigger or pedal at 0. Axes you leave out are at
-rest, and axes the device does not have are ignored.
+Every axis goes from 0 to 1. A stick, a steering wheel and a rudder rest at 0.5, a trigger, a pedal
+and a throttle at 0. Axes you leave out are at rest, and axes the device does not have are ignored.
+
+0 is the low end of an axis. Many real wheels, the Logitech G29 among them, report a released pedal at
+the high end, so a program that drives one of those writes 1 for a released pedal.
 
 ```csharp
 state.Axes = new Dictionary<HMAxis, float>
@@ -543,8 +546,13 @@ driver look different to Windows on USB/IP.
 |---|---|---|
 | Gamepad | 2 | 2 |
 | Wheel with three pedals | 1: steering, and the clutch on its second axis | 2: accelerator and brake |
-| Pedals alone | 0 | 2 or 3 |
-| Joystick | 1 | 1 when it has a throttle |
+| Wheel with two pedals | 1: steering, with `HMAxis.None` as its second axis | 2: accelerator and brake |
+| Wheel with both pedals on one axis | 1: steering | 0: write the axis itself, Y on six Logitech wheels |
+| Pedals alone | 0 | 2, with a third pedal in `AsPedals()` |
+| Joystick | 1 | 2: throttle and rudder, where it has them |
+
+The Xbox 360 profiles list the controls XInput has: the left trigger first, which is the brake of the
+two racing wheels and the rudder of the flight stick.
 
 `Layout` describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: `HMGamepadLayout`, `HMWheelLayout`, `HMHotasLayout`, `HMPedalsLayout`,

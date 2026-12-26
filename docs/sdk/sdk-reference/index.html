@@ -2775,8 +2775,10 @@ minutes. <a href="../gamecube-adapter/">Wii U GameCube adapter</a> shows it in u
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="axes">Axes<a class="headerlink" href="#axes" title="Permanent link">¶</a></h3>
-<p>Every axis goes from 0 to 1. A stick rests at 0.5, a trigger or pedal at 0. Axes you leave out are at
-rest, and axes the device does not have are ignored.</p>
+<p>Every axis goes from 0 to 1. A stick, a steering wheel and a rudder rest at 0.5, a trigger, a pedal
+and a throttle at 0. Axes you leave out are at rest, and axes the device does not have are ignored.</p>
+<p>0 is the low end of an axis. Many real wheels, the Logitech G29 among them, report a released pedal at
+the high end, so a program that drives one of those writes 1 for a released pedal.</p>
 <div class="language-csharp highlight"><pre><span></span><code><span class="n">state</span><span class="p">.</span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="na">[HMAxis.X]</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mf">0.55f</span><span class="p">,</span>
@@ -3032,17 +3034,29 @@ driver look different to Windows on USB/IP.</p>
 <td>2: accelerator and brake</td>
 </tr>
 <tr>
+<td>Wheel with two pedals</td>
+<td>1: steering, with <code>HMAxis.None</code> as its second axis</td>
+<td>2: accelerator and brake</td>
+</tr>
+<tr>
+<td>Wheel with both pedals on one axis</td>
+<td>1: steering</td>
+<td>0: write the axis itself, Y on six Logitech wheels</td>
+</tr>
+<tr>
 <td>Pedals alone</td>
 <td>0</td>
-<td>2 or 3</td>
+<td>2, with a third pedal in <code>AsPedals()</code></td>
 </tr>
 <tr>
 <td>Joystick</td>
 <td>1</td>
-<td>1 when it has a throttle</td>
+<td>2: throttle and rudder, where it has them</td>
 </tr>
 </tbody>
 </table></div>
+<p>The Xbox 360 profiles list the controls XInput has: the left trigger first, which is the brake of the
+two racing wheels and the rudder of the flight stick.</p>
 <p><code>Layout</code> describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: <code>HMGamepadLayout</code>, <code>HMWheelLayout</code>, <code>HMHotasLayout</code>, <code>HMPedalsLayout</code>,
 <code>HMArcadeStickLayout</code> and eleven more.</p>

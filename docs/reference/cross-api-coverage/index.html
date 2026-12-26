@@ -2082,9 +2082,9 @@ on top of HIDMaestro’s device, as it does for a real one.</p>
 Rz and two sliders. A catalog profile carries the descriptor of the real device, so a game’s own
 bindings for that device fit.</p>
 <h3 id="the-triggers-of-an-xbox-controller">The triggers of an Xbox controller<a class="headerlink" href="#the-triggers-of-an-xbox-controller" title="Permanent link">¶</a></h3>
-<p>A real Xbox controller shows DirectInput both triggers on one axis, Z. Pressing one moves it up,
-pressing the other moves it down, and pressing both cancels out. <code>Windows.Gaming.Input</code> and browsers
-need two separate values.</p>
+<p>A real Xbox controller shows DirectInput both triggers on one axis, Z. The left trigger moves it up
+from the middle, the right one moves it down, and pressing both cancels out. <code>Windows.Gaming.Input</code>
+and browsers need two separate values.</p>
 <p>HIDMaestro’s Xbox profiles have both. Besides the combined Z axis, the report holds each trigger once
 more, on the HID axes Vx and Vy. Those are meant for velocities, and DirectInput does not list them.
 So a game that reads DirectInput sees the five axes of the real controller, and everything else gets
@@ -2255,7 +2255,7 @@ real one. On HIDMaestro’s own driver these readings differ:</p>
 </tr>
 <tr>
 <td><code class="pf-long">S40_<wbr/>Xbox_<wbr/>Combined_<wbr/>Trigger</code></td>
-<td>The combined Z axis and the two separate triggers of an Xbox 360 controller</td>
+<td>Every control of the Xbox 360 pads, wheels, flight stick and guitars, against what Windows’ own driver was measured to do</td>
 </tr>
 <tr>
 <td><code>S34_<wbr/>Trigger_<wbr/>Live_<wbr/>Check</code></td>

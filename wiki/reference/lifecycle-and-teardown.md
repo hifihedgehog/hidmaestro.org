@@ -88,7 +88,8 @@ was still reading gets an error, as with a real unplugged controller.
 A program that holds the device open and never reads from it costs time. Windows waits about 5 s before
 it refuses the question, and `Dispose` returns after about 7.5 s. Windows finishes the removal when
 that program closes the device. If you create a controller with the same identity before then, the
-create fails within about 2 s and says that a program still holds the old one.
+create can fail. It says so within about 2 s and names the reason, a program that still holds the old
+one.
 
 Software devices, such as mice and Xbox Series controllers, and controllers on the USB/IP driver need
 no question. No program can refuse their removal.

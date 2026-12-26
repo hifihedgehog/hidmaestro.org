@@ -187,7 +187,32 @@ These change something a program built on an earlier 2.x release can see.
 
 ### 2.4.4
 
+- The Z axis that both triggers of `xbox-360-wired`, `xbox-360-wireless` and `xbox-360-type2` move for DirectInput programs goes the way Windows' own driver moves it, on the UMDF2 driver too: 32768 at rest, up to 65408 with the left trigger and down to 128 with the right one. Earlier releases moved it down to 0 with the left trigger there and up to 65535 with the right one. XInput, `Windows.Gaming.Input` and GameInput read each trigger on its own and see no change. A DirectInput game set up around the old direction needs its triggers assigned again.
+- `HMProfile.Sticks`, `HMProfile.Triggers` and `HMProfile.AxisMap` name each control on the axis the real device has it on. A mapping made on one of these profiles needs the axes in the table assigned again:
+
+  | Profile | Through 2.4.3 | 2.4.4 |
+  |---|---|---|
+  | `logitech-driving-force-gt`, `logitech-formula-vibration`, `logitech-speed-force-wireless` | Accelerator Z, no brake | Accelerator Y, brake Z |
+  | `logitech-g920`, `logitech-g923-xbox` | Accelerator Rx, brake Ry, clutch Y | Accelerator Y, brake Z, clutch Rz |
+  | `logitech-g-pro-xbox` | Clutch Y | Clutch Rz |
+  | `logitech-g-pro-ps` | No pedals | Accelerator Z, brake Rz, clutch Y |
+  | `thrustmaster-t150`, `thrustmaster-t248`, `thrustmaster-t300rs-ps3-adv` | Accelerator Slider, brake Rz | Accelerator Rz, brake Y, clutch Slider |
+  | `steelseries-srws1` | No pedals | Accelerator Y, brake Z |
+  | `thrustmaster-t-rudder-pedals` | Rudder X | Rudder Z |
+  | `phoenixrc-pxrc` | Sticks X/Y, Z/Rz and Rx/Dial, throttle Z, rudder Rz | Sticks X/Y and Z/Rx, throttle Rz, rudder Ry |
+  | `xbox-360-wheel-v1` | Left trigger Z, right trigger Throttle | Left trigger, the brake, Throttle, and right trigger, the accelerator, Z |
+  | `xbox-360-wheel-v2` | Left trigger Z | Left trigger, the brake, Rz, and right trigger, the accelerator, Z. Both move the report's one Z |
+  | `xbox-360-flight-stick` | Left trigger Rx, right trigger Ry | Left trigger, the rudder, Rz, right trigger, the throttle, Z, and right stick, the hat on the stick, Rx/Ry |
+  | `amazon-luna-usb`, `sinput`, `joypad-generic-hid`, `p5general-activtor` | Third stick Rx/Ry | Left trigger Rx, right trigger Ry |
+  | `joypad-steam-input` | Triggers Vx and Vy, its accelerometer, and third stick Rx/Ry | Left trigger Rx, right trigger Ry |
+
+- Every steering wheel is in `Sticks`, where 16 were missing. A wheel with no clutch pedal has `HMAxis.None` as its `YAxis`. `logitech-g29-ps4`, `logitech-g920`, `logitech-g923-xbox`, `logitech-g-pro-xbox`, `thrustmaster-t300rs`, `thrustmaster-t80`, `thrustmaster-t-flight-hotas-4`, `thrustmaster-t-flight-hotas-one` and `razer-panthera-ps4` list no third stick any more, since the devices have none.
+- The whammy bar of `xbox-360-guitar-v1` and `xbox-360-guitar-v2` is on Slider and the tilt on Rz, XInput's right stick, and the pickup switch of the first one is on Dial, its left trigger, as Windows' own driver has them. The tilt is written like any stick's Y, 0 for up, 0.5 for a level neck and 1 for down, and the report holds it the way XInput does: 65535 for up, 32768 for level and 0 for down.
+- An axis the program leaves out of `Axes` rests where its control rests. A steering wheel, a rudder, a throttle base's mini stick and the sticks of pads whose layout lists none, such as `ibuffalo-snes`, `sega-mega-drive-mini` and `snk-neogeo-mini`, rest at the center, where they rested at the low end, full left or up. `joypad-generic-hid` and `p5general-activtor` rest with their triggers released, where they held them half pulled. The one axis both pedals of `logitech-driving-force`, `logitech-driving-force-pro`, `logitech-gt-force`, `logitech-momo-force`, `logitech-momo-racing` and `logitech-wingman-formula-gp` move rests at 0x7F, the device's value for two released pedals.
+- `HMGamepadStateHelpers.StandardAxes` with its default values gives the same report as an empty `Axes` on every profile. A rudder that is listed as a trigger goes from its center to its end, and a clutch that is listed as a stick's Y is released at 0.5 and pressed at 1.
+- An `axisMap` key can carry its usage page: `0x02BB` is the Simulation page's Throttle. A key up to `0xFF` is a usage of the Generic Desktop page, as before.
 - A profile that sends its `extendedReport` under a report ID its descriptor does not declare, or at another length than the descriptor gives that ID, is listed in `ProfileLoadIssues` as a `ModelProblem`, at `$.extendedReport.reportId` or `$.extendedReport.size`. It loads as before. No program receives such a report, and earlier releases said nothing.
+- `Dispose` removes a controller on the UMDF2 driver whose HID device another program keeps open without reading it. On Windows 11 build 26200.9974 that takes 7.6 seconds, and Windows itself waits 5.4 of them for the other program. 2.4.3 took 10.6 seconds there and left the failed device until the next create or cleanup.
 
 ### 2.4.3
 

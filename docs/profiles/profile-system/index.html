@@ -2289,7 +2289,7 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 </tr>
 <tr>
 <td><code>axisMap</code></td>
-<td>Which stick or trigger an axis is, where the SDK’s reading of the descriptor is wrong: <code>{ "0x32": "rightStickX" }</code></td>
+<td>Which stick or trigger an axis is, where the SDK’s reading of the descriptor is wrong: <code>{ "0x32": "rightStickX" }</code>. A key up to <code>0xFF</code> is a usage of the Generic Desktop page, and since 2.4.4 a longer one carries its page: <code>0x02BB</code> is the Simulation page’s Throttle</td>
 </tr>
 <tr>
 <td><code>triggerButtons</code></td>
@@ -2297,7 +2297,7 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 </tr>
 <tr>
 <td><code>triggerMode</code></td>
-<td><code>combined</code> or <code>separate</code>: whether the descriptor has both triggers on one axis. A note for programs</td>
+<td><code>combined</code> when both triggers move one axis, as on an Xbox 360 controller. It rests at its center. The trigger whose axis it is moves it up, the left one unless <code>axisMap</code> says otherwise, and the other moves it down. <code>separate</code> when each has its own</td>
 </tr>
 <tr>
 <td><code>layout</code></td>

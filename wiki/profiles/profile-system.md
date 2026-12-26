@@ -78,9 +78,9 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `descriptor` | The HID report descriptor as hex. A profile without one carries a device's names and IDs and cannot be created |
 | `nativeDescriptor` | The real device's descriptor, kept as a record where the profile's differs. Nothing reads it |
 | `buttonMap` | For each `HMButton` in order, the number of the descriptor's button. -1 leaves the button out. Sony's profiles use it to put A on Cross |
-| `axisMap` | Which stick or trigger an axis is, where the SDK's reading of the descriptor is wrong: `{ "0x32": "rightStickX" }` |
+| `axisMap` | Which stick or trigger an axis is, where the SDK's reading of the descriptor is wrong: `{ "0x32": "rightStickX" }`. A key up to `0xFF` is a usage of the Generic Desktop page, and since 2.4.4 a longer one carries its page: `0x02BB` is the Simulation page's Throttle |
 | `triggerButtons` | The numbers of the two buttons that go down when a trigger moves, as on a DualShock 4 |
-| `triggerMode` | `combined` or `separate`: whether the descriptor has both triggers on one axis. A note for programs |
+| `triggerMode` | `combined` when both triggers move one axis, as on an Xbox 360 controller. It rests at its center. The trigger whose axis it is moves it up, the left one unless `axisMap` says otherwise, and the other moves it down. `separate` when each has its own |
 | `layout` | What the device looks like: its sticks, triggers, buttons, pedals and haptics by role, for a mapping window. `HMProfile.Layout` reads it |
 | `sdlMapping` | A mapping line for SDL, for a gamepad SDL has no entry for |
 

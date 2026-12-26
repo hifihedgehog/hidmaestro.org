@@ -145,8 +145,8 @@ h3      { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.12; letter-s
 main { display: block; }
 .home main { margin-top: calc(-1 * var(--sh-h)); }
 
-.film { position: relative; --way: 128svh; --copy: 0; --whole: 0; --shift: 0; --say: 1; --rows: 1; }
-.move .film { height: calc(100svh + var(--way)); overflow-x: clip; }
+.film { position: relative; overflow-x: clip; --way: 128svh; --copy: 0; --whole: 0; --shift: 0; --say: 1; --rows: 1; }
+.move .film { height: calc(100svh + var(--way)); }
 .move .film.live { --say: 0; --rows: 0; }
 
 .film-stage {
@@ -269,6 +269,7 @@ main { display: block; }
 
 .picks {
     display: flex;
+    min-width: 0;   /* a fieldset is at least as wide as its contents, unless told */
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px;

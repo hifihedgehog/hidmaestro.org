@@ -132,6 +132,10 @@ program with HIDMaestro starts: the first `InstallDriver` or `CreateController` 
 that their owner is gone and removes them. `HMContext.RemoveAllVirtualControllers()` does the same
 when you call it. It never touches the controllers of a running program, your own included.
 
+A program that ends on an unhandled exception can remove its controllers in a handler of its own: dispose
+the context there. Do it before the handler waits, for example for a message box, because every controller
+keeps its last input until then.
+
 ### Cleaning up by hand
 
 ```cmd

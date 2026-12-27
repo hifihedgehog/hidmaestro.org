@@ -94,9 +94,10 @@ ctrl1.OutputReceived += (sender, packet) =>
 {
     if (packet.Source == HMOutputSource.XInput)
     {
-        // Five bytes of XInput rumble: command, size, low motor, high motor, reserved.
+        // Five bytes: controller, light, low motor, high motor, flags.
+        // Flag 0x01 without 0x02 sets the player light and leaves the motors alone.
         var bytes = packet.Data.Span;
-        if (bytes.Length >= 4)
+        if (bytes.Length >= 5 && (bytes[4] & 0x03) != 0x01)
             Console.WriteLine($"Xbox 360: low {bytes[2]:X2}, high {bytes[3]:X2}");
     }
 };
@@ -156,7 +157,8 @@ The state also has the touchpad, motion, battery and the DualShock 3's button pr
 For anything else, build the bytes yourself and call `SubmitRawReport`.
 
 You decide how often to send. The driver wakes for each state and sleeps between them,
-so a high rate costs no more than its own calls. PadForge sends 1,000 a second.
+so a high rate costs no more than its own calls. PadForge reads its input 1,000 times a
+second and sends each change at once.
 
 ---
 

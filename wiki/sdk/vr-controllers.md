@@ -24,6 +24,10 @@ hands.SubmitState(in state);            // both hands, once per frame
 HMVRHmdPose head = hands.GetHmdPose();
 ```
 
+`DurationSeconds` is what the game asked for, often a few milliseconds, and 0 for a single pulse. A
+rumble motor does not start in that time. Hold each pulse for at least 50 ms when you pass it on to
+one.
+
 ---
 
 ## What it needs

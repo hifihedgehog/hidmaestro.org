@@ -151,9 +151,9 @@ controller has its XInput slot by then. It needs administrator rights and an
 controller in slot 2 with another kind and want it to stay slot 2. The number must be free in this
 context.
 
-Call `FinalizeNames` once after you have created several controllers. Windows can give the
-first one another's name while it is still setting them up, and this call writes the names again
-when it is done.
+Call `FinalizeNames` once after you have created several controllers, and again after each one you
+add later. Windows can give the first one another's name while it is still setting them up, and this
+call writes the names again when it is done.
 
 A create waits up to 30 seconds while Windows is busy installing other devices. A Windows
 service must not call it from its start or control handler.
@@ -167,10 +167,10 @@ program or the computer, and a driver update. Games, SDL, Steam and GameInput ke
 settings for it.
 
 ```csharp
-using var pad = ctx.CreateController(profile, "slot0:" + profile.Id);
+using var pad = ctx.CreateController(profile, "myprogram:slot0:" + profile.Id);
 ```
 
-- Name the controller the way your program thinks of it, such as a slot and a profile. Spaces around the key are dropped, and upper and lower case count.
+- Begin the key with your program's name, because a key counts for the whole computer. Then name the controller the way your program thinks of it, such as a slot and a profile. Spaces around the key are dropped, and upper and lower case count.
 - One key belongs to one live controller on the whole computer. A second create with it throws `HMResourceInUseException` and leaves the first controller alone.
 - Another profile under the same key keeps the identity and becomes the new device.
 - Devices that a closed program left under the key are removed first.
@@ -577,6 +577,11 @@ HIDMaestro's own driver a copy of either whose descriptor Windows' Xbox driver c
 The Xbox 360 profiles list the controls XInput has: the left trigger first, which is the brake of the
 two racing wheels and the rudder of the flight stick.
 
+A clutch in `Sticks` is a pedal and rests at 0. A rudder in `Triggers` rests at 0.5. The one of
+`xbox-360-flight-stick` is XInput's left trigger and rests at 0. The layout names their axes: the pedal
+with the role `Clutch` in `AsWheel()`, `Rudder` in `AsJoystick()` and `AsFlightStick()`, `StickRudder`
+in `AsHotas()`, and the pedal with the role `Rudder` in `AsPedals()`.
+
 `Layout` describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: `HMGamepadLayout`, `HMWheelLayout`, `HMHotasLayout`, `HMPedalsLayout`,
 `HMArcadeStickLayout` and eleven more.
@@ -816,11 +821,21 @@ had made is gone.
 | Call or event | Thread |
 |---|---|
 | `InstallDriver`, `CreateController`, `Dispose` | Any. They wait for Windows, so keep them off a user interface thread |
-| `SubmitState` and the other submits | Any. The call takes less than a microsecond for a gamepad |
+| `SubmitState` and the other submits | Any. The call takes less than a microsecond for a gamepad. Some submits can wait, as described below the table |
 | `HMPort` calls | Any, also several at once |
 | `PublishPidPool` and the other force feedback calls | Any |
 | `HMDeviceExtractor` | Any |
 | `OutputReceived`, `OutputDecoded`, `KeyboardLedsChanged`, `HMPort.OutputChanged` | Raised on the SDK's output thread. Keep handlers short: it holds the last 64 packets |
+
+Some submits can wait until Windows has read what was sent before, for up to 200 ms:
+
+- Those to a controller whose `DeliversEveryReport` is true, such as a keyboard or a mouse.
+- On HIDMaestro's own driver, those to a controller that answers a game's commands, such as `switch-pro`. Its profile's `DeviceModelSource["protocol"]` is not `none`.
+- On HIDMaestro's own driver, those that press, hold or release the Guide button of a Bluetooth Xbox controller, for up to 100 ms.
+
+When three waits in a row have run out, the controller stops waiting until Windows reads it again. A
+program that drives several controllers from one loop submits to these on a thread of their own, so a
+wait holds up no other controller.
 
 An exception in a handler is caught. The other handlers still run, and with the environment variable
 `HIDMAESTRO_DIAG=1` it goes to the log.

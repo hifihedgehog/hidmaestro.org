@@ -197,7 +197,8 @@ An exception in a handler is caught, so that it cannot stop the others. Turn on 
 
 ### Every controller has the same name
 
-Call `HMContext.FinalizeNames()` once after you have created them all.
+Call `HMContext.FinalizeNames()` once after you have created them all, and again after each one you add
+later.
 
 ### Removing many takes long
 

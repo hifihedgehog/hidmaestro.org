@@ -12,7 +12,7 @@ moves the cursor.
 
 ```csharp
 var g502 = ctx.GetProfile("logitech-g502-hero")!;
-using var mouse = ctx.CreateController(g502, "mouse-1");
+using var mouse = ctx.CreateController(g502, "myprogram:mouse-1");
 mouse.SubmitMouse(new HMMouseState { X = 25, Y = -10, Buttons = HMMouseButtons.Left });
 mouse.SubmitMouse(new HMMouseState());
 
@@ -62,6 +62,11 @@ program that counts messages sees fewer than you sent. The movement adds up to t
 If your program disposes a keyboard or a mouse, exits, or ends on an unhandled exception with a key
 or a button down, HIDMaestro lets go of it first. Keys and buttons go up, movement stops, and an
 absolute pointer stays where it was. This works on both drivers, and there is nothing to call for it.
+
+On an unhandled exception HIDMaestro does this in a handler of its own, which it adds at your program's
+first `InstallDriver` or create. A handler you added before that runs first. While it waits, for example
+for a message box, a held key stays down and every controller keeps its last input. Dispose the context in
+it before it waits, or submit a state with nothing pressed.
 
 On the USB/IP driver `Dispose` leaves the device plugged in until 100 ms after the last input you
 sent, so Windows reads the release before the device goes. A device at rest that long goes at once.

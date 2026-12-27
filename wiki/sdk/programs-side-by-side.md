@@ -37,7 +37,7 @@ The create throws before it changes anything:
 ```csharp
 try
 {
-    using var controller = ctx.CreateController(profile, identityKey: "slot-1");
+    using var controller = ctx.CreateController(profile, identityKey: "myprogram:slot-1");
 }
 catch (HMResourceInUseException e)
 {
@@ -66,6 +66,22 @@ removes them.
 A helper of your own that opens the shared memory reads the
 names from `HMController.SectionNames`, because they carry the controller's number on the
 computer ([Shared memory protocol](../reference/shared-memory-protocol.md)).
+
+### Telling virtual controllers from real ones
+
+A program that lists the computer's controllers sees the virtual ones too, its own among them.
+Look at the controller's device and at the four nodes above it in the device tree, and ignore
+upper and lower case:
+
+| The controller runs on | What marks it |
+|---|---|
+| HIDMaestro's own driver | A hardware ID that contains `HIDMaestro`, other than `ROOT\HIDMAESTRO_UDE` |
+| The USB/IP driver | A USB device whose instance ID ends in `HM` and twelve hex digits, such as `USB\VID_054C&PID_0CE6\HM0123456789AB` |
+
+`ROOT\HIDMAESTRO_UDE` is the hardware ID of the USB/IP driver's virtual host controller. A real
+controller that another computer shares over USB/IP can hang below it as well, so it marks no controller
+by itself. `gamecube-adapter` and `steam-deck-composite` keep the serial number of the device they were
+copied from. For these two look for the host controller together with their vendor and product ID.
 
 ---
 

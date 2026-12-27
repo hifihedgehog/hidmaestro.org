@@ -92,6 +92,19 @@ events after it and no sound. While a handler runs, a newer volume replaces one 
 waits, and openings and closings are never merged. A change made just before `Dispose` is
 still raised.
 
+HIDMaestro hands the volume over and leaves the sound as it is, so your program applies it.
+`Function` is `speaker` for the output of a DualSense, `headset` for the output of a
+DualShock 4 and `microphone` for the input of both. `VolumeDb` has the range of the real
+device:
+
+| Controller | Output | Microphone |
+|---|---|---|
+| DualSense and DualSense Edge | -100 to 0 dB | 0 to 48 dB |
+| DualShock 4 | -73 to -1 dB | -23.25 to 24 dB |
+
+Taken as a factor, 48 dB multiplies the samples by 251. A program that scales its microphone
+sound takes the top of the range as 1.
+
 ### Sound as it arrives
 
 `FramesSubmitted` hands over the same bytes when Windows sends them, about 20 ms earlier
@@ -123,20 +136,19 @@ paused.
 
 ## Telling your own controller from a real one
 
-A composite controller is byte for byte a real Sony device, down to every ID a program can
-look at, so it carries no HIDMaestro mark of its own. A program that lists controllers sees
-its own virtual one among them.
-
-The mark is on the virtual host controller above it:
+A composite controller has the descriptors, names and IDs of the real Sony device, and a program
+that lists controllers sees its own virtual one among them. The mark is at the end of the USB
+device's instance ID, `HM` and twelve hex digits:
 
 ```
-ROOT\USB\0000   HardwareIds = ROOT\USBIP_WIN2\UDE
-                              ROOT\HIDMAESTRO_UDE
+USB\VID_054C&PID_0CE6\HM0123456789AB
 ```
 
-Walk up the device tree and look for `HIDMAESTRO` in the hardware IDs. From the
-controller's HID interface the node is four parents up, so a search of five levels finds
-it. A test for the service `usbip2_ude` would also match another program's USB/IP devices.
+From the controller's HID interface that device is two parents up. The virtual host controller, two
+more parents up, marks nothing by itself, because a real controller that another computer shares over
+USB/IP can hang below it as well. [Telling virtual controllers from real
+ones](programs-side-by-side.md#telling-virtual-controllers-from-real-ones) has the marks for both
+drivers.
 
 ---
 

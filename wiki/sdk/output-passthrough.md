@@ -19,27 +19,37 @@ Both run for a report that the profile describes. Use whichever suits you, or bo
 ## Named values
 
 ```csharp
-controller.OutputDecoded += (sender, e) =>
+controller.OutputDecoded += (sender, e) =>       // a DualShock 4
 {
-    if (e.Fields.TryGetValue("leftMotor", out var low)
-        && e.Fields.TryGetValue("rightMotor", out var high))
-    {
-        Console.WriteLine($"rumble: low {low}, high {high}");
-    }
-    if (e.Fields.TryGetValue("lightbar", out var rgb) && rgb is byte[] c)
-    {
+    // The flags say what the game set.
+    if (!e.Fields.TryGetValue("validFlag0", out var value) || value is not byte flags)
+        return;
+
+    if ((flags & 0x01) != 0)
+        Console.WriteLine($"rumble: low {e.Fields["leftMotor"]}, high {e.Fields["rightMotor"]}");
+    if ((flags & 0x02) != 0 && e.Fields["lightbar"] is byte[] c)
         Console.WriteLine($"lightbar: #{c[0]:X2}{c[1]:X2}{c[2]:X2}");
-    }
 };
 ```
 
 | Controllers | Values |
 |---|---|
 | DualSense and DualSense Edge | `leftMotor`, `rightMotor`, `leftTriggerEffect`, `rightTriggerEffect`, `lightbar`, `playerIndicator`, `muteLed`, `ledBrightness`, the volumes, and the flags that say which of them the game set |
-| DualShock 4 | `leftMotor`, `rightMotor`, `lightbar`, `flashOn`, `flashOff` and the volumes |
+| DualShock 4 | `leftMotor`, `rightMotor`, `lightbar`, `flashOn`, `flashOff`, the volumes, and the flags |
 | DualShock 3 | The two motors with their durations, and `ledBitmap` ([DualShock 3](dualshock-3.md#rumble-and-lights)) |
 | Switch Pro, Switch 2 Pro, Joy-Con and the N64 controller | `leftMotor` and `rightMotor`, worked out from Nintendo's own vibration data |
 | GameCube adapter | `port1.rumble` to `port4.rumble` |
+
+`Fields` holds every value of the report, also the ones the game did not set. On the Sony
+controllers the flags tell them apart. A report for the light bar alone has zeros for the
+motors, so read each value only when its flag is there:
+
+| Controllers | The motors are set | The light bar is set |
+|---|---|---|
+| DualSense and DualSense Edge | `validFlag0` has 0x01 or 0x02, or `validFlag2` has 0x04 | `validFlag1` has 0x04 |
+| DualShock 4 | `validFlag0` has 0x01 | `validFlag0` has 0x02 |
+
+On a DualSense, a report with none of the motor flags stops the rumble.
 
 A value's type follows the type its profile declares:
 
@@ -68,7 +78,7 @@ controller.OutputReceived += (sender, packet) =>
     var bytes = packet.Data.Span;
     switch (packet.Source, packet.ReportId)
     {
-        case (HMOutputSource.XInput, 0):
+        case (HMOutputSource.XInput, 0) when (bytes[4] & 0x03) != 0x01:   // not the light alone
             HandleRumble(low: bytes[2], high: bytes[3]);
             break;
         case (HMOutputSource.HidOutput, 0x02):       // DualSense
@@ -82,7 +92,7 @@ controller.OutputReceived += (sender, packet) =>
 
 | Source | Sent with | What `Data` holds |
 |---|---|---|
-| `XInput` | `XInputSetState` | Five bytes: command, size, low motor, high motor, reserved |
+| `XInput` | `XInputSetState`, and XInput's own call for the player light | Five bytes: controller, light, low motor, high motor, flags. Flag 0x02 sets the motors and 0x01 the light. With 0x01 alone the motors go on as they are, and their bytes are 0 |
 | `HidOutput` | `HidD_SetOutputReport`, `WriteFile`, DirectInput's force feedback | The report after its ID, which is in `ReportId` |
 | `HidFeature` | `HidD_SetFeature` | The same. DirectInput creates a force feedback effect this way |
 | `HidFeatureRead` | `HidD_GetFeature` | Nothing. A game asked for the report in `ReportId`, and the profile answered it |
@@ -165,6 +175,15 @@ A program that maps a DualSense over USB to one over Bluetooth can decode with o
 and encode with the other. `HMController.EncodeOutput` does the same for a stream of
 reports and advances the counter that Bluetooth reports carry. Both throw
 `InvalidOperationException` for a profile that does not describe its output.
+
+### A DualSense's trigger feedback
+
+A DualSense reports how its triggers stand against their effects, in bytes 41, 42 and 47 of
+its USB input report, counted from 0 after the report ID. Some games read them to learn that a
+trigger is held against its effect. `HMGamepadState` has no field for them. A program that passes
+`leftTriggerEffect` and `rightTriggerEffect` on to a real DualSense copies bytes 40 to 47 of the
+real controller's report into a report of its own. It sends that report whole, sticks and buttons
+included, with `SubmitRawReport`.
 
 ### What HIDMaestro leaves to you
 

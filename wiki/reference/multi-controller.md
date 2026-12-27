@@ -33,7 +33,7 @@ computer](coexistence.md#transport-index)).
 A controller that should be recognized again the next time gets a key of its own:
 
 ```csharp
-var pad = ctx.CreateController(profile, "player-1");
+var pad = ctx.CreateController(profile, "myprogram:player-1");
 ```
 
 Without a key its identity comes from the transport index, which can change when another program is
@@ -57,7 +57,7 @@ device can be registered at a time.
 
 `FinalizeNames` writes the names of all controllers once more. While Windows sets up the second
 controller it can give the first one a general name such as "Game Controller", and this puts the right
-one back.
+one back. Call it again after each controller you add later.
 
 For removing several at once see [Lifecycle and teardown](lifecycle-and-teardown.md#several-at-once).
 

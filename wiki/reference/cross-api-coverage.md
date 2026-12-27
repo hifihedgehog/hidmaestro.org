@@ -118,6 +118,11 @@ whose `Windows.Gaming.Input` lacks the setup class of a wired Xbox controller re
 ([XUSB companion](xusb-companion.md#on-a-wired-xbox-one-or-series-controller)). GameInput reads the
 controller's own product ID on both drivers.
 
+An Xbox 360 controller gives its input here to the program in front alone when Windows' own driver runs
+it, a real one as well as one on the USB/IP driver. On HIDMaestro's own driver a program in the
+background gets the input too. A wired Xbox One or Series controller reaches a program in the background
+on both drivers.
+
 ---
 
 ## The same on both drivers

@@ -129,8 +129,7 @@ reports on a clock.
 
 ## Limits
 
-- Headset sound, NFC, pairing, firmware updates and the magnetometer are not emulated.
-- A bulk read that a program abandons comes back as a success with old bytes, and so do the reads after it. SDL and Steam read only after they send a command, so neither meets this.
+Headset sound, NFC, pairing, firmware updates and the magnetometer are not emulated.
 
 ---
 

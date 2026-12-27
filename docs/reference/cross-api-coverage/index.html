@@ -1668,10 +1668,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-the-default-driver-differs-from-a-real-device" class="md-nav__link">
+  <a href="#the-same-on-both-drivers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where the default driver differs from a real device
+        The same on both drivers
       
     </span>
   </a>
@@ -1970,10 +1970,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-the-default-driver-differs-from-a-real-device" class="md-nav__link">
+  <a href="#the-same-on-both-drivers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where the default driver differs from a real device
+        The same on both drivers
       
     </span>
   </a>
@@ -2024,10 +2024,10 @@
                 
                   
 <h1 id="what-each-api-sees">What each API sees<a class="headerlink" href="#what-each-api-sees" title="Permanent link">¶</a></h1>
-<p class="pf-lede">One controller, read by DirectInput, XInput, SDL, browsers and Windows.Gaming.Input: what each of them gets, and where it comes from.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#xinput">XInput</a></li><li><a href="#directinput">DirectInput</a></li><li><a href="#sdl-and-hidapi">SDL and HIDAPI</a></li><li><a href="#browsers">Browsers</a></li><li><a href="#windowsgaminginput">Windows.Gaming.Input</a></li><li><a href="#where-the-default-driver-differs-from-a-real-device">Where the default driver differs from a real device</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<p class="pf-lede">One controller, read by DirectInput, XInput, SDL, browsers and Windows.Gaming.Input: what each of them gets, and where it comes from.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#xinput">XInput</a></li><li><a href="#directinput">DirectInput</a></li><li><a href="#sdl-and-hidapi">SDL and HIDAPI</a></li><li><a href="#browsers">Browsers</a></li><li><a href="#windowsgaminginput">Windows.Gaming.Input</a></li><li><a href="#the-same-on-both-drivers">The same on both drivers</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
 <figure class="pf-figure"><picture><source sizes="(min-width: 76.25em) 780px, (min-width: 60em) 70vw, 96vw" srcset="/assets/hero/dualsense-half-900.avif 900w, /assets/hero/dualsense-half-1400.avif 1400w, /assets/hero/dualsense-half-2200.avif 2200w, /assets/hero/dualsense-half-3200.avif 3200w" type="image/avif"/><img alt="A DualSense, one half drawn in lines of light and the other half solid" decoding="async" height="788" src="/assets/hero/dualsense-half.jpg" width="1400"/></picture></figure>
 <p>A game finds each controller once, whatever it reads it with.</p>
-<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2" style='--c2:"PlayStation, Switch, wheels, sticks";--c3:"Xbox 360";--c4:"Xbox One, Series, Elite, Adaptive"'>
+<div class="pf-table-frame"><table class="pf-table pf-table--4 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"PlayStation, Switch, wheels, sticks";--c3:"Xbox 360";--c4:"Xbox One, Series, Elite, Adaptive"'>
 <thead>
 <tr>
 <th>Read through</th>
@@ -2046,7 +2046,7 @@
 <tr>
 <td>DirectInput</td>
 <td>The axes and buttons of the real descriptor</td>
-<td>5 axes with both triggers on Z, 10 buttons</td>
+<td>A gamepad gives a game 5 axes with both triggers on Z, and 10 buttons</td>
 <td>5 axes with both triggers on Z, 16 buttons</td>
 </tr>
 <tr>
@@ -2085,10 +2085,16 @@ bindings for that device fit.</p>
 <p>A real Xbox controller shows DirectInput both triggers on one axis, Z. The left trigger moves it up
 from the middle, the right one moves it down, and pressing both cancels out. <code>Windows.Gaming.Input</code>
 and browsers need two separate values.</p>
-<p>HIDMaestro’s Xbox profiles have both. Besides the combined Z axis, the report holds each trigger once
-more, on the HID axes Vx and Vy. Those are meant for velocities, and DirectInput does not list them.
-So a game that reads DirectInput sees the five axes of the real controller, and everything else gets
-two triggers.</p>
+<p>HIDMaestro’s Xbox profiles have both. On HIDMaestro’s own driver the report of <code>xbox-360-wired</code>,
+<code>xbox-360-type2</code> and <code>xbox-360-wireless</code> holds each trigger once more besides the combined Z axis, on
+the HID axes Vx and Vy. Those are meant for velocities, and the joystick state a game reads through
+DirectInput has no place for them. So the game gets the five axes of the real controller, and
+<strong>Game Controllers</strong> (<code>joy.cpl</code>) shows the same five.</p>
+<p>DirectInput does count the two. A program that asks it for the number of axes is told 7, and finds
+“X Velocity” and “Y Velocity” in the list of objects. A real controller has 5 there, and so do the
+three profiles on the USB/IP driver. SDL’s raw input driver reads the two triggers from Vx and Vy.
+<code>Windows.Gaming.Input</code>, and Chrome and Edge through it, get them from
+<a href="../xusb-companion/">the XUSB companion</a>.</p>
 <h3 id="names">Names<a class="headerlink" href="#names" title="Permanent link">¶</a></h3>
 <p>The name in <strong>Game Controllers</strong> (<code>joy.cpl</code>) belongs to a vendor and product ID, not to one device.
 The SDK sets it while the controller exists and then puts the old one back.
@@ -2127,7 +2133,7 @@ a real one there:</p>
 </tbody>
 </table></div>
 <p>The computer needs no Bluetooth radio for this. The catalog has 26 Bluetooth profiles, 18 classic and
-8 Low Energy.</p>
+8 Low Energy. A USB profile has an ID at that place that says USB, and HIDAPI reads its bus there too.</p>
 <hr/>
 <h2 id="browsers">Browsers<a class="headerlink" href="#browsers" title="Permanent link">¶</a></h2>
 <p>Chrome and Edge choose the way they read a controller by its model. This is how Chromium’s source
@@ -2181,51 +2187,35 @@ DualSense, real or virtual.</p>
 <p>Your own IDs have no mapping either. For a profile built in code with the usual gamepad layout, the SDK
 adds one while the controller exists. The layout is two sticks on X, Y, Z and Rz, triggers on Rx and
 Ry, a hat and at least ten buttons.</p>
-<p>GameInput, Microsoft’s newest interface, reads the same devices and the same mappings.</p>
+<p>GameInput, Microsoft’s newest interface, reads the same devices and the same mappings. It keeps one
+entry for each device container, and takes a controller’s vendor and product ID from the name of its HID
+device. Since 2.4.4 every controller on HIDMaestro’s own driver has a container of its own and its IDs in
+that name, as a real one has. A game that is already running then sees a new controller, and reads its own
+vendor and product ID. Through 2.4.3 such a game did not see a controller without XInput until it was
+started again, and a game started later read 0000:0000 from a USB one.
+<a href="../swdevice-and-pnp/#two-ways-to-make-a-device">SwDevice and PnP</a> lists the devices with a container of
+their own.</p>
+<p>An Xbox 360 controller is one device to GameInput since 2.4.4, an Xbox 360 pad with two motors and the
+IDs 045E:028E, <code>xbox-360-wireless</code> too. With 2.4.3 GameInput listed an Xbox 360 pad twice, once as an
+Xbox One pad with trigger motors. On the USB/IP driver, where Windows’ own driver runs it,
+<code>xbox-360-wireless</code> is two devices there, the receiver as 045E:028E and the pad as 045E:02A1.</p>
+<p>A wired Xbox One or Series controller has its own product ID here, such as 0B12 for the Series X|S, where
+XInput and HID programs read 02FF. A real one reads the same way. On HIDMaestro’s own driver a Windows
+whose <code>Windows.Gaming.Input</code> lacks the setup class of a wired Xbox controller reads 02FF here too
+(<a href="../xusb-companion/#on-a-wired-xbox-one-or-series-controller">XUSB companion</a>). GameInput reads the
+controller’s own product ID on both drivers. Since 2.4.4 it also reads the version number of the seven
+wired profiles, <code>xbox-series-xs-bt</code> and <code>xbox-elite-v2-bt-v2</code> on HIDMaestro’s own driver, where it read 0.
+It reads 0 from the three classic Bluetooth ones, since a real one’s hardware IDs have no version number.</p>
+<p>An Xbox 360 controller gives its input here to the program in front alone when Windows’ own driver runs
+it, a real one as well as one on the USB/IP driver. On HIDMaestro’s own driver a program in the
+background gets the input too. A wired Xbox One or Series controller reaches a program in the background
+on both drivers.</p>
 <hr/>
-<h2 id="where-the-default-driver-differs-from-a-real-device">Where the default driver differs from a real device<a class="headerlink" href="#where-the-default-driver-differs-from-a-real-device" title="Permanent link">¶</a></h2>
+<h2 id="the-same-on-both-drivers">The same on both drivers<a class="headerlink" href="#the-same-on-both-drivers" title="Permanent link">¶</a></h2>
 <p>On the USB/IP driver Windows’ own drivers run the controller, so every program reads it as it reads the
-real one. On HIDMaestro’s own driver these readings differ:</p>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Difference";--c3:"Profiles"'>
-<thead>
-<tr>
-<th>What a program reads</th>
-<th>Difference</th>
-<th style="text-align: right;">Profiles</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The bus in HIDAPI</td>
-<td>“Unknown” in place of USB. SDL still says USB</td>
-<td style="text-align: right;">199</td>
-</tr>
-<tr>
-<td>The name in <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
-<td>The name of the controller, where Windows calls a real one “HID-compliant game controller”</td>
-<td style="text-align: right;">92</td>
-</tr>
-<tr>
-<td>Version numbers of an Xbox 360 controller</td>
-<td>HID version 0100 and XInput revision 0110, for 0000 and the controller’s own</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td>The product ID of a wired Xbox One or newer controller in <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
-<td><code>02FF</code>, the ID of its HID device</td>
-<td style="text-align: right;">7</td>
-</tr>
-<tr>
-<td>How a Bluetooth Xbox controller is connected, in XInput and <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
-<td>Wired</td>
-<td style="text-align: right;">5</td>
-</tr>
-</tbody>
-</table></div>
-<p>A program that needs the reading of the real device asks for the other driver:</p>
-<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"xbox-series-xs-bt"</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="n">HMBackend</span><span class="p">.</span><span class="n">Usbip</span><span class="p">);</span>
-</code></pre></div>
+real one. HIDMaestro’s own driver gives the same names, IDs, version numbers and connection, for all 247
+profiles that can be created. S115 compares both with a recorded list. <a href="../../start/platform-support/#what-differs-between-the-two">Platform support</a>
+has what is left.</p>
 <hr/>
 <h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -2238,7 +2228,7 @@ real one. On HIDMaestro’s own driver these readings differ:</p>
 <tbody>
 <tr>
 <td><code>S115_<wbr/>Identity_<wbr/>Fidelity</code></td>
-<td>Creates all 247 ready profiles and compares what HIDAPI, XInput, <code>Windows.<wbr/>Gaming.<wbr/>Input</code>, SDL and Chrome call them with a recorded list, on each driver</td>
+<td>Creates all 247 ready profiles and compares what HIDAPI, XInput, <code>Windows.<wbr/>Gaming.<wbr/>Input</code>, SDL and Chrome call them with a recorded list, and what GameInput lists for Xbox controllers and for controllers of other makers, on each driver</td>
 </tr>
 <tr>
 <td><code>S108_<wbr/>Bluetooth_<wbr/>Identity</code></td>
@@ -2259,7 +2249,7 @@ real one. On HIDMaestro’s own driver these readings differ:</p>
 </tbody>
 </table></div>
 <p><code>scripts/verify.py</code> in the repository reads running controllers through XInput, DirectInput, HIDAPI,
-GameInput and a browser, and compares the answers.</p>
+<code>Windows.Gaming.Input</code> and a browser, and compares the answers.</p>
 
 
 

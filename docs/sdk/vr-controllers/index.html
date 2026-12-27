@@ -2006,6 +2006,9 @@ where the headset is, so a game without VR can follow a lean of the head.</p>
 
 <span class="n">HMVRHmdPose</span><span class="w"> </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hands</span><span class="p">.</span><span class="n">GetHmdPose</span><span class="p">();</span>
 </code></pre></div>
+<p><code>DurationSeconds</code> is what the game asked for, often a few milliseconds, and 0 for a single pulse. A
+rumble motor does not start in that time. Hold each pulse for at least 50 ms when you pass it on to
+one.</p>
 <hr/>
 <h2 id="what-it-needs">What it needs<a class="headerlink" href="#what-it-needs" title="Permanent link">¶</a></h2>
 <p>SteamVR, which is free and present on almost every computer that plays PC VR. HIDMaestro

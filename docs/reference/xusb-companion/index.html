@@ -1432,6 +1432,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#on-a-wired-xbox-one-or-series-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a wired Xbox One or Series controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1847,6 +1858,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#on-a-wired-xbox-one-or-series-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a wired Xbox One or Series controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1934,29 +1956,49 @@
                 
                   
 <h1 id="xusb-companion">XUSB companion<a class="headerlink" href="#xusb-companion" title="Permanent link">¶</a></h1>
-<p class="pf-lede"><code>HMXInput.dll</code>, the second driver of an Xbox 360 controller, gives it the interface that XInput reads.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#which-controllers-have-one">Which controllers have one</a></li><li><a href="#how-programs-find-it">How programs find it</a></li><li><a href="#the-requests">The requests</a></li><li><a href="#input">Input</a></li><li><a href="#rumble">Rumble</a></li><li><a href="#its-process">Its process</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
+<p class="pf-lede"><code>HMXInput.dll</code>, the second driver of an Xbox 360 controller, gives it the interface that XInput reads.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#which-controllers-have-one">Which controllers have one</a></li><li><a href="#how-programs-find-it">How programs find it</a></li><li><a href="#on-a-wired-xbox-one-or-series-controller">On a wired Xbox One or Series controller</a></li><li><a href="#the-requests">The requests</a></li><li><a href="#input">Input</a></li><li><a href="#rumble">Rumble</a></li><li><a href="#its-process">Its process</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
 <h2 id="which-controllers-have-one">Which controllers have one<a class="headerlink" href="#which-controllers-have-one" title="Permanent link">¶</a></h2>
 <p>The ten Xbox 360 profiles have it, and so does any profile of your own with
 <code>"xinput": { "via": "xusbCompanion" }</code>, whatever its vendor ID is
 (<a href="../../profiles/profile-system/#xinput">the <code>xinput</code> block</a>). Xbox One and newer controllers get their
-slot from Windows’ own <code>xinputhid.sys</code>. On the USB/IP driver there is no companion. The controller is
+slot from Windows’ own <code>xinputhid.sys</code>. The seven wired ones have a companion for <code>Windows.Gaming.Input</code>
+alone (<a href="#on-a-wired-xbox-one-or-series-controller">below</a>). On the USB/IP driver there is no companion. The controller is
 an Xbox 360 USB device there, and Windows’ <code>xusb22.sys</code> serves it.</p>
 <p>A real Xbox 360 controller is one device for XInput and HID, because its driver is a bus driver in the
 kernel. A user-mode driver cannot create child devices, and <code>mshidumdf.sys</code> keeps XUSB requests away
 from a user-mode HID driver. So the companion is a second device, <code>SWD\HIDMAESTRO\&lt;token&gt;</code>. It has
 the controller’s <a href="../swdevice-and-pnp/#stable-device-identity">identity</a> and reads its
-<a href="../shared-memory-protocol/">shared memory</a>.</p>
+<a href="../shared-memory-protocol/">shared memory</a>. Since 2.4.4 the controller’s HID device stands below it, as a
+real one’s stands below the device of <code>xusb22.sys</code>, and both are in the controller’s own container.</p>
 <hr/>
 <h2 id="how-programs-find-it">How programs find it<a class="headerlink" href="#how-programs-find-it" title="Permanent link">¶</a></h2>
 <p>XInput looks for devices with the interface <code>{EC87<wbr/>F1E3-C13<wbr/>B-4100-B5<wbr/>F7-8<wbr/>B84D54260CB}</code>. The
 companion registers it when it starts.</p>
 <p><code>Windows.Gaming.Input</code> lists a device if its class is on a fixed list, or if the name <code>xinputhid</code>
-stands in the <code>UpperFilters</code> of the device or of one above it. The companion’s class is <code>System</code>,
-which is not on the list, so its INF writes that name. The filter driver itself does not load on a
-<code>System</code> device. The name is enough.</p>
-<p>The controller’s HID device carries the same name. <code>Windows.Gaming.Input</code> then makes no gamepad of its
-own from it and leaves it to the companion. So a game finds the controller once, with input and
-rumble. Under the class <code>XnaComposite</code>, which is on the list, it would find two.</p>
+stands in the <code>UpperFilters</code> of the device or of one above it. Since 2.4.4 the companion has the class
+that Windows gives a real Xbox 360 controller, <code>XnaComposite</code>, <code>{D61<wbr/>CA365-5<wbr/>AF4-4486-998<wbr/>B-9DB4734<wbr/>C6CA3}</code>.
+It is on the list, and Device Manager shows the companion under “Xbox 360 Peripherals”.
+<code>Windows.Gaming.Input</code> counts the HID device below the companion to the same controller. So a game finds
+the controller once, with input and rumble.</p>
+<p>GameInput keeps one entry for each container. It lists the controller once, as an Xbox 360 pad with two
+motors. In 2.4.3 the HID device was beside the companion and in another container, and GameInput listed
+an Xbox 360 pad twice, once as an Xbox One pad with trigger motors.</p>
+<hr/>
+<h2 id="on-a-wired-xbox-one-or-series-controller">On a wired Xbox One or Series controller<a class="headerlink" href="#on-a-wired-xbox-one-or-series-controller" title="Permanent link">¶</a></h2>
+<p>Windows gives a real one two devices. <code>Windows.Gaming.Input</code> reads the first, with the controller’s own
+product ID, such as 0B12 for the Series X|S. XInput and HID programs read the HID device below it, with
+02FF. <code>Windows.Gaming.Input</code> leaves that HID device out, because a device above it has the setup class
+<code>XboxComposite</code>, <code>{05f5cfe2-4733-4950-a6bb-07aad01a3a84}</code>.</p>
+<p>Since 2.4.4 the seven wired profiles have the same arrangement. A software device of that class without a
+driver, <code>SWD\<wbr/>HIDMAESTRO_<wbr/>GIP\<wbr/>&lt;token&gt;</code>, is above the controller’s own device, and a companion beside it
+gives <code>Windows.Gaming.Input</code> the product ID. The companion refuses the kind of handle XInput opens, so
+the controller keeps the one XInput slot of its HID device. Rumble that reaches the companion comes to
+your program as the output report <code>xinputhid.sys</code> writes for the same request.</p>
+<p>This companion also has the name <code>xinputhid</code> in its <code>UpperFilters</code>. GameInput takes the controller for an
+Xbox One pad by it, with a motor in each trigger. The filter driver itself attaches only to HID devices.</p>
+<p>The SDK looks for the class in the computer’s <code>Windows.<wbr/>Gaming.<wbr/>Input.dll</code>. A Windows whose library lacks
+it would list the controller twice. The controller has no companion there, and <code>Windows.Gaming.Input</code>
+reads 02FF.</p>
 <hr/>
 <h2 id="the-requests">The requests<a class="headerlink" href="#the-requests" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Code";--c3:"Answer"'>
@@ -2024,12 +2066,14 @@ rumble. Under the class <code>XnaComposite</code>, which is on the list, it woul
 <code>xusb22.sys</code> and compared with real controllers.</p>
 <p>The first four answers come from the profile. The model
 <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/models/xusb-companion.json"><code>profiles/<wbr/>models/<wbr/>xusb-companion.json</code></a>
-holds a wired gamepad’s bytes and the places where a profile’s own subtype, flags, battery and IDs go.
+holds a wired gamepad’s bytes and the places where a profile’s own subtype, flags, battery, IDs and
+revision go.
 So <code>xbox-360-wheel-v1</code> says it is a wheel and <code>xbox-360-wireless</code> that it is wireless.</p>
 <hr/>
 <h2 id="input">Input<a class="headerlink" href="#input" title="Permanent link">¶</a></h2>
 <p>The SDK writes each input twice, as the profile’s own report and in a 14-byte form for the companion.
-The companion turns that form into the state:</p>
+Since 2.4.4 it makes that form of a frame from <code>SubmitRawReport</code> too, from the frame’s own fields.
+The companion turns it into the state:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
 <thead>
 <tr>
@@ -2074,6 +2118,10 @@ The companion turns that form into the state:</p>
 <td>23</td>
 <td>Zeros</td>
 </tr>
+<tr>
+<td>28</td>
+<td>1 while the Share button of a wired Series controller is down, otherwise 0 (since 2.4.4)</td>
+</tr>
 </tbody>
 </table></div>
 <p><code>GET_STATE</code> answers at once. <code>WAIT_FOR_INPUT</code> stays open until the state changes. The SDK wakes the
@@ -2093,7 +2141,7 @@ to the next controller.</p>
 <h2 id="its-process">Its process<a class="headerlink" href="#its-process" title="Permanent link">¶</a></h2>
 <p>Each companion runs in a <code>WUDFHost.exe</code> of its own, at high priority, for the reason the HID driver has
 one (<a href="../architecture-overview/#processes-and-rights">Architecture overview</a>). An Xbox 360 controller
-therefore has two such processes.</p>
+therefore has two such processes, and so has a wired Xbox One or Series controller.</p>
 <hr/>
 <h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
 <p>S60 checks the battery and light answers byte by byte and through XInput and SDL. S109 creates all ten

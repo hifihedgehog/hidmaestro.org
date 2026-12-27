@@ -2644,6 +2644,8 @@ catalog profiles without a descriptor have <code>IsDeployable</code> false.</p>
 </table></div>
 <h3 id="hmdriverversionexception"><code>HMDriver<wbr/>Version<wbr/>Exception</code><a class="headerlink" href="#hmdriverversionexception" title="Permanent link">¶</a></h3>
 <p>The driver on the computer is newer than your SDK and no longer serves it. Update the SDK.</p>
+<p>When the message names a program built on an older release, that program set its own driver up while your
+controller was being created. Create the controller again, and Windows installs your SDK’s driver for it.</p>
 <h3 id="any-other-invalidoperationexception">Any other <code>Invalid<wbr/>Operation<wbr/>Exception</code><a class="headerlink" href="#any-other-invalidoperationexception" title="Permanent link">¶</a></h3>
 <p>The message says what Windows did not do. These are the most common ones:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -2709,7 +2711,8 @@ sends rumble to the first XInput slot.</p>
 <hr/>
 <h2 id="several-controllers">Several controllers<a class="headerlink" href="#several-controllers" title="Permanent link">¶</a></h2>
 <h3 id="every-controller-has-the-same-name">Every controller has the same name<a class="headerlink" href="#every-controller-has-the-same-name" title="Permanent link">¶</a></h3>
-<p>Call <code>HMContext.<wbr/>FinalizeNames()</code> once after you have created them all.</p>
+<p>Call <code>HMContext.<wbr/>FinalizeNames()</code> once after you have created them all, and again after each one you add
+later.</p>
 <h3 id="removing-many-takes-long">Removing many takes long<a class="headerlink" href="#removing-many-takes-long" title="Permanent link">¶</a></h3>
 <p>Windows removes one device at a time, in your program and across programs, so the total is the sum of all
 (<a href="../reference/multi-controller/">Several controllers</a>).</p>

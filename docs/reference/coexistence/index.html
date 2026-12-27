@@ -2111,8 +2111,8 @@ that has ended.</p>
 context when nobody else uses that number, and otherwise it is the lowest free one. These follow it:</p>
 <ul>
 <li>the names of the shared memory and its events, which <code>HMController.<wbr/>SectionNames</code> returns</li>
-<li>the serial number the HID device reports, such as <code>HM-CTL-0003</code></li>
-<li>one byte of the Bluetooth address that a DualSense or Switch Pro Controller answers with</li>
+<li>on the UMDF2 driver the serial number of a profile without the key <a href="../../profiles/profile-system/#the-serial-number"><code>serialNumber</code></a>, such as <code>HM-CTL-0003</code></li>
+<li>one byte of the Bluetooth address that a DualSense or Switch Pro Controller answers with. Over Bluetooth that address is its serial number too</li>
 <li>the bus ID of a controller on the USB/IP driver, such as <code>1-4</code> for index 3</li>
 <li>the identity of a controller without a key, such as <code>HM_0003</code>, and with it the device path</li>
 </ul>
@@ -2347,6 +2347,16 @@ driver noted about it, and by the registry entries its creates write.</p>
 <p>On the newer driver its controllers keep input and output and lose the answers to feature requests. A
 PlayStation controller then has no calibration, pairing or firmware data, and over Bluetooth a DualSense
 or DualShock 4 sends no extended report.</p>
+<p>Older programs also write into Windows’ records of devices. A program on 2.4.4 keeps two such changes off
+its own controllers:</p>
+<ul>
+<li>1.12.0 points Windows’ driver service at its own driver with every create. When a newer program then
+  created a controller the computer had seen before, the create could fail with
+  <code>HMDriver<wbr/>Version<wbr/>Exception</code>. Windows now installs the newest driver on such a record.</li>
+<li>A program on 1.3.16 to 2.4.3 that makes an Xbox 360 controller writes the name <code>xinputhid</code> into the
+  records of other controllers too. A program that starts later then does not find those through
+  <code>Windows.Gaming.Input</code>. The program they belong to takes the name off again as it appears.</li>
+</ul>
 <p>The remedy is to move every program to 2.0.0 or later. <a href="../../start/migration/">Moving from 1.x</a> lists
 what changes.</p>
 <hr/>

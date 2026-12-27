@@ -2140,8 +2140,9 @@ exited, and read the exit code. Code 2 means that another program uses HIDMaestr
 it in place, or ask the user to close that program and run the tool again. Code 3 needs no
 restart now: the remaining files go at the next one.</p>
 <h3 id="behind-a-settings-button">Behind a settings button<a class="headerlink" href="#behind-a-settings-button" title="Permanent link">¶</a></h3>
-<p>Show what <code>HMUninstall.Preview()</code> returns, then call <code>HMUninstall.Run()</code>. Tell the user
-that other programs on the computer lose the driver until they next start.</p>
+<p>Show what <code>HMUninstall.Preview()</code> returns, then call <code>HMUninstall.Run()</code>. When the status is
+<code>Blocked</code>, name the programs in the report and ask the user to close them. A program that is
+closed needs no warning: it installs the driver again when it next creates a controller.</p>
 <hr/>
 <h2 id="what-a-removal-does">What a removal does<a class="headerlink" href="#what-a-removal-does" title="Permanent link">¶</a></h2>
 <p>It reads everything first, removes in this order, reads the computer again, and reports
@@ -2172,7 +2173,7 @@ each item.</p>
 </tr>
 <tr>
 <td>5. DeviceOverrides keys</td>
-<td>A <code>root#VID_<wbr/>xxxx&amp;PID_yyyy</code> key goes when a catalog profile made it, it holds only HIDMaestro’s value, and no other driver’s device uses it</td>
+<td>A <code>root#VID_<wbr/>xxxx&amp;PID_yyyy</code> key of a release through 2.4.3 goes when it holds only HIDMaestro’s value and no other driver’s device uses it. Later releases write none</td>
 </tr>
 <tr>
 <td>6. SteamVR</td>

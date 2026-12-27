@@ -2004,8 +2004,9 @@
 <h1 id="swdevice-and-pnp">SwDevice and PnP<a class="headerlink" href="#swdevice-and-pnp" title="Permanent link">¶</a></h1>
 <p class="pf-lede">How a virtual controller comes to exist in Windows, and what gives it the same identity every time.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#the-devices-of-a-controller">The devices of a controller</a></li><li><a href="#two-ways-to-make-a-device">Two ways to make a device</a></li><li><a href="#stable-device-identity">Stable device identity</a></li><li><a href="#how-a-software-device-is-made-and-removed">How a software device is made and removed</a></li><li><a href="#which-devices-a-cleanup-may-take">Which devices a cleanup may take</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></details>
 <h2 id="the-devices-of-a-controller">The devices of a controller<a class="headerlink" href="#the-devices-of-a-controller" title="Permanent link">¶</a></h2>
-<p>On HIDMaestro’s UMDF2 driver a controller is one device, and an Xbox 360 controller is two. Below it is
-the HID device that programs open. These are the devices of controller number 0 for five profiles:</p>
+<p>On HIDMaestro’s UMDF2 driver a controller is one device, an Xbox 360 controller is two, and a wired Xbox
+One or Series controller is three. Below it is the HID device that programs open. These are the devices
+of controller number 0 for six profiles:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Device";--c3:"What it is"'>
 <thead>
 <tr>
@@ -2017,18 +2018,18 @@ the HID device that programs open. These are the devices of controller number 0 
 <tbody>
 <tr>
 <td><code>dualsense</code></td>
-<td><code>ROOT\<wbr/>HIDClass\<wbr/>HM_0000</code></td>
-<td>HIDMaestro’s driver</td>
+<td><code class="pf-long">SWD\<wbr/>VID_<wbr/>054C&amp;PID_<wbr/>0CE6\<wbr/>HM_0000</code></td>
+<td>HIDMaestro’s driver on a software device</td>
 </tr>
 <tr>
 <td></td>
-<td><code class="pf-long">HID\<wbr/>HIDCLASS\<wbr/>1&amp;74102611&amp;0&amp;0000</code></td>
+<td><code class="pf-long">HID\<wbr/>VID_<wbr/>054C&amp;PID_<wbr/>0CE6\<wbr/>1&amp;74102611&amp;0&amp;0000</code></td>
 <td>The HID device</td>
 </tr>
 <tr>
 <td><code>dualsense-bt</code></td>
-<td><code class="pf-long">ROOT\<wbr/>{00001124-0000-1000-8000-00805f9b34fb}_<wbr/>VID&amp;0002054c_<wbr/>PID&amp;0ce6\<wbr/>HM_0000</code></td>
-<td>HIDMaestro’s driver, under a Bluetooth name</td>
+<td><code class="pf-long">SWD\<wbr/>{00001124-0000-1000-8000-00805f9b34fb}_<wbr/>VID&amp;0002054c_<wbr/>PID&amp;0ce6\<wbr/>HM_0000</code></td>
+<td>HIDMaestro’s driver on a software device, under a Bluetooth name</td>
 </tr>
 <tr>
 <td><code>logitech-g502-hero</code></td>
@@ -2042,42 +2043,64 @@ the HID device that programs open. These are the devices of controller number 0 
 </tr>
 <tr>
 <td><code>xbox-360-wired</code></td>
-<td><code class="pf-long">ROOT\<wbr/>VID_<wbr/>045E&amp;PID_<wbr/>028E&amp;IG_<wbr/>00\HM_0000</code></td>
-<td>HIDMaestro’s driver</td>
+<td><code>SWD\<wbr/>HIDMAESTRO\<wbr/>HM_0000</code></td>
+<td>The <a href="../xusb-companion/">XUSB companion</a>, a software device of the class Windows gives a real Xbox 360 controller</td>
 </tr>
 <tr>
 <td></td>
-<td><code class="pf-long">HID\<wbr/>VID_<wbr/>045E&amp;PID_<wbr/>028E&amp;IG_<wbr/>00\1&amp;74102611&amp;0&amp;0000</code></td>
+<td><code class="pf-long">SWD\<wbr/>VID_<wbr/>045E&amp;PID_<wbr/>028E&amp;REV_<wbr/>0114&amp;IG_<wbr/>00\HM_0000</code></td>
+<td>Below it, HIDMaestro’s driver on a software device</td>
+</tr>
+<tr>
+<td></td>
+<td><code class="pf-long">HID\<wbr/>VID_<wbr/>045E&amp;PID_<wbr/>028E&amp;REV_<wbr/>0114&amp;IG_<wbr/>00\1&amp;74102611&amp;0&amp;0000</code></td>
 <td>The HID device</td>
+</tr>
+<tr>
+<td><code>xbox-series-xs</code></td>
+<td><code class="pf-long">SWD\<wbr/>HIDMAESTRO_<wbr/>GIP\<wbr/>HM_0000</code></td>
+<td>A software device without a driver, of the class Windows gives a wired Xbox controller</td>
+</tr>
+<tr>
+<td></td>
+<td><code class="pf-long">SWD\<wbr/>HIDMAESTRO_<wbr/>VID&amp;045E_<wbr/>PID&amp;0B12_<wbr/>VID_<wbr/>045E_<wbr/>PID_<wbr/>02FF&amp;IG_<wbr/>00\HM_0000</code></td>
+<td>Below it, HIDMaestro’s driver on a software device</td>
+</tr>
+<tr>
+<td></td>
+<td><code class="pf-long">HID\<wbr/>HIDMAESTRO_<wbr/>VID&amp;045E_<wbr/>PID&amp;0B12_<wbr/>VID_<wbr/>045E_<wbr/>PID_<wbr/>02FF&amp;IG_<wbr/>00\1&amp;74102611&amp;0&amp;0000</code></td>
+<td>The HID device, with Windows’ own <code>xinputhid.sys</code></td>
 </tr>
 <tr>
 <td></td>
 <td><code>SWD\<wbr/>HIDMAESTRO\<wbr/>HM_0000</code></td>
-<td>The XUSB companion, a software device</td>
+<td>The XUSB companion, <a href="../xusb-companion/#on-a-wired-xbox-one-or-series-controller">for <code>Windows.<wbr/>Gaming.<wbr/>Input</code></a></td>
 </tr>
 <tr>
-<td><code>xbox-series-xs</code></td>
-<td><code class="pf-long">SWD\<wbr/>HIDMAESTRO_<wbr/>VID_<wbr/>045E_<wbr/>PID_<wbr/>02FF&amp;IG_<wbr/>00\HM_0000</code></td>
-<td>HIDMaestro’s driver on a software device</td>
+<td><code>xbox-series-xs-bt</code></td>
+<td><code class="pf-long">SWD\<wbr/>{00001812-0000-1000-8000-00805f9b34fb}_<wbr/>Dev_<wbr/>VID&amp;02045e_<wbr/>PID&amp;0b13_<wbr/>REV&amp;0523_<wbr/>000000000000\<wbr/>HM_0000</code></td>
+<td>HIDMaestro’s driver on a software device, with Windows’ own <code>xinputhid.sys</code></td>
 </tr>
 <tr>
 <td></td>
-<td><code class="pf-long">HID\<wbr/>HIDMAESTRO_<wbr/>VID_<wbr/>045E_<wbr/>PID_<wbr/>02FF&amp;IG_<wbr/>00\1&amp;74102611&amp;0&amp;0000</code></td>
-<td>The HID device, with Windows’ own <code>xinputhid.sys</code></td>
+<td><code class="pf-long">HID\<wbr/>{00001812-0000-1000-8000-00805f9b34fb}&amp;Dev&amp;VID_<wbr/>045e&amp;PID_<wbr/>0b13&amp;REV_<wbr/>0523&amp;000000000000&amp;IG_<wbr/>00\1&amp;74102611&amp;0&amp;0000</code></td>
+<td>The HID device</td>
 </tr>
 </tbody>
 </table></div>
 <p>A descriptor with several top-level collections gives several HID devices, each with <code>&amp;ColNN</code> after
 the name.</p>
 <p>On the USB/IP driver the controller is a USB device under the virtual host controller, such as
-<code>USB\<wbr/>VID_<wbr/>054C&amp;PID_<wbr/>0CE6\<wbr/>&lt;serial number&gt;</code>. Windows builds everything below it, as for a real one.</p>
+<code>USB\<wbr/>VID_<wbr/>054C&amp;PID_<wbr/>0CE6\<wbr/>&lt;serial number&gt;</code>. Windows builds everything below it, as for a real one. The number
+in this name is HIDMaestro’s or the profile’s <code>serialString</code>. A program that asks the HID device gets the
+one a real device gives, where the profile <a href="../../profiles/profile-system/#the-serial-number">names it</a>.</p>
 <hr/>
 <h2 id="two-ways-to-make-a-device">Two ways to make a device<a class="headerlink" href="#two-ways-to-make-a-device" title="Permanent link">¶</a></h2>
 <p>Windows has two functions for a device without hardware. <code>Setup<wbr/>DiCreate<wbr/>Device<wbr/>InfoW</code> makes one under
 <code>ROOT</code>. <code>SwDeviceCreate</code> makes a <em>software device</em> under <code>SWD</code>, and only this one takes a
 <em>container ID</em>, the value that says which devices belong to one piece of hardware. A device under
 <code>ROOT</code> is always in the computer’s own container, like the keyboard built into a laptop.</p>
-<p>Three kinds of device need a container of their own and are therefore software devices:</p>
+<p>These devices need a container of their own and are therefore software devices:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
@@ -2091,8 +2114,12 @@ the name.</p>
 <td>XInput numbers a controller in the computer’s container from the second slot on. With its own container the first controller gets slot 0, and four fill all four slots</td>
 </tr>
 <tr>
-<td>The XUSB companion</td>
-<td>The same, for the Xbox 360 profiles</td>
+<td>Xbox 360</td>
+<td>The same in XInput. GameInput makes one controller of its two devices, because they share the container</td>
+</tr>
+<tr>
+<td>Every other gamepad, wheel and stick, and every keyboard</td>
+<td>GameInput keeps one entry for each container. A game that is already running does not see a controller in the computer’s container until it is started again</td>
 </tr>
 <tr>
 <td>A mouse, or a keyboard with a mouse part</td>
@@ -2100,15 +2127,26 @@ the name.</p>
 </tr>
 </tbody>
 </table></div>
-<p>All others are made under <code>ROOT</code>, which takes fewer steps.</p>
-<p>The two devices of an Xbox 360 controller are in two containers. Games still find one controller. Only
-the companion holds an XInput slot, and <code>Windows.Gaming.Input</code> leaves the HID device to it
-(<a href="../xusb-companion/">XUSB companion</a>).</p>
+<p>A touchscreen, a touchpad or a pen that a program builds is made under <code>ROOT</code>.</p>
+<p>The two devices of an Xbox 360 controller are in one container, and so are the three of a wired Xbox One
+or Series controller. Games find one controller. Only the companion of an Xbox 360 controller holds an
+XInput slot, and <code>Windows.Gaming.Input</code> counts the HID device below it to the same controller
+(<a href="../xusb-companion/">XUSB companion</a>). Through 2.4.3 the device with HIDMaestro’s driver was under <code>ROOT</code>,
+beside the companion and in the computer’s container.</p>
 <h3 id="what-the-names-do">What the names do<a class="headerlink" href="#what-the-names-do" title="Permanent link">¶</a></h3>
 <p><code>&amp;IG_00</code> marks an Xbox controller. HIDAPI, SDL and Chrome skip a HID device with it in its path, because
 they read that controller through XInput. Without it they would list the controller twice.</p>
 <p>In <code>VID_045E_PID_02FF&amp;IG_00</code> an underscore stands where hardware IDs have <code>&amp;</code>. Windows registers a
-software device named <code>VID_…&amp;PID_…&amp;IG_…</code> and never starts it.</p>
+software device named <code>VID_…&amp;PID_…&amp;IG_…</code> and never starts it. With a version number between, it
+starts one. An Xbox 360 controller has such a name, <code>VID_<wbr/>045E&amp;PID_<wbr/>028E&amp;REV_<wbr/>0114&amp;IG_00</code>.</p>
+<p>GameInput takes a controller’s vendor and product ID from the name of its HID device. The HID device of a
+real USB controller with one interface is named <code>VID_vvvv&amp;PID_pppp</code>, and a USB profile’s has the same name
+since 2.4.4. A wired Xbox One or Series controller has its own IDs first in its name for that reason. The
+version number comes from the first hardware ID of the device above, <code>root\<wbr/>VID_<wbr/>vvvv&amp;PID_<wbr/>pppp&amp;REV_rrrr</code>
+for a USB profile. Through 2.4.3 a USB profile’s name was <code>HIDCLASS</code>, and GameInput read 0000:0000 and
+version 0. For an Xbox 360 controller GameInput takes the version number from the companion’s first
+hardware ID. The seven wired Xbox One and Series profiles, <code>xbox-series-xs-bt</code> and <code>xbox-elite-v2-bt-v2</code>
+have one in theirs since 2.4.4. The three classic Bluetooth Xbox profiles have none, like a real one.</p>
 <p>A Bluetooth profile has the name that a real Bluetooth device has at that place, so programs that read
 the path find the right IDs:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Name";--c3:"Parts"'>
@@ -2132,6 +2170,9 @@ the path find the right IDs:</p>
 </tr>
 </tbody>
 </table></div>
+<p>A Bluetooth Low Energy Xbox controller has the name of a real one’s Bluetooth node there,
+<code>{00001812-…}_<wbr/>Dev_<wbr/>VID&amp;ssvvvv_<wbr/>PID&amp;pppp_<wbr/>REV&amp;rrrr_<wbr/>000000000000</code>. On every Bluetooth Xbox controller
+<code>xinputhid.sys</code> makes the HID device’s name from the name of the device above it, with <code>&amp;IG_00</code> at the end.</p>
 <hr/>
 <h2 id="stable-device-identity">Stable device identity<a class="headerlink" href="#stable-device-identity" title="Permanent link">¶</a></h2>
 <p>A controller has a key: the one your program passes to <code>CreateController</code>, or its number on the
@@ -2169,8 +2210,8 @@ Windows.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The first bytes of the container ID spell <code>HID0MAES</code>. A profile with the serial number of a real
-device keeps that number, with its last digits changed for each controller.</p>
+<p>The first bytes of the container ID spell <code>HID0MAES</code>. A profile with a <code>serialString</code> keeps that number,
+with its last digits changed for each controller.</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
 <tr>
@@ -2189,7 +2230,7 @@ device keeps that number, with its last digits changed for each controller.</p>
 </tr>
 <tr>
 <td>Steam, for a controller on the USB/IP driver</td>
-<td>The USB serial number</td>
+<td>The serial number of the HID device, or the USB serial number where it has none</td>
 </tr>
 <tr>
 <td>DirectInput</td>
@@ -2213,8 +2254,13 @@ the path changes. So the SDK writes the value first:</p>
 </ul>
 <p>Windows keeps the record of a removed device, and the next controller with the same key takes it over.</p>
 <h3 id="when-a-path-changes">When a path changes<a class="headerlink" href="#when-a-path-changes" title="Permanent link">¶</a></h3>
-<p>An update that gives a device another parent changes its path once. That was 2.4.2 for Bluetooth
-profiles and 2.4.3 for USB mice. 2.4.3 also gave every mouse a new container ID.</p>
+<p>An update that gives a device another parent changes its path once. On HIDMaestro’s own driver that was
+2.4.2 for Bluetooth profiles and 2.4.3 for USB mice and USB keyboards with a mouse part. 2.4.4 did it for
+every other USB profile, the Xbox 360 ones among them, and for four Bluetooth Xbox profiles, all but
+<code>xbox-series-xs-bt</code>.</p>
+<p>A device that moves into a container of its own gets a new container ID with it. 2.4.3 gave every mouse
+one, and 2.4.4 every other controller and keyboard but the Xbox One, Series, Elite and Adaptive ones,
+which had theirs before.</p>
 <p>A version before 2.0.0 could leave a record behind on which no HID device starts. The controller then
 takes the next free path, <code>1&amp;74102611&amp;1</code> to <code>1&amp;74102611&amp;3</code>.</p>
 <hr/>
@@ -2241,21 +2287,24 @@ and each removal of a software device.</p>
 </table></div>
 <p>It prints each step it reaches. The SDK waits up to 90 seconds for a create or a removal on a busy
 computer, and 8 seconds for the close at its end.</p>
-<p>The software device goes first, and its HID devices go with it. The SDK then waits until Windows has
+<p>The software device goes first, and its HID devices go with it. A software device that stands below
+another one goes before that one. The SDK then waits until Windows has
 taken the device out of its tree. <a href="../lifecycle-and-teardown/">Lifecycle and teardown</a> has the order
 and the times.</p>
 <hr/>
 <h2 id="which-devices-a-cleanup-may-take">Which devices a cleanup may take<a class="headerlink" href="#which-devices-a-cleanup-may-take" title="Permanent link">¶</a></h2>
-<p>Names that begin with <code>SWD\HIDMAESTRO</code> are HIDMaestro’s alone. The others, such as <code>ROOT\HIDClass</code> or
-the Bluetooth names, can hold devices of other programs. There a cleanup takes a device only when its
-hardware IDs name HIDMaestro. In both cases it first checks that no running program holds the
-controller (<a href="../coexistence/">How programs share a computer</a>).</p>
+<p>Names that begin with <code>SWD\HIDMAESTRO</code> are HIDMaestro’s alone. The others, such as
+<code>SWD\VID_054C&amp;PID_0CE6</code>, <code>ROOT\HIDClass</code> or the Bluetooth names, can hold devices of other programs.
+There a cleanup takes a device only when its hardware IDs name HIDMaestro. In both cases it first checks
+that no running program holds the controller (<a href="../coexistence/">How programs share a computer</a>).</p>
 <hr/>
 <h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
 <p>Four of the <a href="../testing-and-verification/">115 scenarios</a> check the identity. S58 checks the values that
 come from a key. S59 takes one controller of each kind through five lives and compares its paths,
 container ID, DirectInput GUID, SDL path and serial number. S108 reads every Bluetooth profile as
-hidapi and SDL do, and S115 compares what five readers call each profile on each driver.</p>
+hidapi and SDL do. S115 compares what five readers call each profile on each driver, and checks that
+GameInput lists a controller once, under its own IDs, in a game that already runs and in one that
+starts later.</p>
 <p>The <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/INTERNALS.md#stable-device-identity-across-lives">measurements</a>
 behind this page are in the repository.</p>
 

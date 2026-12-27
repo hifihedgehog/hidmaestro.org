@@ -1213,6 +1213,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a-copy-of-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A copy of an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1898,6 +1909,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a-copy-of-an-xbox-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A copy of an Xbox controller
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2101,6 +2123,47 @@ without a profile of your own, use the <a href="../../sdk/oem-name-override/">OE
 <p>The copy drops what belonged to the old format, such as the button map and the extra reports.
 <code>DeviceModel("none")</code> drops the DualShock 4’s own answers too. Give the copy IDs of its own at the
 same time. Steam and SDL read a DualShock 4 by its IDs and expect the real report behind them.</p>
+<h3 id="a-copy-of-an-xbox-controller">A copy of an Xbox controller<a class="headerlink" href="#a-copy-of-an-xbox-controller" title="Permanent link">¶</a></h3>
+<p>Windows’ own driver for Xbox One and newer controllers reads one layout alone:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Control</th>
+<th>What it reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sticks</td>
+<td>16 bits from 0 on X, Y, Rx and Ry</td>
+</tr>
+<tr>
+<td>Triggers</td>
+<td>0 to 1023 on Z and Rz</td>
+</tr>
+<tr>
+<td>D-pad</td>
+<td>A hat from 1 to 8</td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td>At least ten, in the original’s order</td>
+</tr>
+</tbody>
+</table></div>
+<p>A descriptor from <code>HidDescriptorBuilder</code> has another one. Its hat counts from 0, for example. So a copy
+of an Xbox One or Series controller, on a cable or over Bluetooth, keeps the original’s report format on
+HIDMaestro’s own driver when you give it such a descriptor. You fill your own format, with <code>SubmitState</code>
+or as raw frames, and the SDK carries it over. XInput reads the copy like the original, and a Bluetooth
+one stays wireless (since 2.4.4).</p>
+<p>HID programs are shown the 16-byte report format of Windows’ driver on such a copy, whatever your
+descriptor says. With every other controller, an Xbox 360 one among them, they read your descriptor.</p>
+<p>Your own format counts there when it has that one layout: a button map or an axis map of your own on the
+original’s descriptor, or another controller’s descriptor that has it. A copy of a Bluetooth controller
+then reads as wired. <code>Build</code> writes this into the copy. A file you write by hand with both a
+<code>bluetoothHid</code> block and such a descriptor needs <code>"backend": "usbip"</code> in the block
+(<a href="../profile-system/#xinput">XInput</a>). On the USB/IP driver every copy is the original’s USB or Bluetooth
+device.</p>
 <hr/>
 <h2 id="start-from-nothing">Start from nothing<a class="headerlink" href="#start-from-nothing" title="Permanent link">¶</a></h2>
 <h3 id="a-gamepad">A gamepad<a class="headerlink" href="#a-gamepad" title="Permanent link">¶</a></h3>

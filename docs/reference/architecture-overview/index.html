@@ -2076,7 +2076,7 @@ a USB controller on a virtual host controller, from the same shared memory, and 
 HIDMaestro’s own drivers runs.</p>
 <hr/>
 <h2 id="the-parts">The parts<a class="headerlink" href="#the-parts" title="Permanent link">¶</a></h2>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="3" style='--c2:"Where it runs"'>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Where it runs";--c3:"What it does"'>
 <thead>
 <tr>
 <th>Part</th>
@@ -2097,13 +2097,13 @@ HIDMaestro’s own drivers runs.</p>
 </tr>
 <tr>
 <td><code>HMXInput.dll</code></td>
-<td>In another <code>WUDFHost.exe</code>, for Xbox 360 profiles</td>
-<td>The <a href="../xusb-companion/">XInput slot</a></td>
+<td>In another <code>WUDFHost.exe</code>, for Xbox 360 profiles and wired Xbox One and Series ones</td>
+<td>The <a href="../xusb-companion/">XInput slot</a> of the first, and what <code>Windows.<wbr/>Gaming.<wbr/>Input</code> reads from the others</td>
 </tr>
 <tr>
 <td><code>hmswd.exe</code></td>
-<td>For a moment at each create and removal</td>
-<td>Makes software devices</td>
+<td>For a moment, inside a create, a removal or the install of the USB/IP driver</td>
+<td>Makes and removes software devices, and puts the USB/IP driver on its device</td>
 </tr>
 <tr>
 <td><code>usbip2_ude.sys</code></td>
@@ -2141,14 +2141,18 @@ It gives Windows the descriptor the SDK wrote. A thread waits for frames and com
 Windows has open. Output, feature requests and names go through it as well.
 <a href="../umdf2-driver-internals/">UMDF2 driver internals</a> describes it.</p>
 <h3 id="the-xusb-companion">The XUSB companion<a class="headerlink" href="#the-xusb-companion" title="Permanent link">¶</a></h3>
-<p>An Xbox 360 profile gets a second device whose driver, <code>HMXInput.dll</code>, holds the XInput slot. It
+<p>An Xbox 360 profile gets a second device whose driver, <code>HMXInput.dll</code>, holds the XInput slot. The HID
+device stands below it, as a real one’s stands below Windows’ own driver. The companion
 reads the same shared memory and answers the requests of <code>xinput1_4.dll</code>. Xbox One and newer profiles
-have no use for it, because Windows’ own <code>xinputhid.sys</code> gives them their slot.</p>
+get their slot from Windows’ own <code>xinputhid.sys</code>. The seven wired ones have a companion too, which gives
+<code>Windows.Gaming.Input</code> the controller’s own product ID.</p>
 <h3 id="hmswdexe"><code>hmswd.exe</code><a class="headerlink" href="#hmswdexe" title="Permanent link">¶</a></h3>
-<p>A small program in C that calls <code>SwDeviceCreate</code>. The SDK starts it for three kinds of device: the
-Xbox One family, the companion, and mice. It prints each step it reaches, so the SDK can tell a slow
-create from a stuck one. <a href="../swdevice-and-pnp/">SwDevice and PnP</a> says why these devices are software
-devices.</p>
+<p>A small program in C that calls <code>SwDeviceCreate</code>. The SDK starts it for every device on its own driver
+but a touchscreen, a touchpad or a pen. It prints each step it reaches, so the SDK can tell a slow create
+from a stuck one.
+<a href="../swdevice-and-pnp/">SwDevice and PnP</a> says why these devices are software devices.</p>
+<p>It also puts the USB/IP driver on its device when that driver is installed. HIDMaestro keeps no process
+beside your program: each run of <code>hmswd.exe</code> ends with the call that started it.</p>
 <h3 id="the-profiles">The profiles<a class="headerlink" href="#the-profiles" title="Permanent link">¶</a></h3>
 <p>A profile is data. It can describe <a href="../../profiles/report-formats/">reports, commands and whole USB devices</a>,
 and the SDK has no code for a single device.</p>
@@ -2176,12 +2180,12 @@ and the SDK has no code for a single device.</p>
 <tr>
 <td><code>WUDFHost.exe</code> for the companion</td>
 <td>LocalService</td>
-<td>One more for each Xbox 360 profile</td>
+<td>One more for each Xbox 360 controller and each wired Xbox One or Series one</td>
 </tr>
 <tr>
 <td><code>hmswd.exe</code></td>
 <td>Administrator, like your program</td>
-<td>Ends by itself</td>
+<td>Ends with the create, the removal or the install that started it</td>
 </tr>
 </tbody>
 </table></div>

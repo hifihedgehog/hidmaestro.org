@@ -2054,7 +2054,8 @@ reports on a clock.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
 <ul>
 <li>Headset sound, NFC, pairing, firmware updates and the magnetometer are not emulated.</li>
-<li>A bulk read that a program abandons comes back as a success with old bytes, and so do the reads after it. SDL and Steam read only after they send a command, so neither meets this.</li>
+<li>Read whole 64-byte packets from the second interface. A read of fewer than 64 bytes that a program gives up can still return old bytes.</li>
+<li>Both profiles give HIDMaestro’s own serial number, where a real controller gives <code>00</code>. PadForge’s SDL finds the second interface of a controller by that number, and it could not tell apart two controllers that both give <code>00</code>.</li>
 </ul>
 <hr/>
 <h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>

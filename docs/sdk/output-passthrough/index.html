@@ -833,6 +833,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#a-dualsenses-trigger-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A DualSense&rsquo;s trigger feedback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-hidmaestro-leaves-to-you" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1896,6 +1907,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#a-dualsenses-trigger-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A DualSense&rsquo;s trigger feedback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-hidmaestro-leaves-to-you" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1983,17 +2005,16 @@ later, on two events:</p>
 <p>Both run for a report that the profile describes. Use whichever suits you, or both.</p>
 <hr/>
 <h2 id="named-values">Named values<a class="headerlink" href="#named-values" title="Permanent link">¶</a></h2>
-<div class="language-csharp highlight"><pre><span></span><code><span class="n">controller</span><span class="p">.</span><span class="n">OutputDecoded</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">controller</span><span class="p">.</span><span class="n">OutputDecoded</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w">       </span><span class="c1">// a DualShock 4</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Fields</span><span class="p">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="s">"leftMotor"</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">low</span><span class="p">)</span>
-<span class="w">        </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Fields</span><span class="p">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="s">"rightMotor"</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">high</span><span class="p">))</span>
-<span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"rumble: low {low}, high {high}"</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Fields</span><span class="p">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="s">"lightbar"</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">rgb</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rgb</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
-<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The flags say what the game set.</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">e</span><span class="p">.</span><span class="n">Fields</span><span class="p">.</span><span class="n">TryGetValue</span><span class="p">(</span><span class="s">"validFlag0"</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="k">value</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="n">flags</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"rumble: low {e.Fields["</span><span class="n">leftMotor</span><span class="s">"]}, high {e.Fields["</span><span class="n">rightMotor</span><span class="s">"]}"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x02</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Fields</span><span class="p">[</span><span class="s">"lightbar"</span><span class="p">]</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
 <span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"lightbar: #{c[0]:X2}{c[1]:X2}{c[2]:X2}"</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
 <span class="p">};</span>
 </code></pre></div>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -2010,7 +2031,7 @@ later, on two events:</p>
 </tr>
 <tr>
 <td>DualShock 4</td>
-<td><code>leftMotor</code>, <code>rightMotor</code>, <code>lightbar</code>, <code>flashOn</code>, <code>flashOff</code> and the volumes</td>
+<td><code>leftMotor</code>, <code>rightMotor</code>, <code>lightbar</code>, <code>flashOn</code>, <code>flashOff</code>, the volumes, and the flags</td>
 </tr>
 <tr>
 <td>DualShock 3</td>
@@ -2026,6 +2047,31 @@ later, on two events:</p>
 </tr>
 </tbody>
 </table></div>
+<p><code>Fields</code> holds every value of the report, also the ones the game did not set. On the Sony
+controllers the flags tell them apart. A report for the light bar alone has zeros for the
+motors, so read each value only when its flag is there:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"The motors are set";--c3:"The light bar is set"'>
+<thead>
+<tr>
+<th>Controllers</th>
+<th>The motors are set</th>
+<th>The light bar is set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DualSense and DualSense Edge</td>
+<td><code>validFlag0</code> has 0x01 or 0x02, or <code>validFlag2</code> has 0x04</td>
+<td><code>validFlag1</code> has 0x04</td>
+</tr>
+<tr>
+<td>DualShock 4</td>
+<td><code>validFlag0</code> has 0x01</td>
+<td><code>validFlag0</code> has 0x02</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a DualSense, a report with none of the motor flags stops the rumble.</p>
 <p>A value’s type follows the type its profile declares:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -2069,7 +2115,7 @@ damaged, and <code>CrcChecked</code> says whether there was one to compare.</p>
 <span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">Span</span><span class="p">;</span>
 <span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">packet</span><span class="p">.</span><span class="n">Source</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">ReportId</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">XInput</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">):</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">XInput</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">bytes</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x03</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">:</span><span class="w">   </span><span class="c1">// not the light alone</span>
 <span class="w">            </span><span class="n">HandleRumble</span><span class="p">(</span><span class="n">low</span><span class="p">:</span><span class="w"> </span><span class="n">bytes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">high</span><span class="p">:</span><span class="w"> </span><span class="n">bytes</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span>
 <span class="w">            </span><span class="k">break</span><span class="p">;</span>
 <span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">HMOutputSource</span><span class="p">.</span><span class="n">HidOutput</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">):</span><span class="w">       </span><span class="c1">// DualSense</span>
@@ -2090,8 +2136,8 @@ damaged, and <code>CrcChecked</code> says whether there was one to compare.</p>
 <tbody>
 <tr>
 <td><code>XInput</code></td>
-<td><code>XInputSetState</code></td>
-<td>Five bytes: command, size, low motor, high motor, reserved</td>
+<td><code>XInputSetState</code>, and XInput’s own call for the player light</td>
+<td>Five bytes: controller, light, low motor, high motor, flags. Flag 0x02 sets the motors and 0x01 the light. With 0x01 alone the motors go on as they are, and their bytes are 0</td>
 </tr>
 <tr>
 <td><code>HidOutput</code></td>
@@ -2193,6 +2239,13 @@ returns the report a real controller of that profile expects, checksum included:
 and encode with the other. <code>HMController.<wbr/>EncodeOutput</code> does the same for a stream of
 reports and advances the counter that Bluetooth reports carry. Both throw
 <code>Invalid<wbr/>Operation<wbr/>Exception</code> for a profile that does not describe its output.</p>
+<h3 id="a-dualsenses-trigger-feedback">A DualSense’s trigger feedback<a class="headerlink" href="#a-dualsenses-trigger-feedback" title="Permanent link">¶</a></h3>
+<p>A DualSense reports how its triggers stand against their effects, in bytes 41, 42 and 47 of
+its USB input report, counted from 0 after the report ID. Some games read them to learn that a
+trigger is held against its effect. <code>HMGamepadState</code> has no field for them. A program that passes
+<code>leftTriggerEffect</code> and <code>rightTriggerEffect</code> on to a real DualSense copies bytes 40 to 47 of the
+real controller’s report into a report of its own. It sends that report whole, sticks and buttons
+included, with <code>SubmitRawReport</code>.</p>
 <h3 id="what-hidmaestro-leaves-to-you">What HIDMaestro leaves to you<a class="headerlink" href="#what-hidmaestro-leaves-to-you" title="Permanent link">¶</a></h3>
 <p>It hands over what the game sent and stops there. Sending it to a real controller, mixing
 several force feedback effects into one force, and turning a wheel’s force into the rumble

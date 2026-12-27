@@ -941,6 +941,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sound and haptics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sound-as-it-arrives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sound as it arrives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microphone-and-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microphone and streams
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1819,6 +1847,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sound and haptics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sound-as-it-arrives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sound as it arrives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microphone-and-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microphone and streams
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,11 +2035,50 @@ without one.</p>
 <span class="p">};</span>
 </code></pre></div>
 <p><code>FramesReceived</code> runs on the thread that keeps the device’s clock and brings a few
-milliseconds of sound each time. Copy the data and return. The other events run on a
-thread of their own, in the order Windows made the changes, so a slow handler delays the
+milliseconds of sound each time, when the device has played them. Copy the data and
+return. <code>StreamingChanged</code> and <code>ControlChanged</code> run on a thread of their own, in the order Windows made the changes, so a slow handler delays the
 events after it and no sound. While a handler runs, a newer volume replaces one that still
 waits, and openings and closings are never merged. A change made just before <code>Dispose</code> is
 still raised.</p>
+<p>HIDMaestro hands the volume over and leaves the sound as it is, so your program applies it.
+<code>Function</code> is <code>speaker</code> for the output of a DualSense, <code>headset</code> for the output of a
+DualShock 4 and <code>microphone</code> for the input of both. <code>VolumeDb</code> has the range of the real
+device:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Output";--c3:"Microphone"'>
+<thead>
+<tr>
+<th>Controller</th>
+<th>Output</th>
+<th>Microphone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DualSense and DualSense Edge</td>
+<td>-100 to 0 dB</td>
+<td>0 to 48 dB</td>
+</tr>
+<tr>
+<td>DualShock 4</td>
+<td>-73 to -1 dB</td>
+<td>-23.25 to 24 dB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Taken as a factor, 48 dB multiplies the samples by 251. A program that scales its microphone
+sound takes the top of the range as 1.</p>
+<h3 id="sound-as-it-arrives">Sound as it arrives<a class="headerlink" href="#sound-as-it-arrives" title="Permanent link">¶</a></h3>
+<p><code>FramesSubmitted</code> hands over the same bytes when Windows sends them, about 20 ms earlier
+under Windows’ own audio driver. It is there for a program that plays the stream on another
+device, such as the haptics of a real controller:</p>
+<div class="language-csharp highlight"><pre><span></span><code><span class="n">audio</span><span class="p">.</span><span class="n">Output</span><span class="p">.</span><span class="n">FramesSubmitted</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">output</span><span class="p">,</span><span class="w"> </span><span class="n">pcm</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">realPad</span><span class="p">.</span><span class="n">Queue</span><span class="p">(</span><span class="n">pcm</span><span class="p">.</span><span class="n">ToArray</span><span class="p">());</span><span class="w">   </span><span class="c1">// a copy: the memory is valid only during this call</span>
+</code></pre></div>
+<p>It comes once for each transfer, in order, and always before <code>FramesReceived</code> has the same
+bytes. Windows sends ahead and in its own rhythm, so the calls are not evenly spaced. If Windows
+takes a transfer back, <code>FramesReceived</code> leaves it out, and <code>FramesSubmitted</code> has already
+handed it over. Both events run on the same thread. The event is new in 2.4.4.</p>
+<h3 id="microphone-and-streams">Microphone and streams<a class="headerlink" href="#microphone-and-streams" title="Permanent link">¶</a></h3>
 <p><code>Submit</code> returns the number of bytes it took. The microphone buffer holds about a quarter
 of a second. A program that sends faster than the device plays fills it, and the rest is
 dropped on a whole sample, so a full buffer costs a click and never shifts the channels.
@@ -1993,16 +2088,16 @@ within about half a second of the last. <code>IsStreaming</code> also reads fals
 paused.</p>
 <hr/>
 <h2 id="telling-your-own-controller-from-a-real-one">Telling your own controller from a real one<a class="headerlink" href="#telling-your-own-controller-from-a-real-one" title="Permanent link">¶</a></h2>
-<p>A composite controller is byte for byte a real Sony device, down to every ID a program can
-look at, so it carries no HIDMaestro mark of its own. A program that lists controllers sees
-its own virtual one among them.</p>
-<p>The mark is on the virtual host controller above it:</p>
-<div class="language-text highlight"><pre><span></span><code>ROOT\USB\0000   HardwareIds = ROOT\USBIP_WIN2\UDE
-                              ROOT\HIDMAESTRO_UDE
+<p>A composite controller has the descriptors, names and IDs of the real Sony device, and a program
+that lists controllers sees its own virtual one among them. The mark is at the end of the USB
+device’s instance ID, <code>HM</code> and twelve hex digits:</p>
+<div class="language-text highlight"><pre><span></span><code>USB\VID_054C&amp;PID_0CE6\HM0123456789AB
 </code></pre></div>
-<p>Walk up the device tree and look for <code>HIDMAESTRO</code> in the hardware IDs. From the
-controller’s HID interface the node is four parents up, so a search of five levels finds
-it. A test for the service <code>usbip2_ude</code> would also match another program’s USB/IP devices.</p>
+<p>From the controller’s HID interface that device is two parents up. The virtual host controller, two
+more parents up, marks nothing by itself, because a real controller that another computer shares over
+USB/IP can hang below it as well. <a href="../programs-side-by-side/#telling-virtual-controllers-from-real-ones">Telling virtual controllers from real
+ones</a> has the marks for both
+drivers.</p>
 <hr/>
 <h2 id="what-windows-remembers">What Windows remembers<a class="headerlink" href="#what-windows-remembers" title="Permanent link">¶</a></h2>
 <p>Windows keeps the on or off state of a sound device by its identity, and this controller has

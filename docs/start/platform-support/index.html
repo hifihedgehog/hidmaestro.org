@@ -2031,7 +2031,7 @@ can also name the driver, for a whole context or for one controller:</p>
 </tr>
 <tr>
 <td><code class="pf-long">HMProfile.<wbr/>FormOn(<wbr/>backend)</code></td>
-<td>The profile that driver presents. It is the profile itself, except on USB/IP for the Xbox One, Series, Elite and Adaptive profiles</td>
+<td>The profile that driver presents. It is the profile itself, except for the Bluetooth Xbox profiles, on USB/IP for the wired Xbox One, Series, Elite and Adaptive ones, and on UMDF2 for <a href="../../profiles/custom-profiles/#a-copy-of-an-xbox-controller">some copies</a> of either</td>
 </tr>
 </tbody>
 </table></div>
@@ -2057,24 +2057,29 @@ program names.</p>
 </thead>
 <tbody>
 <tr>
-<td>The five Bluetooth Xbox profiles in XInput and <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
-<td>Wired</td>
-<td>Wireless</td>
+<td>Serial number of a profile without the key <a href="../../profiles/profile-system/#the-serial-number"><code>serialNumber</code></a></td>
+<td><code>HM-CTL-</code> and the controller’s index</td>
+<td>The one Windows names the USB device by, made from the identity key or the profile’s <code>serialString</code></td>
 </tr>
 <tr>
-<td>Wired Xbox One and Series controllers in <code>Windows.<wbr/>Gaming.<wbr/>Input</code></td>
+<td>Wired Xbox One and Series controllers in <code>Windows.<wbr/>Gaming.<wbr/>Input</code>, on a Windows that lacks the setup class of a wired Xbox controller</td>
 <td>Product ID 02FF</td>
 <td>The model’s own product ID</td>
 </tr>
 <tr>
-<td>A key held by a program that is killed</td>
-<td>Released by the driver</td>
-<td>Stays down in Windows, and <code>Releases<wbr/>OnConsumer<wbr/>Exit</code> is false</td>
+<td>Input of an Xbox 360 controller through <code>Windows.<wbr/>Gaming.<wbr/>Input</code> while another window is in front</td>
+<td>Reaches every program</td>
+<td>Reaches the program in front alone, as from a real controller</td>
 </tr>
 <tr>
-<td>Serial number</td>
-<td><code>HM-CTL-</code> and the controller’s index</td>
-<td>Made from the identity key</td>
+<td>Axes DirectInput counts on <code>xbox-360-wired</code>, <code>xbox-360-type2</code> and <code>xbox-360-wireless</code></td>
+<td>7. Two of them, one for each trigger alone, are <a href="../../reference/cross-api-coverage/#the-triggers-of-an-xbox-controller">outside the joystick state</a> a game reads</td>
+<td>5, as on a real controller</td>
+</tr>
+<tr>
+<td>Pedals of <code>xbox-360-wheel-v1</code> in DirectInput</td>
+<td>The accelerator on Z and the brake on a slider</td>
+<td>Both on Z, as Windows’ own driver has them</td>
 </tr>
 <tr>
 <td>Most controllers at once</td>
@@ -2083,9 +2088,7 @@ program names.</p>
 </tr>
 </tbody>
 </table></div>
-<p>A program that wants the Bluetooth Xbox profiles wireless on x64 creates them with
-<code>HMBackend.Usbip</code>. The <code>NumberOfUsb20Ports</code> parameter of the <code>usbip2_ude</code> service sets another
-number of ports.</p>
+<p>The <code>NumberOfUsb20Ports</code> parameter of the <code>usbip2_ude</code> service sets another number of ports.</p>
 <h2 id="nativeaot-trimmed-and-single-file-apps">NativeAOT, trimmed and single-file apps<a class="headerlink" href="#nativeaot-trimmed-and-single-file-apps" title="Permanent link">¶</a></h2>
 <p><code>HIDMaestro.Core.dll</code> works in NativeAOT programs and in trimmed, self-contained,
 single-file programs, on x64 and ARM64. The profiles load through source-generated

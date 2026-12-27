@@ -1280,6 +1280,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-serial-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The serial number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-report-a-data-frame-fills" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2057,6 +2068,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-serial-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The serial number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-report-a-data-frame-fills" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2150,7 +2172,7 @@
                 
                   
 <h1 id="profile-system">Profile system<a class="headerlink" href="#profile-system" title="Permanent link">¶</a></h1>
-<p class="pf-lede">Every device HIDMaestro can be is a JSON file. This page explains each field, how a file is checked, and how it becomes a device.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#a-profile-line-by-line">A profile, line by line</a></li><li><a href="#fields-every-profile-has">Fields every profile has</a></li><li><a href="#optional-fields">Optional fields</a></li><li><a href="#the-report-a-data-frame-fills">The report a data frame fills</a></li><li><a href="#when-two-revisions-disagree">When two revisions disagree</a></li><li><a href="#loading-profiles">Loading profiles</a></li><li><a href="#checking-a-profile-before-you-ship-it">Checking a profile before you ship it</a></li><li><a href="#the-device-a-profile-becomes">The device a profile becomes</a></li><li><a href="#the-catalog">The catalog</a></li></ul></details>
+<p class="pf-lede">Every device HIDMaestro can be is a JSON file. This page explains each field, how a file is checked, and how it becomes a device.</p><details class="pf-contents"><summary>On this page</summary><ul><li><a href="#a-profile-line-by-line">A profile, line by line</a></li><li><a href="#fields-every-profile-has">Fields every profile has</a></li><li><a href="#optional-fields">Optional fields</a></li><li><a href="#the-serial-number">The serial number</a></li><li><a href="#the-report-a-data-frame-fills">The report a data frame fills</a></li><li><a href="#when-two-revisions-disagree">When two revisions disagree</a></li><li><a href="#loading-profiles">Loading profiles</a></li><li><a href="#checking-a-profile-before-you-ship-it">Checking a profile before you ship it</a></li><li><a href="#the-device-a-profile-becomes">The device a profile becomes</a></li><li><a href="#the-catalog">The catalog</a></li></ul></details>
 <h2 id="a-profile-line-by-line">A profile, line by line<a class="headerlink" href="#a-profile-line-by-line" title="Permanent link">¶</a></h2>
 <p>This is the wired Xbox 360 controller, with its descriptor cut short:</p>
 <div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
@@ -2175,9 +2197,10 @@
 <li><code>vid</code>, <code>pid</code> and <code>productString</code> are the identity. Games, Steam and SDL recognize the
   controller by them.</li>
 <li><code>descriptor</code> is the list of its controls: two sticks, one axis for both triggers together,
-  one axis for each trigger alone, ten buttons and a hat. DirectInput shows the two triggers on
-  one axis, as it does with the real controller. Programs that tell the triggers apart read the
-  other two.</li>
+  one axis for each trigger alone, ten buttons and a hat. A game that reads DirectInput gets the
+  two triggers on one axis, as it does with the real controller.
+  <a href="../../reference/cross-api-coverage/#the-triggers-of-an-xbox-controller">What each API sees</a> says
+  who reads the other two.</li>
 <li><code>xinput</code> gives it an XInput slot.</li>
 <li><code>inputReportSize</code> is the length of its report, 18 bytes. There is no report ID, so none is
   counted.</li>
@@ -2230,7 +2253,7 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 <hr/>
 <h2 id="optional-fields">Optional fields<a class="headerlink" href="#optional-fields" title="Permanent link">¶</a></h2>
 <h3 id="names">Names<a class="headerlink" href="#names" title="Permanent link">¶</a></h3>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2" style='--c3:"Without it"'>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="2 3" style='--c2:"Meaning";--c3:"Without it"'>
 <thead>
 <tr>
 <th>Field</th>
@@ -2256,8 +2279,8 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 </tr>
 <tr>
 <td><code>hidDevice<wbr/>Description</code></td>
-<td>The name <code>Windows.<wbr/>Gaming.<wbr/>Input</code> reports on the UMDF2 driver</td>
-<td><code>device<wbr/>Description</code></td>
+<td>The name of the HID device in Device Manager, which <code>Windows.<wbr/>Gaming.<wbr/>Input</code> reports on the UMDF2 driver</td>
+<td>Windows’ own name for it, “HID-compliant game controller” for a game pad</td>
 </tr>
 <tr>
 <td><code>replaces<wbr/>Joystick<wbr/>Names</code></td>
@@ -2378,8 +2401,12 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 <td>The product ID Windows’ Xbox driver binds to, where it differs from the controller’s</td>
 </tr>
 <tr>
-<td><code>gip</code>, <code>bluetoothHid</code></td>
-<td>What a wired or a Bluetooth Xbox controller is on the USB/IP driver</td>
+<td><code>gip</code></td>
+<td>What a wired Xbox controller is on the USB/IP driver</td>
+</tr>
+<tr>
+<td><code>bluetoothHid</code></td>
+<td>The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air. With <code>"backend": "usbip"</code> in the block it counts on the USB/IP driver alone. HIDMaestro’s own driver then uses the profile’s own <code>descriptor</code> and maps, and XInput reads the controller through them, as a wired one, when they have <a href="../custom-profiles/#a-copy-of-an-xbox-controller">the layout it reads</a> (since 2.4.4)</td>
 </tr>
 </tbody>
 </table></div>
@@ -2394,7 +2421,7 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 <tbody>
 <tr>
 <td><code>via</code></td>
-<td><code>"xusbCompanion"</code>, the way of the Xbox 360 controller, for any profile. <code>"xinputhid"</code>, Windows’ driver for Xbox One and newer, for the IDs that driver knows. Without <code>via</code> there is no XInput</td>
+<td><code>"xusbCompanion"</code>, the way of the Xbox 360 controller, for any profile. <code>"xinputhid"</code>, Windows’ driver for Xbox One and newer, for the IDs that driver knows. That driver reads <a href="../custom-profiles/#a-copy-of-an-xbox-controller">one report layout</a>. Without <code>via</code> there is no XInput</td>
 </tr>
 <tr>
 <td><code>subType</code></td>
@@ -2410,7 +2437,11 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 </tr>
 <tr>
 <td><code>information</code>, <code>capabilities</code></td>
-<td>Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver</td>
+<td>Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver. <code>capabilities</code> also takes <code>flags</code> of its own</td>
+</tr>
+<tr>
+<td><code>capabilities.<wbr/>revision</code></td>
+<td>The device revision that XInput reports, <code>0x0114</code> without the key, as on a real wired Xbox 360 controller. <code>xbox-360-wireless</code> has <code>0x0005</code>. The USB/IP driver gives Windows the number too, as the version of a wired controller’s USB device. Of a wireless controller’s only the low byte counts there. SDL puts it into the controller’s ID (since 2.4.4)</td>
 </tr>
 </tbody>
 </table></div>
@@ -2449,11 +2480,15 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 </tr>
 <tr>
 <td><code>hidPid</code>, <code>hidVersionNumber</code>, <code>hidProductString</code></td>
-<td>What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own</td>
+<td>What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own, and every Xbox 360 controller one with version 0</td>
 </tr>
 <tr>
 <td><code>serialString</code></td>
-<td>The serial number of a USB device</td>
+<td>The serial number that Windows names a USB device by</td>
+</tr>
+<tr>
+<td><code>serialNumber</code></td>
+<td>The serial number a program reads from the HID device (<a href="#the-serial-number">below</a>, since 2.4.4)</td>
 </tr>
 </tbody>
 </table></div>
@@ -2509,6 +2544,51 @@ latest state. It has <a href="../../sdk/keyboards-and-mice/">its own calls</a> a
 </table></div>
 <p><code>notes</code> is free text for the next reader. The schema of every field is
 <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/schema.json"><code>profiles/schema.json</code></a>.</p>
+<hr/>
+<h2 id="the-serial-number">The serial number<a class="headerlink" href="#the-serial-number" title="Permanent link">¶</a></h2>
+<p><code>serialNumber</code> holds what a real device of the kind gives a program that asks for its serial number with
+<code>HidD_<wbr/>GetSerialNumberString</code>. A Switch Pro Controller over Bluetooth gives its address:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"serialNumber"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"98b6e9484d30"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"addressByte"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BetterJoy, Program.cs CheckForNewControllers"</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="pf-table-frame"><table class="pf-table pf-table--2 pf-table--short">
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>The serial number of one device, up to 62 characters. An empty one makes the request fail, as on a real device that has none</td>
+</tr>
+<tr>
+<td><code>shared</code></td>
+<td><code>true</code> when every device of the kind gives the same one. Without it the digits at its end count up from controller to controller</td>
+</tr>
+<tr>
+<td><code>addressByte</code></td>
+<td>Set when <code>value</code> is a Bluetooth address, which a Bluetooth Classic device gives as twelve lowercase hex digits: the byte that counts up from controller to controller, 0 for the first of the six and 5 for the last</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Where the real device’s was read. Every <code>serialNumber</code> needs one</td>
+</tr>
+</tbody>
+</table></div>
+<p>A profile without the key gives HIDMaestro’s own: <code>HM-CTL-</code> and the controller’s index on the UMDF2
+driver, and on USB/IP the one Windows names the device by. That name comes from the
+<a href="../../reference/swdevice-and-pnp/#stable-device-identity">identity key</a> or from <code>serialString</code> and
+does not depend on <code>serialNumber</code>, so the device’s path stays the same with the key and without it.</p>
+<p>The HID device of an Xbox 360 controller and of a wired Xbox One or Series controller never has one,
+since Windows’ own drivers make it. A Bluetooth Low Energy device has none either, and its profiles have
+an empty <code>value</code>. hidapi reads an address and a maker from the device above such a HID device instead,
+and so does SDL for all but the two Xbox profiles. HIDMaestro writes both there on either driver:
+<code>02484d</code> with the controller’s index in six hex digits, and the profile’s <code>manufacturerString</code>.</p>
 <hr/>
 <h2 id="the-report-a-data-frame-fills">The report a data frame fills<a class="headerlink" href="#the-report-a-data-frame-fills" title="Permanent link">¶</a></h2>
 <p>A descriptor can declare several input reports. <code>SubmitState</code> and <code>SubmitRawReport</code> fill one of
@@ -2600,7 +2680,7 @@ when it could not use the command line.</p>
 <tr>
 <td>Xbox 360 family</td>
 <td>10</td>
-<td>The HID device, and a second device beside it that holds the XInput slot</td>
+<td>The HID device, and a second device above it that holds the XInput slot</td>
 </tr>
 <tr>
 <td>Xbox One, Series, Elite and Adaptive</td>

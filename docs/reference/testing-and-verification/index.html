@@ -2165,7 +2165,7 @@ from the source. <code>scripts\<wbr/>pre-tag-validate.cmd</code> builds everythi
 <span class="c"># every controller on the USB/IP driver</span>
 <span class="p">.\</span><span class="n">test</span><span class="p">\</span><span class="n">regression</span><span class="p">\</span><span class="n">regression_battery</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Backend</span> <span class="n">Usbip</span>
 </code></pre></div>
-<p>All 115 take 61 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.</p>
+<p>All 115 take 48 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.</p>
 <p>A scenario passes when its own checks do and no controller is left in Windows afterward. When one
 fails, the suite prints what is left, and <code>%TEMP%\<wbr/>HIDMaestro\<wbr/>teardown_<wbr/>diag.log</code> has every step of
 every removal.</p>
@@ -2263,7 +2263,7 @@ python scripts\verify.py --controllers 2
 <p>It prints one line for each interface and exits with 0 when all agree:</p>
 <div class="language-text highlight"><pre><span></span><code>XInput:      PASS  1/1 slot(s) live (slot0 pkt=361 LX=-30120 LY=-1272)
 DirectInput: PASS  2 device(s) (VID=0x045E PID=0x028E Axes=5, VID=0x054C PID=0x0CE6 Axes=6)
-HIDAPI/SDL3: PASS  1 IG-filtered (XInput backend), 1 live (PID=0x0CE6 Bus=UNKNOWN)
+HIDAPI/SDL3: PASS  1 IG-filtered (XInput backend), 1 live (PID=0x0CE6 Bus=USB)
 HID order:   PASS  2 device(s) in creation order: [0, 1]
 </code></pre></div>
 <p>For the browser part it opens a small Edge or Chrome window and clicks in it, since a browser gives
@@ -2615,7 +2615,7 @@ has every check of each scenario.</p>
 </tr>
 <tr>
 <td>S113</td>
-<td>A Bluetooth Xbox controller on the USB/IP driver</td>
+<td>The five Bluetooth Xbox controllers on both drivers, and copies of Xbox controllers with a descriptor or maps of their own</td>
 </tr>
 </tbody>
 </table></div>
@@ -2786,7 +2786,7 @@ has every check of each scenario.</p>
 </tr>
 <tr>
 <td>S77</td>
-<td>Creates and removals wait for Windows’ own notifications</td>
+<td>Creates and removals wait for Windows’ own notifications, and a <code>Dispose</code> removes each device once</td>
 </tr>
 <tr>
 <td>S101</td>
@@ -2841,7 +2841,7 @@ has every check of each scenario.</p>
 </tr>
 <tr>
 <td>S89</td>
-<td>Reports equal those of the version before profiles were data, <em>no device</em></td>
+<td>Reports equal those of the version before profiles were data, a D-pad set in any of its four fields gives the same one, and a stick or trigger moves alone, <em>no device</em></td>
 </tr>
 <tr>
 <td>S92</td>

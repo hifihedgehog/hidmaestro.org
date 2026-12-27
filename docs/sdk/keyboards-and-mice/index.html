@@ -2017,7 +2017,7 @@ opens them with its own keyboard and mouse drivers, and Raw Input lists each one
 kind. Scroll Lock pressed on a virtual keyboard turns Scroll Lock on, and a virtual mouse
 moves the cursor.</p>
 <div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">g502</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">GetProfile</span><span class="p">(</span><span class="s">"logitech-g502-hero"</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">mouse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">g502</span><span class="p">,</span><span class="w"> </span><span class="s">"mouse-1"</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">mouse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">g502</span><span class="p">,</span><span class="w"> </span><span class="s">"myprogram:mouse-1"</span><span class="p">);</span>
 <span class="n">mouse</span><span class="p">.</span><span class="n">SubmitMouse</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMMouseState</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">Buttons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HMMouseButtons</span><span class="p">.</span><span class="n">Left</span><span class="w"> </span><span class="p">});</span>
 <span class="n">mouse</span><span class="p">.</span><span class="n">SubmitMouse</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMMouseState</span><span class="p">());</span>
 
@@ -2068,15 +2068,23 @@ hold up your program. <code>DeliversEveryReport</code> says whether a controller
 program that counts messages sees fewer than you sent. The movement adds up to the same.</p>
 <hr/>
 <h2 id="nothing-stays-pressed">Nothing stays pressed<a class="headerlink" href="#nothing-stays-pressed" title="Permanent link">¶</a></h2>
-<p>If your program ends with a key or a button down, however it ends, the UMDF2 driver lets go
-of it. Keys and buttons go up, movement stops, and an absolute pointer stays where it was.
-Without that, Windows repeats a held key until the device is gone. <code>Dispose</code> sends the same
-release first.</p>
-<p><code>ReleasesOnConsumerExit</code> says whether a controller does this. It is true on the UMDF2
-driver. On the USB/IP driver the device leaves with your program, so a key held by a program
-that was killed stays down in Windows until it is pressed and released again.</p>
-<p>The devices of a program that ended are removed by the next HIDMaestro program that starts,
-or by <code>Remove<wbr/>AllVirtual<wbr/>Controllers</code>.</p>
+<p>If your program disposes a keyboard or a mouse, exits, or ends on an unhandled exception with a key
+or a button down, HIDMaestro lets go of it first. Keys and buttons go up, movement stops, and an
+absolute pointer stays where it was. This works on both drivers, and there is nothing to call for it.</p>
+<p>On an unhandled exception HIDMaestro does this in a handler of its own, which it adds at your program’s
+first <code>InstallDriver</code> or create. A handler you added before that runs first. While it waits, for example
+for a message box, a held key stays down and every controller keeps its last input. Dispose the context in
+it before it waits, or submit a state with nothing pressed.</p>
+<p>On the USB/IP driver <code>Dispose</code> leaves the device plugged in until 100 ms after the last input you
+sent, so Windows reads the release before the device goes. A device at rest that long goes at once.</p>
+<p>When your program is killed, no code in it runs any more. HIDMaestro’s own driver runs outside your
+program and lets go of the keys all the same. A keyboard on the USB/IP driver lives in your program and
+goes with it, like a real keyboard whose cable is pulled: the key stops repeating, and Windows counts it
+as down until it is pressed and released again. <code>ReleasesOnConsumerExit</code> is true on HIDMaestro’s own
+driver and false on the USB/IP driver.</p>
+<p>HIDMaestro keeps no process beside your program on either driver.</p>
+<p>What a killed program leaves behind is removed by the next HIDMaestro program that starts, or by
+<code>Remove<wbr/>AllVirtual<wbr/>Controllers</code>.</p>
 <hr/>
 <h2 id="buttons-pointers-and-lights">Buttons, pointers and lights<a class="headerlink" href="#buttons-pointers-and-lights" title="Permanent link">¶</a></h2>
 <h3 id="more-than-five-buttons">More than five buttons<a class="headerlink" href="#more-than-five-buttons" title="Permanent link">¶</a></h3>
@@ -2094,12 +2102,13 @@ Windows sends the first one while <code>CreateController</code> still runs, befo
 handler, so attach the handler and then read the property.</p>
 <hr/>
 <h2 id="what-windows-sees">What Windows sees<a class="headerlink" href="#what-windows-sees" title="Permanent link">¶</a></h2>
-<p>A mouse sits in a device container of its own, as a separate USB mouse does, so Windows does
-not take it for a built-in one (<a href="https://github.com/hifihedgehog/HIDMaestro/issues/81">issue #81</a>).
-A keyboard with a mouse part gets its own container too.</p>
-<p>The path of a USB mouse starts with <code>HID\VID_vvvv&amp;PID_pppp</code>, as a real one’s does. Four mice
-with the same IDs are four Raw Input devices, and an identity key brings each one back at the
-same path. Before 2.4.3 the path started with <code>HID\HIDCLASS</code>, so a program that stored it
+<p>Every keyboard and mouse sits in a device container of its own, as a separate USB one does.
+Windows then does not take a mouse for a built-in one
+(<a href="https://github.com/hifihedgehog/HIDMaestro/issues/81">issue #81</a>). Mice and keyboards with a
+mouse part have had their own container since 2.4.3, the other keyboards since 2.4.4.</p>
+<p>The path of a USB keyboard or mouse starts with <code>HID\VID_vvvv&amp;PID_pppp</code>, as a real one’s does.
+Four mice with the same IDs are four Raw Input devices, and an identity key brings each one back
+at the same path. Before that the path started with <code>HID\HIDCLASS</code>, so a program that stored it
 sees a new device once.</p>
 <p>A profile has one interface of the real device. The others, among them those that the maker’s
 setup program talks to, are not emulated. Keyboards and mice get no <code>joy.cpl</code> name.</p>
@@ -2142,8 +2151,9 @@ setup program talks to, are not emulated. Keyboards and mice get no <code>joy.cp
 reports with bytes worked out by hand, and packs and reads back every keyboard and mouse of
 the catalog.</p>
 <p>S70 runs through Raw Input. Every keyboard and mouse of the catalog starts, arrives as its
-kind and confirms its reports. Four mice with the same IDs keep their paths. A program killed
-with a key, a button and an absolute pointer held leaves nothing pressed. A left click sent
+kind and confirms its reports. Four mice with the same IDs keep their paths. A program that
+exits or ends on an exception with a key held leaves nothing pressed, and neither does one killed on
+HIDMaestro’s own driver. A left click sent
 100 ms after a typed K or Space, or while K is held, arrives. The probes are
 <a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes/kbm_offline_check"><code>kbm_offline_check</code></a>
 and <a href="https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes/kbm_live_check"><code>kbm_live_check</code></a>.</p>

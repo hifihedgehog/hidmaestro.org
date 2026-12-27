@@ -2565,9 +2565,9 @@ controller has its XInput slot by then. It needs administrator rights and an
 <p><code>CreateControllerAt</code> does the same for a slot number you choose, for programs that replace the
 controller in slot 2 with another kind and want it to stay slot 2. The number must be free in this
 context.</p>
-<p>Call <code>FinalizeNames</code> once after you have created several controllers. Windows can give the
-first one another’s name while it is still setting them up, and this call writes the names again
-when it is done.</p>
+<p>Call <code>FinalizeNames</code> once after you have created several controllers, and again after each one you
+add later. Windows can give the first one another’s name while it is still setting them up, and this
+call writes the names again when it is done.</p>
 <p>A create waits up to 30 seconds while Windows is busy installing other devices. A Windows
 service must not call it from its start or control handler.
 <a href="#exceptions">Exceptions</a> lists what it throws.</p>
@@ -2576,18 +2576,21 @@ service must not call it from its start or control handler.
 container ID and its USB serial number stay the same after a dispose, a restart of the
 program or the computer, and a driver update. Games, SDL, Steam and GameInput keep their
 settings for it.</p>
-<div class="language-csharp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="s">"slot0:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Id</span><span class="p">);</span>
+<div class="language-csharp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="s">"myprogram:slot0:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Id</span><span class="p">);</span>
 </code></pre></div>
 <ul>
-<li>Name the controller the way your program thinks of it, such as a slot and a profile. Spaces around the key are dropped, and upper and lower case count.</li>
+<li>Begin the key with your program’s name, because a key counts for the whole computer. Then name the controller the way your program thinks of it, such as a slot and a profile. Spaces around the key are dropped, and upper and lower case count.</li>
 <li>One key belongs to one live controller on the whole computer. A second create with it throws <code>HMResource<wbr/>InUse<wbr/>Exception</code> and leaves the first controller alone.</li>
 <li>Another profile under the same key keeps the identity and becomes the new device.</li>
 <li>Devices that a closed program left under the key are removed first.</li>
 <li>Without a key, the identity follows the controller’s number on the computer, which can change when other programs run. A key of the form <code>index:&lt;N&gt;</code> names that default identity.</li>
 <li>DirectInput’s instance GUID is DirectInput’s own count of equal controllers, and no key fixes it.</li>
 </ul>
-<p>Two updates gave some devices a new path once: 2.4.2 the Bluetooth profiles on HIDMaestro’s own
-driver, and 2.4.3 the USB mice. 2.4.3 also gave every mouse a new container ID.
+<p>Three updates gave some devices on HIDMaestro’s own driver a new path once: 2.4.2 the Bluetooth
+profiles, 2.4.3 the USB mice and the USB keyboards with a mouse part, and 2.4.4 every other USB
+profile, the Xbox 360 ones among them, and four Bluetooth Xbox profiles, all but
+<code>xbox-series-xs-bt</code>. 2.4.3 also gave every mouse a new container ID, and 2.4.4 every other
+controller and keyboard but the Xbox One, Series, Elite and Adaptive ones.
 <a href="../../reference/swdevice-and-pnp/#stable-device-identity">SwDevice and PnP</a> explains how the
 paths are made.</p>
 <h3 id="removing-controllers">Removing controllers<a class="headerlink" href="#removing-controllers" title="Permanent link">¶</a></h3>
@@ -2674,6 +2677,13 @@ because the device stays at its last report.</p>
 it. Use it for data that <code>HMGamepadState</code> has no field for.
 <a href="../../profiles/profile-system/#the-report-a-data-frame-fills">The report a data frame fills</a> says
 which report that is. The limit is 256 bytes.</p>
+<p>On an Xbox controller XInput, Windows.Gaming.Input and GameInput read what the fields of such a
+frame say. On HIDMaestro’s own driver this is so for the Xbox 360 profiles since 2.4.4. Their report
+there has no Guide button, so Guide reads released after a raw frame.</p>
+<p>Some Xbox controllers have a device with another format than their profile’s. A raw frame has the
+device’s format, which <a href="#hmprofile"><code>FormOn</code></a> gives. On HIDMaestro’s own driver these controllers also
+take a frame in the profile’s own format, since 2.4.4, and tell the two apart by length. On the USB/IP
+driver a frame of that length throws <code>ArgumentException</code>.</p>
 <p><code>SubmitRawExtendedReport</code> sends a complete report with its ID in front, up to 1,024 bytes,
 exactly as given.</p>
 <p>Four profiles build their reports themselves (<code>HMProfile.<wbr/>BuildsItsOwnReports</code>): <code>switch-pro</code>,
@@ -2700,8 +2710,9 @@ microseconds the call took.</p>
 </code></pre></div>
 <p>Each call throws <code>Invalid<wbr/>Operation<wbr/>Exception</code> when the profile has no such device. They deliver
 every report in order (<code>DeliversEveryReport</code>), at most one per millisecond, and wait for the one
-before. The driver lets go of held keys, buttons and fingers when your program ends without
-disposing (<code>ReleasesOnConsumerExit</code>). <a href="../keyboards-and-mice/">Keyboards and mice</a> and
+before. Held keys, buttons and fingers are let go when your program exits without disposing, or ends on
+an unhandled exception. <code>ReleasesOnConsumerExit</code> says whether they are when your program is killed: true
+on HIDMaestro’s own driver, false on the USB/IP driver. <a href="../keyboards-and-mice/">Keyboards and mice</a> and
 <a href="../touch-and-pen/">Touchscreens, touchpads and pens</a> have the details.</p>
 <h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">¶</a></h3>
 <div class="language-csharp highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">event</span><span class="w"> </span><span class="n">Action</span><span class="o">&lt;</span><span class="n">HMController</span><span class="p">,</span><span class="w"> </span><span class="n">HMOutputPacket</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">OutputReceived</span><span class="p">;</span>
@@ -2727,7 +2738,9 @@ their output, and <code>EncodeOutput</code> goes the other way. See
 <span class="k">public</span><span class="w"> </span><span class="n">HMWinUsbBinding</span><span class="w"> </span><span class="nf">BindWinUsb</span><span class="p">();</span>
 </code></pre></div>
 <p><code>UsbAudio</code> is the speaker, headset and microphone side of a
-<a href="../usb-audio-composite/">controller with sound</a>, and null for the others. <code>Ports</code> holds the ports
+<a href="../usb-audio-composite/">controller with sound</a>, and null for the others. Its <code>Output</code> raises
+<code>FramesReceived</code> when the device has played a piece of sound and, since 2.4.4, <code>FramesSubmitted</code> as
+soon as Windows sends it, about 20 ms earlier. <code>Ports</code> holds the ports
 of a device that carries several controllers (<a href="#hmportset-and-hmport">below</a>), and <code>DeviceProtocol</code>
 the state of a device that answers its host (<a href="#hmdeviceprotocol">below</a>).</p>
 <p><code>BindWinUsb</code> lets programs that use libusb, such as Dolphin, open this one virtual device. It
@@ -2875,7 +2888,10 @@ named by side because makers number them differently, and SDL names them the sam
 <h3 id="the-directional-pad">The directional pad<a class="headerlink" href="#the-directional-pad" title="Permanent link">¶</a></h3>
 <p><code>HMHat</code> is <code>None</code>, <code>North</code>, <code>NorthEast</code> and on around to <code>NorthWest</code>. For a hat with more
 directions, set <code>HatDegrees</code>, <code>HatHundredths</code> or <code>HatRaw</code>. The first one set wins, in that order, and
-<code>Hat</code> comes last. The value snaps to the nearest direction the device has.</p>
+<code>Hat</code> comes last. On a device with eight directions all four work, since 2.4.4 on every profile.
+<code>HatDegrees</code> and <code>HatHundredths</code> snap to the nearest direction the device has, and NaN or an infinite
+angle is no direction. <code>HatRaw</code> counts from the profile’s <code>HatLogicalMin</code> to its <code>HatLogicalMax</code>, or from 0 to 7
+when it has neither.</p>
 <h3 id="touch-motion-pressure-and-battery">Touch, motion, pressure and battery<a class="headerlink" href="#touch-motion-pressure-and-battery" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Unit";--c3:"Devices"'>
 <thead>
@@ -3013,8 +3029,10 @@ IDs and wait for a descriptor from a real device. Creating one of those throws
 <code>HMProfileException</code>.</p>
 <p><code>RequiresUsbipBackend</code> marks the profiles that run on the USB/IP driver everywhere, such as the
 controllers with sound. <code>FormOn</code> gives the descriptor and reports a profile has on a driver. For most
-it returns the same profile. The Bluetooth and Xbox ones that reach games through Windows’ own Xbox
-driver look different to Windows on USB/IP.</p>
+it returns the same profile. A Bluetooth Xbox controller has the reports of the real one over the air,
+on both drivers, and a wired Xbox One or newer controller is a USB device of its own on USB/IP. On
+HIDMaestro’s own driver a copy of either whose descriptor Windows’ Xbox driver cannot read
+<a href="../../profiles/custom-profiles/#a-copy-of-an-xbox-controller">has the reports of the original</a>.</p>
 <p><code>HidProductId</code> equals <code>ProductId</code> for all but the eight wired Xbox One and Xbox Series profiles.</p>
 <p><code>Sticks</code> and <code>Triggers</code> list what a mapping window needs, each with the axis to set:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Sticks";--c3:"Triggers"'>
@@ -3060,6 +3078,10 @@ driver look different to Windows on USB/IP.</p>
 </table></div>
 <p>The Xbox 360 profiles list the controls XInput has: the left trigger first, which is the brake of the
 two racing wheels and the rudder of the flight stick.</p>
+<p>A clutch in <code>Sticks</code> is a pedal and rests at 0. A rudder in <code>Triggers</code> rests at 0.5. The one of
+<code>xbox-360-flight-stick</code> is XInput’s left trigger and rests at 0. The layout names their axes: the pedal
+with the role <code>Clutch</code> in <code>AsWheel()</code>, <code>Rudder</code> in <code>AsJoystick()</code> and <code>AsFlightStick()</code>, <code>StickRudder</code>
+in <code>AsHotas()</code>, and the pedal with the role <code>Rudder</code> in <code>AsPedals()</code>.</p>
 <p><code>Layout</code> describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: <code>HMGamepadLayout</code>, <code>HMWheelLayout</code>, <code>HMHotasLayout</code>, <code>HMPedalsLayout</code>,
 <code>HMArcadeStickLayout</code> and eleven more.</p>
@@ -3301,7 +3323,7 @@ schedule for throws <code>Argument<wbr/>OutOf<wbr/>Range<wbr/>Exception</code>. 
 </tr>
 <tr>
 <td><code>HMDriver<wbr/>Version<wbr/>Exception</code></td>
-<td>The installed driver is newer and no longer serves this SDK, or it could not read its settings</td>
+<td>The installed driver is newer and no longer serves this SDK. A program on an older release set its own driver up during the create. The driver could not read its settings</td>
 <td><code>Problem</code>, <code>InstalledVersion</code>, <code>MinimumVersion</code>, <code>Blockers</code></td>
 </tr>
 <tr>
@@ -3331,7 +3353,7 @@ had made is gone.</p>
 </tr>
 <tr>
 <td><code>SubmitState</code> and the other submits</td>
-<td>Any. The call takes less than a microsecond for a gamepad</td>
+<td>Any. The call takes less than a microsecond for a gamepad. Some submits can wait, as described below the table</td>
 </tr>
 <tr>
 <td><code>HMPort</code> calls</td>
@@ -3351,6 +3373,15 @@ had made is gone.</p>
 </tr>
 </tbody>
 </table></div>
+<p>Some submits can wait until Windows has read what was sent before. One wait lasts 200 ms at most:</p>
+<ul>
+<li>Those to a controller whose <code>DeliversEveryReport</code> is true, such as a keyboard or a mouse.</li>
+<li>On HIDMaestro’s own driver, those to a controller that answers a game’s commands, such as <code>switch-pro</code>. Its profile’s <code>Device<wbr/>Model<wbr/>Source["protocol"]</code> is not <code>none</code>.</li>
+<li>On HIDMaestro’s own driver, those that press, hold or release the Guide button of <code>xbox-one-s-bt</code> or <code>xbox-one-s-bt-full</code>, which send it in a report of its own. These wait 100 ms at most.</li>
+</ul>
+<p>When three waits in a row have run out, the controller stops waiting until Windows reads it again. A
+program that drives several controllers from one loop submits to these on a thread of their own, so a
+wait holds up no other controller.</p>
 <p>An exception in a handler is caught. The other handlers still run, and with the environment variable
 <code>HIDMAESTRO_DIAG=1</code> it goes to the log.</p>
 <p>A handler may dispose its own controller. The call returns at once, and the thread ends when the

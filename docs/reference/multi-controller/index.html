@@ -1912,7 +1912,7 @@ slot unless another program with HIDMaestro uses that number already. The shared
 settings of a controller carry it in their names (<a href="../coexistence/#transport-index">How programs share a
 computer</a>).</p>
 <p>A controller that should be recognized again the next time gets a key of its own:</p>
-<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="s">"player-1"</span><span class="p">);</span>
+<div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">pad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="s">"myprogram:player-1"</span><span class="p">);</span>
 </code></pre></div>
 <p>Without a key its identity comes from the transport index, which can change when another program is
 running. <a href="../swdevice-and-pnp/#stable-device-identity">Stable device identity</a> shows what depends on it.</p>
@@ -1929,7 +1929,7 @@ them from parallel tasks gives another order at every start. It saves no time ei
 device can be registered at a time.</p>
 <p><code>FinalizeNames</code> writes the names of all controllers once more. While Windows sets up the second
 controller it can give the first one a general name such as “Game Controller”, and this puts the right
-one back.</p>
+one back. Call it again after each controller you add later.</p>
 <p>For removing several at once see <a href="../lifecycle-and-teardown/#several-at-once">Lifecycle and teardown</a>.</p>
 <hr/>
 <h2 id="what-each-one-costs">What each one costs<a class="headerlink" href="#what-each-one-costs" title="Permanent link">¶</a></h2>

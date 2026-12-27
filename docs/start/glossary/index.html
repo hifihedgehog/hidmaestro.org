@@ -1993,7 +1993,7 @@
 </tr>
 <tr>
 <td><strong>Vx, Vy</strong></td>
-<td>Two axes HIDMaestro’s Xbox profiles use for separate triggers. DirectInput ignores them, so a game sees the combined trigger axis a real Xbox controller shows it, and newer interfaces read both triggers</td>
+<td>Two axes on which three Xbox 360 gamepads on HIDMaestro’s own driver report each trigger alone. DirectInput counts them, but the joystick state a game reads has no place for them, so the game gets the one trigger axis of a real Xbox controller. SDL’s raw input driver reads the triggers there</td>
 </tr>
 </tbody>
 </table></div>
@@ -2013,7 +2013,7 @@
 </tr>
 <tr>
 <td><strong>XUSB companion</strong></td>
-<td>A second small driver of HIDMaestro’s that gives an Xbox 360 profile its XInput slot (<a href="../../reference/xusb-companion/">XUSB companion</a>)</td>
+<td>A second small driver of HIDMaestro’s that gives an Xbox 360 profile its XInput slot, and <code>Windows.<wbr/>Gaming.<wbr/>Input</code> the product ID of a wired Xbox One or Series one (<a href="../../reference/xusb-companion/">XUSB companion</a>)</td>
 </tr>
 <tr>
 <td><strong>GIP</strong></td>
@@ -2117,7 +2117,7 @@
 </tr>
 <tr>
 <td><strong>Instance ID</strong></td>
-<td>The path of a devnode, such as <code class="pf-long">ROOT\<wbr/>VID_<wbr/>045E&amp;PID_<wbr/>028E&amp;IG_<wbr/>00\HM_0000</code></td>
+<td>The path of a devnode, such as <code class="pf-long">SWD\<wbr/>VID_<wbr/>054C&amp;PID_<wbr/>0CE6\<wbr/>HM_0000</code></td>
 </tr>
 <tr>
 <td><strong>Container ID</strong></td>

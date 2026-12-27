@@ -2117,8 +2117,8 @@ the game down, a request passes these layers:</p>
 <td>Vendor ID, product ID and version</td>
 </tr>
 <tr>
-<td><code>IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>STRING</code></td>
-<td>The serial number, and the product name for every other string</td>
+<td><code>IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>STRING</code>, <code class="pf-long">IOCTL_<wbr/>HID_<wbr/>GET_<wbr/>INDEXED_<wbr/>STRING</code></td>
+<td>The manufacturer’s name, the product name or the serial number. One that the real device does not have fails, as it does there. A profile without the key <a href="../../profiles/profile-system/#the-serial-number"><code>serialNumber</code></a> gives <code>HM-CTL-</code> and the controller’s index</td>
 </tr>
 <tr>
 <td><code>IOCTL_<wbr/>HID_<wbr/>READ_<wbr/>REPORT</code></td>
@@ -2188,14 +2188,15 @@ manufacturer uses.</p>
 <p>As soon as Windows reports the removal, the driver closes its sections, events and the pipe. A program
 that still holds the old device open does not keep the controller’s number busy.</p>
 <h3 id="failing-the-device-on-request">Failing the device on request<a class="headerlink" href="#failing-the-device-on-request" title="Permanent link">¶</a></h3>
-<p>Windows asks every program with an open handle before it removes a device, and one of them can refuse.
-When that happens in a <code>Dispose</code>, the SDK signals the remove event. The driver then calls
+<p>Before Windows removes a device made under <code>ROOT</code>, it asks every program with an open handle, and one of
+them can refuse. When that happens in a <code>Dispose</code>, the SDK signals the remove event. The driver then calls
 <code>WdfDeviceSetFailed</code>, and Windows removes the device as if it had been unplugged, without asking.
 <a href="../lifecycle-and-teardown/#a-removal-no-program-can-refuse">Lifecycle and teardown</a> has the SDK’s side.</p>
 <hr/>
 <h2 id="the-package">The package<a class="headerlink" href="#the-package" title="Permanent link">¶</a></h2>
-<p><code>hidmaestro.inf</code> matches the hardware ID <code>root\HIDMaestro</code> in the class <code>HIDClass</code>. Two of its settings
-matter for speed:</p>
+<p><code>hidmaestro.inf</code> matches the hardware ID <code>root\HIDMaestro</code> in the class <code>HIDClass</code>, and a second ID for
+Bluetooth Xbox controllers, which puts <code>xinputhid.sys</code> on the device as Windows does for a real one. Two
+of its settings matter for speed:</p>
 <ul>
 <li><code>UmdfHostProcessSharing = ProcessSharingDisabled</code> gives each controller its own host process. In one
   shared process, several controllers and the programs that read them waited for each other</li>

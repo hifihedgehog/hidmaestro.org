@@ -86,11 +86,29 @@ audio.ControlChanged += (_, e) =>
 ```
 
 `FramesReceived` runs on the thread that keeps the device's clock and brings a few
-milliseconds of sound each time. Copy the data and return. The other events run on a
-thread of their own, in the order Windows made the changes, so a slow handler delays the
+milliseconds of sound each time, when the device has played them. Copy the data and
+return. `StreamingChanged` and `ControlChanged` run on a thread of their own, in the order Windows made the changes, so a slow handler delays the
 events after it and no sound. While a handler runs, a newer volume replaces one that still
 waits, and openings and closings are never merged. A change made just before `Dispose` is
 still raised.
+
+### Sound as it arrives
+
+`FramesSubmitted` hands over the same bytes when Windows sends them, about 20 ms earlier
+under Windows' own audio driver. It is there for a program that plays the stream on another
+device, such as the haptics of a real controller:
+
+```csharp
+audio.Output.FramesSubmitted += (output, pcm) =>
+    realPad.Queue(pcm.ToArray());   // a copy: the memory is valid only during this call
+```
+
+It comes once for each transfer, in order, and always before `FramesReceived` has the same
+bytes. Windows sends ahead and in its own rhythm, so the calls are not evenly spaced. If Windows
+takes a transfer back, `FramesReceived` leaves it out, and `FramesSubmitted` has already
+handed it over. Both events run on the same thread. The event is new in 2.4.4.
+
+### Microphone and streams
 
 `Submit` returns the number of bytes it took. The microphone buffer holds about a quarter
 of a second. A program that sends faster than the device plays fills it, and the rest is

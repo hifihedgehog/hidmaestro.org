@@ -36,7 +36,7 @@ There is no fixed limit. Six different controllers at once are part of the tests
 Before a game with PlayStation support uses a DualSense, it asks for the firmware, the pairing and the calibration of the motion sensors. Zeros make it give up, so a pad can work in Steam and stay invisible to the game. HIDMaestro answers each question with real values, checked against Linux's own PlayStation driver.
 
 ## PlayStation pads with their sound
-Three profiles bring the whole USB device: the DualSense and the DualSense Edge with speaker, haptics and microphone, and the DualShock 4 v2 with its headset jack. Windows shows the pad's own speaker and microphone. The haptic track that a game writes reaches your code on channels 3 and 4. [Controller audio](/docs/sdk/usb-audio-composite/) has the details.
+Three profiles bring the whole USB device: the DualSense and the DualSense Edge with speaker, haptics and microphone, and the DualShock 4 v2 with its headset jack. Windows shows the pad's own speaker and microphone. The haptic track that a game writes reaches your code on channels 3 and 4, as soon as Windows sends it or as the device plays it. [Controller audio](/docs/sdk/usb-audio-composite/) has the details.
 
 ## A DualShock 3 that feels pressure
 The form in which PCSX2 and RPCS3 read the pad on Windows. The face buttons, the shoulder buttons and the D-pad each take a pressure from 0 to 255, and motion, battery, rumble and the player lights come along. SDL, set up the way PCSX2 does it, reads every axis back. The two emulators themselves have not been tried. See [DualShock 3](/docs/sdk/dualshock-3/).

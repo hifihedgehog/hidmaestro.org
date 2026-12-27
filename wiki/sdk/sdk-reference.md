@@ -335,7 +335,9 @@ public HMWinUsbBinding BindWinUsb();
 ```
 
 `UsbAudio` is the speaker, headset and microphone side of a
-[controller with sound](usb-audio-composite.md), and null for the others. `Ports` holds the ports
+[controller with sound](usb-audio-composite.md), and null for the others. Its `Output` raises
+`FramesReceived` when the device has played a piece of sound and, since 2.4.4, `FramesSubmitted` as
+soon as Windows sends it, about 20 ms earlier. `Ports` holds the ports
 of a device that carries several controllers ([below](#hmportset-and-hmport)), and `DeviceProtocol`
 the state of a device that answers its host ([below](#hmdeviceprotocol)).
 

@@ -254,6 +254,7 @@ These change something a program built on an earlier 2.x release can see.
 - A profile that sends its `extendedReport` under a report ID its descriptor does not declare, or at another length than the descriptor gives that ID, is listed in `ProfileLoadIssues` as a `ModelProblem`, at `$.extendedReport.reportId` or `$.extendedReport.size`. It loads as before. No program receives such a report, and earlier releases said nothing.
 - `Dispose` removes a controller on the UMDF2 driver whose HID device another program keeps open without reading it. On Windows 11 build 26200.9974 that takes 7.6 seconds, and Windows itself waits 5.4 of them for the other program. 2.4.3 took 10.6 seconds there and left the failed device until the next create or cleanup.
 - A create on the USB/IP driver waits while a plain HID profile takes over the record of a Bluetooth Xbox pad with the same VID and PID. From 2.3.0 to 2.4.3 it could throw `InvalidOperationException` with "failed its start, problem code 0" there, and the next create at the same index could fail after it.
+- `HMAudioOutput.FramesSubmitted` hands over the sound of `FramesReceived` when the host's transfer arrives: 19.7 ms earlier at the median, measured with Windows' audio driver on `dualsense-composite`. It is raised once for each transfer, in order and ahead of `FramesReceived`, on the same thread. A transfer the host takes back raises nothing more. `FramesReceived` is unchanged.
 
 ### 2.4.3
 

@@ -461,8 +461,8 @@ named by side because makers number them differently, and SDL names them the sam
 `HMHat` is `None`, `North`, `NorthEast` and on around to `NorthWest`. For a hat with more
 directions, set `HatDegrees`, `HatHundredths` or `HatRaw`. The first one set wins, in that order, and
 `Hat` comes last. On a device with eight directions all four work, since 2.4.4 on every profile.
-`HatDegrees` snaps to the nearest direction the device has, and NaN or an infinite angle is no
-direction. `HatRaw` counts from the profile's `HatLogicalMin` to its `HatLogicalMax`, or from 0 to 7
+`HatDegrees` and `HatHundredths` snap to the nearest direction the device has, and NaN or an infinite
+angle is no direction. `HatRaw` counts from the profile's `HatLogicalMin` to its `HatLogicalMax`, or from 0 to 7
 when it has neither.
 
 ### Touch, motion, pressure and battery

@@ -115,7 +115,8 @@ GameInput, Microsoft's newest interface, reads the same devices and the same map
 A wired Xbox One or Series controller has its own product ID here, such as 0B12 for the Series X|S, where
 XInput and HID programs read 02FF. A real one reads the same way. On HIDMaestro's own driver a Windows
 whose `Windows.Gaming.Input` lacks the setup class of a wired Xbox controller reads 02FF here too
-([XUSB companion](xusb-companion.md#on-a-wired-xbox-one-or-series-controller)).
+([XUSB companion](xusb-companion.md#on-a-wired-xbox-one-or-series-controller)). GameInput reads the
+controller's own product ID on both drivers.
 
 ---
 
@@ -132,7 +133,7 @@ has what is left.
 
 | Scenario | What it checks |
 |---|---|
-| `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, on each driver |
+| `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, and GameInput's IDs for the wired Xbox One and Series controllers, on each driver |
 | `S108_Bluetooth_Identity` | The 26 Bluetooth profiles read as Bluetooth on each driver |
 | `S67_Wgi_Mapping` | What `Windows.Gaming.Input` reads from an Xbox 360 controller, a DualSense and a profile built in code |
 | `S40_Xbox_Combined_Trigger` | Every control of the Xbox 360 pads, wheels, flight stick and guitars, against what Windows' own driver was measured to do |

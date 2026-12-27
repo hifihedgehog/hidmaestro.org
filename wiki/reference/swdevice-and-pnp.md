@@ -19,8 +19,8 @@ of controller number 0 for six profiles:
 | | `HID\VID_045E&PID_028E&IG_00\1&74102611&0&0000` | The HID device |
 | | `SWD\HIDMAESTRO\HM_0000` | The XUSB companion, a software device |
 | `xbox-series-xs` | `SWD\HIDMAESTRO_GIP\HM_0000` | A software device without a driver, of the class Windows gives a wired Xbox controller |
-| | `SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0000` | Below it, HIDMaestro's driver on a software device |
-| | `HID\HIDMAESTRO_VID_045E_PID_02FF&IG_00\1&74102611&0&0000` | The HID device, with Windows' own `xinputhid.sys` |
+| | `SWD\HIDMAESTRO_VID&045E_PID&0B12_VID_045E_PID_02FF&IG_00\HM_0000` | Below it, HIDMaestro's driver on a software device |
+| | `HID\HIDMAESTRO_VID&045E_PID&0B12_VID_045E_PID_02FF&IG_00\1&74102611&0&0000` | The HID device, with Windows' own `xinputhid.sys` |
 | | `SWD\HIDMAESTRO\HM_0000` | The XUSB companion, [for `Windows.Gaming.Input`](xusb-companion.md#on-a-wired-xbox-one-or-series-controller) |
 | `xbox-series-xs-bt` | `SWD\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02045e_PID&0b13_REV&0523_000000000000\HM_0000` | HIDMaestro's driver on a software device, with Windows' own `xinputhid.sys` |
 | | `HID\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\1&74102611&0&0000` | The HID device |

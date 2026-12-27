@@ -114,9 +114,10 @@ controller.Dispose();
 controller = ctx.CreateControllerAt(2, ctx.GetProfile("dualsense")!);
 ```
 
-`Dispose` returns only when the old device is gone, so the new one cannot collide with it. Slots do
-not close up. When slot 1 of three is removed, the others stay 0 and 2, and the next
-`CreateController` takes 1.
+`Dispose` returns only when the old device is gone, so the new one cannot collide with it. On the
+USB/IP driver it returns once the device is unplugged. Windows can still show it for a moment, and
+the next create returns when Windows shows the new one. Slots do not close up. When slot 1 of three
+is removed, the others stay 0 and 2, and the next `CreateController` takes 1.
 
 ---
 

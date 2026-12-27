@@ -64,6 +64,9 @@ Keys and buttons go up, movement stops, and an absolute pointer stays where it w
 Without that, Windows repeats a held key until the device is gone. `Dispose` sends the same
 release first.
 
+On the USB/IP driver `Dispose` leaves the device plugged in until 100 ms after the last input you
+sent, so Windows reads the release before the device goes. A device at rest that long goes at once.
+
 `ReleasesOnConsumerExit` says whether a controller does this. It is true on both drivers. On the
 USB/IP driver a small helper process, `hmswd.exe`, stays beside your program for it, and the property
 is false if that process could not start.

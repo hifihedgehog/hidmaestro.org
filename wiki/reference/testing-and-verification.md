@@ -28,7 +28,7 @@ from the source. `scripts\pre-tag-validate.cmd` builds everything and then runs 
 .\test\regression\regression_battery.ps1 -Backend Usbip
 ```
 
-All 115 take 61 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.
+All 115 take 50 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.
 
 A scenario passes when its own checks do and no controller is left in Windows afterward. When one
 fails, the suite prints what is left, and `%TEMP%\HIDMaestro\teardown_diag.log` has every step of
@@ -144,12 +144,12 @@ has every check of each scenario.
 | S34 | Each trigger arrives as it was sent |
 | S36 | Any axis by its name, *no device* |
 | S37 | Every profile's layout agrees with its descriptor |
-| S40 | Every control of the Xbox 360 pads, wheels, flight stick and guitars lands where Windows' own driver puts it, *no device* |
+| S40 | The combined trigger axis and the two separate values of an Xbox 360 controller, *no device* |
 | S41 | The triggers in the state XInput reads, *no device* |
 | S84 | Sending input allocates no memory |
 | S90 | Every raw value of every conversion comes back unchanged, *no device* |
 | S91 | Sony, Valve and Nintendo reports equal their recorded bytes, *no device* |
-| S112 | What each profile's axes are called, where they rest and which way they count |
+| S112 | A stick's axes where the layout declares no triggers |
 
 ### Force feedback and events
 
@@ -248,7 +248,7 @@ has every check of each scenario.
 | S66 | Registry keys shared with real devices go back to what they were |
 | S67 | What `Windows.Gaming.Input` reads |
 | S108 | Bluetooth profiles read as Bluetooth devices on each driver |
-| S115 | All 247 ready profiles are read under the right names, manufacturers and IDs |
+| S115 | All 247 ready profiles are read under the right names and IDs |
 
 ### Living with others
 
@@ -282,4 +282,4 @@ has every check of each scenario.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

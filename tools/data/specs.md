@@ -162,7 +162,7 @@ Windows 10 or 11 on x64, or Windows 11 on ARM64. .NET 10, a 64-bit program, and 
 # Tested {tested}
 
 ## {scenarios} scenarios
-They create, swap and remove controllers, kill programs in the middle, and read each device back through every API above. Version 2.4.4 passed all 115 on a Lenovo Legion Pro 7. On an ARM64 Surface Pro it passed 111 and skipped 4. See [Testing](/docs/reference/testing-and-verification/).
+They create, swap and remove controllers, kill programs in the middle, and read each device back through every API above. Version 2.4.3 passed all 115 on a Lenovo Legion Pro 7. On an ARM64 Surface Pro it passed 111 and skipped 4. See [Testing](/docs/reference/testing-and-verification/).
 
 ## Judged by the programs people use
 The Steam client has to claim each of Valve's controllers, and its firmware updater has to leave them alone. Dolphin's and Slippi's own code reads the GameCube adapter. A stock SDL has to bind each pad with the right one of its drivers.

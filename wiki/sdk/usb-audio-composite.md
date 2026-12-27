@@ -155,4 +155,4 @@ The fields that describe a whole USB device in a profile (`backend`, `usbConfigu
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

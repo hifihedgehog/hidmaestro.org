@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=31551ab2d6">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -2082,9 +2082,9 @@ on top of HIDMaestro’s device, as it does for a real one.</p>
 Rz and two sliders. A catalog profile carries the descriptor of the real device, so a game’s own
 bindings for that device fit.</p>
 <h3 id="the-triggers-of-an-xbox-controller">The triggers of an Xbox controller<a class="headerlink" href="#the-triggers-of-an-xbox-controller" title="Permanent link">¶</a></h3>
-<p>A real Xbox controller shows DirectInput both triggers on one axis, Z. The left trigger moves it up
-from the middle, the right one moves it down, and pressing both cancels out. <code>Windows.Gaming.Input</code>
-and browsers need two separate values.</p>
+<p>A real Xbox controller shows DirectInput both triggers on one axis, Z. Pressing one moves it up,
+pressing the other moves it down, and pressing both cancels out. <code>Windows.Gaming.Input</code> and browsers
+need two separate values.</p>
 <p>HIDMaestro’s Xbox profiles have both. Besides the combined Z axis, the report holds each trigger once
 more, on the HID axes Vx and Vy. Those are meant for velocities, and DirectInput does not list them.
 So a game that reads DirectInput sees the five axes of the real controller, and everything else gets
@@ -2206,6 +2206,11 @@ real one. On HIDMaestro’s own driver these readings differ:</p>
 <td style="text-align: right;">92</td>
 </tr>
 <tr>
+<td>The DirectInput name in SDL</td>
+<td>Without the manufacturer</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
 <td>Version numbers of an Xbox 360 controller</td>
 <td>HID version 0100 and XInput revision 0110, for 0000 and the controller’s own</td>
 <td style="text-align: right;">10</td>
@@ -2250,7 +2255,7 @@ real one. On HIDMaestro’s own driver these readings differ:</p>
 </tr>
 <tr>
 <td><code class="pf-long">S40_<wbr/>Xbox_<wbr/>Combined_<wbr/>Trigger</code></td>
-<td>Every control of the Xbox 360 pads, wheels, flight stick and guitars, against what Windows’ own driver was measured to do</td>
+<td>The combined Z axis and the two separate triggers of an Xbox 360 controller</td>
 </tr>
 <tr>
 <td><code>S34_<wbr/>Trigger_<wbr/>Live_<wbr/>Check</code></td>
@@ -2280,7 +2285,7 @@ GameInput and a browser, and compares the answers.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2360,12 +2365,12 @@ GameInput and a browser, and compares the answers.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=521c084245&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=e914847afd" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

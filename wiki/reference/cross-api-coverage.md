@@ -35,9 +35,9 @@ bindings for that device fit.
 
 ### The triggers of an Xbox controller
 
-A real Xbox controller shows DirectInput both triggers on one axis, Z. The left trigger moves it up
-from the middle, the right one moves it down, and pressing both cancels out. `Windows.Gaming.Input`
-and browsers need two separate values.
+A real Xbox controller shows DirectInput both triggers on one axis, Z. Pressing one moves it up,
+pressing the other moves it down, and pressing both cancels out. `Windows.Gaming.Input` and browsers
+need two separate values.
 
 HIDMaestro's Xbox profiles have both. Besides the combined Z axis, the report holds each trigger once
 more, on the HID axes Vx and Vy. Those are meant for velocities, and DirectInput does not list them.
@@ -123,6 +123,7 @@ real one. On HIDMaestro's own driver these readings differ:
 |---|---|---:|
 | The bus in HIDAPI | "Unknown" in place of USB. SDL still says USB | 199 |
 | The name in `Windows.Gaming.Input` | The name of the controller, where Windows calls a real one "HID-compliant game controller" | 92 |
+| The DirectInput name in SDL | Without the manufacturer | 55 |
 | Version numbers of an Xbox 360 controller | HID version 0100 and XInput revision 0110, for 0000 and the controller's own | 10 |
 | The product ID of a wired Xbox One or newer controller in `Windows.Gaming.Input` | `02FF`, the ID of its HID device | 7 |
 | How a Bluetooth Xbox controller is connected, in XInput and `Windows.Gaming.Input` | Wired | 5 |
@@ -143,7 +144,7 @@ var pad = ctx.CreateController(profile, null, HMBackend.Usbip);
 | `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, on each driver |
 | `S108_Bluetooth_Identity` | The 26 Bluetooth profiles read as Bluetooth on each driver |
 | `S67_Wgi_Mapping` | What `Windows.Gaming.Input` reads from an Xbox 360 controller, a DualSense and a profile built in code |
-| `S40_Xbox_Combined_Trigger` | Every control of the Xbox 360 pads, wheels, flight stick and guitars, against what Windows' own driver was measured to do |
+| `S40_Xbox_Combined_Trigger` | The combined Z axis and the two separate triggers of an Xbox 360 controller |
 | `S34_Trigger_Live_Check` | Each trigger arrives as it was sent |
 
 `scripts/verify.py` in the repository reads running controllers through XInput, DirectInput, HIDAPI,
@@ -151,4 +152,4 @@ GameInput and a browser, and compares the answers.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

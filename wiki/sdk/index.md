@@ -89,4 +89,4 @@ A program built on HIDMaestro 1.x has to move to 2.0.0 or later.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

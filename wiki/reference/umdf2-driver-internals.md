@@ -148,4 +148,4 @@ the SDK has code for a single device, and S93 that a driver and an SDK that do n
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

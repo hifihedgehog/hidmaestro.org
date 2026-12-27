@@ -127,4 +127,4 @@ hovering contacts only, with no tap and no click. The probe is
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

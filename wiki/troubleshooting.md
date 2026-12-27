@@ -120,6 +120,9 @@ catalog profiles without a descriptor have `IsDeployable` false.
 
 The driver on the computer is newer than your SDK and no longer serves it. Update the SDK.
 
+When the message names a program built on an older release, that program set its own driver up while your
+controller was being created. Create the controller again, and Windows installs your SDK's driver for it.
+
 ### Any other `InvalidOperationException`
 
 The message says what Windows did not do. These are the most common ones:

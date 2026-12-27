@@ -797,7 +797,7 @@ All of them derive from `InvalidOperationException`, so code that catches that o
 | `HMProfileException` | The profile has a mistake or no descriptor | `ProfileId`, `File`, `JsonPath`, `Reason` |
 | `HMBackendNotSupportedException` | The profile cannot run on the driver you asked for | `ProfileId`, `Backend` |
 | `HMDriverSigningException` | You asked for `HMBackend.Umdf2` on a computer that does not take it, such as one with an ARM64 processor. `Auto` works there | |
-| `HMDriverVersionException` | The installed driver is newer and no longer serves this SDK, or it could not read its settings | `Problem`, `InstalledVersion`, `MinimumVersion`, `Blockers` |
+| `HMDriverVersionException` | The installed driver is newer and no longer serves this SDK. A program on an older release set its own driver up during the create. The driver could not read its settings | `Problem`, `InstalledVersion`, `MinimumVersion`, `Blockers` |
 | `HMPayloadMissingException` | This build of the DLL left out what the call needs | `Payload`, `Architecture` |
 
 A create also throws a plain `InvalidOperationException` when the driver does not install, when the

@@ -114,20 +114,11 @@ GameInput, Microsoft's newest interface, reads the same devices and the same map
 
 ---
 
-## Where the default driver differs from a real device
+## The same on both drivers
 
 On the USB/IP driver Windows' own drivers run the controller, so every program reads it as it reads the
-real one. On HIDMaestro's own driver these readings differ:
-
-| What a program reads | Difference | Profiles |
-|---|---|---:|
-
-A program that needs the reading of the real device asks for the other driver:
-
-```csharp
-var profile = ctx.GetProfile("xbox-series-xs")!;
-var pad = ctx.CreateController(profile, null, HMBackend.Usbip);
-```
+real one. HIDMaestro's own driver gives the same names, IDs, version numbers and connection, for all 247
+profiles that can be created. S115 compares both with a recorded list.
 
 ---
 

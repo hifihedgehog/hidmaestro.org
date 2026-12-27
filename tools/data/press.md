@@ -62,7 +62,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 | Download | {size} | A ZIP for x64 and one for ARM64. The DLL alone has {dll} |
 
 ## The 2.4 releases
-| 2.4.4 | December 27, 2026 | The pedals of 16 wheels and the throttles of five flight sticks read as on the real devices, controls are on the real devices' axes, and the triggers of the Xbox 360 pads move their shared DirectInput axis as Windows' own driver does |
+| 2.4.4 | December 27, 2026 | The pedals of 16 wheels and the throttles of five flight sticks read as on the real devices, controls are on the real devices' axes, the triggers of the Xbox 360 pads move their shared DirectInput axis as Windows' own driver does, and every profile reads under the same names and IDs on both drivers |
 | 2.4.3 | December 24, 2026 | Virtual mice keep their clicks while somebody types. The virtual Switch 2 Pro sends its motion in the report that Steam's client of December 21 reads |
 | 2.4.2 | November 30, 2026 | Every form in which a game writes to a DualSense over Bluetooth reaches the program decoded |
 | 2.4.1 | November 27, 2026 | Every button of the DualShock 3 stands where the real one sends it, and 23 Xbox profiles have the names Windows gives the real controllers |

@@ -212,7 +212,7 @@ def groups():
 MEASURED = [
     ("One session for each pair",
      "Two releases run in turn on one PC, with diagnostic logging off. Through 2.1.0 that was a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D. "
-     "From 2.3.0 on it is a desktop PC with a Ryzen 9 9950X3D. 2.0.3, 2.2.0, 2.4.3 and 2.4.4 have no comparison of their own."),
+     "From 2.3.0 on it is a desktop PC with a Ryzen 9 9950X3D. 2.0.3, 2.2.0 and 2.4.3 have no comparison of their own."),
     ("How a line is made",
      "Each line starts at 100% in 1.12.0 and multiplies the steps after it. A step is the ratio of two medians from one session. "
      "The same release has measured up to 31% apart from one session to the next on a call to SubmitState, and up to 86% on a USB/IP path of a few milliseconds, "

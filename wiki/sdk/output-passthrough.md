@@ -185,4 +185,4 @@ has the layout, [UMDF2 driver internals](../reference/umdf2-driver-internals.md)
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.3.*

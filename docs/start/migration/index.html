@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=31551ab2d6">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -753,17 +753,6 @@
   
     <nav class="md-nav" aria-label="Changes after 2.0.0">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#244" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.4.4
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#243" class="md-nav__link">
@@ -2052,17 +2041,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#244" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.4.4
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#243" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2419,96 +2397,6 @@ releases changed.</p>
 </ul>
 <h2 id="changes-after-200">Changes after 2.0.0<a class="headerlink" href="#changes-after-200" title="Permanent link">¶</a></h2>
 <p>These change something a program built on an earlier 2.x release can see.</p>
-<h3 id="244">2.4.4<a class="headerlink" href="#244" title="Permanent link">¶</a></h3>
-<ul>
-<li>The Z axis that both triggers of <code>xbox-360-wired</code>, <code>xbox-360-wireless</code> and <code>xbox-360-type2</code> move for DirectInput programs goes the way Windows’ own driver moves it, on the UMDF2 driver too: 32768 at rest, up to 65408 with the left trigger and down to 128 with the right one. Earlier releases moved it down to 0 with the left trigger there and up to 65535 with the right one. XInput, <code>Windows.Gaming.Input</code> and GameInput read each trigger on its own and see no change. A DirectInput game set up around the old direction needs its triggers assigned again.</li>
-<li><code>HMProfile.Sticks</code>, <code>HMProfile.Triggers</code> and <code>HMProfile.AxisMap</code> name each control on the axis the real device has it on. A mapping made on one of these profiles needs the axes in the table assigned again:</li>
-</ul>
-<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Through 2.4.3";--c3:"2.4.4"'>
-<thead>
-<tr>
-<th>Profile</th>
-<th>Through 2.4.3</th>
-<th>2.4.4</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code class="pf-long">logitech-driving-force-gt</code>, <code class="pf-long">logitech-formula-vibration</code>, <code class="pf-long">logitech-speed-force-wireless</code></td>
-<td>Accelerator Z, no brake</td>
-<td>Accelerator Y, brake Z</td>
-</tr>
-<tr>
-<td><code>logitech-g920</code>, <code>logitech-g923-xbox</code></td>
-<td>Accelerator Rx, brake Ry, clutch Y</td>
-<td>Accelerator Y, brake Z, clutch Rz</td>
-</tr>
-<tr>
-<td><code>logitech-g-pro-xbox</code></td>
-<td>Clutch Y</td>
-<td>Clutch Rz</td>
-</tr>
-<tr>
-<td><code>logitech-g-pro-ps</code></td>
-<td>No pedals</td>
-<td>Accelerator Z, brake Rz, clutch Y</td>
-</tr>
-<tr>
-<td><code>thrustmaster-t150</code>, <code>thrustmaster-t248</code>, <code class="pf-long">thrustmaster-t300rs-ps3-adv</code></td>
-<td>Accelerator Slider, brake Rz</td>
-<td>Accelerator Rz, brake Y, clutch Slider</td>
-</tr>
-<tr>
-<td><code>steelseries-srws1</code></td>
-<td>No pedals</td>
-<td>Accelerator Y, brake Z</td>
-</tr>
-<tr>
-<td><code class="pf-long">thrustmaster-t-rudder-pedals</code></td>
-<td>Rudder X</td>
-<td>Rudder Z</td>
-</tr>
-<tr>
-<td><code>phoenixrc-pxrc</code></td>
-<td>Sticks X/Y, Z/Rz and Rx/Dial, throttle Z, rudder Rz</td>
-<td>Sticks X/Y and Z/Rx, throttle Rz, rudder Ry</td>
-</tr>
-<tr>
-<td><code>xbox-360-wheel-v1</code></td>
-<td>Left trigger Z, right trigger Throttle</td>
-<td>Left trigger, the brake, Throttle, and right trigger, the accelerator, Z</td>
-</tr>
-<tr>
-<td><code>xbox-360-wheel-v2</code></td>
-<td>Left trigger Z</td>
-<td>Left trigger, the brake, Rz, and right trigger, the accelerator, Z. Both move the report’s one Z</td>
-</tr>
-<tr>
-<td><code>xbox-360-flight-stick</code></td>
-<td>Left trigger Rx, right trigger Ry</td>
-<td>Left trigger, the rudder, Rz, right trigger, the throttle, Z, and right stick, the hat on the stick, Rx/Ry</td>
-</tr>
-<tr>
-<td><code>amazon-luna-usb</code>, <code>sinput</code>, <code>joypad-generic-hid</code>, <code>p5general-activtor</code></td>
-<td>Third stick Rx/Ry</td>
-<td>Left trigger Rx, right trigger Ry</td>
-</tr>
-<tr>
-<td><code>joypad-steam-input</code></td>
-<td>Triggers Vx and Vy, its accelerometer, and third stick Rx/Ry</td>
-<td>Left trigger Rx, right trigger Ry</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li>Every steering wheel is in <code>Sticks</code>, where 16 were missing. A wheel with no clutch pedal has <code>HMAxis.None</code> as its <code>YAxis</code>. <code>logitech-g29-ps4</code>, <code>logitech-g920</code>, <code>logitech-g923-xbox</code>, <code>logitech-g-pro-xbox</code>, <code>thrustmaster-t300rs</code>, <code>thrustmaster-t80</code>, <code>thrustmaster-t-flight-hotas-4</code>, <code>thrustmaster-t-flight-hotas-one</code> and <code>razer-panthera-ps4</code> list no third stick any more, since the devices have none.</li>
-<li>The whammy bar of <code>xbox-360-guitar-v1</code> and <code>xbox-360-guitar-v2</code> is on Slider and the tilt on Rz, XInput’s right stick, and the pickup switch of the first one is on Dial, its left trigger, as Windows’ own driver has them. The tilt is written like any stick’s Y, 0 for up, 0.5 for a level neck and 1 for down, and the report holds it the way XInput does: 65535 for up, 32768 for level and 0 for down.</li>
-<li>An axis the program leaves out of <code>Axes</code> rests where its control rests. A steering wheel, a rudder, a throttle base’s mini stick and the sticks of pads whose layout lists none, such as <code>ibuffalo-snes</code>, <code>sega-mega-drive-mini</code> and <code>snk-neogeo-mini</code>, rest at the center, where they rested at the low end, full left or up. <code>joypad-generic-hid</code> and <code>p5general-activtor</code> rest with their triggers released, where they held them half pulled. The one axis both pedals of <code>logitech-driving-force</code>, <code>logitech-driving-force-pro</code>, <code>logitech-gt-force</code>, <code>logitech-momo-force</code>, <code>logitech-momo-racing</code> and <code>logitech-wingman-formula-gp</code> move rests at 0x7F, the device’s value for two released pedals.</li>
-<li><code>HMGamepadStateHelpers.<wbr/>StandardAxes</code> with its default values gives the same report as an empty <code>Axes</code> on every profile. A rudder that is listed as a trigger goes from its center to its end, and a clutch that is listed as a stick’s Y is released at 0.5 and pressed at 1.</li>
-<li>An <code>axisMap</code> key can carry its usage page: <code>0x02BB</code> is the Simulation page’s Throttle. A key up to <code>0xFF</code> is a usage of the Generic Desktop page, as before.</li>
-<li>A profile that sends its <code>extendedReport</code> under a report ID its descriptor does not declare, or at another length than the descriptor gives that ID, is listed in <code>ProfileLoadIssues</code> as a <code>ModelProblem</code>, at <code>$.extendedReport.<wbr/>reportId</code> or <code>$.extendedReport.size</code>. It loads as before. No program receives such a report, and earlier releases said nothing.</li>
-<li><code>Dispose</code> removes a controller on the UMDF2 driver whose HID device another program keeps open without reading it. On Windows 11 build 26200.9974 that takes 7.6 seconds, and Windows itself waits 5.4 of them for the other program. 2.4.3 took 10.6 seconds there and left the failed device until the next create or cleanup.</li>
-</ul>
 <h3 id="243">2.4.3<a class="headerlink" href="#243" title="Permanent link">¶</a></h3>
 <ul>
 <li>A <code>keyedHexFile</code> value source whose <code>knownFolder</code> root has a rooted <code>path</code>, such as <code>C:\Steam</code> or <code>\\server\share</code>, is refused with that JSON path, where 2.0.0 to 2.4.2 looked there, on another computer too. A file longer than 1 MB counts as absent, and the captured bytes answer.</li>
@@ -2566,7 +2454,7 @@ releases changed.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
 
                 
               </article>
@@ -2646,12 +2534,12 @@ releases changed.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=521c084245&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=e914847afd" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
       
     
   </body>

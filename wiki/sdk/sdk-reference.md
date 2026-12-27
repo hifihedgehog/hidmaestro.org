@@ -831,7 +831,7 @@ Some submits can wait until Windows has read what was sent before. One wait last
 
 - Those to a controller whose `DeliversEveryReport` is true, such as a keyboard or a mouse.
 - On HIDMaestro's own driver, those to a controller that answers a game's commands, such as `switch-pro`. Its profile's `DeviceModelSource["protocol"]` is not `none`.
-- On HIDMaestro's own driver, those that press, hold or release the Guide button of a Bluetooth Xbox controller. These wait 100 ms at most.
+- On HIDMaestro's own driver, those that press, hold or release the Guide button of `xbox-one-s-bt` or `xbox-one-s-bt-full`, which send it in a report of its own. These wait 100 ms at most.
 
 When three waits in a row have run out, the controller stops waiting until Windows reads it again. A
 program that drives several controllers from one loop submits to these on a thread of their own, so a

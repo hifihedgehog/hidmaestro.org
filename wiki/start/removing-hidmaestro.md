@@ -88,8 +88,9 @@ restart now: the remaining files go at the next one.
 
 ### Behind a settings button
 
-Show what `HMUninstall.Preview()` returns, then call `HMUninstall.Run()`. Tell the user
-that other programs on the computer lose the driver until they next start.
+Show what `HMUninstall.Preview()` returns, then call `HMUninstall.Run()`. When the status is
+`Blocked`, name the programs in the report and ask the user to close them. A program that is
+closed needs no warning: it installs the driver again when it next creates a controller.
 
 ---
 

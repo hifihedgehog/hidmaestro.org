@@ -45,7 +45,7 @@ A device without settings, or with the settings of another controller, refuses t
 |---|---|
 | `IOCTL_HID_GET_DEVICE_DESCRIPTOR`, `IOCTL_HID_GET_REPORT_DESCRIPTOR` | The profile's descriptor |
 | `IOCTL_HID_GET_DEVICE_ATTRIBUTES` | Vendor ID, product ID and version |
-| `IOCTL_HID_GET_STRING`, `IOCTL_HID_GET_INDEXED_STRING` | The manufacturer's name, the product name or the serial number |
+| `IOCTL_HID_GET_STRING`, `IOCTL_HID_GET_INDEXED_STRING` | The manufacturer's name, the product name or the serial number. One that the real device does not have fails, as it does there |
 | `IOCTL_HID_READ_REPORT` | The next input report |
 | `IOCTL_UMDF_HID_GET_INPUT_REPORT` | The latest report with the ID asked for, in its full length. `STATUS_NOT_SUPPORTED` if none was sent yet |
 | `IOCTL_HID_WRITE_REPORT`, `IOCTL_UMDF_HID_SET_OUTPUT_REPORT` | Goes to your program |

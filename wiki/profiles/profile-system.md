@@ -133,7 +133,8 @@ A key you leave out answers as a wired gamepad does.
 |---|---|
 | `versionNumber` | The version number the device reports |
 | `hidPid`, `hidVersionNumber`, `hidProductString` | What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own, and every Xbox 360 controller one with version 0 |
-| `serialString` | The serial number of a USB device |
+| `serialString` | The serial number that Windows names a USB device by |
+| `serialNumber` | The serial number a program reads from the HID device. `value` holds it, empty for a device that has none, `shared` says that every unit has the same one, and `source` says where it was read. Without this key the driver gives one of its own |
 
 ### Behavior
 

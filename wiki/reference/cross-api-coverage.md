@@ -121,7 +121,6 @@ real one. On HIDMaestro's own driver these readings differ:
 
 | What a program reads | Difference | Profiles |
 |---|---|---:|
-| The name in `Windows.Gaming.Input` | The name of the controller, where Windows calls a real one "HID-compliant game controller" | 92 |
 | Version numbers of an Xbox 360 controller | HID version 0100 and XInput revision 0110, for 0000 and the controller's own | 10 |
 | The product ID of a wired Xbox One or newer controller in `Windows.Gaming.Input` | `02FF`, the ID of its HID device | 7 |
 

@@ -68,7 +68,7 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `manufacturerString` | The maker's name as the device gives it | `vendor` |
 | `deviceDescription` | The name in Device Manager | `productString` |
 | `joystickName` | The name in `joy.cpl` and in DirectInput games. The SDK writes it while the controller lives and puts the old one back afterward | `deviceDescription` |
-| `hidDeviceDescription` | The name `Windows.Gaming.Input` reports on the UMDF2 driver | `deviceDescription` |
+| `hidDeviceDescription` | The name of the HID device in Device Manager, which `Windows.Gaming.Input` reports on the UMDF2 driver | The name Windows gives a real one, such as "HID-compliant game controller" |
 | `replacesJoystickNames` | Names that earlier HIDMaestro versions left in Windows for these IDs. A create clears exactly these | Nothing is cleared |
 
 ### Controls

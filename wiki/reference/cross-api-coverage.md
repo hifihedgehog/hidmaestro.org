@@ -112,13 +112,19 @@ Ry, a hat and at least ten buttons.
 
 GameInput, Microsoft's newest interface, reads the same devices and the same mappings.
 
+A wired Xbox One or Series controller has its own product ID here, such as 0B12 for the Series X|S, where
+XInput and HID programs read 02FF. A real one reads the same way. On HIDMaestro's own driver a Windows
+whose `Windows.Gaming.Input` lacks the setup class of a wired Xbox controller reads 02FF here too
+([XUSB companion](xusb-companion.md#on-a-wired-xbox-one-or-series-controller)).
+
 ---
 
 ## The same on both drivers
 
 On the USB/IP driver Windows' own drivers run the controller, so every program reads it as it reads the
 real one. HIDMaestro's own driver gives the same names, IDs, version numbers and connection, for all 247
-profiles that can be created. S115 compares both with a recorded list.
+profiles that can be created. S115 compares both with a recorded list. [Platform support](../start/platform-support.md#what-differs-between-the-two)
+has what is left.
 
 ---
 

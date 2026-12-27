@@ -46,8 +46,8 @@ A program without administrator rights takes no claim. Its cleanups do nothing, 
 context when nobody else uses that number, and otherwise it is the lowest free one. These follow it:
 
 - the names of the shared memory and its events, which `HMController.SectionNames` returns
-- the last digits of the serial number on the UMDF2 driver, which is `HM-CTL-0003` for a profile without the key `serialNumber`
-- one byte of the Bluetooth address that a DualSense or Switch Pro Controller answers with
+- on the UMDF2 driver the serial number of a profile without the key [`serialNumber`](../profiles/profile-system.md#the-serial-number), such as `HM-CTL-0003`
+- one byte of the Bluetooth address that a DualSense or Switch Pro Controller answers with. Over Bluetooth that address is its serial number too
 - the bus ID of a controller on the USB/IP driver, such as `1-4` for index 3
 - the identity of a controller without a key, such as `HM_0003`, and with it the device path
 

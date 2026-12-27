@@ -64,11 +64,12 @@ anymore.
 | Controller | What is removed |
 |---|---|
 | Most profiles | The device with HIDMaestro's driver, and with it the HID device below |
-| Mice, Xbox One, Series, Elite and Adaptive | The software device, and with it the HID device below |
+| Mice, and Xbox One, Series and Elite over Bluetooth | The software device, and with it the HID device below |
+| Xbox One, Series, Elite and Adaptive on a cable | The XUSB companion first, then the device with its HID device, then the device above it |
 | Xbox 360 | The XUSB companion first, then the device |
 | On the USB/IP driver | The virtual cable is pulled |
 
-A parent always goes before what is below it. Only one removal runs on the computer at a time, so
+The device with HIDMaestro's driver always goes before the HID device below it. Only one removal runs on the computer at a time, so
 removing several controllers takes about the sum of their times.
 
 Windows keeps a record of some removed devices, which Device Manager shows only with hidden devices.

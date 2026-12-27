@@ -7,7 +7,8 @@
 The ten Xbox 360 profiles have it, and so does any profile of your own with
 `"xinput": { "via": "xusbCompanion" }`, whatever its vendor ID is
 ([the `xinput` block](../profiles/profile-system.md#xinput)). Xbox One and newer controllers get their
-slot from Windows' own `xinputhid.sys`. On the USB/IP driver there is no companion. The controller is
+slot from Windows' own `xinputhid.sys`. The seven wired ones have a companion for `Windows.Gaming.Input`
+alone ([below](#on-a-wired-xbox-one-or-series-controller)). On the USB/IP driver there is no companion. The controller is
 an Xbox 360 USB device there, and Windows' `xusb22.sys` serves it.
 
 A real Xbox 360 controller is one device for XInput and HID, because its driver is a bus driver in the
@@ -31,6 +32,25 @@ which is not on the list, so its INF writes that name. The filter driver itself 
 The controller's HID device carries the same name. `Windows.Gaming.Input` then makes no gamepad of its
 own from it and leaves it to the companion. So a game finds the controller once, with input and
 rumble. Under the class `XnaComposite`, which is on the list, it would find two.
+
+---
+
+## On a wired Xbox One or Series controller
+
+Windows gives a real one two devices. `Windows.Gaming.Input` reads the first, with the controller's own
+product ID, such as 0B12 for the Series X|S. XInput and HID programs read the HID device below it, with
+02FF. `Windows.Gaming.Input` leaves that HID device out, because a device above it has the setup class
+`XboxComposite`, `{05f5cfe2-4733-4950-a6bb-07aad01a3a84}`.
+
+Since 2.4.4 the seven wired profiles have the same arrangement. A software device of that class without a
+driver, `SWD\HIDMAESTRO_GIP\<token>`, is above the controller's own device, and a companion beside it
+gives `Windows.Gaming.Input` the product ID. The companion refuses the kind of handle XInput opens, so
+the controller keeps the one XInput slot of its HID device. Rumble that reaches the companion comes to
+your program as the output report `xinputhid.sys` writes for the same request.
+
+The SDK looks for the class in the computer's `Windows.Gaming.Input.dll`. A Windows whose library lacks
+it would list the controller twice. The controller has no companion there, and `Windows.Gaming.Input`
+reads 02FF.
 
 ---
 
@@ -101,7 +121,7 @@ to the next controller.
 
 Each companion runs in a `WUDFHost.exe` of its own, at high priority, for the reason the HID driver has
 one ([Architecture overview](architecture-overview.md#processes-and-rights)). An Xbox 360 controller
-therefore has two such processes.
+therefore has two such processes, and so has a wired Xbox One or Series controller.
 
 ---
 

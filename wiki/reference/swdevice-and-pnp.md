@@ -4,8 +4,9 @@
 
 ## The devices of a controller
 
-On HIDMaestro's UMDF2 driver a controller is one device, and an Xbox 360 controller is two. Below it is
-the HID device that programs open. These are the devices of controller number 0 for five profiles:
+On HIDMaestro's UMDF2 driver a controller is one device, an Xbox 360 controller is two, and a wired Xbox
+One or Series controller is three. Below it is the HID device that programs open. These are the devices
+of controller number 0 for six profiles:
 
 | Profile | Device | What it is |
 |---|---|---|
@@ -17,14 +18,20 @@ the HID device that programs open. These are the devices of controller number 0 
 | `xbox-360-wired` | `ROOT\VID_045E&PID_028E&IG_00\HM_0000` | HIDMaestro's driver |
 | | `HID\VID_045E&PID_028E&IG_00\1&74102611&0&0000` | The HID device |
 | | `SWD\HIDMAESTRO\HM_0000` | The XUSB companion, a software device |
-| `xbox-series-xs` | `SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0000` | HIDMaestro's driver on a software device |
+| `xbox-series-xs` | `SWD\HIDMAESTRO_GIP\HM_0000` | A software device without a driver, of the class Windows gives a wired Xbox controller |
+| | `SWD\HIDMAESTRO_VID_045E_PID_02FF&IG_00\HM_0000` | Below it, HIDMaestro's driver on a software device |
 | | `HID\HIDMAESTRO_VID_045E_PID_02FF&IG_00\1&74102611&0&0000` | The HID device, with Windows' own `xinputhid.sys` |
+| | `SWD\HIDMAESTRO\HM_0000` | The XUSB companion, [for `Windows.Gaming.Input`](xusb-companion.md#on-a-wired-xbox-one-or-series-controller) |
+| `xbox-series-xs-bt` | `SWD\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02045e_PID&0b13_REV&0523_000000000000\HM_0000` | HIDMaestro's driver on a software device, with Windows' own `xinputhid.sys` |
+| | `HID\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\1&74102611&0&0000` | The HID device |
 
 A descriptor with several top-level collections gives several HID devices, each with `&ColNN` after
 the name.
 
 On the USB/IP driver the controller is a USB device under the virtual host controller, such as
-`USB\VID_054C&PID_0CE6\<serial number>`. Windows builds everything below it, as for a real one.
+`USB\VID_054C&PID_0CE6\<serial number>`. Windows builds everything below it, as for a real one. The number
+in this name is HIDMaestro's or the profile's `serialString`. A program that asks the HID device gets the
+one a real device gives, where the profile [names it](../profiles/profile-system.md#the-serial-number).
 
 ---
 
@@ -47,7 +54,8 @@ All others are made under `ROOT`, which takes fewer steps.
 
 The two devices of an Xbox 360 controller are in two containers. Games still find one controller. Only
 the companion holds an XInput slot, and `Windows.Gaming.Input` leaves the HID device to it
-([XUSB companion](xusb-companion.md)).
+([XUSB companion](xusb-companion.md)). The three devices of a wired Xbox One or Series controller are in
+one container.
 
 ### What the names do
 
@@ -65,6 +73,10 @@ the path find the right IDs:
 | Classic | `{00001124-0000-1000-8000-00805f9b34fb}_VID&ssssvvvv_PID&pppp` | `ssss` is `0002` for a vendor ID of the USB-IF and `0001` for one of the Bluetooth SIG |
 | Low Energy | `{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_vvvv&PID_pppp&REV_rrrr&000000000000` | The profile's version number, and zeros for the address |
 
+A Bluetooth Low Energy Xbox controller has the name of a real one's Bluetooth node there,
+`{00001812-…}_Dev_VID&ssvvvv_PID&pppp_REV&rrrr_000000000000`. On every Bluetooth Xbox controller
+`xinputhid.sys` makes the HID device's name from the name of the device above it, with `&IG_00` at the end.
+
 ---
 
 ## Stable device identity
@@ -81,14 +93,14 @@ Windows.
 | Container ID | `{48494430-4D41-4553-5452-4F0000000000}` | `{48494430-4D41-4553-F050-423602F0064A}` |
 | USB serial number, if the profile has none | `HM2611F7204B0F` | `HM423602F0064A` |
 
-The first bytes of the container ID spell `HID0MAES`. A profile with the serial number of a real
-device keeps that number, with its last digits changed for each controller.
+The first bytes of the container ID spell `HID0MAES`. A profile with a `serialString` keeps that number,
+with its last digits changed for each controller.
 
 | What recognizes a controller | By |
 |---|---|
 | SDL, Raw Input and HIDAPI | The path of the HID device |
 | `Windows.Gaming.Input` and GameInput | The container ID and the path |
-| Steam, for a controller on the USB/IP driver | The USB serial number |
+| Steam, for a controller on the USB/IP driver | The serial number of the HID device, or the USB serial number where it has none |
 | DirectInput | An instance GUID, which counts the present devices with the same IDs. No key fixes it |
 | XInput | The slot alone |
 
@@ -108,7 +120,8 @@ Windows keeps the record of a removed device, and the next controller with the s
 ### When a path changes
 
 An update that gives a device another parent changes its path once. That was 2.4.2 for Bluetooth
-profiles and 2.4.3 for USB mice. 2.4.3 also gave every mouse a new container ID.
+profiles and 2.4.3 for USB mice. 2.4.3 also gave every mouse a new container ID. 2.4.4 changed the path
+of four Bluetooth Xbox profiles, all but `xbox-series-xs-bt`.
 
 A version before 2.0.0 could leave a record behind on which no HID device starts. The controller then
 takes the next free path, `1&74102611&1` to `1&74102611&3`.

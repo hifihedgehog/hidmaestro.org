@@ -129,7 +129,9 @@ reports on a clock.
 
 ## Limits
 
-Headset sound, NFC, pairing, firmware updates and the magnetometer are not emulated.
+- Headset sound, NFC, pairing, firmware updates and the magnetometer are not emulated.
+- Read whole 64-byte packets from the second interface. A read of fewer than 64 bytes that a program gives up can still return old bytes.
+- Both profiles give HIDMaestro's own serial number, where a real controller gives `00`. PadForge's SDL finds the second interface of a controller by that number, and it could not tell apart two controllers that both give `00`.
 
 ---
 

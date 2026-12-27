@@ -32,7 +32,7 @@ HIDMaestro's own drivers runs.
 |---|---|---|
 | `HIDMaestro.Core.dll` | In your program | The SDK. It carries everything below |
 | `HIDMaestro.dll` | In a `WUDFHost.exe` for each controller | The UMDF2 driver behind the HID device |
-| `HMXInput.dll` | In another `WUDFHost.exe`, for Xbox 360 profiles | The [XInput slot](xusb-companion.md) |
+| `HMXInput.dll` | In another `WUDFHost.exe`, for Xbox 360 profiles and wired Xbox One and Series ones | The [XInput slot](xusb-companion.md) of the first, and what `Windows.Gaming.Input` reads from the others |
 | `hmswd.exe` | For a moment at each create and removal. On the USB/IP driver also beside a program that has a keyboard, a mouse, a touch device or a pen | Makes software devices, and lets go of held keys when such a program ends |
 | `usbip2_ude.sys` | In the kernel, on the USB/IP driver | usbip-win2's virtual USB host controller |
 | 344 profiles | In the DLL, as JSON | What each device is |
@@ -70,7 +70,8 @@ Windows has open. Output, feature requests and names go through it as well.
 
 An Xbox 360 profile gets a second device whose driver, `HMXInput.dll`, holds the XInput slot. It
 reads the same shared memory and answers the requests of `xinput1_4.dll`. Xbox One and newer profiles
-have no use for it, because Windows' own `xinputhid.sys` gives them their slot.
+get their slot from Windows' own `xinputhid.sys`. The seven wired ones have a companion too, which gives
+`Windows.Gaming.Input` the controller's own product ID.
 
 ### `hmswd.exe`
 
@@ -97,7 +98,7 @@ and the SDK has no code for a single device.
 |---|---|---|
 | Your program | Administrator. Without those rights a program can only read the profiles | `SubmitState` can be called from any thread |
 | `WUDFHost.exe` for the HID driver | LocalService | One for each controller |
-| `WUDFHost.exe` for the companion | LocalService | One more for each Xbox 360 profile |
+| `WUDFHost.exe` for the companion | LocalService | One more for each Xbox 360 controller and each wired Xbox One or Series one |
 | `hmswd.exe` | Administrator, like your program | Ends by itself, at the latest a few seconds after your program |
 
 Each controller has a host process of its own on purpose. In one shared host, six controllers and

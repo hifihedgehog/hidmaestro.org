@@ -75,7 +75,8 @@ A game reads the same controller on either driver. These differences remain:
 
 | | UMDF2 driver | USB/IP driver |
 |---|---|---|
-| Serial number of a profile without the key `serialNumber` | `HM-CTL-` and the controller's index | Made from the identity key |
+| Serial number of a profile without the key [`serialNumber`](../profiles/profile-system.md#the-serial-number) | `HM-CTL-` and the controller's index | The one Windows names the USB device by, made from the identity key or the profile's `serialString` |
+| Wired Xbox One and Series controllers in `Windows.Gaming.Input`, on a Windows that lacks the setup class of a wired Xbox controller | Product ID 02FF | The model's own product ID |
 | Most controllers at once | No limit | 30 on the whole computer. One more throws `HMResourceInUseException` |
 
 The `NumberOfUsb20Ports` parameter of the `usbip2_ude` service sets another number of ports.

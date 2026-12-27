@@ -42,7 +42,7 @@
 | Term | Meaning |
 |---|---|
 | **XUSB** | The protocol of the Xbox 360 controller, and the device interface XInput looks for |
-| **XUSB companion** | A second small driver of HIDMaestro's that gives an Xbox 360 profile its XInput slot ([XUSB companion](../reference/xusb-companion.md)) |
+| **XUSB companion** | A second small driver of HIDMaestro's that gives an Xbox 360 profile its XInput slot, and `Windows.Gaming.Input` the product ID of a wired Xbox One or Series one ([XUSB companion](../reference/xusb-companion.md)) |
 | **GIP** | Gaming Input Protocol, which Xbox One and Xbox Series controllers speak over USB |
 | **`xinputhid`** | Windows' own driver that connects a HID device to XInput. The Xbox One, Series, Elite and Adaptive profiles use it |
 | **`&IG_`** | Letters in the path of an Xbox controller's HID device. Programs that read XInput skip a device that has them, so the controller does not appear twice |

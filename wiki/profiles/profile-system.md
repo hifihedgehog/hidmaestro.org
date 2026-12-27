@@ -68,7 +68,7 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `manufacturerString` | The maker's name as the device gives it | `vendor` |
 | `deviceDescription` | The name in Device Manager | `productString` |
 | `joystickName` | The name in `joy.cpl` and in DirectInput games. The SDK writes it while the controller lives and puts the old one back afterward | `deviceDescription` |
-| `hidDeviceDescription` | The name of the HID device in Device Manager, which `Windows.Gaming.Input` reports on the UMDF2 driver | The name Windows gives a real one, such as "HID-compliant game controller" |
+| `hidDeviceDescription` | The name of the HID device in Device Manager, which `Windows.Gaming.Input` reports on the UMDF2 driver | Windows' own name for it, "HID-compliant game controller" for a game pad |
 | `replacesJoystickNames` | Names that earlier HIDMaestro versions left in Windows for these IDs. A create clears exactly these | Nothing is cleared |
 
 ### Controls
@@ -116,7 +116,8 @@ The `xinput` block takes these keys:
 | `subType` | `gamepad`, `wheel`, `arcadeStick`, `flightStick`, `dancePad`, `guitar`, `guitarAlternate`, `guitarBass`, `drumKit`, `arcadePad`, `unknown` or a number |
 | `flags` | A list of `ffb`, `wireless`, `voice`, `pmd` and `noNavigation` |
 | `battery` | `type` is `wired`, `alkaline`, `nimh`, `disconnected` or `unknown`. `level` is `empty`, `low`, `medium` or `full` |
-| `information`, `capabilities` | Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver. `capabilities` also takes `flags` of its own and the `revision` XInput reports, `0x0114` without one |
+| `information`, `capabilities` | Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver. `capabilities` also takes `flags` of its own |
+| `capabilities.revision` | The device revision that XInput reports, `0x0114` without the key, as on a real wired Xbox 360 controller. `xbox-360-wireless` has `0x0005`. SDL puts it into the controller's ID (since 2.4.4) |
 
 A key you leave out answers as a wired gamepad does.
 
@@ -134,7 +135,7 @@ A key you leave out answers as a wired gamepad does.
 | `versionNumber` | The version number the device reports |
 | `hidPid`, `hidVersionNumber`, `hidProductString` | What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own, and every Xbox 360 controller one with version 0 |
 | `serialString` | The serial number that Windows names a USB device by |
-| `serialNumber` | The serial number a program reads from the HID device. `value` holds it, empty for a device that has none, `shared` says that every unit has the same one, and `source` says where it was read. Without this key the driver gives one of its own |
+| `serialNumber` | The serial number a program reads from the HID device ([below](#the-serial-number), since 2.4.4) |
 
 ### Behavior
 
@@ -155,6 +156,39 @@ A key you leave out answers as a wired gamepad does.
 
 `notes` is free text for the next reader. The schema of every field is
 [`profiles/schema.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/schema.json).
+
+---
+
+## The serial number
+
+`serialNumber` holds what a real device of the kind gives a program that asks for its serial number with
+`HidD_GetSerialNumberString`. A Switch Pro Controller over Bluetooth gives its address:
+
+```json
+"serialNumber": {
+  "value": "98b6e9484d30",
+  "addressByte": 5,
+  "source": "BetterJoy, Program.cs CheckForNewControllers"
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `value` | The serial number of one device, up to 62 characters. An empty one makes the request fail, as on a real device that has none |
+| `shared` | `true` when every device of the kind gives the same one. Without it the digits at its end count up from controller to controller |
+| `addressByte` | Set when `value` is a Bluetooth address, which a Bluetooth Classic device gives as twelve lowercase hex digits: the byte that counts up from controller to controller, 0 for the first of the six and 5 for the last |
+| `source` | Where the real device's was read. Every `serialNumber` needs one |
+
+A profile without the key gives HIDMaestro's own: `HM-CTL-` and the controller's index on the UMDF2
+driver, and on USB/IP the one Windows names the device by. That name comes from the
+[identity key](../reference/swdevice-and-pnp.md#stable-device-identity) or from `serialString` and
+does not depend on `serialNumber`, so the device's path stays the same with the key and without it.
+
+The HID device of an Xbox 360 controller and of a wired Xbox One or Series controller never has one,
+since Windows' own drivers make it. A Bluetooth Low Energy device has none either, and its profiles have
+an empty `value`. hidapi reads an address and a maker from the device above such a HID device instead,
+and so does SDL for all but the two Xbox profiles. HIDMaestro writes both there on either driver:
+`02484d` with the controller's index in six hex digits, and the profile's `manufacturerString`.
 
 ---
 

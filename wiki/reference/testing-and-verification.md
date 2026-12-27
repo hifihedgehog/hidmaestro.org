@@ -203,7 +203,7 @@ has every check of each scenario.
 | S109 | All ten Xbox 360 profiles on each driver |
 | S110 | The battery behind the wireless receiver |
 | S111 | `Windows.Gaming.Input` lists each of the ten once |
-| S113 | A Bluetooth Xbox controller on the USB/IP driver |
+| S113 | The five Bluetooth Xbox controllers on both drivers |
 
 ### Steam controllers and SInput
 

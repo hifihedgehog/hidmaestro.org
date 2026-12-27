@@ -54,7 +54,8 @@ Microsoft has not published these requests. The codes and layouts were read from
 
 The first four answers come from the profile. The model
 [`profiles/models/xusb-companion.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/models/xusb-companion.json)
-holds a wired gamepad's bytes and the places where a profile's own subtype, flags, battery and IDs go.
+holds a wired gamepad's bytes and the places where a profile's own subtype, flags, battery, IDs and
+revision go.
 So `xbox-360-wheel-v1` says it is a wheel and `xbox-360-wireless` that it is wireless.
 
 ---

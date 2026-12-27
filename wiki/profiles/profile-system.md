@@ -116,7 +116,7 @@ The `xinput` block takes these keys:
 | `subType` | `gamepad`, `wheel`, `arcadeStick`, `flightStick`, `dancePad`, `guitar`, `guitarAlternate`, `guitarBass`, `drumKit`, `arcadePad`, `unknown` or a number |
 | `flags` | A list of `ffb`, `wireless`, `voice`, `pmd` and `noNavigation` |
 | `battery` | `type` is `wired`, `alkaline`, `nimh`, `disconnected` or `unknown`. `level` is `empty`, `low`, `medium` or `full` |
-| `information`, `capabilities` | Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver |
+| `information`, `capabilities` | Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver. `capabilities` also takes `flags` of its own and the `revision` XInput reports, `0x0114` without one |
 
 A key you leave out answers as a wired gamepad does.
 
@@ -132,7 +132,7 @@ A key you leave out answers as a wired gamepad does.
 | Field | Meaning |
 |---|---|
 | `versionNumber` | The version number the device reports |
-| `hidPid`, `hidVersionNumber`, `hidProductString` | What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own |
+| `hidPid`, `hidVersionNumber`, `hidProductString` | What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own, and every Xbox 360 controller one with version 0 |
 | `serialString` | The serial number of a USB device |
 
 ### Behavior

@@ -74,7 +74,7 @@ a real one there:
 | `le` | `BTHLEDevice\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02045e_PID&0b13_REV&0523` | `BTHLEDevice\{00001812-0000-1000-8000-00805f9b34fb}` |
 
 The computer needs no Bluetooth radio for this. The catalog has 26 Bluetooth profiles, 18 classic and
-8 Low Energy.
+8 Low Energy. A USB profile has an ID at that place that says USB, and HIDAPI reads its bus there too.
 
 ---
 
@@ -121,7 +121,6 @@ real one. On HIDMaestro's own driver these readings differ:
 
 | What a program reads | Difference | Profiles |
 |---|---|---:|
-| The bus in HIDAPI | "Unknown" in place of USB. SDL still says USB | 199 |
 | The name in `Windows.Gaming.Input` | The name of the controller, where Windows calls a real one "HID-compliant game controller" | 92 |
 | Version numbers of an Xbox 360 controller | HID version 0100 and XInput revision 0110, for 0000 and the controller's own | 10 |
 | The product ID of a wired Xbox One or newer controller in `Windows.Gaming.Input` | `02FF`, the ID of its HID device | 7 |

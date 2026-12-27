@@ -90,7 +90,7 @@ It prints one line for each interface and exits with 0 when all agree:
 ```text
 XInput:      PASS  1/1 slot(s) live (slot0 pkt=361 LX=-30120 LY=-1272)
 DirectInput: PASS  2 device(s) (VID=0x045E PID=0x028E Axes=5, VID=0x054C PID=0x0CE6 Axes=6)
-HIDAPI/SDL3: PASS  1 IG-filtered (XInput backend), 1 live (PID=0x0CE6 Bus=UNKNOWN)
+HIDAPI/SDL3: PASS  1 IG-filtered (XInput backend), 1 live (PID=0x0CE6 Bus=USB)
 HID order:   PASS  2 device(s) in creation order: [0, 1]
 ```
 

@@ -54,7 +54,7 @@ var one = ctx.CreateController(profile, null, HMBackend.Usbip);
 | `HMContext.ResolveBackend(profile, backend)` | The driver a create would use, without creating anything |
 | `HMController.Backend` | The driver a controller runs on, never `Auto` |
 | `HMProfile.SupportsBackend(backend)` | Whether the profile can run on that driver |
-| `HMProfile.FormOn(backend)` | The profile that driver presents. It is the profile itself, except for the Bluetooth Xbox profiles and, on USB/IP, for the wired Xbox One, Series, Elite and Adaptive ones |
+| `HMProfile.FormOn(backend)` | The profile that driver presents. It is the profile itself, except for the Bluetooth Xbox profiles, on USB/IP for the wired Xbox One, Series, Elite and Adaptive ones, and on UMDF2 for [some copies](../profiles/custom-profiles.md#a-copy-of-an-xbox-controller) of either |
 
 `InstallDriver()` and `IsDriverInstalled` follow the computer: on ARM64 they install
 and report the USB/IP driver.

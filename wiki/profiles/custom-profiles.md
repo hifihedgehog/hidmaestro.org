@@ -57,16 +57,32 @@ The copy drops what belonged to the old format, such as the button map and the e
 `DeviceModel("none")` drops the DualShock 4's own answers too. Give the copy IDs of its own at the
 same time. Steam and SDL read a DualShock 4 by its IDs and expect the real report behind them.
 
-On HIDMaestro's own driver XInput reads a copy of an Xbox One or Series controller through the
-descriptor and maps you give it. HID programs are shown the 16-byte report of Windows' own Xbox driver
-there, whatever your descriptor says. With every other controller, an Xbox 360 one among them, they
-read your descriptor.
+### A copy of an Xbox controller
 
-A copy of a Bluetooth Xbox controller with a descriptor or maps of its own reads as wired there. On the
-USB/IP driver it stays the Bluetooth device, and a copy with only another name is that on both drivers.
-`Build` writes the difference into the copy. A file you write by hand with both a `bluetoothHid` block
-and a descriptor of its own needs `"backend": "usbip"` in the block
-([XInput](profile-system.md#xinput)).
+Windows' own driver for Xbox One and newer controllers reads one layout alone:
+
+| Control | What it reads |
+|---|---|
+| Sticks | 16 bits from 0 on X, Y, Rx and Ry |
+| Triggers | 0 to 1023 on Z and Rz |
+| D-pad | A hat from 1 to 8 |
+| Buttons | At least ten, in the original's order |
+
+A descriptor from `HidDescriptorBuilder` has another one. Its hat counts from 0, for example. So a copy
+of an Xbox One or Series controller, on a cable or over Bluetooth, keeps the original's report format on
+HIDMaestro's own driver when you give it such a descriptor. You fill your own format, with `SubmitState`
+or as raw frames, and the SDK carries it over. XInput reads the copy like the original, and a Bluetooth
+one stays wireless (since 2.4.4).
+
+HID programs are shown the 16-byte report format of Windows' driver on such a copy, whatever your
+descriptor says. With every other controller, an Xbox 360 one among them, they read your descriptor.
+
+Your own format counts there when it has that one layout: a button map or an axis map of your own on the
+original's descriptor, or another controller's descriptor that has it. A copy of a Bluetooth controller
+then reads as wired. `Build` writes this into the copy. A file you write by hand with both a
+`bluetoothHid` block and such a descriptor needs `"backend": "usbip"` in the block
+([XInput](profile-system.md#xinput)). On the USB/IP driver every copy is the original's USB or Bluetooth
+device.
 
 ---
 

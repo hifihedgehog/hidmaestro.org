@@ -280,6 +280,11 @@ On an Xbox controller XInput, Windows.Gaming.Input and GameInput read what the f
 frame say. On HIDMaestro's own driver this is so for the Xbox 360 profiles since 2.4.4. Their report
 there has no Guide button, so Guide reads released after a raw frame.
 
+Some Xbox controllers have a device with another format than their profile's. A raw frame has the
+device's format, which [`FormOn`](#hmprofile) gives. On HIDMaestro's own driver these controllers also
+take a frame in the profile's own format, since 2.4.4, and tell the two apart by length. On the USB/IP
+driver a frame of that length throws `ArgumentException`.
+
 `SubmitRawExtendedReport` sends a complete report with its ID in front, up to 1,024 bytes,
 exactly as given.
 
@@ -455,7 +460,9 @@ named by side because makers number them differently, and SDL names them the sam
 
 `HMHat` is `None`, `North`, `NorthEast` and on around to `NorthWest`. For a hat with more
 directions, set `HatDegrees`, `HatHundredths` or `HatRaw`. The first one set wins, in that order, and
-`Hat` comes last. The value snaps to the nearest direction the device has.
+`Hat` comes last. On a device with eight directions all four work, since 2.4.4 on every profile.
+`HatDegrees` snaps to the nearest direction the device has. `HatRaw` counts from the profile's
+`HatLogicalMin` to its `HatLogicalMax`, or from 0 to 7 when it has neither.
 
 ### Touch, motion, pressure and battery
 
@@ -555,7 +562,9 @@ IDs and wait for a descriptor from a real device. Creating one of those throws
 `RequiresUsbipBackend` marks the profiles that run on the USB/IP driver everywhere, such as the
 controllers with sound. `FormOn` gives the descriptor and reports a profile has on a driver. For most
 it returns the same profile. A Bluetooth Xbox controller has the reports of the real one over the air,
-on both drivers, and a wired Xbox One or newer controller is a USB device of its own on USB/IP.
+on both drivers, and a wired Xbox One or newer controller is a USB device of its own on USB/IP. On
+HIDMaestro's own driver a copy of either whose descriptor Windows' Xbox driver cannot read
+[has the reports of the original](../profiles/custom-profiles.md#a-copy-of-an-xbox-controller).
 
 `HidProductId` equals `ProductId` for all but the eight wired Xbox One and Xbox Series profiles.
 

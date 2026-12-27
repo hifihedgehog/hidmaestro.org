@@ -107,13 +107,13 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `driverMode` | `"xinputhid"` is a second way to write `"xinput": { "via": "xinputhid" }` |
 | `driverPid` | The product ID Windows' Xbox driver binds to, where it differs from the controller's |
 | `gip` | What a wired Xbox controller is on the USB/IP driver |
-| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air. With `"backend": "usbip"` in the block it counts on the USB/IP driver alone. HIDMaestro's own driver then uses the profile's own `descriptor` and maps, and XInput reads the controller through them, as a wired one (since 2.4.4) |
+| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air. With `"backend": "usbip"` in the block it counts on the USB/IP driver alone. HIDMaestro's own driver then uses the profile's own `descriptor` and maps, and XInput reads the controller through them, as a wired one, when they have [the layout it reads](custom-profiles.md#a-copy-of-an-xbox-controller) (since 2.4.4) |
 
 The `xinput` block takes these keys:
 
 | Key | Values |
 |---|---|
-| `via` | `"xusbCompanion"`, the way of the Xbox 360 controller, for any profile. `"xinputhid"`, Windows' driver for Xbox One and newer, for the IDs that driver knows. Without `via` there is no XInput |
+| `via` | `"xusbCompanion"`, the way of the Xbox 360 controller, for any profile. `"xinputhid"`, Windows' driver for Xbox One and newer, for the IDs that driver knows. That driver reads [one report layout](custom-profiles.md#a-copy-of-an-xbox-controller). Without `via` there is no XInput |
 | `subType` | `gamepad`, `wheel`, `arcadeStick`, `flightStick`, `dancePad`, `guitar`, `guitarAlternate`, `guitarBass`, `drumKit`, `arcadePad`, `unknown` or a number |
 | `flags` | A list of `ffb`, `wireless`, `voice`, `pmd` and `noNavigation` |
 | `battery` | `type` is `wired`, `alkaline`, `nimh`, `disconnected` or `unknown`. `level` is `empty`, `low`, `medium` or `full` |

@@ -203,7 +203,7 @@ has every check of each scenario.
 | S109 | All ten Xbox 360 profiles on each driver |
 | S110 | The battery behind the wireless receiver |
 | S111 | `Windows.Gaming.Input` lists each of the ten once |
-| S113 | The five Bluetooth Xbox controllers on both drivers |
+| S113 | The five Bluetooth Xbox controllers on both drivers, and copies of Xbox controllers with a descriptor or maps of their own |
 
 ### Steam controllers and SInput
 
@@ -273,7 +273,7 @@ has every check of each scenario.
 | S78 | What a build of the SDK carries |
 | S87 | The declarations of the Windows functions the SDK calls |
 | S88 | Neither the SDK nor the drivers know any device by name, *no device* |
-| S89 | Reports equal those of the version before profiles were data, *no device* |
+| S89 | Reports equal those of the version before profiles were data, and a D-pad set in any of its four fields gives the same one, *no device* |
 | S92 | A faulty profile is refused with the place of its mistake, *no device* |
 | S93 | The driver reads its settings on every way it can start |
 | S94 | Report programs computed in three ways, *no device* |

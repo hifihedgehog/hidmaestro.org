@@ -121,7 +121,6 @@ real one. On HIDMaestro's own driver these readings differ:
 
 | What a program reads | Difference | Profiles |
 |---|---|---:|
-| The product ID of a wired Xbox One or newer controller in `Windows.Gaming.Input` | `02FF`, the ID of its HID device | 7 |
 
 A program that needs the reading of the real device asks for the other driver:
 

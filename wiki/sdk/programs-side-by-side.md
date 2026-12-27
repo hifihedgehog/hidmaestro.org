@@ -80,8 +80,8 @@ upper and lower case:
 
 `ROOT\HIDMAESTRO_UDE` is the hardware ID of the USB/IP driver's virtual host controller. A real
 controller that another computer shares over USB/IP can hang below it as well, so it marks no controller
-by itself. `gamecube-adapter` and `steam-deck-composite` keep the serial number of the device they were
-copied from. For these two look for the host controller together with their vendor and product ID.
+by itself. `gamecube-adapter` and `steam-deck-composite` have a serial number in the real device's own
+form. For these two look for the host controller together with their vendor and product ID.
 
 ---
 

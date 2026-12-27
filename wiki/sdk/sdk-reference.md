@@ -200,7 +200,8 @@ public static void RemoveAllVirtualControllers(
 
 Dispose a controller to remove it, or the context to remove them all.
 `DisposeControllersInParallel` removes a list and reports the milliseconds each took. Windows
-removes one device at a time, so the total is the sum of all.
+removes one device at a time, so the total is the sum of all, and disposing them one after another
+takes about as long.
 
 `RemoveAllVirtualControllers` cleans up after programs that closed without removing their
 controllers. Running programs keep theirs, yours included. `InstallDriver` does the same sweep, so

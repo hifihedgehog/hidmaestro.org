@@ -2075,9 +2075,41 @@ device, such as the haptics of a real controller:</p>
 <span class="w">    </span><span class="n">realPad</span><span class="p">.</span><span class="n">Queue</span><span class="p">(</span><span class="n">pcm</span><span class="p">.</span><span class="n">ToArray</span><span class="p">());</span><span class="w">   </span><span class="c1">// a copy: the memory is valid only during this call</span>
 </code></pre></div>
 <p>It comes once for each transfer, in order, and always before <code>FramesReceived</code> has the same
-bytes. Windows sends ahead and in its own rhythm, so the calls are not evenly spaced. If Windows
-takes a transfer back, <code>FramesReceived</code> leaves it out, and <code>FramesSubmitted</code> has already
-handed it over. Both events run on the same thread. The event is new in 2.4.4.</p>
+bytes. If Windows takes a transfer back, <code>FramesReceived</code> leaves it out, and <code>FramesSubmitted</code>
+has already handed it over. Both events run on the same thread. The event is new in 2.4.4.</p>
+<p>Windows sends ahead and in its own rhythm, so the calls are not evenly spaced, and less so while
+the processor is busy. Keep about 20 ms of sound in a buffer between the event and the real
+controller: start to play once that much is in it, and wait for as much again after it ran dry.
+These are the times of a virtual DualSense on a Lenovo Legion Pro 7, over 40 seconds each:</p>
+<div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Idle PC";--c3:"Every core busy"'>
+<thead>
+<tr>
+<th><code>FramesSubmitted</code></th>
+<th>Idle PC</th>
+<th>Every core busy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time between two calls, 99% of them</td>
+<td>up to 10.5 ms</td>
+<td>up to 27 ms</td>
+</tr>
+<tr>
+<td>Longest time between two calls</td>
+<td>14 ms</td>
+<td>34 ms</td>
+</tr>
+<tr>
+<td>How often such a buffer ran dry in 30 passes</td>
+<td>never</td>
+<td>twice</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is a calculation from the times of the calls, with 10 ms read every 10 ms. No real
+controller took part. The same buffer filled from <code>FramesReceived</code> ran dry 18 and 19 times, and
+its sound was 10 to 13 ms older.</p>
 <h3 id="microphone-and-streams">Microphone and streams<a class="headerlink" href="#microphone-and-streams" title="Permanent link">¶</a></h3>
 <p><code>Submit</code> returns the number of bytes it took. The microphone buffer holds about a quarter
 of a second. A program that sends faster than the device plays fills it, and the rest is

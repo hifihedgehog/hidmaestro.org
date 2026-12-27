@@ -181,8 +181,8 @@ IDs until you call `Clear`. `Set` records the old name first. If your program cr
 
 ## 7. Clean up
 
-The `using` lines remove both controllers at the end of their block. To remove several
-at once, let the context do it:
+The `using` lines remove both controllers at the end of their block. One call can also remove
+several and say how long each took:
 
 ```csharp
 ctx.DisposeControllersInParallel(
@@ -190,6 +190,8 @@ ctx.DisposeControllersInParallel(
     perControllerCallback: (c, ms) =>
         Console.WriteLine($"{c.Profile.Id} removed in {ms} ms"));
 ```
+
+Calling `Dispose` on one after another is equally right and takes about as long.
 
 ---
 

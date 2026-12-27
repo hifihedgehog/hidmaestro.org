@@ -2097,13 +2097,14 @@ IDs until you call <code>Clear</code>. <code>Set</code> records the old name fir
 <a href="../../sdk/oem-name-override/">OEM name override</a>.</p>
 <hr/>
 <h2 id="7-clean-up">7. Clean up<a class="headerlink" href="#7-clean-up" title="Permanent link">¶</a></h2>
-<p>The <code>using</code> lines remove both controllers at the end of their block. To remove several
-at once, let the context do it:</p>
+<p>The <code>using</code> lines remove both controllers at the end of their block. One call can also remove
+several and say how long each took:</p>
 <div class="language-csharp highlight"><pre><span></span><code><span class="n">ctx</span><span class="p">.</span><span class="n">DisposeControllersInParallel</span><span class="p">(</span>
 <span class="w">    </span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ctrl0</span><span class="p">,</span><span class="w"> </span><span class="n">ctrl1</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="n">perControllerCallback</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$"{c.Profile.Id} removed in {ms} ms"</span><span class="p">));</span>
 </code></pre></div>
+<p>Calling <code>Dispose</code> on one after another is equally right and takes about as long.</p>
 <hr/>
 <h2 id="check-every-api">Check every API<a class="headerlink" href="#check-every-api" title="Permanent link">¶</a></h2>
 <p><code>verify.py</code> asks XInput, DirectInput, HIDAPI, a browser and Windows.Gaming.Input for the

@@ -117,9 +117,23 @@ audio.Output.FramesSubmitted += (output, pcm) =>
 ```
 
 It comes once for each transfer, in order, and always before `FramesReceived` has the same
-bytes. Windows sends ahead and in its own rhythm, so the calls are not evenly spaced. If Windows
-takes a transfer back, `FramesReceived` leaves it out, and `FramesSubmitted` has already
-handed it over. Both events run on the same thread. The event is new in 2.4.4.
+bytes. If Windows takes a transfer back, `FramesReceived` leaves it out, and `FramesSubmitted`
+has already handed it over. Both events run on the same thread. The event is new in 2.4.4.
+
+Windows sends ahead and in its own rhythm, so the calls are not evenly spaced, and less so while
+the processor is busy. Keep about 20 ms of sound in a buffer between the event and the real
+controller: start to play once that much is in it, and wait for as much again after it ran dry.
+These are the times of a virtual DualSense on a Lenovo Legion Pro 7, over 40 seconds each:
+
+| `FramesSubmitted` | Idle PC | Every core busy |
+|---|---|---|
+| Time between two calls, 99% of them | up to 10.5 ms | up to 27 ms |
+| Longest time between two calls | 14 ms | 34 ms |
+| How often such a buffer ran dry in 30 passes | never | twice |
+
+The last row is a calculation from the times of the calls, with 10 ms read every 10 ms. No real
+controller took part. The same buffer filled from `FramesReceived` ran dry 18 and 19 times, and
+its sound was 10 to 13 ms older.
 
 ### Microphone and streams
 

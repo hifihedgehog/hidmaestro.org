@@ -154,7 +154,7 @@ The regression battery runs on four systems, three on x64 and one on ARM64:
 | MeLE PCG02 GLE, fanless stick PC | Intel Celeron J4125, 4 cores, 4 threads | 8 GB LPDDR4-2133 | Intel UHD Graphics 600 | Windows 10 IoT Enterprise LTSC, version 21H2, build 19044 |
 | Microsoft Surface Pro for Business, 12-inch (2nd Edition), tablet | Qualcomm Snapdragon X2 Plus, 6 cores, 6 threads | 24 GB LPDDR5x-9523 | Qualcomm Adreno X2-45 | Windows 11 Pro, version 26H1, build 28000 |
 
-HIDMaestro 2.4.3 passed on two of them. On the Legion Pro 7 all 115 scenarios passed. On
+HIDMaestro 2.4.4 passed on two of them. On the Legion Pro 7 all 115 scenarios passed. On
 the Surface Pro, where every controller runs on USB/IP, 111 passed and 4 skipped: S61's
 signing checks, S70, S73 and the part of S101 that needs Windows Sandbox.
 
@@ -175,4 +175,4 @@ the driver from nothing.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

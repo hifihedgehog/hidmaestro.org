@@ -185,6 +185,76 @@ New keys: `min`, `max`, `invert`, `center` on `int16-le`, `scale` with `negate` 
 
 These change something a program built on an earlier 2.x release can see.
 
+### 2.4.4
+
+- A pedal, a throttle or a toe brake that counts down on the real device counts down in the report. The program still writes 0 for released and 1 for pressed on every device, and the report carries the device's own value: on `logitech-g29` 255 for a released pedal and 0 for a pressed one. Earlier releases sent 0 for released, so a game that knows the wheel read an untouched pedal as pressed. A program that wrote 1 for a released pedal, or turned the axis itself, stops doing so. A game whose pedals were assigned or reversed with an earlier version needs them assigned again. A raw report goes out as the program wrote it. `HMProfile.AxesThatCountDown` gives the list, which is empty on every other profile:
+
+  | Profile | Axes that count down |
+  |---|---|
+  | `logitech-g25`, `logitech-g27`, `logitech-g29`, `logitech-g923-ps` | Accelerator Z, brake Rz, clutch Y |
+  | `logitech-g920`, `logitech-g923-xbox` | Accelerator Y, brake Z, clutch Rz |
+  | `logitech-driving-force-gt`, `logitech-speed-force-wireless` | Accelerator Y, brake Z |
+  | `thrustmaster-t150`, `thrustmaster-t248`, `thrustmaster-t300rs-ps3`, `thrustmaster-t300rs-ps3-adv`, `thrustmaster-t500rs`, `thrustmaster-ts-pc-racer`, `thrustmaster-ts-xw`, `thrustmaster-tx-xbox` | Accelerator Rz, brake Y, clutch Slider |
+  | `thrustmaster-t-rudder-pedals` | Right toe brake X, left toe brake Y |
+  | `saitek-x52`, `thrustmaster-t-flight-hotas-4` | Throttle Z |
+  | `sidewinder-force-feedback-2`, `thrustmaster-t16000m` | Throttle Slider |
+  | `thrustmaster-t-flight-hotas-one` | Throttle Z, and Rx and Ry, the right and left toe brake of pedals plugged into it |
+
+- The Z axis that both triggers of `xbox-360-wired`, `xbox-360-wireless` and `xbox-360-type2` move for DirectInput programs goes the way Windows' own driver moves it, on the UMDF2 driver too: 32768 at rest, up to 65408 with the left trigger and down to 128 with the right one. Earlier releases moved it down to 0 with the left trigger there and up to 65535 with the right one. XInput, `Windows.Gaming.Input` and GameInput read each trigger on its own and see no change. A DirectInput game set up around the old direction needs its triggers assigned again.
+- `HMProfile.Sticks`, `HMProfile.Triggers`, `HMProfile.AxisMap` and the layouts name each control on the axis the real device has it on. A mapping made on one of these profiles needs the axes in the table assigned again:
+
+  | Profile | Through 2.4.3 | 2.4.4 |
+  |---|---|---|
+  | `logitech-driving-force-gt`, `logitech-speed-force-wireless` | Accelerator Z, no brake | Accelerator Y, brake Z |
+  | `logitech-formula-vibration` | Accelerator Z | Both pedals on the one axis Y |
+  | `logitech-g920`, `logitech-g923-xbox` | Accelerator Rx, brake Ry, clutch Y | Accelerator Y, brake Z, clutch Rz |
+  | `logitech-g-pro-xbox` | Clutch Y | Clutch Rz |
+  | `logitech-g-pro-ps` | No wheel, no pedals | Wheel X, accelerator Rx, brake Ry, clutch Rz |
+  | `thrustmaster-t150`, `thrustmaster-t300rs-ps3-adv` | Accelerator Slider, brake Rz | Accelerator Rz, brake Y, clutch Slider |
+  | `thrustmaster-t248` | Accelerator Slider, brake Rz, clutch Y | Accelerator Rz, brake Y, clutch Slider |
+  | `thrustmaster-t300rs-ps3`, `thrustmaster-t500rs`, `thrustmaster-ts-pc-racer`, `thrustmaster-ts-xw`, `thrustmaster-tx-xbox` | Accelerator Z, brake Rz, clutch Y | Accelerator Rz, brake Y, clutch Slider |
+  | `thrustmaster-t80` | Accelerator Z, brake Rz, stick Rx/Ry | Wheel X, accelerator Ry, brake Rx |
+  | `steelseries-srws1` | No wheel, no pedals | Wheel Steering, accelerator Throttle, brake Brake |
+  | `thrustmaster-t-rudder-pedals` | Rudder X | Rudder Z, right toe brake X, left toe brake Y |
+  | `saitek-x52` | No mini stick | Mini stick MoveRightLeft/MoveUpDown |
+  | `phoenixrc-pxrc` | Sticks X/Y, Z/Rz and Rx/Dial, throttle Z, rudder Rz | Sticks X/Y and Z/Rx, throttle Rz, rudder Ry |
+  | `xbox-360-wheel-v1` | Left trigger Z, right trigger Throttle | Left trigger, the brake, Throttle, and right trigger, the accelerator, Z |
+  | `xbox-360-wheel-v2` | Left trigger Z | Left trigger, the brake, Rz, and right trigger, the accelerator, Z. Both move the report's one Z |
+  | `xbox-360-flight-stick` | Left trigger Rx, right trigger Ry | Left trigger, the rudder, Rz, right trigger, the throttle, Z, and right stick, the hat on the stick, Rx/Ry |
+  | `amazon-luna-usb`, `sinput`, `joypad-generic-hid`, `p5general-activtor` | Third stick Rx/Ry | Left trigger Rx, right trigger Ry |
+  | `joypad-steam-input` | Triggers Vx and Vy, its accelerometer, and third stick Rx/Ry | Left trigger Rx, right trigger Ry |
+
+- Every steering wheel is in `Sticks`, where 16 were missing. A wheel with no clutch pedal has `HMAxis.None` as its `YAxis`. `logitech-g29-ps4`, `logitech-g920`, `logitech-g923-xbox`, `logitech-g-pro-xbox`, `thrustmaster-t300rs`, `thrustmaster-t80`, `thrustmaster-t-flight-hotas-4`, `thrustmaster-t-flight-hotas-one` and `razer-panthera-ps4` no longer list a stick on Rx/Ry. Those devices have none.
+- The whammy bar of `xbox-360-guitar-v1` and `xbox-360-guitar-v2` is on Slider and the tilt on Rz, XInput's right stick, and the pickup switch of the first one is on Dial, its left trigger, as Windows' own driver has them. The tilt is written like any stick's Y, 0 for up, 0.5 for a level neck and 1 for down, and the report holds it the way XInput does: 65535 for up, 32768 for level and 0 for down.
+- 14 profiles have the descriptor of the real device, where they had the one Linux puts in its place or that of another device, and `ps3-remote` declares the remote's report ID. A program that sends raw reports to one of them sends the new report, and a program that takes force feedback from a Thrustmaster wheel reads it from report 0x0A:
+
+  | Profile | Input report through 2.4.3 | Input report in 2.4.4 | Other changes |
+  |---|---|---|---|
+  | `logitech-g920`, `logitech-g923-xbox` | 0x01, 64 bytes, 14 buttons | 0x01, 11 bytes, 23 buttons | HID++ in reports 0x11 and 0x12, in two vendor collections, in place of output report 0x05 and feature report 0x03 |
+  | `logitech-g-pro-xbox` | 0x01, 64 bytes, 14 buttons | No ID, 30 bytes, 92 buttons | No output or feature report |
+  | `logitech-g-pro-ps` | No ID, 12 bytes, 25 buttons | No ID, 30 bytes, 92 buttons | No output report |
+  | `logitech-formula-vibration` | No ID, 7 bytes, a pedal on Y and one on Z | No ID, 7 bytes, both pedals on Y |  |
+  | `steelseries-srws1` | No ID, 16 bytes | No ID, 16 bytes, steering and pedals on the Simulation page | The three dials are in the vendor bytes |
+  | `thrustmaster-t-flight-hotas-one` | 0x01, 64 bytes, 14 buttons | 0x01, 64 bytes, 15 buttons, the rocker on Dial and plugged-in pedals on Slider, Rx and Ry | No output or feature report |
+  | `thrustmaster-t248`, `thrustmaster-t300rs-ps3`, `thrustmaster-t300rs-ps3-adv`, `thrustmaster-t500rs`, `thrustmaster-ts-pc-racer`, `thrustmaster-ts-xw`, `thrustmaster-tx-xbox` | 0x07 | 0x07, at the same length | Output report 0x0A in place of 0x60 |
+  | `ps3-remote` | No ID, 12 bytes | 0x01, 12 bytes | The key byte is 255 while no key is down |
+
+  The HID device of `logitech-g920`, `logitech-g923-xbox`, `logitech-g-pro-xbox`, `thrustmaster-t-flight-hotas-one` and `steelseries-srws1` is a joystick now, `UP:0001_U:0004`, and Windows makes three HID children for the first two. A program that stored the path of one of these five sees a new device once.
+- The bytes a descriptor leaves to the vendor hold what the device sends there, on 23 profiles, in the reports `SubmitState` builds. `logitech-g29-ps4`, `thrustmaster-t300rs`, `thrustmaster-t80` and `thrustmaster-t-flight-hotas-4` send their wheel or stick and their pedals or throttle there, where a PlayStation 4 reads them. In earlier releases those bytes were 0, a wheel full left with its pedals pressed. The seven Logitech wheels whose pedals share one axis send each pedal's own value there.
+- `HMGamepadState.HighButtons` holds buttons 33 to 96, bit 0 for button 33, and `HMAxis.MoveRightLeft` and `HMAxis.MoveUpDown` are the two axes of the Game Controls page. `saitek-x52` has its scroll wheel on buttons 33 and 34 and its mini stick on those axes. Neither reached the report before.
+- Left and right work on `sega-mega-drive-mini` and `sega-astro-city-mini`, whose descriptor declares X four times. The last X moves and the first three stand still, as on the real pads. In earlier releases the first one moved, and a game read the last one at rest.
+- `switch2-pro-controller` sends the Y of both sticks the way the pad does, upward, and its `sdlMapping` turns both, as SDL's own mapping of the real pad does. A program writes 0 for up on every stick, as before. Earlier releases had them the other way around in the report. `switch2-pro-controller-composite` had them right.
+- `ps3-remote` sends 255 in its key byte while no key is down, where it sent 0, the code of the remote's 1 key. The five bytes after it are 255 and the battery is full. The profile has no feature answers any more, since the remote declares no feature report.
+- A layout's button numbers are those of the buttons the control presses, on 51 profiles where some were not: the paddles of most wheels, and the buttons of the Sony pads, `xbox-360-dance-pad`, `amazon-luna-usb`, `hori-horipad-steam` and others. `Sticks`, `Triggers` and `SubmitState` never read them. The arrows of `xbox-360-dance-pad` are its D-pad, in the new `HMDancePadLayout.Dpad`.
+- The turning range in a layout is the wheel's own: 270 degrees on `logitech-driving-force`, `logitech-momo-force`, `logitech-momo-racing` and `logitech-speed-force-wireless`, 180 on `logitech-gt-force` and `logitech-wingman-formula-gp`, 900 on `logitech-driving-force-pro` and `thrustmaster-tx-xbox`, and 1080 on `logitech-g-pro-ps` and `logitech-g-pro-xbox`. `logitech-formula-vibration` and `logitech-wingman-formula-gp` no longer say that they have force feedback, which those wheels do not have.
+- An axis the program leaves out of `Axes` rests where its control rests. A steering wheel, a rudder, a throttle base's mini stick and the sticks of pads whose layout lists none, such as `ibuffalo-snes`, `sega-mega-drive-mini` and `snk-neogeo-mini`, rest at the center, where they rested at the low end, full left or up. `joypad-generic-hid` and `p5general-activtor` rest with their triggers released, where they held them half pulled. The one axis both pedals of `logitech-driving-force`, `logitech-driving-force-pro`, `logitech-formula-vibration`, `logitech-gt-force`, `logitech-momo-force`, `logitech-momo-racing` and `logitech-wingman-formula-gp` move rests at 0x7F, the device's value for two released pedals. The stick axes that `logitech-g29-ps4`, `thrustmaster-t300rs` and `thrustmaster-t80` do not use rest at 0x80. A USB/IP device without a protocol answers a request for its input report with the device at rest before the first frame, where it answered zeros.
+- `HMGamepadStateHelpers.StandardAxes` with its default values gives the same report as an empty `Axes` on every profile. A rudder that is listed as a trigger goes from its center to its end, and a clutch that is listed as a stick's Y is released at 0.5 and pressed at 1.
+- An `axisMap` key can carry its usage page: `0x02BB` is the Simulation page's Throttle. A key up to `0xFF` is a usage of the Generic Desktop page, as before.
+- `HidD_GetManufacturerString` on the UMDF2 driver gives the profile's `manufacturerString`, where it gave the product's name. It fails when the profile has none, and on the Xbox 360 profiles and the wired Xbox One and Series ones, since Windows' own drivers give those pads none. `HidD_GetIndexedString` gives the manufacturer for 1, the product for 2 and the serial for 3, as the USB/IP devices do. SDL builds its joystick ID from both names, so a program that stores the whole ID sees a controller on this driver as new once.
+- A profile that sends its `extendedReport` under a report ID its descriptor does not declare, or at another length than the descriptor gives that ID, is listed in `ProfileLoadIssues` as a `ModelProblem`, at `$.extendedReport.reportId` or `$.extendedReport.size`. It loads as before. No program receives such a report, and earlier releases said nothing.
+- `Dispose` removes a controller on the UMDF2 driver whose HID device another program keeps open without reading it. On Windows 11 build 26200.9974 that takes 7.6 seconds, and Windows itself waits 5.4 of them for the other program. 2.4.3 took 10.6 seconds there and left the failed device until the next create or cleanup.
+- A create on the USB/IP driver waits while a plain HID profile takes over the record of a Bluetooth Xbox pad with the same VID and PID. From 2.3.0 to 2.4.3 it could throw `InvalidOperationException` with "failed its start, problem code 0" there, and the next create at the same index could fail after it.
+
 ### 2.4.3
 
 - A `keyedHexFile` value source whose `knownFolder` root has a rooted `path`, such as `C:\Steam` or `\\server\share`, is refused with that JSON path, where 2.0.0 to 2.4.2 looked there, on another computer too. A file longer than 1 MB counts as absent, and the captured bytes answer.
@@ -224,4 +294,4 @@ These change something a program built on an earlier 2.x release can see.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

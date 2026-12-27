@@ -107,7 +107,7 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `driverMode` | `"xinputhid"` is a second way to write `"xinput": { "via": "xinputhid" }` |
 | `driverPid` | The product ID Windows' Xbox driver binds to, where it differs from the controller's |
 | `gip` | What a wired Xbox controller is on the USB/IP driver |
-| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air |
+| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air. With `"backend": "usbip"` in the block it counts on the USB/IP driver alone. HIDMaestro's own driver then presents the profile's own `descriptor` and maps, and XInput reads the controller as wired (since 2.4.4) |
 
 The `xinput` block takes these keys:
 
@@ -279,7 +279,7 @@ What Windows sees depends on how the profile reaches XInput:
 | Kind | Profiles | What Windows gets |
 |---|---|---|
 | No XInput | 311 | One HID device on HIDMaestro's own driver. The DualSense, wheels, flight gear, keyboards and mice are here |
-| Xbox 360 family | 10 | The HID device, and a second device beside it that holds the XInput slot |
+| Xbox 360 family | 10 | The HID device, and a second device above it that holds the XInput slot |
 | Xbox One, Series, Elite and Adaptive | 12 | The HID device with Windows' own `xinputhid` driver above it, which holds the slot |
 | Whole USB devices | 11 | A USB device with all its interfaces, on the USB/IP driver: controllers with sound, the Steam controllers, the GameCube adapter and others |
 

@@ -33,7 +33,7 @@ HIDMaestro's own drivers runs.
 | `HIDMaestro.Core.dll` | In your program | The SDK. It carries everything below |
 | `HIDMaestro.dll` | In a `WUDFHost.exe` for each controller | The UMDF2 driver behind the HID device |
 | `HMXInput.dll` | In another `WUDFHost.exe`, for Xbox 360 profiles and wired Xbox One and Series ones | The [XInput slot](xusb-companion.md) of the first, and what `Windows.Gaming.Input` reads from the others |
-| `hmswd.exe` | For a moment at each create and removal. On the USB/IP driver also beside a program that has a keyboard, a mouse, a touch device or a pen | Makes software devices, and lets go of held keys when such a program ends |
+| `hmswd.exe` | For a moment at each create and removal. On the USB/IP driver, by default, also beside a program that has a keyboard, a mouse, a touch device or a pen | Makes software devices, and lets go of held keys when such a program ends |
 | `usbip2_ude.sys` | In the kernel, on the USB/IP driver | usbip-win2's virtual USB host controller |
 | 344 profiles | In the DLL, as JSON | What each device is |
 
@@ -68,24 +68,25 @@ Windows has open. Output, feature requests and names go through it as well.
 
 ### The XUSB companion
 
-An Xbox 360 profile gets a second device whose driver, `HMXInput.dll`, holds the XInput slot. It
+An Xbox 360 profile gets a second device whose driver, `HMXInput.dll`, holds the XInput slot. The HID
+device stands below it, as a real one's stands below Windows' own driver. The companion
 reads the same shared memory and answers the requests of `xinput1_4.dll`. Xbox One and newer profiles
 get their slot from Windows' own `xinputhid.sys`. The seven wired ones have a companion too, which gives
 `Windows.Gaming.Input` the controller's own product ID.
 
 ### `hmswd.exe`
 
-A small program in C that calls `SwDeviceCreate`. The SDK starts it for the companion and for every
-controller, keyboard and mouse on its own driver but an Xbox 360 controller's HID device. It prints each
-step it reaches, so the SDK can tell a slow create from a stuck one.
+A small program in C that calls `SwDeviceCreate`. The SDK starts it for every device on its own driver
+but a touchscreen, a touchpad or a pen. It prints each step it reaches, so the SDK can tell a slow create
+from a stuck one.
 [SwDevice and PnP](swdevice-and-pnp.md) says why these devices are software devices.
-
-<!-- GI360: "but an Xbox 360 controller's HID device" above. -->
 
 It has a second task on the USB/IP driver, where a keyboard or a mouse lives in your program. One
 `hmswd.exe` stays beside the program and holds the connection of each such device open. When the
 program ends, it sends the reports that let go of held keys, buttons and fingers, waits until Windows
-has taken them, and closes the connection.
+has taken them, and closes the connection. A program that wants no process beside it sets
+`HMContext.AllowReleaseHelper` to false before its first create
+([Nothing stays pressed](../sdk/keyboards-and-mice.md#nothing-stays-pressed)).
 
 ### The profiles
 

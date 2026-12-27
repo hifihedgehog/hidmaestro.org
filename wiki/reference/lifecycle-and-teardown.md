@@ -65,11 +65,9 @@ anymore.
 |---|---|
 | Most profiles, Xbox One, Series and Elite over Bluetooth among them | The software device with HIDMaestro's driver, and with it the HID device below |
 | A touchscreen, a touchpad or a pen | The device with HIDMaestro's driver, and with it the HID device below |
-| Xbox One, Series, Elite and Adaptive on a cable | The XUSB companion first, then the device with its HID device, then the device above it |
-| Xbox 360 | The XUSB companion first, then the device |
+| Xbox One, Series, Elite and Adaptive on a cable | The device with its HID device first, then the XUSB companion, and last the device above the first one |
+| Xbox 360 | The device with its HID device first, then the XUSB companion above it |
 | On the USB/IP driver | The virtual cable is pulled |
-
-<!-- GI360: the row "Xbox 360" above. -->
 
 The device with HIDMaestro's driver always goes before the HID device below it. Only one removal runs on the computer at a time, so
 removing several controllers takes about the sum of their times.
@@ -80,14 +78,12 @@ background, once in each run of a program.
 
 ### A removal no program can refuse
 
-Most controllers, keyboards and mice are software devices on HIDMaestro's own driver, and the ones on the
-USB/IP driver are USB devices. `Dispose` removes them without a question, and no program can refuse.
+Controllers, keyboards and mice are software devices on HIDMaestro's own driver, and USB devices on the
+USB/IP driver. `Dispose` removes them without a question, and no program can refuse.
 
-An Xbox 360 controller, a touchscreen, a touchpad and a pen on HIDMaestro's own driver are made under `ROOT`
+A touchscreen, a touchpad and a pen on HIDMaestro's own driver are made under `ROOT`
 ([Two ways to make a device](swdevice-and-pnp.md#two-ways-to-make-a-device)). Windows asks before it removes
 such a device, and any program that has it open can say no.
-
-<!-- GI360: the Xbox 360 controller in the paragraph above. -->
 
 `Dispose` therefore asks first, as Safely Remove Hardware does, and changes nothing yet. Programs that
 listen for the question let go of the device. If one refuses, the driver reports that its device has
@@ -96,7 +92,7 @@ was still reading gets an error, as with a real unplugged controller.
 
 A program that holds the device open and never reads from it costs time. Windows waits about 5 s before
 it refuses the question, and `Dispose` returns after about 7.5 s. Windows finishes the removal when
-that program closes the device. If you create a controller with the same identity before then, the
+that program closes the device. If you create a device with the same identity before then, the
 create can fail. It says so within about 2 s and names the reason, a program that still holds the old
 one.
 

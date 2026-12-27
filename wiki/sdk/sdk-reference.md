@@ -74,6 +74,7 @@ public static HMBackend MachineBackend { get; }
 public HMBackend ResolveBackend(HMProfile profile, HMBackend backend = HMBackend.Auto);
 public static bool IsUsbipBackendAvailable { get; }
 public static void InstallUsbipBackend(Action<string>? progress = null);
+public static bool AllowReleaseHelper { get; set; }
 ```
 
 HIDMaestro has two drivers, and `HMBackend.Auto` picks the right one. Leave it there unless you
@@ -92,6 +93,11 @@ changing anything.
 The USB/IP driver installs itself with the first controller that needs it, which takes a few
 seconds, once. `InstallUsbipBackend` does it at a moment you choose, and
 `IsUsbipBackendAvailable` says whether it is done.
+
+On the USB/IP driver a small process, `hmswd.exe`, stays beside your program by default while it has a
+keyboard, a mouse, a touch device or a pen. It lets go of held keys when your program is killed. Set
+`AllowReleaseHelper` to false before your first create if you want no such process (since 2.4.4).
+[Nothing stays pressed](keyboards-and-mice.md#nothing-stays-pressed) says what changes then.
 
 ### Profiles
 
@@ -179,12 +185,11 @@ using var pad = ctx.CreateController(profile, "slot0:" + profile.Id);
 
 Three updates gave some devices on HIDMaestro's own driver a new path once: 2.4.2 the Bluetooth
 profiles, 2.4.3 the USB mice and the USB keyboards with a mouse part, and 2.4.4 every other USB
-profile but the Xbox 360 ones, and four Bluetooth Xbox profiles, all but `xbox-series-xs-bt`. 2.4.3
-also gave every mouse a new container ID, and 2.4.4 every other controller and keyboard but the Xbox
-ones. [SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity) explains how the
+profile, the Xbox 360 ones among them, and four Bluetooth Xbox profiles, all but
+`xbox-series-xs-bt`. 2.4.3 also gave every mouse a new container ID, and 2.4.4 every other
+controller and keyboard but the Xbox One, Series, Elite and Adaptive ones.
+[SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity) explains how the
 paths are made.
-
-<!-- GI360: the paragraph above leaves the Xbox 360 profiles out. -->
 
 ### Removing controllers
 
@@ -271,6 +276,10 @@ it. Use it for data that `HMGamepadState` has no field for.
 [The report a data frame fills](../profiles/profile-system.md#the-report-a-data-frame-fills) says
 which report that is. The limit is 256 bytes.
 
+On an Xbox controller XInput, Windows.Gaming.Input and GameInput read what the fields of such a
+frame say. On HIDMaestro's own driver this is so for the Xbox 360 profiles since 2.4.4. Their report
+there has no Guide button, so Guide reads released after a raw frame.
+
 `SubmitRawExtendedReport` sends a complete report with its ID in front, up to 1,024 bytes,
 exactly as given.
 
@@ -304,8 +313,9 @@ public int? TouchDeviceMode { get; }
 
 Each call throws `InvalidOperationException` when the profile has no such device. They deliver
 every report in order (`DeliversEveryReport`), at most one per millisecond, and wait for the one
-before. The driver lets go of held keys, buttons and fingers when your program ends without
-disposing (`ReleasesOnConsumerExit`). [Keyboards and mice](keyboards-and-mice.md) and
+before. Held keys, buttons and fingers are let go when your program ends without disposing
+(`ReleasesOnConsumerExit`). On the USB/IP driver a helper process does it, and the property is false
+there when `HMContext.AllowReleaseHelper` is. [Keyboards and mice](keyboards-and-mice.md) and
 [Touchscreens, touchpads and pens](touch-and-pen.md) have the details.
 
 ### Output

@@ -199,6 +199,16 @@ On the newer driver its controllers keep input and output and lose the answers t
 PlayStation controller then has no calibration, pairing or firmware data, and over Bluetooth a DualSense
 or DualShock 4 sends no extended report.
 
+Older programs also write into Windows' records of devices. A program on 2.4.4 keeps two such changes off
+its own controllers:
+
+- 1.12.0 points Windows' driver service at its own driver with every create. When a newer program then
+  created a controller the computer had seen before, the create could fail with
+  `HMDriverVersionException`. Windows now installs the newest driver on such a record.
+- A program on 1.3.16 to 2.4.3 that makes an Xbox 360 controller writes the name `xinputhid` into the
+  records of other controllers too. A program that starts later then does not find those through
+  `Windows.Gaming.Input`. The program they belong to takes the name off again as it appears.
+
 The remedy is to move every program to 2.0.0 or later. [Moving from 1.x](../start/migration.md) lists
 what changes.
 

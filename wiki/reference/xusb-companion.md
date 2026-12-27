@@ -15,7 +15,8 @@ A real Xbox 360 controller is one device for XInput and HID, because its driver 
 kernel. A user-mode driver cannot create child devices, and `mshidumdf.sys` keeps XUSB requests away
 from a user-mode HID driver. So the companion is a second device, `SWD\HIDMAESTRO\<token>`. It has
 the controller's [identity](swdevice-and-pnp.md#stable-device-identity) and reads its
-[shared memory](shared-memory-protocol.md).
+[shared memory](shared-memory-protocol.md). Since 2.4.4 the controller's HID device stands below it, as a
+real one's stands below the device of `xusb22.sys`, and both are in the controller's own container.
 
 ---
 
@@ -25,13 +26,15 @@ XInput looks for devices with the interface `{EC87F1E3-C13B-4100-B5F7-8B84D54260
 companion registers it when it starts.
 
 `Windows.Gaming.Input` lists a device if its class is on a fixed list, or if the name `xinputhid`
-stands in the `UpperFilters` of the device or of one above it. The companion's class is `System`,
-which is not on the list, so its INF writes that name. The filter driver itself does not load on a
-`System` device. The name is enough.
+stands in the `UpperFilters` of the device or of one above it. Since 2.4.4 the companion has the class
+that Windows gives a real Xbox 360 controller, `XnaComposite`, `{D61CA365-5AF4-4486-998B-9DB4734C6CA3}`.
+It is on the list, and Device Manager shows the companion under "Xbox 360 Peripherals".
+`Windows.Gaming.Input` counts the HID device below the companion to the same controller. So a game finds
+the controller once, with input and rumble.
 
-The controller's HID device carries the same name. `Windows.Gaming.Input` then makes no gamepad of its
-own from it and leaves it to the companion. So a game finds the controller once, with input and
-rumble. Under the class `XnaComposite`, which is on the list, it would find two.
+GameInput keeps one entry for each container. It lists the controller once, as an Xbox 360 pad with two
+motors. In 2.4.3 the HID device was beside the companion and in another container, and GameInput listed
+an Xbox 360 pad twice, once as an Xbox One pad with trigger motors.
 
 ---
 
@@ -47,6 +50,9 @@ driver, `SWD\HIDMAESTRO_GIP\<token>`, is above the controller's own device, and 
 gives `Windows.Gaming.Input` the product ID. The companion refuses the kind of handle XInput opens, so
 the controller keeps the one XInput slot of its HID device. Rumble that reaches the companion comes to
 your program as the output report `xinputhid.sys` writes for the same request.
+
+This companion also has the name `xinputhid` in its `UpperFilters`. GameInput takes the controller for an
+Xbox One pad by it, with a motor in each trigger. The filter driver itself attaches only to HID devices.
 
 The SDK looks for the class in the computer's `Windows.Gaming.Input.dll`. A Windows whose library lacks
 it would list the controller twice. The controller has no companion there, and `Windows.Gaming.Input`
@@ -83,7 +89,8 @@ So `xbox-360-wheel-v1` says it is a wheel and `xbox-360-wireless` that it is wir
 ## Input
 
 The SDK writes each input twice, as the profile's own report and in a 14-byte form for the companion.
-The companion turns that form into the state:
+Since 2.4.4 it makes that form of a frame from `SubmitRawReport` too, from the frame's own fields.
+The companion turns it into the state:
 
 | Offset | Content |
 |---|---|

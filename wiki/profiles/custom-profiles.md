@@ -57,6 +57,12 @@ The copy drops what belonged to the old format, such as the button map and the e
 `DeviceModel("none")` drops the DualShock 4's own answers too. Give the copy IDs of its own at the
 same time. Steam and SDL read a DualShock 4 by its IDs and expect the real report behind them.
 
+A copy of a Bluetooth Xbox controller with a descriptor or maps of its own presents them on HIDMaestro's
+own driver, and XInput reads it as wired there. On the USB/IP driver it stays the Bluetooth device. A
+copy with only another name is the Bluetooth device on both. `Build` writes the difference into the
+copy. A file you write by hand with both a `bluetoothHid` block and a descriptor of its own needs
+`"backend": "usbip"` in the block ([XInput](profile-system.md#xinput)).
+
 ---
 
 ## Start from nothing

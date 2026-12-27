@@ -119,20 +119,25 @@ Ry, a hat and at least ten buttons.
 
 GameInput, Microsoft's newest interface, reads the same devices and the same mappings. It keeps one
 entry for each device container, and takes a controller's vendor and product ID from the name of its HID
-device. Since 2.4.4 every gamepad, wheel and stick on HIDMaestro's own driver but the Xbox 360 ones has a
-container of its own and its IDs in that name, as a real one has. A game that is already running then sees
-a new controller, and reads its own vendor and product ID. Through 2.4.3 such a game did not see it until
-it was started again, and a game started later read 0000:0000 from a USB one.
+device. Since 2.4.4 every controller on HIDMaestro's own driver has a container of its own and its IDs in
+that name, as a real one has. A game that is already running then sees a new controller, and reads its own
+vendor and product ID. Through 2.4.3 such a game did not see a controller without XInput until it was
+started again, and a game started later read 0000:0000 from a USB one.
 [SwDevice and PnP](swdevice-and-pnp.md#two-ways-to-make-a-device) lists the devices with a container of
 their own.
 
-<!-- GI360: "but the Xbox 360 ones" above, and what GameInput lists for one before and since 2.4.4. -->
+An Xbox 360 controller is one device to GameInput since 2.4.4, an Xbox 360 pad with two motors and the
+IDs 045E:028E, `xbox-360-wireless` too. With 2.4.3 GameInput listed an Xbox 360 pad twice, once as an
+Xbox One pad with trigger motors. On the USB/IP driver, where Windows' own driver runs it,
+`xbox-360-wireless` is two devices there, the receiver as 045E:028E and the pad as 045E:02A1.
 
 A wired Xbox One or Series controller has its own product ID here, such as 0B12 for the Series X|S, where
 XInput and HID programs read 02FF. A real one reads the same way. On HIDMaestro's own driver a Windows
 whose `Windows.Gaming.Input` lacks the setup class of a wired Xbox controller reads 02FF here too
 ([XUSB companion](xusb-companion.md#on-a-wired-xbox-one-or-series-controller)). GameInput reads the
-controller's own product ID on both drivers.
+controller's own product ID on both drivers. Since 2.4.4 it also reads the version number of the seven
+wired profiles, `xbox-series-xs-bt` and `xbox-elite-v2-bt-v2` on HIDMaestro's own driver, where it read 0.
+It reads 0 from the three classic Bluetooth ones, since a real one's hardware IDs have no version number.
 
 An Xbox 360 controller gives its input here to the program in front alone when Windows' own driver runs
 it, a real one as well as one on the USB/IP driver. On HIDMaestro's own driver a program in the
@@ -154,14 +159,14 @@ has what is left.
 
 | Scenario | What it checks |
 |---|---|
-| `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, and the IDs GameInput lists for the wired Xbox One and Series controllers and for controllers of other makers, on each driver |
+| `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, and what GameInput lists for Xbox controllers and for controllers of other makers, on each driver |
 | `S108_Bluetooth_Identity` | The 26 Bluetooth profiles read as Bluetooth on each driver |
 | `S67_Wgi_Mapping` | What `Windows.Gaming.Input` reads from an Xbox 360 controller, a DualSense and a profile built in code |
 | `S40_Xbox_Combined_Trigger` | Every control of the Xbox 360 pads, wheels, flight stick and guitars, against what Windows' own driver was measured to do |
 | `S34_Trigger_Live_Check` | Each trigger arrives as it was sent |
 
 `scripts/verify.py` in the repository reads running controllers through XInput, DirectInput, HIDAPI,
-GameInput and a browser, and compares the answers.
+`Windows.Gaming.Input` and a browser, and compares the answers.
 
 ---
 

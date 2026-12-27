@@ -257,7 +257,7 @@ has every check of each scenario.
 | S39 | Another program's device survives a cleanup |
 | S71 | Programs with HIDMaestro side by side |
 | S72 | Files that run as administrator lie where only administrators can write |
-| S77 | Creates and removals wait for Windows' own notifications |
+| S77 | Creates and removals wait for Windows' own notifications, and a `Dispose` removes each device once |
 | S101 | Removing HIDMaestro from a computer |
 | S102 | The SDK's background loops survive an error, *no device* |
 | S104 | Whether Windows allows installing the driver, and which one `Auto` picks |
@@ -273,7 +273,7 @@ has every check of each scenario.
 | S78 | What a build of the SDK carries |
 | S87 | The declarations of the Windows functions the SDK calls |
 | S88 | Neither the SDK nor the drivers know any device by name, *no device* |
-| S89 | Reports equal those of the version before profiles were data, and a D-pad set in any of its four fields gives the same one, *no device* |
+| S89 | Reports equal those of the version before profiles were data, a D-pad set in any of its four fields gives the same one, and a stick or trigger moves alone, *no device* |
 | S92 | A faulty profile is refused with the place of its mistake, *no device* |
 | S93 | The driver reads its settings on every way it can start |
 | S94 | Report programs computed in three ways, *no device* |

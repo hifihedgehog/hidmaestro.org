@@ -107,7 +107,7 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `driverMode` | `"xinputhid"` is a second way to write `"xinput": { "via": "xinputhid" }` |
 | `driverPid` | The product ID Windows' Xbox driver binds to, where it differs from the controller's |
 | `gip` | What a wired Xbox controller is on the USB/IP driver |
-| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air. With `"backend": "usbip"` in the block it counts on the USB/IP driver alone. HIDMaestro's own driver then presents the profile's own `descriptor` and maps, and XInput reads the controller as wired (since 2.4.4) |
+| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air. With `"backend": "usbip"` in the block it counts on the USB/IP driver alone. HIDMaestro's own driver then uses the profile's own `descriptor` and maps, and XInput reads the controller through them, as a wired one (since 2.4.4) |
 
 The `xinput` block takes these keys:
 
@@ -118,7 +118,7 @@ The `xinput` block takes these keys:
 | `flags` | A list of `ffb`, `wireless`, `voice`, `pmd` and `noNavigation` |
 | `battery` | `type` is `wired`, `alkaline`, `nimh`, `disconnected` or `unknown`. `level` is `empty`, `low`, `medium` or `full` |
 | `information`, `capabilities` | Other IDs in the two XInput answers that carry them, as with the Xbox 360 wireless receiver. `capabilities` also takes `flags` of its own |
-| `capabilities.revision` | The device revision that XInput reports, `0x0114` without the key, as on a real wired Xbox 360 controller. `xbox-360-wireless` has `0x0005`. SDL puts it into the controller's ID (since 2.4.4) |
+| `capabilities.revision` | The device revision that XInput reports, `0x0114` without the key, as on a real wired Xbox 360 controller. `xbox-360-wireless` has `0x0005`. The USB/IP driver gives Windows the number too, as the version of a wired controller's USB device. Of a wireless controller's only the low byte counts there. SDL puts it into the controller's ID (since 2.4.4) |
 
 A key you leave out answers as a wired gamepad does.
 

@@ -135,6 +135,9 @@ Three other cases:
   `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.
 - Another program installed one. The SDK uses it as it is. The driver's request layout
   changed in 0.9.8.0 and again in 0.9.8.1, and the SDK speaks 0.9.7.x, 0.9.8.0 and 0.9.8.1.
+  Update an older one to 0.9.8.1: on that version input and sound keep their pace while the
+  processor is fully busy. usbip-win2's own installer replaces the older one and restarts
+  the computer.
 - Another program ran usbip-win2's installer after HIDMaestro, which adds a second host
   controller. HIDMaestro works with two.
 

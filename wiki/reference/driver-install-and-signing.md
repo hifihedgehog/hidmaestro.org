@@ -99,7 +99,7 @@ installer. It happens at the first controller that needs it, or when your progra
 | On the computer | What HIDMaestro does |
 |---|---|
 | No host controller | Installs one |
-| Another program's usbip-win2, 0.9.7 to 0.9.8.1 | Uses it as it is |
+| Another program's usbip-win2, 0.9.7 to 0.9.8.1 | Uses it as it is. [Update an older one](../start/platform-support.md#the-usbip-driver) to 0.9.8.1 |
 | An older one that HIDMaestro installed | Moves it to 0.9.8.1 when nothing uses it |
 | One that does not answer | Restarts it |
 

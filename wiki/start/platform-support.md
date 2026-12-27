@@ -54,7 +54,7 @@ var one = ctx.CreateController(profile, null, HMBackend.Usbip);
 | `HMContext.ResolveBackend(profile, backend)` | The driver a create would use, without creating anything |
 | `HMController.Backend` | The driver a controller runs on, never `Auto` |
 | `HMProfile.SupportsBackend(backend)` | Whether the profile can run on that driver |
-| `HMProfile.FormOn(backend)` | The profile that driver presents. It is the profile itself, except on USB/IP for the Xbox One, Series, Elite and Adaptive profiles |
+| `HMProfile.FormOn(backend)` | The profile that driver presents. It is the profile itself, except for the Bluetooth Xbox profiles and, on USB/IP, for the wired Xbox One, Series, Elite and Adaptive ones |
 
 `InstallDriver()` and `IsDriverInstalled` follow the computer: on ARM64 they install
 and report the USB/IP driver.
@@ -75,15 +75,12 @@ A game reads the same controller on either driver. These differences remain:
 
 | | UMDF2 driver | USB/IP driver |
 |---|---|---|
-| The five Bluetooth Xbox profiles in XInput and `Windows.Gaming.Input` | Wired | Wireless |
 | Wired Xbox One and Series controllers in `Windows.Gaming.Input` | Product ID 02FF | The model's own product ID |
 | A key held by a program that is killed | Released by the driver | Stays down in Windows, and `ReleasesOnConsumerExit` is false |
 | Serial number | `HM-CTL-` and the controller's index | Made from the identity key |
 | Most controllers at once | No limit | 30 on the whole computer. One more throws `HMResourceInUseException` |
 
-A program that wants the Bluetooth Xbox profiles wireless on x64 creates them with
-`HMBackend.Usbip`. The `NumberOfUsb20Ports` parameter of the `usbip2_ude` service sets another
-number of ports.
+The `NumberOfUsb20Ports` parameter of the `usbip2_ude` service sets another number of ports.
 
 ## NativeAOT, trimmed and single-file apps
 

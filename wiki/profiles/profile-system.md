@@ -105,7 +105,8 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `xinput` | How the controller reaches XInput, and what it says about itself there |
 | `driverMode` | `"xinputhid"` is a second way to write `"xinput": { "via": "xinputhid" }` |
 | `driverPid` | The product ID Windows' Xbox driver binds to, where it differs from the controller's |
-| `gip`, `bluetoothHid` | What a wired or a Bluetooth Xbox controller is on the USB/IP driver |
+| `gip` | What a wired Xbox controller is on the USB/IP driver |
+| `bluetoothHid` | The HID device that a Bluetooth Xbox controller is, with the descriptor it has over the air |
 
 The `xinput` block takes these keys:
 

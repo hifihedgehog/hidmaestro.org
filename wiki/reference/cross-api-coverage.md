@@ -125,12 +125,11 @@ real one. On HIDMaestro's own driver these readings differ:
 | The name in `Windows.Gaming.Input` | The name of the controller, where Windows calls a real one "HID-compliant game controller" | 92 |
 | Version numbers of an Xbox 360 controller | HID version 0100 and XInput revision 0110, for 0000 and the controller's own | 10 |
 | The product ID of a wired Xbox One or newer controller in `Windows.Gaming.Input` | `02FF`, the ID of its HID device | 7 |
-| How a Bluetooth Xbox controller is connected, in XInput and `Windows.Gaming.Input` | Wired | 5 |
 
 A program that needs the reading of the real device asks for the other driver:
 
 ```csharp
-var profile = ctx.GetProfile("xbox-series-xs-bt")!;
+var profile = ctx.GetProfile("xbox-series-xs")!;
 var pad = ctx.CreateController(profile, null, HMBackend.Usbip);
 ```
 

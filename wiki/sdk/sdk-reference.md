@@ -540,8 +540,8 @@ IDs and wait for a descriptor from a real device. Creating one of those throws
 
 `RequiresUsbipBackend` marks the profiles that run on the USB/IP driver everywhere, such as the
 controllers with sound. `FormOn` gives the descriptor and reports a profile has on a driver. For most
-it returns the same profile. The Bluetooth and Xbox ones that reach games through Windows' own Xbox
-driver look different to Windows on USB/IP.
+it returns the same profile. A Bluetooth Xbox controller has the reports of the real one over the air,
+on both drivers, and a wired Xbox One or newer controller is a USB device of its own on USB/IP.
 
 `HidProductId` equals `ProductId` for all but the eight wired Xbox One and Xbox Series profiles.
 

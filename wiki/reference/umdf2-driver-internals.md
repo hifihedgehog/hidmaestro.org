@@ -126,8 +126,9 @@ When that happens in a `Dispose`, the SDK signals the remove event. The driver t
 
 ## The package
 
-`hidmaestro.inf` matches the hardware ID `root\HIDMaestro` in the class `HIDClass`. Two of its settings
-matter for speed:
+`hidmaestro.inf` matches the hardware ID `root\HIDMaestro` in the class `HIDClass`, and a second ID for
+Bluetooth Xbox controllers, which puts `xinputhid.sys` on the device as Windows does for a real one. Two
+of its settings matter for speed:
 
 - `UmdfHostProcessSharing = ProcessSharingDisabled` gives each controller its own host process. In one
   shared process, several controllers and the programs that read them waited for each other

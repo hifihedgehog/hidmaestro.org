@@ -220,4 +220,4 @@ To send in the profile of a device you own, see [Contributing profiles](contribu
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

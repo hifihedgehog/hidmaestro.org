@@ -78,9 +78,9 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `descriptor` | The HID report descriptor as hex. A profile without one carries a device's names and IDs and cannot be created |
 | `nativeDescriptor` | The real device's descriptor, kept as a record where the profile's differs. Nothing reads it |
 | `buttonMap` | For each `HMButton` in order, the number of the descriptor's button. -1 leaves the button out. Sony's profiles use it to put A on Cross |
-| `axisMap` | Which stick or trigger an axis is, where the SDK's reading of the descriptor is wrong: `{ "0x32": "rightStickX" }` |
+| `axisMap` | Which stick or trigger an axis is, where the SDK's reading of the descriptor is wrong: `{ "0x32": "rightStickX" }`. A key up to `0xFF` is a usage of the Generic Desktop page, and since 2.4.4 a longer one carries its page: `0x02BB` is the Simulation page's Throttle |
 | `triggerButtons` | The numbers of the two buttons that go down when a trigger moves, as on a DualShock 4 |
-| `triggerMode` | `combined` or `separate`: whether the descriptor has both triggers on one axis. A note for programs |
+| `triggerMode` | `combined` when both triggers move one axis, as on an Xbox 360 controller. It rests at its center. The trigger whose axis it is moves it up, the left one unless `axisMap` says otherwise, and the other moves it down. `separate` when each has its own |
 | `layout` | What the device looks like: its sticks, triggers, buttons, pedals and haptics by role, for a mapping window. `HMProfile.Layout` reads it |
 | `sdlMapping` | A mapping line for SDL, for a gamepad SDL has no entry for |
 
@@ -91,6 +91,8 @@ latest state. It has [its own calls](../sdk/keyboards-and-mice.md) and no entry 
 | `inputReportSize` | The length of the input report in bytes, with the report ID. Leave it out and the SDK takes it from the descriptor |
 | `dataReportId` | The input report your data goes out in, where the SDK would pick the wrong one ([below](#the-report-a-data-frame-fills)) |
 | `axisCenters` | The value an axis has at rest, where that is not the middle of its range: `{ "X": 127 }` |
+| `axesThatCountDown` | The pedals and throttles whose real device sends the high end while they are released: `["Z", "Rz", "Y"]`. A program writes 0 for released all the same (since 2.4.4) |
+| `vendorBytes` | Bytes the descriptor leaves to the vendor, each a constant, `{ "byte": 8, "value": 128 }`, or the value of an axis, `{ "byte": 45, "bits": 16, "axis": "Rx", "values": [65535, 0] }`, given at 0 and at 1. The report ID counts as byte 0 (since 2.4.4) |
 | `inputDefaults` | Bytes that are the same in every report, each with its place and value |
 | `extendedReport`, `extendedOutputReport` | The layout of a report the descriptor does not explain ([Report formats](report-formats.md)) |
 | `stateBlock`, `inputReports`, `liveFeatureReports` | Reports a device builds from its own state ([Report formats](report-formats.md#reports-the-device-builds-itself)) |
@@ -207,7 +209,7 @@ range, or an ID another profile already has. It never throws. Every refusal is i
 | `File`, `ProfileId` | Which profile it is |
 | `JsonPath` | The place in the file, such as `$.protocol.rules[3].reply[1].length` |
 | `Reason` | What is wrong, and often what to write instead |
-| `Kind` | `Refused`, `NotAProfile` for a file without an `id`, or `ModelProblem` for a profile that loaded without the [model](report-formats.md#device-models) it names |
+| `Kind` | `Refused`, `NotAProfile` for a file without an `id`, or `ModelProblem` for a profile that loaded without the [model](report-formats.md#device-models) it names. Since 2.4.4 that is also the kind of a profile whose [`extendedReport`](report-formats.md#a-report-byte-by-byte) no program can receive |
 
 A folder can hold a `models` folder of its own, with models your profiles refer to.
 
@@ -275,4 +277,4 @@ and 4 connect through a wireless receiver. [Every profile](catalog.md) lists the
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

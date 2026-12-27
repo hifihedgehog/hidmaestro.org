@@ -123,7 +123,7 @@ foreach (var issue in ctx.ProfileLoadIssues)
 |---|---|
 | `Refused` | The file does not follow the format, or its ID is loaded already |
 | `NotAProfile` | The file has no `id` |
-| `ModelProblem` | The profile loaded, and its device model has a problem |
+| `ModelProblem` | The profile loaded, and its device model has a problem. Since 2.4.4 also an `extendedReport` that no program can receive |
 
 ### Creating controllers
 
@@ -364,6 +364,7 @@ public struct HMGamepadState
 {
     public Dictionary<HMAxis, float>? Axes;   // sticks, triggers, pedals: 0 to 1
     public HMButton Buttons;
+    public ulong HighButtons;                 // buttons 33 to 96
     public HMHat Hat;                         // eight directions
 
     public float?  HatDegrees;                // 0 is up, clockwise
@@ -376,8 +377,12 @@ public struct HMGamepadState
 
 ### Axes
 
-Every axis goes from 0 to 1. A stick rests at 0.5, a trigger or pedal at 0. Axes you leave out are at
-rest, and axes the device does not have are ignored.
+Every axis goes from 0 to 1. A stick, a steering wheel and a rudder rest at 0.5, a trigger, a pedal
+and a throttle at 0. Axes you leave out are at rest, and axes the device does not have are ignored.
+
+0 is released and 1 is pressed on every pedal, trigger and throttle. Many real wheels, the Logitech G29
+among them, report a released pedal at the high end of its axis. For those the SDK turns the value around
+in the report, and `HMProfile.AxesThatCountDown` lists the axes it does that for.
 
 ```csharp
 state.Axes = new Dictionary<HMAxis, float>
@@ -404,9 +409,9 @@ It makes a new dictionary each time, which is fine for tests. In a loop, make on
 its entries by the axes that `HMProfile.Sticks` and `HMProfile.Triggers` name.
 
 `HMAxis` holds the HID usage of each axis: the Generic Desktop page (`X`, `Y`, `Z`, `Rx`, `Ry`,
-`Rz`, `Slider`, `Dial`, `Wheel`, `Vx` and the like) and the Simulation Controls page (`Steering`,
-`Accelerator`, `Brake`, `Clutch`, `Throttle`, `Rudder`, `Aileron` and more). The value is the usage
-page times 256 plus the usage.
+`Rz`, `Slider`, `Dial`, `Wheel`, `Vx` and the like), the Simulation Controls page (`Steering`,
+`Accelerator`, `Brake`, `Clutch`, `Throttle`, `Rudder`, `Aileron` and more) and the Game Controls page
+(`MoveRightLeft`, `MoveUpDown`). The value is the usage page times 256 plus the usage.
 
 ### Buttons
 
@@ -490,6 +495,7 @@ public sealed class HMProfile
     public IReadOnlyList<HMAxis> AvailableAxes { get; }
     public IReadOnlyList<HMSimpleStick> Sticks { get; }
     public IReadOnlyList<HMSimpleTrigger> Triggers { get; }
+    public IReadOnlyList<HMAxis> AxesThatCountDown { get; }
     public int StickCount { get; }
     public int TriggerCount { get; }
     public int StickBits { get; }
@@ -543,8 +549,13 @@ driver look different to Windows on USB/IP.
 |---|---|---|
 | Gamepad | 2 | 2 |
 | Wheel with three pedals | 1: steering, and the clutch on its second axis | 2: accelerator and brake |
-| Pedals alone | 0 | 2 or 3 |
-| Joystick | 1 | 1 when it has a throttle |
+| Wheel with two pedals | 1: steering, with `HMAxis.None` as its second axis | 2: accelerator and brake |
+| Wheel with both pedals on one axis | 1: steering | 0: write the axis itself, Y on seven Logitech wheels |
+| Pedals alone | 0 | 2, with a third pedal in `AsPedals()` |
+| Joystick | 1 | 2: throttle and rudder, where it has them |
+
+The Xbox 360 profiles list the controls XInput has: the left trigger first, which is the brake of the
+two racing wheels and the rudder of the flight stick.
 
 `Layout` describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: `HMGamepadLayout`, `HMWheelLayout`, `HMHotasLayout`, `HMPedalsLayout`,
@@ -799,4 +810,4 @@ handler is done.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

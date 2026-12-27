@@ -219,4 +219,4 @@ behind S71 can also be run by itself.
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

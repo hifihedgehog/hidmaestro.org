@@ -111,11 +111,11 @@ files installs nothing.
 3. Run the scenarios on the other test computers with the same files.
 4. Pack the files that were tested.
 
-A release has one ZIP for x64, `HIDMaestro-v2.4.3.zip`, and one for ARM64,
-`HIDMaestro-v2.4.3-arm64.zip`. Both have the same layout:
+A release has one ZIP for x64, `HIDMaestro-v2.4.4.zip`, and one for ARM64,
+`HIDMaestro-v2.4.4-arm64.zip`. Both have the same layout:
 
 ```text
-HIDMaestro-v2.4.3/
+HIDMaestro-v2.4.4/
   HIDMaestro.Core.dll           the SDK, the same file in both ZIPs
   HIDMaestroTest/
   HIDMaestroProfileExtractor/
@@ -134,4 +134,4 @@ test\regression\regression_battery.ps1 -Filter 'S08*'
 
 ---
 
-*Last updated for HIDMaestro 2.4.3.*
+*Last updated for HIDMaestro 2.4.4.*

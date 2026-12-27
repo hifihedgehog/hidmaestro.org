@@ -106,7 +106,7 @@
     
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=49e7126989">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=31551ab2d6">
     
     <script>__md_scope=new URL("/docs/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -2540,7 +2540,7 @@ it is not loaded. Upper and lower case do not matter.</p>
 </tr>
 <tr>
 <td><code>ModelProblem</code></td>
-<td>The profile loaded, and its device model has a problem</td>
+<td>The profile loaded, and its device model has a problem. Since 2.4.4 also an <code>extendedReport</code> that no program can receive</td>
 </tr>
 </tbody>
 </table></div>
@@ -2765,6 +2765,7 @@ minutes. <a href="../gamecube-adapter/">Wii U GameCube adapter</a> shows it in u
 <span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Axes</span><span class="p">;</span><span class="w">   </span><span class="c1">// sticks, triggers, pedals: 0 to 1</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">HMButton</span><span class="w"> </span><span class="n">Buttons</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">ulong</span><span class="w"> </span><span class="n">HighButtons</span><span class="p">;</span><span class="w">                 </span><span class="c1">// buttons 33 to 96</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">HMHat</span><span class="w"> </span><span class="n">Hat</span><span class="p">;</span><span class="w">                         </span><span class="c1">// eight directions</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">float?</span><span class="w">  </span><span class="n">HatDegrees</span><span class="p">;</span><span class="w">                </span><span class="c1">// 0 is up, clockwise</span>
@@ -2775,8 +2776,11 @@ minutes. <a href="../gamecube-adapter/">Wii U GameCube adapter</a> shows it in u
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="axes">Axes<a class="headerlink" href="#axes" title="Permanent link">¶</a></h3>
-<p>Every axis goes from 0 to 1. A stick rests at 0.5, a trigger or pedal at 0. Axes you leave out are at
-rest, and axes the device does not have are ignored.</p>
+<p>Every axis goes from 0 to 1. A stick, a steering wheel and a rudder rest at 0.5, a trigger, a pedal
+and a throttle at 0. Axes you leave out are at rest, and axes the device does not have are ignored.</p>
+<p>0 is released and 1 is pressed on every pedal, trigger and throttle. Many real wheels, the Logitech G29
+among them, report a released pedal at the high end of its axis. For those the SDK turns the value around
+in the report, and <code>HMProfile.<wbr/>AxesThatCountDown</code> lists the axes it does that for.</p>
 <div class="language-csharp highlight"><pre><span></span><code><span class="n">state</span><span class="p">.</span><span class="n">Axes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="na">[HMAxis.X]</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mf">0.55f</span><span class="p">,</span>
@@ -2796,9 +2800,9 @@ rest, and axes the device does not have are ignored.</p>
 <p>It makes a new dictionary each time, which is fine for tests. In a loop, make one dictionary and set
 its entries by the axes that <code>HMProfile.Sticks</code> and <code>HMProfile.Triggers</code> name.</p>
 <p><code>HMAxis</code> holds the HID usage of each axis: the Generic Desktop page (<code>X</code>, <code>Y</code>, <code>Z</code>, <code>Rx</code>, <code>Ry</code>,
-<code>Rz</code>, <code>Slider</code>, <code>Dial</code>, <code>Wheel</code>, <code>Vx</code> and the like) and the Simulation Controls page (<code>Steering</code>,
-<code>Accelerator</code>, <code>Brake</code>, <code>Clutch</code>, <code>Throttle</code>, <code>Rudder</code>, <code>Aileron</code> and more). The value is the usage
-page times 256 plus the usage.</p>
+<code>Rz</code>, <code>Slider</code>, <code>Dial</code>, <code>Wheel</code>, <code>Vx</code> and the like), the Simulation Controls page (<code>Steering</code>,
+<code>Accelerator</code>, <code>Brake</code>, <code>Clutch</code>, <code>Throttle</code>, <code>Rudder</code>, <code>Aileron</code> and more) and the Game Controls page
+(<code>MoveRightLeft</code>, <code>MoveUpDown</code>). The value is the usage page times 256 plus the usage.</p>
 <h3 id="buttons">Buttons<a class="headerlink" href="#buttons" title="Permanent link">¶</a></h3>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
 <thead>
@@ -2968,6 +2972,7 @@ directions, set <code>HatDegrees</code>, <code>HatHundredths</code> or <code>Hat
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AvailableAxes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">HMSimpleStick</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Sticks</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">HMSimpleTrigger</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Triggers</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">HMAxis</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AxesThatCountDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">StickCount</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TriggerCount</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">StickBits</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -3032,17 +3037,29 @@ driver look different to Windows on USB/IP.</p>
 <td>2: accelerator and brake</td>
 </tr>
 <tr>
+<td>Wheel with two pedals</td>
+<td>1: steering, with <code>HMAxis.None</code> as its second axis</td>
+<td>2: accelerator and brake</td>
+</tr>
+<tr>
+<td>Wheel with both pedals on one axis</td>
+<td>1: steering</td>
+<td>0: write the axis itself, Y on seven Logitech wheels</td>
+</tr>
+<tr>
 <td>Pedals alone</td>
 <td>0</td>
-<td>2 or 3</td>
+<td>2, with a third pedal in <code>AsPedals()</code></td>
 </tr>
 <tr>
 <td>Joystick</td>
 <td>1</td>
-<td>1 when it has a throttle</td>
+<td>2: throttle and rudder, where it has them</td>
 </tr>
 </tbody>
 </table></div>
+<p>The Xbox 360 profiles list the controls XInput has: the left trigger first, which is the brake of the
+two racing wheels and the rudder of the flight stick.</p>
 <p><code>Layout</code> describes the real device where it is known, as in 113 profiles. Its type says what
 kind it is: <code>HMGamepadLayout</code>, <code>HMWheelLayout</code>, <code>HMHotasLayout</code>, <code>HMPedalsLayout</code>,
 <code>HMArcadeStickLayout</code> and eleven more.</p>
@@ -3358,7 +3375,7 @@ handler is done.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.3</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
 
                 
               </article>
@@ -3438,12 +3455,12 @@ handler is done.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=e99f1997a9&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/search.js?v=521c084245&worker=workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No page matches. Try fewer words, or another word for the same thing.", "search.result.one": "1 page", "search.result.other": "# pages", "search.result.placeholder": "Type a word, such as the name of a method, a device or an error", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../assets/javascripts/docs.js?v=6c7b95c4d5" defer></script>
+        <script src="../../assets/javascripts/docs.js?v=e914847afd" defer></script>
       
     
   </body>

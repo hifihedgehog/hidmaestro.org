@@ -75,7 +75,7 @@ again from time to time, so that they find the sections of the next program.
 | 0, 2, 4, 6 | Left stick X and Y, right stick X and Y, 0 to 65535 |
 | 8, 10 | Left and right trigger, 0 to 1023 |
 | 12 | A 0x01, B 0x02, X 0x04, Y 0x08, LB 0x10, RB 0x20, left stick 0x40, right stick 0x80 |
-| 13 | Back 0x01, Start 0x02, the hat in bits 2 to 5, Guide 0x40 |
+| 13 | Back 0x01, Start 0x02, the hat in bits 2 to 5, Guide 0x40, and since 2.4.4 Share 0x80 on a wired Series controller |
 
 ### Writing a report
 

@@ -103,6 +103,7 @@ The companion turns it into the state:
 | 13, 14 | Left and right trigger, 0 to 255 |
 | 15, 17, 19, 21 | Left stick X and Y, right stick X and Y, signed 16 bits |
 | 23 | Zeros |
+| 28 | 1 while the Share button of a wired Series controller is down, otherwise 0 (since 2.4.4) |
 
 `GET_STATE` answers at once. `WAIT_FOR_INPUT` stays open until the state changes. The SDK wakes the
 companion for a new input only while such a request is open, and the companion then answers every open

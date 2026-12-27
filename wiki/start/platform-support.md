@@ -78,6 +78,8 @@ A game reads the same controller on either driver. These differences remain:
 | Serial number of a profile without the key [`serialNumber`](../profiles/profile-system.md#the-serial-number) | `HM-CTL-` and the controller's index | The one Windows names the USB device by, made from the identity key or the profile's `serialString` |
 | Wired Xbox One and Series controllers in `Windows.Gaming.Input`, on a Windows that lacks the setup class of a wired Xbox controller | Product ID 02FF | The model's own product ID |
 | Input of an Xbox 360 controller through `Windows.Gaming.Input` while another window is in front | Reaches every program | Reaches the program in front alone, as from a real controller |
+| Axes DirectInput counts on `xbox-360-wired`, `xbox-360-type2` and `xbox-360-wireless` | 7. Two of them, one for each trigger alone, are [outside the joystick state](../reference/cross-api-coverage.md#the-triggers-of-an-xbox-controller) a game reads | 5, as on a real controller |
+| Pedals of `xbox-360-wheel-v1` in DirectInput | The accelerator on Z and the brake on a slider | Both on Z, as Windows' own driver has them |
 | Most controllers at once | No limit | 30 on the whole computer. One more throws `HMResourceInUseException` |
 
 The `NumberOfUsb20Ports` parameter of the `usbip2_ude` service sets another number of ports.

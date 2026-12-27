@@ -177,11 +177,14 @@ using var pad = ctx.CreateController(profile, "slot0:" + profile.Id);
 - Without a key, the identity follows the controller's number on the computer, which can change when other programs run. A key of the form `index:<N>` names that default identity.
 - DirectInput's instance GUID is DirectInput's own count of equal controllers, and no key fixes it.
 
-Three updates gave some devices a new path once: 2.4.2 the Bluetooth profiles on HIDMaestro's own
-driver, 2.4.3 the USB mice, and 2.4.4 four Bluetooth Xbox profiles, all but `xbox-series-xs-bt`. 2.4.3
-also gave every mouse a new container ID.
-[SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity) explains how the
+Three updates gave some devices on HIDMaestro's own driver a new path once: 2.4.2 the Bluetooth
+profiles, 2.4.3 the USB mice and the USB keyboards with a mouse part, and 2.4.4 every other USB
+profile but the Xbox 360 ones, and four Bluetooth Xbox profiles, all but `xbox-series-xs-bt`. 2.4.3
+also gave every mouse a new container ID, and 2.4.4 every other controller and keyboard but the Xbox
+ones. [SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity) explains how the
 paths are made.
+
+<!-- GI360: the paragraph above leaves the Xbox 360 profiles out. -->
 
 ### Removing controllers
 

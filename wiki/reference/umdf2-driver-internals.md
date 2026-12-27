@@ -117,8 +117,8 @@ that still holds the old device open does not keep the controller's number busy.
 
 ### Failing the device on request
 
-Windows asks every program with an open handle before it removes a device, and one of them can refuse.
-When that happens in a `Dispose`, the SDK signals the remove event. The driver then calls
+Before Windows removes a device made under `ROOT`, it asks every program with an open handle, and one of
+them can refuse. When that happens in a `Dispose`, the SDK signals the remove event. The driver then calls
 `WdfDeviceSetFailed`, and Windows removes the device as if it had been unplugged, without asking.
 [Lifecycle and teardown](lifecycle-and-teardown.md#a-removal-no-program-can-refuse) has the SDK's side.
 

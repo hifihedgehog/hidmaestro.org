@@ -33,7 +33,7 @@
 | **HID PID** | Physical Interface Device, the part of HID that covers force feedback |
 | **Effect block index** | The number a force feedback device gives an effect that a game makes |
 | **Preparsed data** | Windows' own form of a descriptor. The [profile extractor](../profiles/profile-extractor.md) rebuilds the descriptor from it |
-| **Vx, Vy** | Two axes HIDMaestro's Xbox profiles use for separate triggers. DirectInput ignores them, so a game sees the combined trigger axis a real Xbox controller shows it, and newer interfaces read both triggers |
+| **Vx, Vy** | Two axes on which three Xbox 360 gamepads on HIDMaestro's own driver report each trigger alone. DirectInput counts them, but the joystick state a game reads has no place for them, so the game gets the one trigger axis of a real Xbox controller. SDL's raw input driver reads the triggers there |
 
 ---
 
@@ -76,7 +76,7 @@
 |---|---|
 | **PnP** | Plug and Play, the part of Windows that adds and removes devices |
 | **Devnode** | One device in Windows' device tree. A controller usually has several |
-| **Instance ID** | The path of a devnode, such as `ROOT\VID_045E&PID_028E&IG_00\HM_0000` |
+| **Instance ID** | The path of a devnode, such as `SWD\VID_054C&PID_0CE6\HM_0000` |
 | **Container ID** | A value that groups the devnodes of one real device, so that Settings shows it once |
 | **ParentIdPrefix** | A value in the path of a child device that comes from its parent. HIDMaestro sets it, which keeps the path the same every time |
 | **Software device** | A device that a program creates with `SwDeviceCreate`. Its path starts with `SWD\` |

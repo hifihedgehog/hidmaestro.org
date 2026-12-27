@@ -63,11 +63,13 @@ anymore.
 
 | Controller | What is removed |
 |---|---|
-| Most profiles | The device with HIDMaestro's driver, and with it the HID device below |
-| Mice, and Xbox One, Series and Elite over Bluetooth | The software device, and with it the HID device below |
+| Most profiles, Xbox One, Series and Elite over Bluetooth among them | The software device with HIDMaestro's driver, and with it the HID device below |
+| A touchscreen, a touchpad or a pen | The device with HIDMaestro's driver, and with it the HID device below |
 | Xbox One, Series, Elite and Adaptive on a cable | The XUSB companion first, then the device with its HID device, then the device above it |
 | Xbox 360 | The XUSB companion first, then the device |
 | On the USB/IP driver | The virtual cable is pulled |
+
+<!-- GI360: the row "Xbox 360" above. -->
 
 The device with HIDMaestro's driver always goes before the HID device below it. Only one removal runs on the computer at a time, so
 removing several controllers takes about the sum of their times.
@@ -78,8 +80,14 @@ background, once in each run of a program.
 
 ### A removal no program can refuse
 
-Windows asks before it removes a device. Any program that has it open can say no, and Steam holds
-PlayStation controllers open.
+Most controllers, keyboards and mice are software devices on HIDMaestro's own driver, and the ones on the
+USB/IP driver are USB devices. `Dispose` removes them without a question, and no program can refuse.
+
+An Xbox 360 controller, a touchscreen, a touchpad and a pen on HIDMaestro's own driver are made under `ROOT`
+([Two ways to make a device](swdevice-and-pnp.md#two-ways-to-make-a-device)). Windows asks before it removes
+such a device, and any program that has it open can say no.
+
+<!-- GI360: the Xbox 360 controller in the paragraph above. -->
 
 `Dispose` therefore asks first, as Safely Remove Hardware does, and changes nothing yet. Programs that
 listen for the question let go of the device. If one refuses, the driver reports that its device has
@@ -91,9 +99,6 @@ it refuses the question, and `Dispose` returns after about 7.5 s. Windows finish
 that program closes the device. If you create a controller with the same identity before then, the
 create can fail. It says so within about 2 s and names the reason, a program that still holds the old
 one.
-
-Software devices, such as mice and Xbox Series controllers, and controllers on the USB/IP driver need
-no question. No program can refuse their removal.
 
 ### Several at once
 

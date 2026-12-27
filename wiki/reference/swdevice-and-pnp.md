@@ -10,9 +10,9 @@ of controller number 0 for six profiles:
 
 | Profile | Device | What it is |
 |---|---|---|
-| `dualsense` | `ROOT\HIDClass\HM_0000` | HIDMaestro's driver |
-| | `HID\HIDCLASS\1&74102611&0&0000` | The HID device |
-| `dualsense-bt` | `ROOT\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\HM_0000` | HIDMaestro's driver, under a Bluetooth name |
+| `dualsense` | `SWD\VID_054C&PID_0CE6\HM_0000` | HIDMaestro's driver on a software device |
+| | `HID\VID_054C&PID_0CE6\1&74102611&0&0000` | The HID device |
+| `dualsense-bt` | `SWD\{00001124-0000-1000-8000-00805f9b34fb}_VID&0002054c_PID&0ce6\HM_0000` | HIDMaestro's driver on a software device, under a Bluetooth name |
 | `logitech-g502-hero` | `SWD\VID_046D&PID_C08B\HM_0000` | HIDMaestro's driver on a software device |
 | | `HID\VID_046D&PID_C08B\1&74102611&0&0000` | The HID device |
 | `xbox-360-wired` | `ROOT\VID_045E&PID_028E&IG_00\HM_0000` | HIDMaestro's driver |
@@ -24,6 +24,8 @@ of controller number 0 for six profiles:
 | | `SWD\HIDMAESTRO\HM_0000` | The XUSB companion, [for `Windows.Gaming.Input`](xusb-companion.md#on-a-wired-xbox-one-or-series-controller) |
 | `xbox-series-xs-bt` | `SWD\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02045e_PID&0b13_REV&0523_000000000000\HM_0000` | HIDMaestro's driver on a software device, with Windows' own `xinputhid.sys` |
 | | `HID\{00001812-0000-1000-8000-00805f9b34fb}&Dev&VID_045e&PID_0b13&REV_0523&000000000000&IG_00\1&74102611&0&0000` | The HID device |
+
+<!-- GI360: the rows of xbox-360-wired in the table above, and "an Xbox 360 controller is two" before it. -->
 
 A descriptor with several top-level collections gives several HID devices, each with `&ColNN` after
 the name.
@@ -42,15 +44,19 @@ Windows has two functions for a device without hardware. `SetupDiCreateDeviceInf
 *container ID*, the value that says which devices belong to one piece of hardware. A device under
 `ROOT` is always in the computer's own container, like the keyboard built into a laptop.
 
-Three kinds of device need a container of their own and are therefore software devices:
+These devices need a container of their own and are therefore software devices:
 
 | Device | What its own container changes |
 |---|---|
 | Xbox One, Series, Elite and Adaptive | XInput numbers a controller in the computer's container from the second slot on. With its own container the first controller gets slot 0, and four fill all four slots |
 | The XUSB companion | The same, for the Xbox 360 profiles |
+| Every other gamepad, wheel and stick, and every keyboard | GameInput keeps one entry for each container. A game that is already running does not see a controller in the computer's container until it is started again |
 | A mouse, or a keyboard with a mouse part | On a laptop with a touchpad, Windows 11 ignores left clicks of a mouse in the computer's container for about 0.7 s after a typed letter. A mouse with its own container keeps them |
 
-All others are made under `ROOT`, which takes fewer steps.
+A touchscreen, a touchpad or a pen that a program builds is made under `ROOT`, and so is the first device
+of an Xbox 360 controller.
+
+<!-- GI360: the sentence above and the first two sentences of the paragraph below. -->
 
 The two devices of an Xbox 360 controller are in two containers. Games still find one controller. Only
 the companion holds an XInput slot, and `Windows.Gaming.Input` leaves the HID device to it
@@ -64,6 +70,13 @@ they read that controller through XInput. Without it they would list the control
 
 In `VID_045E_PID_02FF&IG_00` an underscore stands where hardware IDs have `&`. Windows registers a
 software device named `VID_…&PID_…&IG_…` and never starts it.
+
+GameInput takes a controller's vendor and product ID from the name of its HID device. The HID device of a
+real USB controller with one interface is named `VID_vvvv&PID_pppp`, and a USB profile's has the same name
+since 2.4.4. A wired Xbox One or Series controller has its own IDs first in its name for that reason. The
+version number comes from the first hardware ID of the device above, `root\VID_vvvv&PID_pppp&REV_rrrr`
+for a USB profile. Through 2.4.3 a USB profile's name was `HIDCLASS`, and GameInput read 0000:0000 and
+version 0.
 
 A Bluetooth profile has the name that a real Bluetooth device has at that place, so programs that read
 the path find the right IDs:
@@ -119,9 +132,15 @@ Windows keeps the record of a removed device, and the next controller with the s
 
 ### When a path changes
 
-An update that gives a device another parent changes its path once. That was 2.4.2 for Bluetooth
-profiles and 2.4.3 for USB mice. 2.4.3 also gave every mouse a new container ID. 2.4.4 changed the path
-of four Bluetooth Xbox profiles, all but `xbox-series-xs-bt`.
+An update that gives a device another parent changes its path once. On HIDMaestro's own driver that was
+2.4.2 for Bluetooth profiles and 2.4.3 for USB mice and USB keyboards with a mouse part. 2.4.4 did it for
+every other USB profile but the Xbox 360 ones, and for four Bluetooth Xbox profiles, all but
+`xbox-series-xs-bt`.
+
+A device that moves into a container of its own gets a new container ID with it. 2.4.3 gave every mouse
+one, and 2.4.4 every other controller and keyboard but the Xbox ones.
+
+<!-- GI360: the two paragraphs above leave the Xbox 360 profiles out. -->
 
 A version before 2.0.0 could leave a record behind on which no HID device starts. The controller then
 takes the next free path, `1&74102611&1` to `1&74102611&3`.
@@ -152,10 +171,10 @@ and the times.
 
 ## Which devices a cleanup may take
 
-Names that begin with `SWD\HIDMAESTRO` are HIDMaestro's alone. The others, such as `ROOT\HIDClass` or
-the Bluetooth names, can hold devices of other programs. There a cleanup takes a device only when its
-hardware IDs name HIDMaestro. In both cases it first checks that no running program holds the
-controller ([How programs share a computer](coexistence.md)).
+Names that begin with `SWD\HIDMAESTRO` are HIDMaestro's alone. The others, such as
+`SWD\VID_054C&PID_0CE6`, `ROOT\HIDClass` or the Bluetooth names, can hold devices of other programs.
+There a cleanup takes a device only when its hardware IDs name HIDMaestro. In both cases it first checks
+that no running program holds the controller ([How programs share a computer](coexistence.md)).
 
 ---
 
@@ -164,7 +183,8 @@ controller ([How programs share a computer](coexistence.md)).
 Four of the [115 scenarios](testing-and-verification.md) check the identity. S58 checks the values that
 come from a key. S59 takes one controller of each kind through five lives and compares its paths,
 container ID, DirectInput GUID, SDL path and serial number. S108 reads every Bluetooth profile as
-hidapi and SDL do, and S115 compares what five readers call each profile on each driver.
+hidapi and SDL do. S115 compares what five readers call each profile on each driver, and checks that
+GameInput lists a controller once, under its own IDs.
 
 The [measurements](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/INTERNALS.md#stable-device-identity-across-lives)
 behind this page are in the repository.

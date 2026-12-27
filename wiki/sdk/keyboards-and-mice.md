@@ -101,13 +101,14 @@ handler, so attach the handler and then read the property.
 
 ## What Windows sees
 
-A mouse sits in a device container of its own, as a separate USB mouse does, so Windows does
-not take it for a built-in one ([issue #81](https://github.com/hifihedgehog/HIDMaestro/issues/81)).
-A keyboard with a mouse part gets its own container too.
+Every keyboard and mouse sits in a device container of its own, as a separate USB one does.
+Windows then does not take a mouse for a built-in one
+([issue #81](https://github.com/hifihedgehog/HIDMaestro/issues/81)). Mice and keyboards with a
+mouse part have had their own container since 2.4.3, the other keyboards since 2.4.4.
 
-The path of a USB mouse starts with `HID\VID_vvvv&PID_pppp`, as a real one's does. Four mice
-with the same IDs are four Raw Input devices, and an identity key brings each one back at the
-same path. Before 2.4.3 the path started with `HID\HIDCLASS`, so a program that stored it
+The path of a USB keyboard or mouse starts with `HID\VID_vvvv&PID_pppp`, as a real one's does.
+Four mice with the same IDs are four Raw Input devices, and an identity key brings each one back
+at the same path. Before that the path started with `HID\HIDCLASS`, so a program that stored it
 sees a new device once.
 
 A profile has one interface of the real device. The others, among them those that the maker's

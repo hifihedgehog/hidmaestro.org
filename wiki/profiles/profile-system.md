@@ -29,9 +29,10 @@ This is the wired Xbox 360 controller, with its descriptor cut short:
 - `vid`, `pid` and `productString` are the identity. Games, Steam and SDL recognize the
   controller by them.
 - `descriptor` is the list of its controls: two sticks, one axis for both triggers together,
-  one axis for each trigger alone, ten buttons and a hat. DirectInput shows the two triggers on
-  one axis, as it does with the real controller. Programs that tell the triggers apart read the
-  other two.
+  one axis for each trigger alone, ten buttons and a hat. A game that reads DirectInput gets the
+  two triggers on one axis, as it does with the real controller.
+  [What each API sees](../reference/cross-api-coverage.md#the-triggers-of-an-xbox-controller) says
+  who reads the other two.
 - `xinput` gives it an XInput slot.
 - `inputReportSize` is the length of its report, 18 bytes. There is no report ID, so none is
   counted.

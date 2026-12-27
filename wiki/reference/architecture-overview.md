@@ -75,10 +75,12 @@ get their slot from Windows' own `xinputhid.sys`. The seven wired ones have a co
 
 ### `hmswd.exe`
 
-A small program in C that calls `SwDeviceCreate`. The SDK starts it for three kinds of device: the
-Xbox One family, the companion, and mice. It prints each step it reaches, so the SDK can tell a slow
-create from a stuck one. [SwDevice and PnP](swdevice-and-pnp.md) says why these devices are software
-devices.
+A small program in C that calls `SwDeviceCreate`. The SDK starts it for the companion and for every
+controller, keyboard and mouse on its own driver but an Xbox 360 controller's HID device. It prints each
+step it reaches, so the SDK can tell a slow create from a stuck one.
+[SwDevice and PnP](swdevice-and-pnp.md) says why these devices are software devices.
+
+<!-- GI360: "but an Xbox 360 controller's HID device" above. -->
 
 It has a second task on the USB/IP driver, where a keyboard or a mouse lives in your program. One
 `hmswd.exe` stays beside the program and holds the connection of each such device open. When the

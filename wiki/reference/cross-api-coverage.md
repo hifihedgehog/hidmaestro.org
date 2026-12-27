@@ -9,7 +9,7 @@ A game finds each controller once, whatever it reads it with.
 | Read through | PlayStation, Switch, wheels, sticks | Xbox 360 | Xbox One, Series, Elite, Adaptive |
 |---|---|---|---|
 | XInput | Not visible | A slot, separate triggers, Guide button | The same |
-| DirectInput | The axes and buttons of the real descriptor | 5 axes with both triggers on Z, 10 buttons | 5 axes with both triggers on Z, 16 buttons |
+| DirectInput | The axes and buttons of the real descriptor | A gamepad gives a game 5 axes with both triggers on Z, and 10 buttons | 5 axes with both triggers on Z, 16 buttons |
 | SDL 3 | SDL's own driver for the model, or DirectInput | Through XInput | Through XInput |
 | `Windows.Gaming.Input` | `RawGameController`, and `Gamepad` where Windows has a mapping | `Gamepad` | `Gamepad` |
 | Chrome and Edge | Through Raw Input | Standard layout | Standard layout |
@@ -39,10 +39,17 @@ A real Xbox controller shows DirectInput both triggers on one axis, Z. The left 
 from the middle, the right one moves it down, and pressing both cancels out. `Windows.Gaming.Input`
 and browsers need two separate values.
 
-HIDMaestro's Xbox profiles have both. Besides the combined Z axis, the report holds each trigger once
-more, on the HID axes Vx and Vy. Those are meant for velocities, and DirectInput does not list them.
-So a game that reads DirectInput sees the five axes of the real controller, and everything else gets
-two triggers.
+HIDMaestro's Xbox profiles have both. On HIDMaestro's own driver the report of `xbox-360-wired`,
+`xbox-360-type2` and `xbox-360-wireless` holds each trigger once more besides the combined Z axis, on
+the HID axes Vx and Vy. Those are meant for velocities, and the joystick state a game reads through
+DirectInput has no place for them. So the game gets the five axes of the real controller, and
+**Game Controllers** (`joy.cpl`) shows the same five.
+
+DirectInput does count the two. A program that asks it for the number of axes is told 7, and finds
+"X Velocity" and "Y Velocity" in the list of objects. A real controller has 5 there, and so do the
+three profiles on the USB/IP driver. SDL's raw input driver reads the two triggers from Vx and Vy.
+`Windows.Gaming.Input`, and Chrome and Edge through it, get them from
+[the XUSB companion](xusb-companion.md).
 
 ### Names
 
@@ -110,7 +117,16 @@ Your own IDs have no mapping either. For a profile built in code with the usual 
 adds one while the controller exists. The layout is two sticks on X, Y, Z and Rz, triggers on Rx and
 Ry, a hat and at least ten buttons.
 
-GameInput, Microsoft's newest interface, reads the same devices and the same mappings.
+GameInput, Microsoft's newest interface, reads the same devices and the same mappings. It keeps one
+entry for each device container, and takes a controller's vendor and product ID from the name of its HID
+device. Since 2.4.4 every gamepad, wheel and stick on HIDMaestro's own driver but the Xbox 360 ones has a
+container of its own and its IDs in that name, as a real one has. A game that is already running then sees
+a new controller, and reads its own vendor and product ID. Through 2.4.3 such a game did not see it until
+it was started again, and a game started later read 0000:0000 from a USB one.
+[SwDevice and PnP](swdevice-and-pnp.md#two-ways-to-make-a-device) lists the devices with a container of
+their own.
+
+<!-- GI360: "but the Xbox 360 ones" above, and what GameInput lists for one before and since 2.4.4. -->
 
 A wired Xbox One or Series controller has its own product ID here, such as 0B12 for the Series X|S, where
 XInput and HID programs read 02FF. A real one reads the same way. On HIDMaestro's own driver a Windows
@@ -138,7 +154,7 @@ has what is left.
 
 | Scenario | What it checks |
 |---|---|
-| `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, and GameInput's IDs for the wired Xbox One and Series controllers, on each driver |
+| `S115_Identity_Fidelity` | Creates all 247 ready profiles and compares what HIDAPI, XInput, `Windows.Gaming.Input`, SDL and Chrome call them with a recorded list, and GameInput's IDs for the wired Xbox One and Series controllers and for every gamepad, wheel and stick without XInput, on each driver |
 | `S108_Bluetooth_Identity` | The 26 Bluetooth profiles read as Bluetooth on each driver |
 | `S67_Wgi_Mapping` | What `Windows.Gaming.Input` reads from an Xbox 360 controller, a DualSense and a profile built in code |
 | `S40_Xbox_Combined_Trigger` | Every control of the Xbox 360 pads, wheels, flight stick and guitars, against what Windows' own driver was measured to do |

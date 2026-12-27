@@ -106,9 +106,8 @@ touchpad. Both writes come as the device starts, and `TouchDeviceMode` keeps the
 Touch and pen reports are delivered as those of keyboards and mice are. The driver confirms
 each one, and the SDK sends the next after that, at most one each millisecond.
 
-If your program ends with fingers down, however it ends, the UMDF2 driver lifts each one and
-lets go of a held touchpad button. `Dispose` sends the same first. On the USB/IP driver the
-device leaves with the program.
+If your program ends with fingers down, however it ends, HIDMaestro lifts each one and lets
+go of a held touchpad button. `Dispose` sends the same first.
 
 An input report can have up to 1024 bytes, and so can the answer to a feature request. The
 touchscreen of the Dell XPS 13 9360 sends 116, and a precision touchpad answers with a

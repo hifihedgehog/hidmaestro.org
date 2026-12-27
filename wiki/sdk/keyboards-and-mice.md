@@ -59,14 +59,14 @@ program that counts messages sees fewer than you sent. The movement adds up to t
 
 ## Nothing stays pressed
 
-If your program ends with a key or a button down, however it ends, the UMDF2 driver lets go
-of it. Keys and buttons go up, movement stops, and an absolute pointer stays where it was.
+If your program ends with a key or a button down, however it ends, HIDMaestro lets go of it.
+Keys and buttons go up, movement stops, and an absolute pointer stays where it was.
 Without that, Windows repeats a held key until the device is gone. `Dispose` sends the same
 release first.
 
-`ReleasesOnConsumerExit` says whether a controller does this. It is true on the UMDF2
-driver. On the USB/IP driver the device leaves with your program, so a key held by a program
-that was killed stays down in Windows until it is pressed and released again.
+`ReleasesOnConsumerExit` says whether a controller does this. It is true on both drivers. On the
+USB/IP driver a small helper process, `hmswd.exe`, stays beside your program for it, and the property
+is false if that process could not start.
 
 The devices of a program that ended are removed by the next HIDMaestro program that starts,
 or by `RemoveAllVirtualControllers`.

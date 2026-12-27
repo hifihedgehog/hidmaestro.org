@@ -71,7 +71,7 @@ A gamepad reports a state, so the newest one is enough. A mouse reports steps an
 A mouse in the PC's own container loses clicks. Measured on Windows 11, its left button was dead for as long as a letter was held. Every virtual mouse has a container of its own, so W and the left button work together.
 
 ## Nothing stays held
-When a program ends with a key, a button or a finger down, the driver lets go of it, however the program ended. On the USB/IP driver the device leaves together with the program, and Windows keeps a held key down until it is pressed again.
+When a program ends with a key, a button or a finger down, HIDMaestro lets go of it, however the program ended.
 
 ## The lights of a keyboard
 Num Lock, Caps Lock and Scroll Lock reach your code as an event with each change, and their first state is there when the keyboard is.

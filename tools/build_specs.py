@@ -119,7 +119,7 @@ GLANCE = [
     ("A Bluetooth pad", "On the bus of the real pad", "On a USB port, with the mark by which SDL reads it as Bluetooth"),
     ("Speaker and microphone", "Not on this driver", "DualSense, DualSense Edge and DualShock 4 v2"),
     ("Controllers at once", "No fixed limit", "30 ports, shared by all programs on the PC"),
-    ("When a program ends with a key down", "The driver lets go of it", "The device leaves, and Windows holds the key until it is pressed again"),
+    ("When a program is killed with a key down", "The driver lets go of it", "The device leaves, and Windows holds the key until it is pressed again"),
 ]
 
 

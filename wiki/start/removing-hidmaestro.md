@@ -104,7 +104,7 @@ each item.
 | 2. Interface registrations | XUSB and WinExInput entries leave `DeviceClasses` when they belong to HIDMaestro, or to no device at all |
 | 3. Shared settings | The `joy.cpl` names and GameInput tables a controller changed go back to what they were, and so does the `usbflags` entry of a USB/IP controller. A value another program changed since stays as it is |
 | 4. Name overrides | Each name that `HMOemNameOverride.Set` wrote goes back to the earlier one |
-| 5. DeviceOverrides keys | A `root#VID_xxxx&PID_yyyy` key goes when a catalog profile made it, it holds only HIDMaestro's value, and no other driver's device uses it |
+| 5. DeviceOverrides keys | A `root#VID_xxxx&PID_yyyy` key of a release through 2.4.3 goes when it holds only HIDMaestro's value and no other driver's device uses it. Later releases write none |
 | 6. SteamVR | HIDMaestro's driver folder leaves the `openvrpaths.vrpath` file of every account. The file belongs to SteamVR and stays |
 | 7. usbip-win2 | Goes when HIDMaestro installed it and nothing else uses it ([usbip-win2](#usbip-win2)) |
 | 8. Driver packages | `hidmaestro.inf`, `hidmaestro_xusb.inf`, the `hmwinusb_*.inf` packages, and the XUSB shim packages that releases through 1.1.21 installed go, without forcing. A package that a device still uses is reported as `Failed` |

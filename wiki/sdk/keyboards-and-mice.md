@@ -59,31 +59,23 @@ program that counts messages sees fewer than you sent. The movement adds up to t
 
 ## Nothing stays pressed
 
-If your program ends with a key or a button down, however it ends, HIDMaestro lets go of it.
-Keys and buttons go up, movement stops, and an absolute pointer stays where it was.
-Without that, Windows repeats a held key until the device is gone. `Dispose` sends the same
-release first.
+If your program disposes a keyboard or a mouse, exits, or ends on an unhandled exception with a key
+or a button down, HIDMaestro lets go of it first. Keys and buttons go up, movement stops, and an
+absolute pointer stays where it was. This works on both drivers, and there is nothing to call for it.
 
 On the USB/IP driver `Dispose` leaves the device plugged in until 100 ms after the last input you
 sent, so Windows reads the release before the device goes. A device at rest that long goes at once.
 
-`ReleasesOnConsumerExit` says whether a controller does this. By default it is true on both drivers.
+When your program is killed, no code in it runs any more. HIDMaestro's own driver runs outside your
+program and lets go of the keys all the same. A keyboard on the USB/IP driver lives in your program and
+goes with it, like a real keyboard whose cable is pulled: the key stops repeating, and Windows counts it
+as down until it is pressed and released again. `ReleasesOnConsumerExit` is true on HIDMaestro's own
+driver and false on the USB/IP driver.
 
-On the USB/IP driver a second process does the work. `hmswd.exe`, a small helper from the SDK, starts
-with the first keyboard, mouse, touch device or pen your program creates there. It stays beside the
-program until the last of them is gone. The property is false if that process could not start. A
-program that wants no process beside it turns the helper off before its first create:
+HIDMaestro keeps no process beside your program on either driver.
 
-```csharp
-HMContext.AllowReleaseHelper = false;
-```
-
-`ReleasesOnConsumerExit` is then false on the USB/IP driver, and a key or a button your program holds
-when it is killed stays down until it is pressed and released again. `Dispose` and a normal exit let
-go of everything either way. HIDMaestro's own driver needs no helper.
-
-The devices of a program that ended are removed by the next HIDMaestro program that starts,
-or by `RemoveAllVirtualControllers`.
+What a killed program leaves behind is removed by the next HIDMaestro program that starts, or by
+`RemoveAllVirtualControllers`.
 
 ---
 
@@ -148,8 +140,9 @@ reports with bytes worked out by hand, and packs and reads back every keyboard a
 the catalog.
 
 S70 runs through Raw Input. Every keyboard and mouse of the catalog starts, arrives as its
-kind and confirms its reports. Four mice with the same IDs keep their paths. A program killed
-with a key, a button and an absolute pointer held leaves nothing pressed. A left click sent
+kind and confirms its reports. Four mice with the same IDs keep their paths. A program that
+exits or ends on an exception with a key held leaves nothing pressed, and neither does one killed on
+HIDMaestro's own driver. A left click sent
 100 ms after a typed K or Space, or while K is held, arrives. The probes are
 [`kbm_offline_check`](https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes/kbm_offline_check)
 and [`kbm_live_check`](https://github.com/hifihedgehog/HIDMaestro/tree/master/test/probes/kbm_live_check).

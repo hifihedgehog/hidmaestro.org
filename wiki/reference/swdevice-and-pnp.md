@@ -158,9 +158,6 @@ and each removal of a software device.
 It prints each step it reaches. The SDK waits up to 90 seconds for a create or a removal on a busy
 computer, and 8 seconds for the close at its end.
 
-On the USB/IP driver `hmswd.exe` also [lets go of held keys](architecture-overview.md#hmswdexe) when a
-program ends.
-
 The software device goes first, and its HID devices go with it. A software device that stands below
 another one goes before that one. The SDK then waits until Windows has
 taken the device out of its tree. [Lifecycle and teardown](lifecycle-and-teardown.md) has the order

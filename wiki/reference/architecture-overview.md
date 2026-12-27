@@ -33,7 +33,7 @@ HIDMaestro's own drivers runs.
 | `HIDMaestro.Core.dll` | In your program | The SDK. It carries everything below |
 | `HIDMaestro.dll` | In a `WUDFHost.exe` for each controller | The UMDF2 driver behind the HID device |
 | `HMXInput.dll` | In another `WUDFHost.exe`, for Xbox 360 profiles and wired Xbox One and Series ones | The [XInput slot](xusb-companion.md) of the first, and what `Windows.Gaming.Input` reads from the others |
-| `hmswd.exe` | For a moment at each create and removal. On the USB/IP driver, by default, also beside a program that has a keyboard, a mouse, a touch device or a pen | Makes software devices, and lets go of held keys when such a program ends |
+| `hmswd.exe` | For a moment, inside a create, a removal or the install of the USB/IP driver | Makes and removes software devices, and puts the USB/IP driver on its device |
 | `usbip2_ude.sys` | In the kernel, on the USB/IP driver | usbip-win2's virtual USB host controller |
 | 344 profiles | In the DLL, as JSON | What each device is |
 
@@ -81,12 +81,8 @@ but a touchscreen, a touchpad or a pen. It prints each step it reaches, so the S
 from a stuck one.
 [SwDevice and PnP](swdevice-and-pnp.md) says why these devices are software devices.
 
-It has a second task on the USB/IP driver, where a keyboard or a mouse lives in your program. One
-`hmswd.exe` stays beside the program and holds the connection of each such device open. When the
-program ends, it sends the reports that let go of held keys, buttons and fingers, waits until Windows
-has taken them, and closes the connection. A program that wants no process beside it sets
-`HMContext.AllowReleaseHelper` to false before its first create
-([Nothing stays pressed](../sdk/keyboards-and-mice.md#nothing-stays-pressed)).
+It also puts the USB/IP driver on its device when that driver is installed. HIDMaestro keeps no process
+beside your program: each run of `hmswd.exe` ends with the call that started it.
 
 ### The profiles
 
@@ -102,7 +98,7 @@ and the SDK has no code for a single device.
 | Your program | Administrator. Without those rights a program can only read the profiles | `SubmitState` can be called from any thread |
 | `WUDFHost.exe` for the HID driver | LocalService | One for each controller |
 | `WUDFHost.exe` for the companion | LocalService | One more for each Xbox 360 controller and each wired Xbox One or Series one |
-| `hmswd.exe` | Administrator, like your program | Ends by itself, at the latest a few seconds after your program |
+| `hmswd.exe` | Administrator, like your program | Ends with the create, the removal or the install that started it |
 
 Each controller has a host process of its own on purpose. In one shared host, six controllers and
 the programs that read them waited for each other. That process used more than nine minutes of

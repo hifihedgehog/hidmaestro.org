@@ -74,7 +74,6 @@ public static HMBackend MachineBackend { get; }
 public HMBackend ResolveBackend(HMProfile profile, HMBackend backend = HMBackend.Auto);
 public static bool IsUsbipBackendAvailable { get; }
 public static void InstallUsbipBackend(Action<string>? progress = null);
-public static bool AllowReleaseHelper { get; set; }
 ```
 
 HIDMaestro has two drivers, and `HMBackend.Auto` picks the right one. Leave it there unless you
@@ -93,11 +92,6 @@ changing anything.
 The USB/IP driver installs itself with the first controller that needs it, which takes a few
 seconds, once. `InstallUsbipBackend` does it at a moment you choose, and
 `IsUsbipBackendAvailable` says whether it is done.
-
-On the USB/IP driver a small process, `hmswd.exe`, stays beside your program by default while it has a
-keyboard, a mouse, a touch device or a pen. It lets go of held keys when your program is killed. Set
-`AllowReleaseHelper` to false before your first create if you want no such process (since 2.4.4).
-[Nothing stays pressed](keyboards-and-mice.md#nothing-stays-pressed) says what changes then.
 
 ### Profiles
 
@@ -318,9 +312,9 @@ public int? TouchDeviceMode { get; }
 
 Each call throws `InvalidOperationException` when the profile has no such device. They deliver
 every report in order (`DeliversEveryReport`), at most one per millisecond, and wait for the one
-before. Held keys, buttons and fingers are let go when your program ends without disposing
-(`ReleasesOnConsumerExit`). On the USB/IP driver a helper process does it, and the property is false
-there when `HMContext.AllowReleaseHelper` is. [Keyboards and mice](keyboards-and-mice.md) and
+before. Held keys, buttons and fingers are let go when your program exits without disposing, or ends on
+an unhandled exception. `ReleasesOnConsumerExit` says whether they are when your program is killed: true
+on HIDMaestro's own driver, false on the USB/IP driver. [Keyboards and mice](keyboards-and-mice.md) and
 [Touchscreens, touchpads and pens](touch-and-pen.md) have the details.
 
 ### Output

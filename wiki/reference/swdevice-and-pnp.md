@@ -184,7 +184,8 @@ Four of the [115 scenarios](testing-and-verification.md) check the identity. S58
 come from a key. S59 takes one controller of each kind through five lives and compares its paths,
 container ID, DirectInput GUID, SDL path and serial number. S108 reads every Bluetooth profile as
 hidapi and SDL do. S115 compares what five readers call each profile on each driver, and checks that
-GameInput lists a controller once, under its own IDs.
+GameInput lists a controller once, under its own IDs, in a game that already runs and in one that
+starts later.
 
 The [measurements](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/INTERNALS.md#stable-device-identity-across-lives)
 behind this page are in the repository.

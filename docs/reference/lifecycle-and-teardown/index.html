@@ -2125,8 +2125,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>These are limits, and on the USB/IP driver the second one is 10 s. On the desktop PC in the table
-<a href="#how-long-it-takes">below</a> a whole create takes less than half a second.</p>
+<p>These are limits, and on the USB/IP driver the second one is 10 s. On the laptop in the table
+<a href="#how-long-it-takes">below</a> 95% of the creates take less than a quarter of a second.</p>
 <p>On HIDMaestro’s own driver a create also waits, since 2.4.4, for an install that Windows has still to
 finish on the controller’s HID devices, for up to 30 s. With Logitech’s own driver package on the computer
 that takes about four seconds for <code>logitech-mx-anywhere-3s</code> and <code>logitech-mx-master-3s</code>.</p>
@@ -2300,7 +2300,7 @@ Its devices are left asking for a restart. A new version needs no removal at all
 <code>InstallDriver</code> replaces the old one.</p>
 <hr/>
 <h2 id="how-long-it-takes">How long it takes<a class="headerlink" href="#how-long-it-takes" title="Permanent link">¶</a></h2>
-<p>Medians of HIDMaestro 2.4.2 on a desktop PC with a Ryzen 9 9950X3D:</p>
+<p>Medians of HIDMaestro 2.4.4 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="" style='--c2:"Create";--c3:"Dispose"'>
 <thead>
 <tr>
@@ -2312,32 +2312,33 @@ Its devices are left asking for a restart. A new version needs no removal at all
 <tbody>
 <tr>
 <td>DualShock 4</td>
-<td style="text-align: right;">176 ms</td>
-<td style="text-align: right;">109 ms</td>
+<td style="text-align: right;">132 ms</td>
+<td style="text-align: right;">118 ms</td>
 </tr>
 <tr>
 <td>Xbox 360</td>
-<td style="text-align: right;">417 ms</td>
-<td style="text-align: right;">176 ms</td>
+<td style="text-align: right;">191 ms</td>
+<td style="text-align: right;">140 ms</td>
 </tr>
 <tr>
 <td>DualSense with its speakers, over USB/IP</td>
-<td style="text-align: right;">5.8 ms</td>
-<td style="text-align: right;">9.6 ms</td>
+<td style="text-align: right;">4.8 ms</td>
+<td style="text-align: right;">73.9 ms</td>
 </tr>
 <tr>
 <td>GameCube adapter, over USB/IP</td>
-<td style="text-align: right;">5.7 ms</td>
-<td style="text-align: right;">10.1 ms</td>
+<td style="text-align: right;">4.1 ms</td>
+<td style="text-align: right;">74.9 ms</td>
 </tr>
 </tbody>
 </table></div>
-<p>Since 2.4.4 <code>Dispose</code> on HIDMaestro’s own driver no longer starts a software device’s driver once more
-before the device goes. On Windows 11 build 26200 it takes 107 ms at the median for a DualShock 4,
-130 ms for an Xbox 360 controller and 162 ms for a wired Xbox Series controller.</p>
-<p>The two USB devices return before Windows has set them up. A program had its first controller 472 ms
-after it started. The <a href="https://hidmaestro.org/performance.html">performance page</a> compares every
-release with the one before.</p>
+<p>The first two took about twice as long in 2.4.3, 232 and 208 ms for the DualShock 4 and 381 and 282 ms for
+the Xbox 360 controller.</p>
+<p>The two USB devices return before Windows has set them up. The measurement removes them at once, and
+<code>Dispose</code> then waits 60 ms before it plugs the device out. A USB/IP device that Windows has set up is
+plugged out once Windows has been quiet for 3 ms.</p>
+<p>A program had its first controller 467 ms after it started. The
+<a href="https://hidmaestro.org/performance.html">performance page</a> compares each release with the one before.</p>
 <hr/>
 <h2 id="what-is-tested">What is tested<a class="headerlink" href="#what-is-tested" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">

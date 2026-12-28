@@ -28,8 +28,8 @@
 | Windows has started it | 5 s | All |
 | XInput has given it a slot | 0.5 s | Xbox controllers |
 
-These are limits, and on the USB/IP driver the second one is 10 s. On the desktop PC in the table
-[below](#how-long-it-takes) a whole create takes less than half a second.
+These are limits, and on the USB/IP driver the second one is 10 s. On the laptop in the table
+[below](#how-long-it-takes) 95% of the creates take less than a quarter of a second.
 
 On HIDMaestro's own driver a create also waits, since 2.4.4, for an install that Windows has still to
 finish on the controller's HID devices, for up to 30 s. With Logitech's own driver package on the computer
@@ -191,22 +191,24 @@ Its devices are left asking for a restart. A new version needs no removal at all
 
 ## How long it takes
 
-Medians of HIDMaestro 2.4.2 on a desktop PC with a Ryzen 9 9950X3D:
+Medians of HIDMaestro 2.4.4 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D:
 
 | Controller | Create | Dispose |
 |---|---:|---:|
-| DualShock 4 | 176 ms | 109 ms |
-| Xbox 360 | 417 ms | 176 ms |
-| DualSense with its speakers, over USB/IP | 5.8 ms | 9.6 ms |
-| GameCube adapter, over USB/IP | 5.7 ms | 10.1 ms |
+| DualShock 4 | 132 ms | 118 ms |
+| Xbox 360 | 191 ms | 140 ms |
+| DualSense with its speakers, over USB/IP | 4.8 ms | 73.9 ms |
+| GameCube adapter, over USB/IP | 4.1 ms | 74.9 ms |
 
-Since 2.4.4 `Dispose` on HIDMaestro's own driver no longer starts a software device's driver once more
-before the device goes. On Windows 11 build 26200 it takes 107 ms at the median for a DualShock 4,
-130 ms for an Xbox 360 controller and 162 ms for a wired Xbox Series controller.
+The first two took about twice as long in 2.4.3, 232 and 208 ms for the DualShock 4 and 381 and 282 ms for
+the Xbox 360 controller.
 
-The two USB devices return before Windows has set them up. A program had its first controller 472 ms
-after it started. The [performance page](https://hidmaestro.org/performance.html) compares every
-release with the one before.
+The two USB devices return before Windows has set them up. The measurement removes them at once, and
+`Dispose` then waits 60 ms before it plugs the device out. A USB/IP device that Windows has set up is
+plugged out once Windows has been quiet for 3 ms.
+
+A program had its first controller 467 ms after it started. The
+[performance page](https://hidmaestro.org/performance.html) compares each release with the one before.
 
 ---
 

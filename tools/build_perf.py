@@ -3,8 +3,8 @@
     python tools/build_perf.py
 
 _perf.json holds the published comparisons: each one is a release beside the
-one before it, both builds measured in one session. Through 2.1.0 that was on
-the Lenovo Legion Pro 7 and from 2.3.0 on it is a desktop PC. A line of a
+one before it, both builds measured in one session. Through 2.1.0 and for 2.4.4
+that was on the Lenovo Legion Pro 7, from 2.3.0 to 2.4.2 on a desktop PC. A line of a
 chart multiplies the steps of its path from 1.12.0 on, so each ratio comes
 from one session and values of two sessions never meet in one ratio. A step
 whose release notes read it level (its "verdict", from 2.1.0 on) is drawn
@@ -21,8 +21,8 @@ REL, STEPS, METRICS = DATA["releases"], DATA["steps"], DATA["metrics"]
 LAST = len(REL) - 1
 FIRST, NOW = REL[0], REL[-1]
 
-# A step measured against a release without a comparison of its own (2.0.3 and
-# 2.2.0) goes on from the point before that one: "chains_from" names it.
+# A step measured against a release without a comparison of its own (2.0.3, 2.2.0
+# and 2.4.3) goes on from the point before that one: "chains_from" names it.
 for i, s in enumerate(STEPS):
     assert (s.get("chains_from", s["from"]), s["to"]) == (REL[i], REL[i + 1]), s
 for m in METRICS:
@@ -110,12 +110,23 @@ def grid(w, h):
     return "".join('<line%s x1="0" y1="%s" x2="%d" y2="%s"/>' % (' class="base"' if t == 100 else "", fmt(Y(t, h)), w, fmt(Y(t, h))) for t in TICKS)
 
 
+def label_places():
+    """The height of each name beside the chart, in percent. Names that would touch move apart around their middle."""
+    gap, rows = 6.8, []
+    for y, i in sorted((Y(CHAINS[i][-1], 100), i) for i, _ in NAMED):
+        rows.append((y, [i]))
+        while len(rows) > 1 and rows[-1][0] - rows[-2][0] < gap * (len(rows[-1][1]) + len(rows[-2][1])) / 2:
+            (b, bs), (a, as_) = rows.pop(), rows.pop()
+            rows.append(((a * len(as_) + b * len(bs)) / len(as_ + bs), as_ + bs))
+    return {i: mid + gap * (k - (len(ids) - 1) / 2) for mid, ids in rows for k, i in enumerate(ids)}
+
+
 def river():
-    named = dict(NAMED)
+    named, place = dict(NAMED), label_places()
     order = [m for m in METRICS if m["id"] not in named] + [m for m in METRICS if m["id"] in named]
     lines = "".join('<polyline%s data-m="%s" points="%s"/>'
                     % (' class="lead"' if m["id"] in named else "", m["id"], poly(CHAINS[m["id"]], 1000, 500)) for m in order)
-    names = "".join('<li style="top:%s%%"><b>%s</b> %s</li>' % (fmt(Y(CHAINS[i][-1], 100)), pct(CHAINS[i][-1]), esc(n)) for i, n in NAMED)
+    names = "".join('<li style="top:%s%%"><b>%s</b> %s</li>' % (fmt(place[i]), pct(CHAINS[i][-1]), esc(n)) for i, n in NAMED)
     ends = "".join('<i style="top:%s%%"></i>' % fmt(Y(CHAINS[i][-1], 100)) for i, _ in NAMED)
     data = {m["id"]: {"n": plain(m["label"]), "v": [round(v, 1) for v in CHAINS[m["id"]]]} for m in METRICS}
     return ('<div class="pc rv" id="river" role="img" aria-label="%s" data-scene="draw:0-1" data-pass=".95-.4">'
@@ -211,8 +222,8 @@ def groups():
 
 MEASURED = [
     ("One session for each pair",
-     "Two releases run in turn on one PC, with diagnostic logging off. Through 2.1.0 that was a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D. "
-     "From 2.3.0 on it is a desktop PC with a Ryzen 9 9950X3D. 2.0.3, 2.2.0, 2.4.3 and 2.4.4 have no comparison of their own."),
+     "Two releases run in turn on one PC, with diagnostic logging off. Through 2.1.0 and for 2.4.4 that was a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D, "
+     "from 2.3.0 to 2.4.2 a desktop PC with a Ryzen 9 9950X3D. 2.0.3, 2.2.0 and 2.4.3 have no comparison of their own."),
     ("How a line is made",
      "Each line starts at 100% in 1.12.0 and multiplies the steps after it. A step is the ratio of two medians from one session. "
      "The same release has measured up to 31% apart from one session to the next on a call to SubmitState, and up to 86% on a USB/IP path of a few milliseconds, "
@@ -288,7 +299,7 @@ def page():
 def press_svg():
     w, h, x0, y0, cw, ch = 1920, 1080, 150, 330, 1120, 590
     face = "'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
-    named = dict(NAMED)
+    named, place = dict(NAMED), label_places()
     o = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-labelledby="t d">' % (w, h, w, h),
          '<title id="t">HIDMaestro, timed release by release</title>', '<desc id="d">%s</desc>' % esc(sums()),
          '<rect width="%d" height="%d" fill="#0a0e15"/>' % (w, h), '<g font-family="%s" style="font-variant-numeric: tabular-nums">' % face,
@@ -309,7 +320,7 @@ def press_svg():
     for i, n in NAMED:
         v = CHAINS[i][-1]
         o.append('<circle cx="%s" cy="%s" r="8" fill="#ff6b2c" stroke="#0a0e15" stroke-width="3"/>' % (fmt(px(LAST)), fmt(py(v))))
-        o.append('<text x="%d" y="%s" fill="#eef2f7" font-size="26" font-weight="600">%s<tspan dx="14" fill="#a9b4c4" font-weight="400">%s</tspan></text>' % (x0 + cw + 30, fmt(py(v) + 9), pct(v), esc(n)))
+        o.append('<text x="%d" y="%s" fill="#eef2f7" font-size="26" font-weight="600">%s<tspan dx="14" fill="#a9b4c4" font-weight="400">%s</tspan></text>' % (x0 + cw + 30, fmt(y0 + place[i] * ch / 100 + 9), pct(v), esc(n)))
     o += ['<text x="%d" y="%d" fill="#8693a6" font-size="22">Method and every measured value: hidmaestro.org/performance.html</text>' % (x0, h - 50), '</g>', '</svg>']
     return "\n".join(o) + "\n"
 

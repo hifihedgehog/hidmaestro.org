@@ -41,7 +41,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 - hidmaestro-vr-controllers | VR controllers | A left and a right hand for SteamVR. | Two VR controllers, one drawn in light, one solid
 =
 - hidmaestro-latency | 82 µs in a frame | One input beside one frame at 240 frames a second. | The words 82 µs from your call to the game, over a bar in which the 82 µs are a thin glowing line
-- hidmaestro-performance | Every release beside the one before | 20 timed paths from 1.12.0 to 2.4.2, with 1.12.0 as 100%. | A chart with 20 lines over eight releases, most of them falling below 100 percent
+- hidmaestro-performance | Every release beside the one before | 20 timed paths from 1.12.0 to 2.4.4, with 1.12.0 as 100%. | A chart with 20 lines over ten releases, most of them falling below 100 percent
 
 # Facts
 
@@ -72,7 +72,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 | On GitHub | Since April 2026 | [github.com/hifihedgehog/HIDMaestro](https://github.com/hifihedgehog/HIDMaestro) |
 | Used by | {projects} public projects | PadForge, foundation-sunshine, Vibepollo, Sunshine Control Panel, Kitsune Input, HHL Gamepad WLAN and JoystickGremlinEx are among them. [The whole list](/specs.html#adopters) |
 | Tested with | {scenarios} scenarios | 2.4.4 passed all 115 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D. On a Microsoft Surface Pro with a Snapdragon X2 Plus it passed 111 and skipped 4 |
-| Timed | 20 paths, release by release | 18 of them take less time in 2.4.2 than in 1.12.0. The other two take 1% and 9% more. [Performance](/performance.html) |
+| Timed | 20 paths, release by release | 18 of them take less time in 2.4.4 than in 1.12.0. The other two take 1% and 9% more. [Performance](/performance.html) |
 
 ## What it does not do
 There is no Linux and no macOS build. Online play on a PlayStation or a Switch asks the controller for a chip that only real hardware has, and HIDMaestro does not imitate it. Kernel-level anti-cheat can detect a virtual device, and HIDMaestro does not hide one.

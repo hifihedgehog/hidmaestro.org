@@ -72,6 +72,10 @@ STEPS = [
      {'verdicts': True,
       'rule': 'a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031',
       'note': 'The session read one charted path slower at p50: process start to the first DualShock 4 controller, 470.8 to 472.3 ms. Dispose on the DualSense over USB/IP reads level: its round medians ran from 3.0 to 11.7 ms on 2.4.1 and from 6.9 to 10.4 ms on 2.4.2.'}),
+    ('2.4.3', '2.4.4', 'v2.4.4', 'six rounds alternating the two builds in one session on a Lenovo Legion Pro 7 with an AMD Ryzen 9 9955HX3D, each round installing each build\'s own driver once for the device paths',
+     {'chains_from': '2.4.2', 'verdicts': True,
+      'rule': 'a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031',
+      'note': '2.4.3 was not measured against 2.4.2, so this step continues from the 2.4.2 point. The session read five charted paths faster at p50: process start to the first controller, and CreateController and Dispose on the DualShock 4 and the Xbox 360. It read one slower: Dispose on the DualSense over USB/IP, 7.3 to 73.9 ms. That test removes each controller as soon as it is created, and 2.4.4 then waits 60 ms before it plugs the device out. SubmitState to a game\'s ReadFile on the DualShock 3 reads level: its round medians ran from 55 to 86 µs on 2.4.3 and from 66 to 347 µs on 2.4.4.'}),
 ]
 VALUE = re.compile(r'^\s*(?P<p50>[\d,]+(?:\.\d+)?)(?:\s*\((?P<p95>[\d,]+(?:\.\d+)?)\))?\s*$')
 
@@ -130,7 +134,7 @@ for mid, group, label in METRICS:
                     'better': 'higher' if unit == 'frames a second' else 'lower', 'steps': steps})
 
 data = {
-    'about': "Release-over-release performance of HIDMaestro, measured on the development laptop, a Lenovo Legion Pro 7 16AFR10H, through 2.1.0 and on a desktop PC with an AMD Ryzen 9 9950X3D from 2.3.0. "
+    'about': "Release-over-release performance of HIDMaestro, measured on the development laptop, a Lenovo Legion Pro 7 16AFR10H, through 2.1.0 and for 2.4.4, and on a desktop PC with an AMD Ryzen 9 9950X3D from 2.3.0 to 2.4.2. "
              "Each step is the side-by-side comparison published in that release's notes, written by tools/perf_from_notes.py. "
              "tools/build_perf.py draws performance.html and the home and press sections from this file.",
     'releases': [STEPS[0][0]] + [s[1] for s in STEPS],

@@ -1,5 +1,5 @@
 {
-  "about": "Release-over-release performance of HIDMaestro, measured on the development laptop, a Lenovo Legion Pro 7 16AFR10H, through 2.1.0 and on a desktop PC with an AMD Ryzen 9 9950X3D from 2.3.0. Each step is the side-by-side comparison published in that release's notes, written by tools/perf_from_notes.py. tools/build_perf.py draws performance.html and the home and press sections from this file.",
+  "about": "Release-over-release performance of HIDMaestro, measured on the development laptop, a Lenovo Legion Pro 7 16AFR10H, through 2.1.0 and for 2.4.4, and on a desktop PC with an AMD Ryzen 9 9950X3D from 2.3.0 to 2.4.2. Each step is the side-by-side comparison published in that release's notes, written by tools/perf_from_notes.py. tools/build_perf.py draws performance.html and the home and press sections from this file.",
   "releases": [
     "1.12.0",
     "2.0.0",
@@ -9,7 +9,8 @@
     "2.3.0",
     "2.4.0",
     "2.4.1",
-    "2.4.2"
+    "2.4.2",
+    "2.4.4"
   ],
   "steps": [
     {
@@ -76,6 +77,16 @@
       "verdicts": true,
       "rule": "a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031",
       "note": "The session read one charted path slower at p50: process start to the first DualShock 4 controller, 470.8 to 472.3 ms. Dispose on the DualSense over USB/IP reads level: its round medians ran from 3.0 to 11.7 ms on 2.4.1 and from 6.9 to 10.4 ms on 2.4.2."
+    },
+    {
+      "from": "2.4.3",
+      "to": "2.4.4",
+      "notes": "https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.4",
+      "method": "six rounds alternating the two builds in one session on a Lenovo Legion Pro 7 with an AMD Ryzen 9 9955HX3D, each round installing each build's own driver once for the device paths",
+      "chains_from": "2.4.2",
+      "verdicts": true,
+      "rule": "a path reads faster or slower only when all six rounds of the one session moved the same way, the exact sign test at p = 0.031",
+      "note": "2.4.3 was not measured against 2.4.2, so this step continues from the 2.4.2 point. The session read five charted paths faster at p50: process start to the first controller, and CreateController and Dispose on the DualShock 4 and the Xbox 360. It read one slower: Dispose on the DualSense over USB/IP, 7.3 to 73.9 ms. That test removes each controller as soon as it is created, and 2.4.4 then waits 60 ms before it plugs the device out. SubmitState to a game's ReadFile on the DualShock 3 reads level: its round medians ran from 55 to 86 µs on 2.4.3 and from 66 to 347 µs on 2.4.4."
     }
   ],
   "metrics": [
@@ -170,6 +181,17 @@
             490.1
           ],
           "verdict": "slower"
+        },
+        {
+          "before": [
+            534.2,
+            563.6
+          ],
+          "after": [
+            467.5,
+            499.3
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -264,6 +286,17 @@
             192.5
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            232.1,
+            266.4
+          ],
+          "after": [
+            131.5,
+            155.4
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -358,6 +391,17 @@
             433.6
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            380.8,
+            459.4
+          ],
+          "after": [
+            190.6,
+            216.2
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -450,6 +494,17 @@
           "after": [
             5.8,
             6.8
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            4.9,
+            7.2
+          ],
+          "after": [
+            4.8,
+            5.8
           ],
           "verdict": "level"
         }
@@ -546,6 +601,17 @@
             117.7
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            207.8,
+            305.4
+          ],
+          "after": [
+            117.6,
+            140.3
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -640,6 +706,17 @@
             195.8
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            281.9,
+            325.8
+          ],
+          "after": [
+            140.1,
+            161.5
+          ],
+          "verdict": "faster"
         }
       ]
     },
@@ -734,6 +811,17 @@
             25.6
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            7.3,
+            26.2
+          ],
+          "after": [
+            73.9,
+            75.6
+          ],
+          "verdict": "slower"
         }
       ]
     },
@@ -826,6 +914,17 @@
           "after": [
             42.4,
             64.4
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            54.9,
+            109.3
+          ],
+          "after": [
+            40.0,
+            74.4
           ],
           "verdict": "level"
         }
@@ -922,6 +1021,17 @@
             59.8
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            39.8,
+            87.7
+          ],
+          "after": [
+            40.8,
+            94.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1014,6 +1124,17 @@
           "after": [
             54.7,
             64.5
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            68.9,
+            115.8
+          ],
+          "after": [
+            122.7,
+            456.6
           ],
           "verdict": "level"
         }
@@ -1110,6 +1231,17 @@
             73.6
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            72.2,
+            142.7
+          ],
+          "after": [
+            67.3,
+            136.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1202,6 +1334,17 @@
           "after": [
             94.8,
             122.0
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            160.5,
+            220.9
+          ],
+          "after": [
+            176.7,
+            254.4
           ],
           "verdict": "level"
         }
@@ -1298,6 +1441,17 @@
             41.6
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            32.7,
+            54.5
+          ],
+          "after": [
+            33.2,
+            57.5
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1390,6 +1544,17 @@
           "after": [
             20.1,
             24.4
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            21.2,
+            26.5
+          ],
+          "after": [
+            21.3,
+            32.0
           ],
           "verdict": "level"
         }
@@ -1486,6 +1651,17 @@
             995.6
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            132.7,
+            978.7
+          ],
+          "after": [
+            133.0,
+            1101.2
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1578,6 +1754,17 @@
           "after": [
             508.6,
             575.2
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            526.9,
+            607.7
+          ],
+          "after": [
+            551.2,
+            611.1
           ],
           "verdict": "level"
         }
@@ -1674,6 +1861,17 @@
             255.0
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            246.4,
+            260.9
+          ],
+          "after": [
+            243.5,
+            260.3
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1766,6 +1964,17 @@
           "after": [
             177.9,
             183.0
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            280.5,
+            300.6
+          ],
+          "after": [
+            307.9,
+            351.4
           ],
           "verdict": "level"
         }
@@ -1862,6 +2071,17 @@
             250.7
           ],
           "verdict": "level"
+        },
+        {
+          "before": [
+            445.1,
+            556.5
+          ],
+          "after": [
+            418.0,
+            540.0
+          ],
+          "verdict": "level"
         }
       ]
     },
@@ -1953,6 +2173,17 @@
           ],
           "after": [
             14168168.0,
+            null
+          ],
+          "verdict": "level"
+        },
+        {
+          "before": [
+            9548456.0,
+            null
+          ],
+          "after": [
+            9267136.0,
             null
           ],
           "verdict": "level"

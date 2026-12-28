@@ -35,6 +35,10 @@ Each method packs its input the way the profile's descriptor asks, with or witho
 IDs, so a mouse that sends buttons and movement in separate reports gets both. A method
 throws `InvalidOperationException` when the descriptor has no such part.
 
+Create a keyboard or a mouse once and keep it for as long as your program needs one. A program
+that makes one for each key press plugs a new device into Windows every time, and other
+programs on the computer see each of them come and go.
+
 ---
 
 ## Every report arrives

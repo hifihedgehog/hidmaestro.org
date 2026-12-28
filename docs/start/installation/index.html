@@ -1969,10 +1969,12 @@ every controller on ARM64. The SDK installs it the first time one is created.
 Nothing is downloaded, no window appears, and no USB device disconnects.
 <code>HKLM\<wbr/>SOFTWARE\<wbr/>HIDMaestroUsbip</code> records the install, so a
 <a href="../removing-hidmaestro/#usbip-win2">removal</a> can tell it from another program’s.</p>
-<p>A computer that an older HIDMaestro put on usbip-win2 0.9.7.7 or 0.9.7.5 moves to
-0.9.8.1 by itself, in a Windows session where nothing has used the driver yet.
-Until then the older one keeps working. A version that another program installed
-stays as it is. Set <code>HIDMAESTRO_<wbr/>KEEP_<wbr/>TRANSPORT=1</code> to turn the move off.
+<p>A computer with an older usbip-win2 moves to 0.9.8.1 by itself, whichever program
+installed it. That happens at the first controller that needs the driver, in a
+Windows session where nothing has used it yet. Until then the older one keeps
+working. A program of your own that talks to the older version, usbip-win2’s <code>usbip</code>
+command among them, needs its 0.9.8.1 version afterward. Set
+<code>HIDMAESTRO_<wbr/>KEEP_<wbr/>TRANSPORT=1</code> to turn the move off.
 <a href="../platform-support/#the-usbip-driver">Platform support</a> has the details.</p>
 <h2 id="build-from-source">Build from source<a class="headerlink" href="#build-from-source" title="Permanent link">¶</a></h2>
 <p>You need the .NET 10 SDK, the Windows SDK and WDK 10.0.26100.0, and Visual Studio’s

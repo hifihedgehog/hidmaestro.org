@@ -2106,6 +2106,10 @@ and the right stick keeps Z and Rz. <code>SubmitRawReport</code> takes the whole
 its ID, or the 48 bytes after it.</p>
 <p>Before 2.4.1 the profile sent buttons by their number, so <code>A</code> pressed Select, and bytes 10
 to 48 stayed 0.</p>
+<p>Since 2.4.4 <code>dualshock-3</code> also answers feature reports as the real controller does. Report
+<code>0x01</code> identifies it. A write to <code>0xEF</code> selects one of its sixteen memory pages, and the next
+read of <code>0xEF</code> returns that page. Page <code>0xA0</code> has the calibration of the motion sensors. Earlier
+releases answered report <code>0x02</code>, which this controller does not have, and a read of it fails now.</p>
 <hr/>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
 <p>The profiles hold all of this as data, and the driver has no DualShock 3 code. The

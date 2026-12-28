@@ -2052,6 +2052,9 @@ moves the cursor.</p>
 <p>Each method packs its input the way the profile’s descriptor asks, with or without report
 IDs, so a mouse that sends buttons and movement in separate reports gets both. A method
 throws <code>Invalid<wbr/>Operation<wbr/>Exception</code> when the descriptor has no such part.</p>
+<p>Create a keyboard or a mouse once and keep it for as long as your program needs one. A program
+that makes one for each key press plugs a new device into Windows every time, and other
+programs on the computer see each of them come and go.</p>
 <hr/>
 <h2 id="every-report-arrives">Every report arrives<a class="headerlink" href="#every-report-arrives" title="Permanent link">¶</a></h2>
 <p>A gamepad reports a state, so only the newest report matters. A mouse reports movement,

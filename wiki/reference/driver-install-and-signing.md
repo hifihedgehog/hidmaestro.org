@@ -99,8 +99,8 @@ installer. It happens at the first controller that needs it, or when your progra
 | On the computer | What HIDMaestro does |
 |---|---|
 | No host controller | Installs one |
-| Another program's usbip-win2, 0.9.7 to 0.9.8.1 | Uses it as it is. [Update an older one](../start/platform-support.md#the-usbip-driver) to 0.9.8.1 |
-| An older one that HIDMaestro installed | Moves it to 0.9.8.1 when nothing uses it |
+| Another program's usbip-win2 0.9.8.1 | Uses it as it is |
+| An older one, whoever installed it | [Moves it to 0.9.8.1](../start/platform-support.md#the-usbip-driver) when nothing has used it since Windows started |
 | One that does not answer | Restarts it |
 
 Another program may run usbip-win2's installer afterward, which adds a second host controller.
@@ -112,12 +112,14 @@ install and leaves another program's.
 
 ### The hub filter
 
-A small filter driver on the virtual USB hub lets speaker sound arrive evenly. Since 2.4.0 HIDMaestro runs usbip-win2's filter as a service of its
+A small filter driver on the virtual USB hub lets speaker sound arrive evenly and gives each
+packet of a recording its time. Since 2.4.0 HIDMaestro runs usbip-win2's filter as a service of its
 own, `HIDMaestroUsbipFilter`, on the hub of its own host controller and on no other. Your real USB
 devices are not touched.
 
 The filter loads when that hub starts. If no controller is attached, HIDMaestro restarts the hub for
-it, at most once in a Windows session.
+it, at most once in a Windows session. Since 2.4.4 that includes a computer where the setup of an older
+usbip-win2 left a filter of its own. A computer with the filter of usbip-win2 0.9.8.1 needs no second one.
 
 ---
 

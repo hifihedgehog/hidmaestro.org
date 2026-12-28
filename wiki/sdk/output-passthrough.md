@@ -37,7 +37,8 @@ controller.OutputDecoded += (sender, e) =>       // a DualShock 4
 | DualSense and DualSense Edge | `leftMotor`, `rightMotor`, `leftTriggerEffect`, `rightTriggerEffect`, `lightbar`, `playerIndicator`, `muteLed`, `ledBrightness`, the volumes, and the flags that say which of them the game set |
 | DualShock 4 | `leftMotor`, `rightMotor`, `lightbar`, `flashOn`, `flashOff`, the volumes, and the flags |
 | DualShock 3 | The two motors with their durations, and `ledBitmap` ([DualShock 3](dualshock-3.md#rumble-and-lights)) |
-| Switch Pro, Switch 2 Pro, Joy-Con and the N64 controller | `leftMotor` and `rightMotor`, worked out from Nintendo's own vibration data |
+| Switch Pro, Switch 2 Pro and the Joy-Con charging grip | `leftMotor` and `rightMotor`, worked out from Nintendo's own vibration data |
+| Joy-Con and the N64 controller | The one motor each has: `leftMotor` on a Joy-Con (L) and the N64 controller, `rightMotor` on a Joy-Con (R) |
 | GameCube adapter | `port1.rumble` to `port4.rumble` |
 
 `Fields` holds every value of the report, also the ones the game did not set. On the Sony
@@ -180,10 +181,16 @@ reports and advances the counter that Bluetooth reports carry. Both throw
 
 A DualSense reports how its triggers stand against their effects, in bytes 41, 42 and 47 of
 its USB input report, counted from 0 after the report ID. Some games read them to learn that a
-trigger is held against its effect. `HMGamepadState` has no field for them. A program that passes
-`leftTriggerEffect` and `rightTriggerEffect` on to a real DualSense copies bytes 40 to 47 of the
-real controller's report into a report of its own. It sends that report whole, sticks and buttons
-included, with `SubmitRawReport`.
+trigger is held against its effect, or that its weapon has fired. Since 2.4.4 the virtual
+DualSense and DualSense Edge report this by themselves, over USB and over Bluetooth: HIDMaestro
+keeps the last effect the game set on each trigger and works out where the pull of your state
+stands in it. Your program does nothing for it. No source says where each of the ten zones of a
+trigger begins, so HIDMaestro takes ten equal parts of the pull.
+
+A program that builds the USB report itself and leaves these three bytes at 0 gets them filled in
+the same way. To pass on what a real DualSense says instead, copy bytes 40 to 47 of its report into
+yours and send that whole, sticks and buttons included, with `SubmitRawReport`. Bytes that are not 0
+go out as you wrote them.
 
 ### What HIDMaestro leaves to you
 

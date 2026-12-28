@@ -35,6 +35,9 @@ There is no fixed limit. Six different controllers at once are part of the tests
 ## The questions a game asks first
 Before a game with PlayStation support uses a DualSense, it asks for the firmware, the pairing and the calibration of the motion sensors. Zeros make it give up, so a pad can work in Steam and stay invisible to the game. HIDMaestro answers each question with real values, checked against Linux's own PlayStation driver.
 
+## Triggers that report back
+A DualSense tells the game which effect runs on each of its adaptive triggers and how far the pull has come in it. The virtual DualSense and DualSense Edge do the same, so a game can read that a trigger's weapon has fired. Your program does nothing for it. [Output](/docs/sdk/output-passthrough/) has the details.
+
 ## PlayStation pads with their sound
 Three profiles bring the whole USB device: the DualSense and the DualSense Edge with speaker, haptics and microphone, and the DualShock 4 v2 with its headset jack. Windows shows the pad's own speaker and microphone. The haptic track that a game writes reaches your code on channels 3 and 4, as soon as Windows sends it or as the device plays it. [Controller audio](/docs/sdk/usb-audio-composite/) has the details.
 
@@ -116,7 +119,7 @@ Each haptic pulse that a game plays reaches your code with the hand it was meant
 The median of 10,000 single presses on a Lenovo Legion Pro 7, from SubmitState until XInput reads the button. It is the middle one of twelve runs, and no press in them took a millisecond. One command measures it on your PC: HIDMaestroTest.exe latency xbox-360-wired. [How it is measured](https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md) is written down.
 
 ## Shared memory
-On the UMDF2 driver a report goes from your program to the driver through memory that both see, and every submit wakes the driver at once. There is no socket and no fixed interval in the way. The USB/IP driver uses a connection that never leaves the PC.
+On the UMDF2 driver a report goes from your program to the driver through memory that both see, and every submit wakes the driver at once. There is no socket and no fixed interval in the way. The USB/IP driver uses a connection that never leaves the PC. Input and sound keep their pace on it while the processor is fully busy.
 
 ## From start to first controller
 A program has its first controller about half a second after it starts, when the driver is in place. InstallDriver() sees that in 40 to 60 ms, creating a DualShock 4 takes about 0.2 seconds, and an Xbox 360 controller about 0.4.

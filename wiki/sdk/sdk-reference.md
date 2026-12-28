@@ -281,7 +281,9 @@ take a frame in the profile's own format, since 2.4.4, and tell the two apart by
 driver a frame of that length throws `ArgumentException`.
 
 `SubmitRawExtendedReport` sends a complete report with its ID in front, up to 1,024 bytes,
-exactly as given.
+exactly as given. One part can be left to HIDMaestro: a DualSense frame over USB with its
+[trigger feedback](output-passthrough.md#a-dualsenses-trigger-feedback) at 0 gets it filled in,
+from this method and from `SubmitRawReport`.
 
 Four profiles build their reports themselves (`HMProfile.BuildsItsOwnReports`): `switch-pro`,
 `switch-pro-usb`, `dualshock-3-full` and `switch2-pro-controller-composite`. For them a raw

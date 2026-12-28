@@ -2038,8 +2038,12 @@ later, on two events:</p>
 <td>The two motors with their durations, and <code>ledBitmap</code> (<a href="../dualshock-3/#rumble-and-lights">DualShock 3</a>)</td>
 </tr>
 <tr>
-<td>Switch Pro, Switch 2 Pro, Joy-Con and the N64 controller</td>
+<td>Switch Pro, Switch 2 Pro and the Joy-Con charging grip</td>
 <td><code>leftMotor</code> and <code>rightMotor</code>, worked out from Nintendo’s own vibration data</td>
+</tr>
+<tr>
+<td>Joy-Con and the N64 controller</td>
+<td>The one motor each has: <code>leftMotor</code> on a Joy-Con (L) and the N64 controller, <code>rightMotor</code> on a Joy-Con (R)</td>
 </tr>
 <tr>
 <td>GameCube adapter</td>
@@ -2242,10 +2246,15 @@ reports and advances the counter that Bluetooth reports carry. Both throw
 <h3 id="a-dualsenses-trigger-feedback">A DualSense’s trigger feedback<a class="headerlink" href="#a-dualsenses-trigger-feedback" title="Permanent link">¶</a></h3>
 <p>A DualSense reports how its triggers stand against their effects, in bytes 41, 42 and 47 of
 its USB input report, counted from 0 after the report ID. Some games read them to learn that a
-trigger is held against its effect. <code>HMGamepadState</code> has no field for them. A program that passes
-<code>leftTriggerEffect</code> and <code>rightTriggerEffect</code> on to a real DualSense copies bytes 40 to 47 of the
-real controller’s report into a report of its own. It sends that report whole, sticks and buttons
-included, with <code>SubmitRawReport</code>.</p>
+trigger is held against its effect, or that its weapon has fired. Since 2.4.4 the virtual
+DualSense and DualSense Edge report this by themselves, over USB and over Bluetooth: HIDMaestro
+keeps the last effect the game set on each trigger and works out where the pull of your state
+stands in it. Your program does nothing for it. No source says where each of the ten zones of a
+trigger begins, so HIDMaestro takes ten equal parts of the pull.</p>
+<p>A program that builds the USB report itself and leaves these three bytes at 0 gets them filled in
+the same way. To pass on what a real DualSense says instead, copy bytes 40 to 47 of its report into
+yours and send that whole, sticks and buttons included, with <code>SubmitRawReport</code>. Bytes that are not 0
+go out as you wrote them.</p>
 <h3 id="what-hidmaestro-leaves-to-you">What HIDMaestro leaves to you<a class="headerlink" href="#what-hidmaestro-leaves-to-you" title="Permanent link">¶</a></h3>
 <p>It hands over what the game sent and stops there. Sending it to a real controller, mixing
 several force feedback effects into one force, and turning a wheel’s force into the rumble

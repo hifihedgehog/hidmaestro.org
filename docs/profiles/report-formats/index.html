@@ -2331,6 +2331,11 @@ profile in <a href="../profile-system/#loading-profiles"><code>ProfileLoadIssues
 <td>Any name. Two fields with one name share a counter</td>
 </tr>
 <tr>
+<td>What the effect a game put on a trigger does at the present pull, in four bits</td>
+<td><code>trigger-effect</code></td>
+<td><code>left<wbr/>Trigger<wbr/>Status</code>, <code>right<wbr/>Trigger<wbr/>Status</code>, <code>left<wbr/>Trigger<wbr/>Effect</code>, <code>right<wbr/>Trigger<wbr/>Effect</code>. It takes them from the output report’s <a href="#output-reports"><code>triggerEffects</code></a></td>
+</tr>
+<tr>
 <td>A byte that never changes</td>
 <td><code>uint8</code> with <code>initial</code></td>
 <td>None</td>
@@ -2448,6 +2453,12 @@ into one number. The report can end with a <code>crc32-le</code>.</p>
 Bluetooth output one byte apart. <code>framings</code> describes the second form by a rule on a byte that
 tells them apart, and <code>packets</code> describes reports that carry this one as a part. Both are in
 <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/sony/dualsense-bt.json"><code>dualsense-bt.json</code></a>.</p>
+<p><code>triggerEffects</code> describes the effects a game can put on the triggers, for a controller that reports
+back what they do. <code>left</code> and <code>right</code> name the field with the trigger’s block and the bit that makes it
+count, <code>zonesAt</code> and <code>zoneStarts</code> say which part of the pull each zone covers, and <code>modes</code> lists each
+effect with the number the controller reports for it.
+<a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/sony/dualsense.json"><code>dualsense.json</code></a>
+has one.</p>
 <hr/>
 <h2 id="several-controllers-in-one-report">Several controllers in one report<a class="headerlink" href="#several-controllers-in-one-report" title="Permanent link">¶</a></h2>
 <p>An adapter with several sockets sends all its controllers in one report, one block of bytes for
@@ -2820,7 +2831,7 @@ answer.</p>
 </tr>
 <tr>
 <td><code>pages</code></td>
-<td>Several answers, one for each read</td>
+<td>Several answers, one for each read. After a <code>message</code> the last one repeats. Without one the first follows the last, as on a PlayStation Move</td>
 </tr>
 <tr>
 <td><code>sizes</code>, <code>minLength</code></td>

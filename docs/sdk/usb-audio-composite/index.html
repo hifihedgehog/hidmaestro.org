@@ -2118,6 +2118,13 @@ Pieces of any length are fine.</p>
 <p>A stream counts as open from its first data, and <code>StreamingChanged</code> reports the close
 within about half a second of the last. <code>IsStreaming</code> also reads false while a stream is
 paused.</p>
+<p>A recording begins without the sound you sent before it, and since 2.4.4 Windows gets the time
+of each packet on its own clock. A ten second recording made the way Windows’ Sound Recorder
+makes one is 10.06 seconds long. From 2.4.0 to 2.4.3 it was 0.08 seconds long, because such a
+program goes by those times.</p>
+<p>When the controller’s connection drops, its streams end, <code>StreamingChanged</code> says so, and the
+SDK plugs the controller in again
+(<a href="../../reference/lifecycle-and-teardown/#when-a-usbip-controller-loses-its-connection">When a USB/IP controller loses its connection</a>).</p>
 <hr/>
 <h2 id="telling-your-own-controller-from-a-real-one">Telling your own controller from a real one<a class="headerlink" href="#telling-your-own-controller-from-a-real-one" title="Permanent link">¶</a></h2>
 <p>A composite controller has the descriptors, names and IDs of the real Sony device, and a program

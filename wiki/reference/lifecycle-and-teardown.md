@@ -31,6 +31,11 @@
 These are limits, and on the USB/IP driver the second one is 10 s. On the desktop PC in the table
 [below](#how-long-it-takes) a whole create takes less than half a second.
 
+One wait comes before the others. usbip-win2's own setup adds a task to Windows that takes every USB/IP
+device off when Windows starts. On a computer that has it, the first USB/IP create of a program waits
+until the task has run, at most until Windows has been up for 30 s. HIDMaestro's own install has no such
+task.
+
 XInput has four slots. When it gives none, the create still succeeds. The controller works in
 DirectInput, HIDAPI, `Windows.Gaming.Input` and browsers, and takes a slot when XInput has one.
 
@@ -116,6 +121,17 @@ removals each with 2.4.4 on a Lenovo Legion Pro 7, until the last device was gon
 |---|---|---|
 | `xbox-series-xs-bt`, `dualsense-composite`, `switch-pro`, `logitech-g920` | 412 ms | 392 ms |
 | Four times `xbox-series-xs-bt` | 357 ms | 317 ms |
+
+### When a USB/IP controller loses its connection
+
+A controller on the USB/IP driver is a USB device on a virtual cable. When its connection drops, the SDK
+plugs it in again at once, 57 ms later on a Lenovo Legion Pro 7 and up to five times a minute. Earlier
+releases left it away for 30 s. A controller that somebody takes off by hand with usbip-win2's
+`usbip detach` comes back the same way while your program runs, so `Dispose` is what removes one.
+
+Turning a controller with sound off and on in Device Manager, or giving it another driver, restarts it.
+The SDK then plugs it out and in again, so that its sound keeps its pace. That happens once the
+controller is at least ten seconds old. A program that has it open sees it leave and return.
 
 ### Another profile in the same slot
 

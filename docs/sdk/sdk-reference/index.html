@@ -2686,7 +2686,9 @@ device’s format, which <a href="#hmprofile"><code>FormOn</code></a> gives. On 
 take a frame in the profile’s own format, since 2.4.4, and tell the two apart by length. On the USB/IP
 driver a frame of that length throws <code>ArgumentException</code>.</p>
 <p><code>SubmitRawExtendedReport</code> sends a complete report with its ID in front, up to 1,024 bytes,
-exactly as given.</p>
+exactly as given. One part can be left to HIDMaestro: a DualSense frame over USB with its
+<a href="../output-passthrough/#a-dualsenses-trigger-feedback">trigger feedback</a> at 0 gets it filled in,
+from this method and from <code>SubmitRawReport</code>.</p>
 <p>Four profiles build their reports themselves (<code>HMProfile.<wbr/>BuildsItsOwnReports</code>): <code>switch-pro</code>,
 <code>switch-pro-usb</code>, <code>dualshock-3-full</code> and <code>switch2-pro-controller-composite</code>. For them a raw
 frame is the state block the profile describes, and the exception for a wrong length names the

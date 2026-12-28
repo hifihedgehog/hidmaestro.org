@@ -118,6 +118,11 @@ its ID, or the 48 bytes after it.
 Before 2.4.1 the profile sent buttons by their number, so `A` pressed Select, and bytes 10
 to 48 stayed 0.
 
+Since 2.4.4 `dualshock-3` also answers feature reports as the real controller does. Report
+`0x01` identifies it. A write to `0xEF` selects one of its sixteen memory pages, and the next
+read of `0xEF` returns that page. Page `0xA0` has the calibration of the motion sensors. Earlier
+releases answered report `0x02`, which this controller does not have, and a read of it fails now.
+
 ---
 
 ## How it works

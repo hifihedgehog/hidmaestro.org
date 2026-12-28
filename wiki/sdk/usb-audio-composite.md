@@ -146,6 +146,15 @@ A stream counts as open from its first data, and `StreamingChanged` reports the 
 within about half a second of the last. `IsStreaming` also reads false while a stream is
 paused.
 
+A recording begins without the sound you sent before it, and since 2.4.4 Windows gets the time
+of each packet on its own clock. A ten second recording made the way Windows' Sound Recorder
+makes one is 10.06 seconds long. From 2.4.0 to 2.4.3 it was 0.08 seconds long, because such a
+program goes by those times.
+
+When the controller's connection drops, its streams end, `StreamingChanged` says so, and the
+SDK plugs the controller in again
+([When a USB/IP controller loses its connection](../reference/lifecycle-and-teardown.md#when-a-usbip-controller-loses-its-connection)).
+
 ---
 
 ## Telling your own controller from a real one

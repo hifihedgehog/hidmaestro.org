@@ -125,19 +125,21 @@ records the install.
 The SDK also runs usbip-win2's hub filter, as a service of its own named
 `HIDMaestroUsbipFilter`, on its own host controller's hub and on no other hub. The filter
 gives Windows' USB audio driver the bus time it asks for, so a controller's speaker
-drains one 10 ms period at a time ([issue #76](https://github.com/hifihedgehog/HIDMaestro/issues/76)).
+drains one 10 ms period at a time ([issue #76](https://github.com/hifihedgehog/HIDMaestro/issues/76)),
+and since 2.4.4 each packet of a recording has the time it was recorded. A computer with
+the setup of an older usbip-win2 gets HIDMaestro's filter as well, from the next start of
+that hub.
 
 Three other cases:
 
-- HIDMaestro installed an older one: 0.9.7.7 (through 1.8.1) or 0.9.7.5 (1.9.0 and
-  1.9.1). The computer moves to 0.9.8.1 with one driver update. That happens in a Windows session where nothing has used the host controller yet,
-  because a used one does not release its driver. Until then the older one keeps working.
-  `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.
-- Another program installed one. The SDK uses it as it is. The driver's request layout
-  changed in 0.9.8.0 and again in 0.9.8.1, and the SDK speaks 0.9.7.x, 0.9.8.0 and 0.9.8.1.
-  Update an older one to 0.9.8.1: on that version input and sound keep their pace while the
-  processor is fully busy. usbip-win2's own installer replaces the older one and restarts
-  the computer.
+- An older one is installed, by HIDMaestro or by another program. The computer moves to
+  0.9.8.1 with one driver update, because on that version input and sound keep their pace
+  while the processor is fully busy. That happens in a Windows session where nothing has
+  used the host controller yet, because a used one does not release its driver. Until then
+  the older one keeps working. The driver's request layout changed in 0.9.8.0 and again in
+  0.9.8.1, so a client of the older version, such as its `usbip` command, needs its 0.9.8.1
+  version after the move. `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.
+- Another program installed 0.9.8.1. The SDK uses it as it is.
 - Another program ran usbip-win2's installer after HIDMaestro, which adds a second host
   controller. HIDMaestro works with two.
 

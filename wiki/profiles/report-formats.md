@@ -80,6 +80,7 @@ profile in [`ProfileLoadIssues`](profile-system.md#loading-profiles), with the p
 | Status bits | `bitfield` | None. `buttons` names them: `batteryCharging`, `batteryFull`, `micMuted`, `headphonesConnected`, `cableConnected` |
 | The time of the motion sample | `uint16-le`, `uint32-le` | `sensorTimestamp` |
 | A counter that goes up with every report | `uint8-rolling`, `uint32-rolling` | Any name. Two fields with one name share a counter |
+| What the effect a game put on a trigger does at the present pull, in four bits | `trigger-effect` | `leftTriggerStatus`, `rightTriggerStatus`, `leftTriggerEffect`, `rightTriggerEffect`. It takes them from the output report's [`triggerEffects`](#output-reports) |
 | A byte that never changes | `uint8` with `initial` | None |
 | A checksum | `crc32-le` | None |
 
@@ -164,6 +165,13 @@ Programs do not always write a report in the same form. SDL 2 and SDL 3 place th
 Bluetooth output one byte apart. `framings` describes the second form by a rule on a byte that
 tells them apart, and `packets` describes reports that carry this one as a part. Both are in
 [`dualsense-bt.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/sony/dualsense-bt.json).
+
+`triggerEffects` describes the effects a game can put on the triggers, for a controller that reports
+back what they do. `left` and `right` name the field with the trigger's block and the bit that makes it
+count, `zonesAt` and `zoneStarts` say which part of the pull each zone covers, and `modes` lists each
+effect with the number the controller reports for it.
+[`dualsense.json`](https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/sony/dualsense.json)
+has one.
 
 ---
 
@@ -400,7 +408,7 @@ answer.
 | `patch` | Bytes that differ for each controller, such as a serial number |
 | `replyHead` | `"requestReportId"` puts the report ID in front |
 | `echo` | Answers with the bytes that were written |
-| `pages` | Several answers, one for each read |
+| `pages` | Several answers, one for each read. After a `message` the last one repeats. Without one the first follows the last, as on a PlayStation Move |
 | `sizes`, `minLength` | The lengths the answer comes in, and the shortest request it accepts |
 | `crc32` | Ends the answer with a checksum |
 | `notify` | Tells your program about the read, through `OutputReceived` |

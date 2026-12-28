@@ -105,7 +105,8 @@ The values have to be right, because programs calculate with them. SDL and Linux
 calibration of a DualSense, so zeros would turn its motion off. Games with native PlayStation support
 read the firmware report and do not go on without a plausible one. The Sony models therefore hold a real
 controller's firmware report and a calibration of exactly 16 counts for one degree a second and 8,192
-for one g. The Bluetooth address in these answers is made up for each controller, from a range that no
+for one g. The DualShock 3 and the PlayStation Move answer with their own reports since 2.4.4, and the
+Move hands out the next of its three calibration blocks at each read. The Bluetooth address in these answers is made up for each controller, from a range that no
 manufacturer uses.
 
 ---

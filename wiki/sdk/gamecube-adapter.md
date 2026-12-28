@@ -96,7 +96,7 @@ one when they are not plugged in at the same time.
 | after the virtual adapter was disposed | Windows' own HID driver |
 | after your program was killed, once a HIDMaestro program has cleaned up after it | Windows' own HID driver |
 | after your program was killed, before that cleanup | WinUSB, as after Zadig, until it is unplugged |
-| while the virtual adapter's connection is down, in the 30 seconds before it returns | WinUSB, while it is present |
+| while the virtual adapter's connection is down, in the moment before it returns | WinUSB, while it is present |
 | on the instance the virtual adapter left when it came back on another | WinUSB, while it is present |
 | on an instance that Zadig bound before | Zadig's driver, which `BindWinUsb` never touches |
 

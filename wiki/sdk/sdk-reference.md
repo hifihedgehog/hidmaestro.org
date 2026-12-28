@@ -697,7 +697,8 @@ public sealed class HMHidDeviceInfo
 Pick by `TopLevelUsage`.
 
 `Extract` rebuilds the descriptor from what Windows keeps of it. The result has the same reports,
-fields, ranges and sizes as the original. The bytes themselves can differ. It throws
+fields, ranges and sizes as the original. The bytes themselves can differ. The profile also has the
+device's IDs, its names and, since 2.4.4, its version number. `Extract` throws
 `InvalidOperationException` when the device was unplugged or cannot be read. `ExtractByVidPid` takes the
 first device with the given IDs.
 

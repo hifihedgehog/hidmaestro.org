@@ -36,6 +36,10 @@ controller in your hand. `Raw descriptor (hex)` shows the descriptor's bytes.
 descriptor. When the catalog knows how a device of this kind answers, as it does for a
 DualSense, the profile also has `deviceModelFrom` with the name of that model.
 
+`versionNumber` is the version number the device reports: 256 is version 1.00, and a controller
+on Bluetooth Classic has 0. Through 2.4.3 the extractor left it out, and the controller made from
+such a profile reports 1.00. Read the device again, or add the key to the file.
+
 ---
 
 ## Use the profile

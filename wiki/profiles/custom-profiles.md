@@ -175,9 +175,9 @@ HMProfile copy = HMDeviceExtractor.Extract(device);
 using var controller = ctx.CreateController(copy);
 ```
 
-The copy has the device's IDs, its names and its report format. The
-[profile extractor](profile-extractor.md) does the same in a window and saves the profile as a
-file.
+The copy has the device's IDs, its names, its report format and, since 2.4.4, its version
+number. The [profile extractor](profile-extractor.md) does the same in a window and saves the
+profile as a file.
 
 ### From a descriptor on file
 

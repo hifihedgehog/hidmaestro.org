@@ -1923,6 +1923,9 @@ controller in your hand. <code>Raw descriptor (hex)</code> shows the descriptorâ
 <p><code>inputReportSize</code> is empty on purpose, because the SDK works the length out from the
 descriptor. When the catalog knows how a device of this kind answers, as it does for a
 DualSense, the profile also has <code>deviceModelFrom</code> with the name of that model.</p>
+<p><code>versionNumber</code> is the version number the device reports: 256 is version 1.00, and a controller
+on Bluetooth Classic has 0. Through 2.4.3 the extractor left it out, and the controller made from
+such a profile reports 1.00. Read the device again, or add the key to the file.</p>
 <hr/>
 <h2 id="use-the-profile">Use the profile<a class="headerlink" href="#use-the-profile" title="Permanent link">Â¶</a></h2>
 <p>Put the file in a folder of its own and load the folder:</p>

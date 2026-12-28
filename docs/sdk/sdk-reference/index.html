@@ -3216,7 +3216,8 @@ administrator rights are needed.</p>
 <p><code>ListDevices</code> returns one entry per HID interface, so a device with several shows up several times.
 Pick by <code>TopLevelUsage</code>.</p>
 <p><code>Extract</code> rebuilds the descriptor from what Windows keeps of it. The result has the same reports,
-fields, ranges and sizes as the original. The bytes themselves can differ. It throws
+fields, ranges and sizes as the original. The bytes themselves can differ. The profile also has the
+device’s IDs, its names and, since 2.4.4, its version number. <code>Extract</code> throws
 <code>Invalid<wbr/>Operation<wbr/>Exception</code> when the device was unplugged or cannot be read. <code>ExtractByVidPid</code> takes the
 first device with the given IDs.</p>
 <p><code>ToJson</code> writes the profile in the catalog’s format, ready for a file that

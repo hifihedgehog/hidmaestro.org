@@ -133,7 +133,7 @@ A key you leave out answers as a wired gamepad does.
 
 | Field | Meaning |
 |---|---|
-| `versionNumber` | The version number the device reports, `0x8900` on a Logitech G29. Without the key it is `0x0100`, version 1.00 |
+| `versionNumber` | The version number the device reports, as a decimal number: `35072` on a Logitech G29, which is 0x8900, version 89.00. Without the key it is `256`, version 1.00 |
 | `hidPid`, `hidVersionNumber`, `hidProductString` | What the HID device reports where it differs from the controller. Windows gives every wired Xbox One and Series controller a HID device with the product ID 02FF and a name of its own, and every Xbox 360 controller one with version 0 |
 | `serialString` | The serial number that Windows names a USB device by |
 | `serialNumber` | The serial number a program reads from the HID device ([below](#the-serial-number), since 2.4.4) |

@@ -46,6 +46,9 @@ one, hide the real one in the program that made the virtual one, if it offers th
 
 A game that was running before the controller appeared may need a restart.
 
+The setup of another controller program can change the driver of a virtual wired Xbox One or Series pad
+that is running. Its buttons then stop. Create the pad again in the program that made it.
+
 ### A controller shows an old name
 
 Games and `joy.cpl` read a name once. Close the window or the game and open it again.

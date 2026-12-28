@@ -196,7 +196,7 @@ no device attached, an Atom Z8350 measured no cost: 0.35% of the processor again
 | Ports | 18509 to 18524, then 28509 to 28524 when those are taken, then a port Windows assigns |
 | Who may connect | Only the host controller, whose connection belongs to Windows' System process. Any other process gets an error before the server looks at the device. The list of devices is open to all, so another program's cleanup can see what is served |
 | Limits on connections | A connection has 5 seconds to finish its handshake. Past 16 connections in their handshake, a new one from an ordinary process is closed |
-| Input on request | A program that asks for an input report gets the latest one with that ID, or the ID and zeros before the first. An ID the descriptor does not declare is refused |
+| Input on request | A program that asks for an input report gets the latest one with that ID. Before the first, the report that `SubmitState` fills has the controller at rest, since 2.4.4, and any other has its ID and zeros. An ID the descriptor does not declare is refused |
 | Cleanup | `RemoveAllVirtualControllers` unplugs these controllers from the host controller, then removes the rest. By default it takes only those of programs that have ended ([Programs side by side](programs-side-by-side.md)) |
 
 Every descriptor byte comes from a real controller, and the volume range is the one the real

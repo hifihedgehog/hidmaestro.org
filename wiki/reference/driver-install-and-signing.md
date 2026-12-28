@@ -100,7 +100,7 @@ installer. It happens at the first controller that needs it, or when your progra
 |---|---|
 | No host controller | Installs one |
 | Another program's usbip-win2 0.9.8.1 | Uses it as it is |
-| An older one, whoever installed it | [Moves it to 0.9.8.1](../start/platform-support.md#the-usbip-driver) when nothing has used it since Windows started |
+| An older one, whoever installed it | [Moves it to 0.9.8.1](../start/platform-support.md#the-usbip-driver) when nothing has used it since Windows started and no other program has it open |
 | One that does not answer | Restarts it |
 
 Another program may run usbip-win2's installer afterward, which adds a second host controller.

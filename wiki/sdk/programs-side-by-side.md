@@ -94,6 +94,9 @@ form. For these two look for the host controller together with their vendor and 
 | Another program is still busy with devices after ten minutes | `InvalidOperationException` |
 | Windows still holds the last device under this path, because a program has it open | `InvalidOperationException` |
 | One of the parts a controller needs was not made | `InvalidOperationException` with the name of the part |
+| Another program keeps an update of the USB/IP driver from finishing | `HMResourceInUseException` with the name of the program |
+| Windows has to be restarted once after an update of the USB/IP driver | `InvalidOperationException` that says so |
+| Another program's driver package takes a USB/IP device over, and its HID part does not start | `InvalidOperationException` with the name of the package |
 | Your program has no administrator rights | `UnauthorizedAccessException` |
 
 A refused create removes what it had made and gives its key back.

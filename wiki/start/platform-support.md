@@ -134,11 +134,14 @@ Three other cases:
 
 - An older one is installed, by HIDMaestro or by another program. The computer moves to
   0.9.8.1 with one driver update, because on that version input and sound keep their pace
-  while the processor is fully busy. That happens in a Windows session where nothing has
-  used the host controller yet, because a used one does not release its driver. Until then
-  the older one keeps working. The driver's request layout changed in 0.9.8.0 and again in
-  0.9.8.1, so a client of the older version, such as its `usbip` command, needs its 0.9.8.1
-  version after the move. `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.
+  while the processor is fully busy. That comes at the start of a program's first USB/IP
+  controller, in a Windows session where nothing has used the host controller yet, because
+  a used one does not release its driver. The older one also stays while a device is
+  attached or saved in it, or another program has it open, as usbip-win2's own window does.
+  Until the move it keeps working, and controllers are created on it. The driver's request
+  layout changed in 0.9.8.0 and again in 0.9.8.1, so a client of the older version, such as
+  its `usbip` command, needs its 0.9.8.1 version after the move.
+  `HIDMAESTRO_KEEP_TRANSPORT=1` turns the move off.
 - Another program installed 0.9.8.1. The SDK uses it as it is.
 - Another program ran usbip-win2's installer after HIDMaestro, which adds a second host
   controller. HIDMaestro works with two.

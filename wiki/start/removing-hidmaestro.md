@@ -65,10 +65,11 @@ switch (report.Status)
 }
 ```
 
-`Run` works on the calling thread until it is done: 1.3 seconds in Windows Sandbox for
-four controllers, longer with more devices. It throws `UnauthorizedAccessException` when
-the program does not run as administrator. `new HMUninstallOptions { IncludeUsbip = true }`
-is the tool's `--include-usbip`.
+`Run` returns when it is done. That took 1.3 seconds in Windows Sandbox for four
+controllers, and takes longer with more devices. On a thread that owns a window it works
+on another thread since 2.4.4, and the window answers what Windows asks it meanwhile. It
+throws `UnauthorizedAccessException` when the program does not run as administrator.
+`new HMUninstallOptions { IncludeUsbip = true }` is the tool's `--include-usbip`.
 
 `Preview` runs without administrator rights and then reads less. A HIDMaestro folder it
 cannot open comes back as a failed item, and the status is `Failed`. Some items it
@@ -170,7 +171,7 @@ too, so a removal is careful with it.
 - HIDMaestro's own USB/IP devices are unplugged every time.
 - The host controller, its driver package and its service go when HIDMaestro installed them, which `HKLM\SOFTWARE\HIDMaestroUsbip` records, and nothing else uses them.
 - With `--include-usbip`, what usbip-win2's own installer left goes as well: its task, `C:\Program Files\USBip`, the Start menu entries, the entry in Apps and its root-hub filter.
-- A host controller that has carried a device since Windows started stays, with its package. Run the removal again after a restart. The volatile key `HKLM\SOFTWARE\HIDMaestroUsbipSession` remembers this until then.
+- A host controller that has carried a device since Windows started stays, with its package, and so does an older one whose update did not go through. Run the removal again after a restart. The volatile key `HKLM\SOFTWARE\HIDMaestroUsbipSession` remembers both until then.
 
 HIDMaestro through 2.0.0 ran usbip-win2's installer and kept no record of it. A removal
 leaves such an install alone unless you ask for `--include-usbip`.

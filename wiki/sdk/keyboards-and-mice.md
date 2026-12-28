@@ -74,6 +74,7 @@ it before it waits, or submit a state with nothing pressed.
 
 On the USB/IP driver `Dispose` leaves the device plugged in until 100 ms after the last input you
 sent, so Windows reads the release before the device goes. A device at rest that long goes at once.
+When the device's connection drops there, a key you let go of meanwhile goes up once the device is back.
 
 When your program is killed, no code in it runs any more. HIDMaestro's own driver runs outside your
 program and lets go of the keys all the same. A keyboard on the USB/IP driver lives in your program and

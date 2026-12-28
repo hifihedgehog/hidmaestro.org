@@ -115,6 +115,7 @@ catalog profiles without a descriptor have `IsDeployable` false.
 | Says that a dropped context holds the key | Dispose a context before you let go of it |
 | Names a device that could not be removed | A program has the device open. Close it, or use another key |
 | Says that no number is free | Other programs hold HIDMaestro's names. The message names one |
+| Names a program that holds the older USB/IP driver open | Close that program and create the controller again |
 
 ### `HMDriverVersionException`
 
@@ -132,6 +133,8 @@ The message says what Windows did not do. These are the most common ones:
 | The device did not start | Another device install may be stuck. Restart the computer and try again |
 | Windows has the old device marked for removal | A program still has the last controller open. Close it |
 | Another program was busy for ten minutes | Programs take turns when they add or remove devices. Try again later |
+| A driver package of another program runs the device | Update or uninstall the program that installed it, then create the controller again |
+| Restart Windows once | Choose Restart, not Shut down, and create the controller again |
 
 Turn on [the log](#the-log) for the details.
 

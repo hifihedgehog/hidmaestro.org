@@ -31,6 +31,10 @@
 These are limits, and on the USB/IP driver the second one is 10 s. On the desktop PC in the table
 [below](#how-long-it-takes) a whole create takes less than half a second.
 
+On HIDMaestro's own driver a create also waits, since 2.4.4, for an install that Windows has still to
+finish on the controller's HID devices, for up to 30 s. With Logitech's own driver package on the computer
+that takes about four seconds for `logitech-mx-anywhere-3s` and `logitech-mx-master-3s`.
+
 One wait comes before the others. usbip-win2's own setup adds a task to Windows that takes every USB/IP
 device off when Windows starts. On a computer that has it, the first USB/IP create of a program waits
 until the task has run, at most until Windows has been up for 30 s. HIDMaestro's own install has no such
@@ -53,8 +57,8 @@ Everything the create has made is removed, and the number and identity are free 
 | Exception | Reason |
 |---|---|
 | `HMProfileException` | The profile has no descriptor, or its layout does not fit |
-| `HMResourceInUseException` | Another controller has this identity, or an old device under it cannot be removed because a program holds it open |
-| `InvalidOperationException` | The device did not start, its predecessor is still there, or another program has held the lock for ten minutes |
+| `HMResourceInUseException` | Another controller has this identity, an old device under it cannot be removed because a program holds it open, or a program keeps an update of the USB/IP driver from finishing |
+| `InvalidOperationException` | The device did not start, its predecessor is still there, another program has held the lock for ten minutes, or Windows has to be restarted once after an update of the USB/IP driver |
 
 [When a create is refused](../sdk/programs-side-by-side.md#when-a-create-is-refused) lists the cases one by one.
 
@@ -126,8 +130,12 @@ removals each with 2.4.4 on a Lenovo Legion Pro 7, until the last device was gon
 
 A controller on the USB/IP driver is a USB device on a virtual cable. When its connection drops, the SDK
 plugs it in again at once, 57 ms later on a Lenovo Legion Pro 7 and up to five times a minute. Earlier
-releases left it away for 30 s. A controller that somebody takes off by hand with usbip-win2's
-`usbip detach` comes back the same way while your program runs, so `Dispose` is what removes one.
+releases left it away for 30 s. When the driver refuses the plug-in, the SDK tries again until the device
+is back or you dispose the controller, every five seconds once twenty have passed. A button you still hold
+is down again when the device returns, and a key you let go of meanwhile goes up.
+
+A controller that somebody takes off by hand with usbip-win2's `usbip detach` comes back the same way
+while your program runs, so `Dispose` is what removes one.
 
 Turning a controller with sound off and on in Device Manager, or giving it another driver, restarts it.
 The SDK then plugs it out and in again, so that its sound keeps its pace. That happens once the
@@ -142,8 +150,11 @@ controller = ctx.CreateControllerAt(2, ctx.GetProfile("dualsense")!);
 
 `Dispose` returns only when the old device is gone, so the new one cannot collide with it. On the
 USB/IP driver it returns once the device is unplugged. Windows can still show it for a moment, and
-the next create returns when Windows shows the new one. Slots do not close up. When slot 1 of three
-is removed, the others stay 0 and 2, and the next `CreateController` takes 1.
+the next create returns when Windows shows the new one. If the driver has not taken the device off after
+30 s, `Dispose` writes that to [the log](../troubleshooting.md#the-log) and returns.
+
+Slots do not close up. When slot 1 of three is removed, the others stay 0 and 2, and the next
+`CreateController` takes 1.
 
 ---
 

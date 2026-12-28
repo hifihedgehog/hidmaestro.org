@@ -78,8 +78,8 @@ Nothing is downloaded, no window appears, and no USB device disconnects.
 
 A computer with an older usbip-win2 moves to 0.9.8.1 by itself, whichever program
 installed it. That happens at the first controller that needs the driver, in a
-Windows session where nothing has used it yet. Until then the older one keeps
-working. A program of your own that talks to the older version, usbip-win2's `usbip`
+Windows session where nothing has used it yet and no other program has it open.
+Until then the older one keeps working. A program of your own that talks to the older version, usbip-win2's `usbip`
 command among them, needs its 0.9.8.1 version afterward. Set
 `HIDMAESTRO_KEEP_TRANSPORT=1` to turn the move off.
 [Platform support](platform-support.md#the-usbip-driver) has the details.

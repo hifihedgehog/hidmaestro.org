@@ -91,7 +91,8 @@ changing anything.
 
 The USB/IP driver installs itself with the first controller that needs it, which takes a few
 seconds, once. `InstallUsbipBackend` does it at a moment you choose, and
-`IsUsbipBackendAvailable` says whether it is done.
+`IsUsbipBackendAvailable` says whether it is done. An older usbip-win2
+[moves to 0.9.8.1](../start/platform-support.md#the-usbip-driver) at the same two moments.
 
 ### Profiles
 
@@ -181,9 +182,10 @@ Three updates gave some devices on HIDMaestro's own driver a new path once: 2.4.
 profiles, 2.4.3 the USB mice and the USB keyboards with a mouse part, and 2.4.4 every other USB
 profile, the Xbox 360 ones among them, and four Bluetooth Xbox profiles, all but
 `xbox-series-xs-bt`. 2.4.3 also gave every mouse a new container ID, and 2.4.4 every other
-controller and keyboard but the Xbox One, Series, Elite and Adaptive ones.
-[SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity) explains how the
-paths are made.
+controller and keyboard but the Xbox One, Series, Elite and Adaptive ones. The ID that SDL gives
+a controller has the manufacturer's name and the version number in it, and 2.4.4 changed that ID
+once for most profiles. [SwDevice and PnP](../reference/swdevice-and-pnp.md#stable-device-identity)
+explains how the paths are made.
 
 ### Removing controllers
 
@@ -285,10 +287,11 @@ exactly as given. One part can be left to HIDMaestro: a DualSense frame over USB
 [trigger feedback](output-passthrough.md#a-dualsenses-trigger-feedback) at 0 gets it filled in,
 from this method and from `SubmitRawReport`.
 
-Four profiles build their reports themselves (`HMProfile.BuildsItsOwnReports`): `switch-pro`,
-`switch-pro-usb`, `dualshock-3-full` and `switch2-pro-controller-composite`. For them a raw
-frame is the state block the profile describes, and the exception for a wrong length names the
-right one.
+Sixteen profiles build their reports themselves (`HMProfile.BuildsItsOwnReports`): `switch-pro`
+and `switch-pro-usb`, the Joy-Con, SNES, N64 and Genesis ones on both connections,
+`joycon-charging-grip` since 2.4.4, `switch2-pro-controller-composite`, `dualshock-3-full` and
+`xbox-one-s-full`. For them a raw frame is the state block the profile describes, and the
+exception for a wrong length names the right one.
 
 Wrong lengths throw `ArgumentException`. A frame of more than 80 bytes on a driver older than
 2.4.0 throws `NotSupportedException`.
@@ -369,7 +372,9 @@ works for profiles that allow it (`usbConfiguration.winUsb`) and needs administr
 The change belongs to this device alone, and Windows returns to its own choice when the
 device is gone. `BindWinUsb` throws `InvalidOperationException` when the profile does not allow it,
 the device does not appear within 10 seconds, or another program holds the lock for this step for
-minutes. [Wii U GameCube adapter](gamecube-adapter.md) shows it in use.
+minutes. It throws `HMResourceInUseException` when the USB/IP driver does not take the device off
+within 30 seconds, and `ObjectDisposedException` when the controller is disposed.
+[Wii U GameCube adapter](gamecube-adapter.md) shows it in use.
 
 ---
 
@@ -474,7 +479,7 @@ when it has neither.
 | `AccelGX`, `AccelGY`, `AccelGZ` | g, in SDL's axes | The same |
 | `SensorTimestamp` | A third of a microsecond | DualShock 4, DualSense |
 | `PressureA` and nine more | 0 to 255. A pressed button left at 0 is sent as 255 | [DualShock 3](dualshock-3.md) |
-| `BatteryLevel` | 0 to 10 | DualShock 4, DualSense |
+| `BatteryLevel` | 0 to 10. A pad reads as fully charged until a state has a level above 0, `BatteryCharging` or `BatteryFull` (since 2.4.4) | DualShock 4, DualSense |
 | `TouchpadPacketCounter` | A count | DualShock 4 |
 
 A program that reads motion from SDL passes it on as it is through the `Dps` and `G` fields.
@@ -805,7 +810,7 @@ All of them derive from `InvalidOperationException`, so code that catches that o
 
 | Exception | Thrown when | Its properties |
 |---|---|---|
-| `HMResourceInUseException` | A running controller holds the [identity key](#identity-keys). A closed program's device under the key cannot be removed. No number is free | `Resource`, `OwnerProcessId`, `OwnerImagePath`, `OwnerSdkVersion` |
+| `HMResourceInUseException` | A running controller holds the [identity key](#identity-keys). A closed program's device under the key cannot be removed. No number is free. Another program keeps an update of the USB/IP driver from finishing, or keeps that driver busy for 30 seconds | `Resource`, `OwnerProcessId`, `OwnerImagePath`, `OwnerSdkVersion` |
 | `HMProfileException` | The profile has a mistake or no descriptor | `ProfileId`, `File`, `JsonPath`, `Reason` |
 | `HMBackendNotSupportedException` | The profile cannot run on the driver you asked for | `ProfileId`, `Backend` |
 | `HMDriverSigningException` | You asked for `HMBackend.Umdf2` on a computer that does not take it, such as one with an ARM64 processor. `Auto` works there | |
@@ -813,9 +818,13 @@ All of them derive from `InvalidOperationException`, so code that catches that o
 | `HMPayloadMissingException` | This build of the DLL left out what the call needs | `Payload`, `Architecture` |
 
 A create also throws a plain `InvalidOperationException` when the driver does not install, when the
-device does not start, and when another program is busy with devices for ten minutes. It throws
-`UnauthorizedAccessException` without administrator rights. After any of them, whatever the create
-had made is gone.
+device does not start, and when another program is busy with devices for ten minutes. On the USB/IP
+driver that also happens when another program's driver package takes the device over, which the message
+names, and when Windows has to be restarted once after an update of the driver.
+
+It throws `UnauthorizedAccessException` without administrator rights, and `Win32Exception` with
+Windows' error number when the USB/IP driver refuses the device. After any of them, whatever the
+create had made is gone.
 
 ---
 
@@ -839,6 +848,10 @@ Some submits can wait until Windows has read what was sent before. One wait last
 When three waits in a row have run out, the controller stops waiting until Windows reads it again. A
 program that drives several controllers from one loop submits to these on a thread of their own, so a
 wait holds up no other controller.
+
+On a thread that owns a window, `InstallDriver`, `Dispose` and the cleanups do their work on another
+thread, since 2.4.4. The window answers what Windows and other programs ask it meanwhile. Its input and
+painting wait until the call returns.
 
 An exception in a handler is caught. The other handlers still run, and with the environment variable
 `HIDMAESTRO_DIAG=1` it goes to the log.

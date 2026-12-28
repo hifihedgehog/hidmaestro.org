@@ -2503,7 +2503,8 @@ have a reason (<a href="../../start/platform-support/#choosing-a-driver">Choosin
 changing anything.</p>
 <p>The USB/IP driver installs itself with the first controller that needs it, which takes a few
 seconds, once. <code>InstallUsbipBackend</code> does it at a moment you choose, and
-<code>IsUsbipBackendAvailable</code> says whether it is done.</p>
+<code>IsUsbipBackendAvailable</code> says whether it is done. An older usbip-win2
+<a href="../../start/platform-support/#the-usbip-driver">moves to 0.9.8.1</a> at the same two moments.</p>
 <h3 id="profiles">Profiles<a class="headerlink" href="#profiles" title="Permanent link">¶</a></h3>
 <div class="language-csharp highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LoadDefaultProfiles</span><span class="p">();</span>
 <span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LoadProfilesFromDirectory</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">profilesDir</span><span class="p">);</span>
@@ -2590,9 +2591,10 @@ settings for it.</p>
 profiles, 2.4.3 the USB mice and the USB keyboards with a mouse part, and 2.4.4 every other USB
 profile, the Xbox 360 ones among them, and four Bluetooth Xbox profiles, all but
 <code>xbox-series-xs-bt</code>. 2.4.3 also gave every mouse a new container ID, and 2.4.4 every other
-controller and keyboard but the Xbox One, Series, Elite and Adaptive ones.
-<a href="../../reference/swdevice-and-pnp/#stable-device-identity">SwDevice and PnP</a> explains how the
-paths are made.</p>
+controller and keyboard but the Xbox One, Series, Elite and Adaptive ones. The ID that SDL gives
+a controller has the manufacturer’s name and the version number in it, and 2.4.4 changed that ID
+once for most profiles. <a href="../../reference/swdevice-and-pnp/#stable-device-identity">SwDevice and PnP</a>
+explains how the paths are made.</p>
 <h3 id="removing-controllers">Removing controllers<a class="headerlink" href="#removing-controllers" title="Permanent link">¶</a></h3>
 <div class="language-csharp highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">DisposeControllersInParallel</span><span class="p">(</span>
 <span class="w">    </span><span class="n">IEnumerable</span><span class="o">&lt;</span><span class="n">HMController</span><span class="o">&gt;</span><span class="w"> </span><span class="n">controllers</span><span class="p">,</span>
@@ -2689,10 +2691,11 @@ driver a frame of that length throws <code>ArgumentException</code>.</p>
 exactly as given. One part can be left to HIDMaestro: a DualSense frame over USB with its
 <a href="../output-passthrough/#a-dualsenses-trigger-feedback">trigger feedback</a> at 0 gets it filled in,
 from this method and from <code>SubmitRawReport</code>.</p>
-<p>Four profiles build their reports themselves (<code>HMProfile.<wbr/>BuildsItsOwnReports</code>): <code>switch-pro</code>,
-<code>switch-pro-usb</code>, <code>dualshock-3-full</code> and <code>switch2-pro-controller-composite</code>. For them a raw
-frame is the state block the profile describes, and the exception for a wrong length names the
-right one.</p>
+<p>Sixteen profiles build their reports themselves (<code>HMProfile.<wbr/>BuildsItsOwnReports</code>): <code>switch-pro</code>
+and <code>switch-pro-usb</code>, the Joy-Con, SNES, N64 and Genesis ones on both connections,
+<code>joycon-charging-grip</code> since 2.4.4, <code>switch2-pro-controller-composite</code>, <code>dualshock-3-full</code> and
+<code>xbox-one-s-full</code>. For them a raw frame is the state block the profile describes, and the
+exception for a wrong length names the right one.</p>
 <p>Wrong lengths throw <code>ArgumentException</code>. A frame of more than 80 bytes on a driver older than
 2.4.0 throws <code>NotSupportedException</code>.</p>
 <p><code>OnSubmitLatencyMicros</code> is a measuring aid. It is called after each <code>SubmitState</code> with the
@@ -2773,7 +2776,9 @@ works for profiles that allow it (<code>usbConfiguration.winUsb</code>) and need
 <p>The change belongs to this device alone, and Windows returns to its own choice when the
 device is gone. <code>BindWinUsb</code> throws <code>Invalid<wbr/>Operation<wbr/>Exception</code> when the profile does not allow it,
 the device does not appear within 10 seconds, or another program holds the lock for this step for
-minutes. <a href="../gamecube-adapter/">Wii U GameCube adapter</a> shows it in use.</p>
+minutes. It throws <code>HMResource<wbr/>InUse<wbr/>Exception</code> when the USB/IP driver does not take the device off
+within 30 seconds, and <code>ObjectDisposedException</code> when the controller is disposed.
+<a href="../gamecube-adapter/">Wii U GameCube adapter</a> shows it in use.</p>
 <hr/>
 <h2 id="hmgamepadstate">HMGamepadState<a class="headerlink" href="#hmgamepadstate" title="Permanent link">¶</a></h2>
 <p>One frame of input. Set what changed, leave the rest.</p>
@@ -2947,7 +2952,7 @@ when it has neither.</p>
 </tr>
 <tr>
 <td><code>BatteryLevel</code></td>
-<td>0 to 10</td>
+<td>0 to 10. A pad reads as fully charged until a state has a level above 0, <code>BatteryCharging</code> or <code>BatteryFull</code> (since 2.4.4)</td>
 <td>DualShock 4, DualSense</td>
 </tr>
 <tr>
@@ -3306,7 +3311,7 @@ schedule for throws <code>Argument<wbr/>OutOf<wbr/>Range<wbr/>Exception</code>. 
 <tbody>
 <tr>
 <td><code>HMResource<wbr/>InUse<wbr/>Exception</code></td>
-<td>A running controller holds the <a href="#identity-keys">identity key</a>. A closed program’s device under the key cannot be removed. No number is free</td>
+<td>A running controller holds the <a href="#identity-keys">identity key</a>. A closed program’s device under the key cannot be removed. No number is free. Another program keeps an update of the USB/IP driver from finishing, or keeps that driver busy for 30 seconds</td>
 <td><code>Resource</code>, <code>OwnerProcessId</code>, <code>OwnerImagePath</code>, <code>OwnerSdkVersion</code></td>
 </tr>
 <tr>
@@ -3337,9 +3342,12 @@ schedule for throws <code>Argument<wbr/>OutOf<wbr/>Range<wbr/>Exception</code>. 
 </tbody>
 </table></div>
 <p>A create also throws a plain <code>Invalid<wbr/>Operation<wbr/>Exception</code> when the driver does not install, when the
-device does not start, and when another program is busy with devices for ten minutes. It throws
-<code>Unauthorized<wbr/>Access<wbr/>Exception</code> without administrator rights. After any of them, whatever the create
-had made is gone.</p>
+device does not start, and when another program is busy with devices for ten minutes. On the USB/IP
+driver that also happens when another program’s driver package takes the device over, which the message
+names, and when Windows has to be restarted once after an update of the driver.</p>
+<p>It throws <code>Unauthorized<wbr/>Access<wbr/>Exception</code> without administrator rights, and <code>Win32Exception</code> with
+Windows’ error number when the USB/IP driver refuses the device. After any of them, whatever the
+create had made is gone.</p>
 <hr/>
 <h2 id="threads">Threads<a class="headerlink" href="#threads" title="Permanent link">¶</a></h2>
 <div class="pf-table-frame"><table class="pf-table pf-table--2">
@@ -3385,6 +3393,9 @@ had made is gone.</p>
 <p>When three waits in a row have run out, the controller stops waiting until Windows reads it again. A
 program that drives several controllers from one loop submits to these on a thread of their own, so a
 wait holds up no other controller.</p>
+<p>On a thread that owns a window, <code>InstallDriver</code>, <code>Dispose</code> and the cleanups do their work on another
+thread, since 2.4.4. The window answers what Windows and other programs ask it meanwhile. Its input and
+painting wait until the call returns.</p>
 <p>An exception in a handler is caught. The other handlers still run, and with the environment variable
 <code>HIDMAESTRO_DIAG=1</code> it goes to the log.</p>
 <p>A handler may dispose its own controller. The call returns at once, and the thread ends when the

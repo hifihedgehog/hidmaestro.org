@@ -135,7 +135,7 @@ starts with `HIDMaestro.Admin\`.
 | Lock | Held for | Longest wait |
 |---|---|---|
 | `Deploy` | Adding and removing driver packages, and the check before a create on the default driver | 10 minutes |
-| `Transport` | Installing and repairing the host controller of the USB/IP driver | 10 minutes |
+| `Transport` | Installing, updating and repairing the host controller of the USB/IP driver | 10 minutes |
 | `Pnp` | One device registration or one removal | 10 minutes |
 | `WinUsb` | The driver change for a real GameCube adapter | 2 minutes |
 | `WinUsbFollowUp.<entry>` | An adapter that left before its driver was put back | None, it is skipped |

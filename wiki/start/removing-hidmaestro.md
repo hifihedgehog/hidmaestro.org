@@ -68,7 +68,8 @@ switch (report.Status)
 `Run` returns when it is done. That took 1.3 seconds in Windows Sandbox for four
 controllers, and takes longer with more devices. On a thread that owns a window it works
 on another thread since 2.4.4, and the window answers what Windows asks it meanwhile. It
-throws `UnauthorizedAccessException` when the program does not run as administrator.
+throws `UnauthorizedAccessException` when the program does not run as administrator, and
+`LockRecursionException` when a window's own code calls it inside a create.
 `new HMUninstallOptions { IncludeUsbip = true }` is the tool's `--include-usbip`.
 
 `Preview` runs without administrator rights and then reads less. A HIDMaestro folder it

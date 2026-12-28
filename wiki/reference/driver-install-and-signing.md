@@ -119,7 +119,8 @@ devices are not touched.
 
 The filter loads when that hub starts. If no controller is attached, HIDMaestro restarts the hub for
 it, at most once in a Windows session. Since 2.4.4 that includes a computer where the setup of an older
-usbip-win2 left a filter of its own. A computer with the filter of usbip-win2 0.9.8.1 needs no second one.
+usbip-win2 left a filter of its own. The move from an older usbip-win2 ends with the filter in place, before
+a controller is plugged in. A computer with the filter of usbip-win2 0.9.8.1 needs no second one.
 
 ---
 

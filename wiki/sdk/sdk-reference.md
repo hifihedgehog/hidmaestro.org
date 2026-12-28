@@ -92,7 +92,9 @@ changing anything.
 The USB/IP driver installs itself with the first controller that needs it, which takes a few
 seconds, once. `InstallUsbipBackend` does it at a moment you choose, and
 `IsUsbipBackendAvailable` says whether it is done. An older usbip-win2
-[moves to 0.9.8.1](../start/platform-support.md#the-usbip-driver) at the same two moments.
+[moves to 0.9.8.1](../start/platform-support.md#the-usbip-driver) at the same two moments. On a thread
+that owns a window, the window answers Windows during the move, and `progress` gets the move's messages
+once it has ended.
 
 ### Profiles
 
@@ -823,9 +825,10 @@ device does not start, and when another program is busy with devices for ten min
 driver that also happens when another program's driver package takes the device over, which the message
 names, and when Windows has to be restarted once after an update of the driver.
 
-It throws `UnauthorizedAccessException` without administrator rights, and `Win32Exception` with
-Windows' error number when the USB/IP driver refuses the device. After any of them, whatever the
-create had made is gone.
+It throws `UnauthorizedAccessException` without administrator rights, `Win32Exception` with
+Windows' error number when the USB/IP driver refuses the device, and `ObjectDisposedException` when the
+context is disposed before the create ends. After any of them, whatever the create had made is gone, for
+a disposed context since 2.4.4.
 
 ---
 
@@ -853,6 +856,13 @@ wait holds up no other controller.
 On a thread that owns a window, `InstallDriver`, `Dispose` and the cleanups do their work on another
 thread, since 2.4.4. The window answers what Windows and other programs ask it meanwhile. Its input and
 painting wait until the call returns.
+
+So the window's own code can run inside such a call, and inside a create too. A `Dispose` or
+`DisposeControllersInParallel` it calls there can return before the controllers are gone. They are gone,
+and each callback has run, when the call it interrupted returns. Inside a create `HMUninstall.Run` and
+`RemoveAllVirtualControllers` with `HMCleanupScope.Everything` throw `LockRecursionException`, and so do
+`InstallDriver` and `InstallUsbipBackend` when they have something to install while the create registers
+its device.
 
 An exception in a handler is caught. The other handlers still run, and with the environment variable
 `HIDMAESTRO_DIAG=1` it goes to the log.

@@ -59,6 +59,7 @@ Everything the create has made is removed, and the number and identity are free 
 | `HMProfileException` | The profile has no descriptor, or its layout does not fit |
 | `HMResourceInUseException` | Another controller has this identity, an old device under it cannot be removed because a program holds it open, or a program keeps an update of the USB/IP driver from finishing |
 | `InvalidOperationException` | The device did not start, its predecessor is still there, another program has held the lock for ten minutes, or Windows has to be restarted once after an update of the USB/IP driver |
+| `ObjectDisposedException` | The context was disposed before the create ended (since 2.4.4) |
 
 [When a create is refused](../sdk/programs-side-by-side.md#when-a-create-is-refused) lists the cases one by one.
 

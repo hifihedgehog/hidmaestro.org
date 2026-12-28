@@ -28,7 +28,7 @@ from the source. `scripts\pre-tag-validate.cmd` builds everything and then runs 
 .\test\regression\regression_battery.ps1 -Backend Usbip
 ```
 
-All 115 take 48 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.
+All 115 take 50 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.
 
 A scenario passes when its own checks do and no controller is left in Windows afterward. When one
 fails, the suite prints what is left, and `%TEMP%\HIDMaestro\teardown_diag.log` has every step of

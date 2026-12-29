@@ -191,23 +191,20 @@ Its devices are left asking for a restart. A new version needs no removal at all
 
 ## How long it takes
 
-Medians of HIDMaestro 2.4.4 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D:
+Medians of HIDMaestro 2.4.5 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D:
 
 | Controller | Create | Dispose |
 |---|---:|---:|
-| DualShock 4 | 132 ms | 118 ms |
-| Xbox 360 | 191 ms | 140 ms |
-| DualSense with its speakers, over USB/IP | 4.8 ms | 73.9 ms |
-| GameCube adapter, over USB/IP | 4.1 ms | 74.9 ms |
-
-The first two took about twice as long in 2.4.3, 232 and 208 ms for the DualShock 4 and 381 and 282 ms for
-the Xbox 360 controller.
+| DualShock 4 | 145 ms | 116 ms |
+| Xbox 360 | 224 ms | 139 ms |
+| DualSense with its speakers, over USB/IP | 6.1 ms | 72.2 ms |
+| GameCube adapter, over USB/IP | 4.8 ms | 73.2 ms |
 
 The two USB devices return before Windows has set them up. The measurement removes them at once, and
 `Dispose` then waits 60 ms before it plugs the device out. A USB/IP device that Windows has set up is
 plugged out once Windows has been quiet for 3 ms.
 
-A program had its first controller 467 ms after it started. The
+A program had its first controller 530 ms after it started. The
 [performance page](https://hidmaestro.org/performance.html) compares each release with the one before.
 
 ---

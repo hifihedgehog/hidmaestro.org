@@ -3,7 +3,7 @@
     python tools/build_perf.py
 
 _perf.json holds the published comparisons: each one is a release beside the
-one before it, both builds measured in one session. Through 2.1.0 and for 2.4.4
+one before it, both builds measured in one session. Through 2.1.0 and from 2.4.4 on
 that was on the Lenovo Legion Pro 7, from 2.3.0 to 2.4.2 on a desktop PC. A line of a
 chart multiplies the steps of its path from 1.12.0 on, so each ratio comes
 from one session and values of two sessions never meet in one ratio. A step
@@ -222,7 +222,7 @@ def groups():
 
 MEASURED = [
     ("One session for each pair",
-     "Two releases run in turn on one PC, with diagnostic logging off. Through 2.1.0 and for 2.4.4 that was a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D, "
+     "Two releases run in turn on one PC, with diagnostic logging off. Through 2.1.0 and from 2.4.4 on that was a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D, "
      "from 2.3.0 to 2.4.2 a desktop PC with a Ryzen 9 9950X3D. 2.0.3, 2.2.0 and 2.4.3 have no comparison of their own."),
     ("How a line is made",
      "Each line starts at 100% in 1.12.0 and multiplies the steps after it. A step is the ratio of two medians from one session. "

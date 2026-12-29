@@ -420,6 +420,27 @@ Controller of 2026. Only the USB/IP driver can read such a file.
 A profile can have 64 answers of up to 64 bytes. A report without an answer fails, as it does on a
 real device.
 
+### The pool of a force feedback device
+
+An entry for the PID Pool report says how many [force feedback](../sdk/force-feedback.md) effects the
+device holds, since 2.4.5. HIDMaestro publishes it as the pool when it creates the controller, and
+`PublishPidPool` can replace it later. `sidewinder-force-feedback-2` has the answer of the real stick:
+
+```json
+"featureStubs": {
+  "reports": [
+    { "id": "0x13", "size": 5, "data": "1346050F03" }
+  ]
+}
+```
+
+The 5 bytes are the report ID, the RAM size with its low byte first, here 1,350, the number of effects,
+here 15, and two flags: 1 when the device manages the pool, and 2 when effects can share their
+parameters. The RAM size is 32,767 at most. The number of effects is 40 at most, and no more than the
+descriptor's block load report can count. The entry takes `id`, `size`, `data` and `comment` alone.
+Without one, the pool has 40 effects in 32,767 bytes. The other force feedback reports take no entry,
+because the driver answers them.
+
 ---
 
 ## Whole USB devices
@@ -507,4 +528,4 @@ They need no build of the SDK.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

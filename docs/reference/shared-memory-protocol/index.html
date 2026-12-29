@@ -1515,6 +1515,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Force feedback section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-state-reaches-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a state reaches the game
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1967,6 +1984,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Force feedback section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-state-reaches-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a state reaches the game
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2080,9 +2114,9 @@ use HIDMaestro, so take the names from <code>HMController.<wbr/>SectionNames</co
 </tr>
 <tr>
 <td><code class="pf-long">Global\<wbr/>HIDMaestro<wbr/>PidState&lt;N&gt;</code></td>
-<td>40</td>
+<td>108</td>
 <td>Both</td>
-<td>Force feedback state. Made by the first <code>PublishPidPool</code></td>
+<td>Force feedback state. Made with a controller whose descriptor has a block load or pool report, or by the first <code>PublishPidPool</code></td>
 </tr>
 <tr>
 <td><code class="pf-long">Global\<wbr/>HIDMaestro<wbr/>Input<wbr/>Ack&lt;N&gt;</code></td>
@@ -2122,7 +2156,7 @@ use HIDMaestro, so take the names from <code>HMController.<wbr/>SectionNames</co
 <tr>
 <td><code class="pf-long">Global\<wbr/>HIDMaestro<wbr/>Input<wbr/>Event&lt;N&gt;</code></td>
 <td>SDK</td>
-<td>A new input report, while the driver’s worker waits for one</td>
+<td>A new input report, while the driver’s worker waits for one, or a new force feedback state</td>
 </tr>
 <tr>
 <td><code class="pf-long">Global\<wbr/>HIDMaestro<wbr/>Companion<wbr/>Input<wbr/>Event&lt;N&gt;</code></td>
@@ -2264,7 +2298,8 @@ driver has acknowledged one before it writes the next.</p>
 <hr/>
 <h2 id="output-section">Output section<a class="headerlink" href="#output-section" title="Permanent link">¶</a></h2>
 <p>A ring of 64 slots, <code>HIDMAESTRO_<wbr/>SHARED_<wbr/>OUTPUT</code>. It begins with <code>Head</code>, the number of reports ever
-written, and four reserved bytes. Each slot has 264 bytes:</p>
+written, and <code>ReaderNext</code>, the number of the report the reader takes next, 0 for no reader. Each slot
+has 264 bytes:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--short pf-table--rows" data-long="" style='--c2:"Field";--c3:"Content"'>
 <thead>
 <tr>
@@ -2335,7 +2370,11 @@ written, and four reserved bytes. Each slot has 264 bytes:</p>
 <p>The driver and the companion both write to the ring, from two processes. Each takes its number with
 <code>InterlockedIncrement</code> on <code>Head</code>, fills slot <code>(number - 1) % 64</code>, and writes <code>SeqNo</code> last. The reader
 checks <code>SeqNo</code> before and after its copy, so it never sees a half-written report. The SDK’s reader
-thread wakes with each report. Only a handler that blocks for more than 64 reports loses the oldest.</p>
+thread wakes with each report and then writes the number of the next one into <code>ReaderNext</code>.</p>
+<p>A handler that blocks for more than 64 reports loses the oldest. On a device with DirectInput force
+feedback none is lost, because the driver keeps the game’s next report waiting while all 64 are unread.
+It waits for 500 ms at most when the reader takes nothing. SDKs before 2.4.5 leave <code>ReaderNext</code> at 0,
+and for them the driver does not wait.</p>
 <p>The drivers do not interpret the bytes. <a href="../../sdk/output-passthrough/">Output passthrough</a> shows how
 your program receives them.</p>
 <hr/>
@@ -2360,7 +2399,7 @@ methods in your program.</p>
 <tr>
 <td>4</td>
 <td><code>PidEnabled</code></td>
-<td>0 until the first <code>PublishPidPool</code></td>
+<td>1 once there is a pool, which a controller with force feedback has from its creation</td>
 </tr>
 <tr>
 <td>8</td>
@@ -2370,17 +2409,17 @@ methods in your program.</p>
 <tr>
 <td>12</td>
 <td><code>Pool_RAMPoolSize</code>, <code class="pf-long">Pool_<wbr/>MaxSimultaneous<wbr/>Effects</code>, <code>Pool_<wbr/>MemoryManagement</code></td>
-<td>What <code>PublishPidPool</code> was given</td>
+<td>At first the pool of the <a href="../../profiles/report-formats/#the-pool-of-a-force-feedback-device">profile</a>, or 32767, 40 and both flags. Then what <code>PublishPidPool</code> was given, with a size of 32767 at most</td>
 </tr>
 <tr>
 <td>16</td>
 <td><code>State_<wbr/>EffectBlockIndex</code>, <code>State_Flags</code></td>
-<td>What <code>PublishPidState</code> was given</td>
+<td>No effect, motors on and with power at first, then what <code>PublishPidState</code> was given</td>
 </tr>
 <tr>
 <td>20</td>
 <td><code>EbiAllocBitmap</code></td>
-<td>One bit for each effect in use, up to 32</td>
+<td>One bit for each effect in use, the numbers 1 to 32</td>
 </tr>
 <tr>
 <td>24</td>
@@ -2392,14 +2431,59 @@ methods in your program.</p>
 <td>Six report IDs</td>
 <td>Pool, state, block load, new effect, block free and device control, from the profile’s descriptor. 0 is the usual number</td>
 </tr>
+<tr>
+<td>34</td>
+<td><code>Block<wbr/>Load<wbr/>IndexMax</code></td>
+<td>The highest effect number the block load report can carry. 0 when the descriptor has no such report</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>State<wbr/>Report<wbr/>AtReset</code></td>
+<td>1 when the descriptor has a state input report that can go out without an effect’s number. The driver then sends the state after a reset</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>EbiAlloc<wbr/>Bitmap<wbr/>High</code></td>
+<td>The effects 33 to 40, as at offset 20</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>StateReportCount</code></td>
+<td>Goes up with each state the SDK leaves for the driver to send</td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>StateWaiting[8]</code></td>
+<td>256 bits, one for each effect number: this effect’s state waits for a read. Bit 0 is the state of the device alone</td>
+</tr>
+<tr>
+<td>76</td>
+<td><code>StatePlaying[8]</code></td>
+<td>256 bits in the same order: this effect is playing</td>
+</tr>
 </tbody>
 </table></div>
+<p>The section had 40 bytes through 2.4.4. The fields from offset 34 on are new in 2.4.5.</p>
 <p>While <code>PidEnabled</code> is 0, the driver answers a game’s question for the pool with
 <code>STATUS_NO_SUCH_DEVICE</code>. DirectInput then lists the controller without force feedback.</p>
 <p>The driver chooses the effect’s number itself. A game creates an effect with one call and asks for its
 number with the next, too soon for a round trip to your program. A Block Free report or a device reset
-frees numbers when it arrives by <code>HidD_SetOutputReport</code> or <code>HidD_SetFeature</code>. One that arrives by
-<code>WriteFile</code> is passed on to your program and frees nothing.</p>
+frees numbers in whichever way it arrives, by <code>WriteFile</code>, as DirectInput sends it, by
+<code>HidD_SetOutputReport</code> or by <code>HidD_SetFeature</code>. When no number is free, the answer is 2 with the number
+after the last one, which no effect has.</p>
+<h3 id="how-a-state-reaches-the-game">How a state reaches the game<a class="headerlink" href="#how-a-state-reaches-the-game" title="Permanent link">¶</a></h3>
+<p><code>PublishPidState</code> writes the two fields at offset 16, sets or clears the effect’s bit in
+<code>StatePlaying</code>, sets its bit in <code>StateWaiting</code> and raises <code>StateReportCount</code>, all between the odd and
+the even <code>SeqNo</code>. Then it signals the input event.</p>
+<p>For each state it sends, the driver clears the bit in <code>StateWaiting</code> first and then reads the newest
+flags. It makes the state input report from the effect’s number, its bit in <code>StatePlaying</code> and the
+flags of the device. So one state waits for each effect while nothing reads the controller, and it is
+the newest one. When a state and an input report both wait, they take turns. After each state the
+search goes on behind its number, so no effect holds up another.</p>
+<p>A device reset clears <code>StatePlaying</code> and takes back every state that waits. With <code>StateReportAtReset</code>
+the driver then sets bit 0 of <code>StateWaiting</code>, and the state after the reset goes out.</p>
+<p>On the USB/IP driver the SDK is the device itself. It keeps the states that wait in its own memory and
+does not read the last three fields.</p>
 <hr/>
 <h2 id="acknowledgement-and-wide-frames">Acknowledgement and wide frames<a class="headerlink" href="#acknowledgement-and-wide-frames" title="Permanent link">¶</a></h2>
 <p><code>Global\<wbr/>HIDMaestroInputAck&lt;N&gt;</code> tells the SDK what Windows has read:</p>
@@ -2636,7 +2720,7 @@ time <code>CreateController</code> returns.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

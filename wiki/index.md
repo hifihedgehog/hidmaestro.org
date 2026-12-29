@@ -89,4 +89,4 @@ title: Home
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

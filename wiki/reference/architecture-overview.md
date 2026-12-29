@@ -176,7 +176,7 @@ HIDMaestro/
     HIDMaestroProfileExtractor/
     HIDMaestroProfileCheck/
     HIDMaestroUninstall/
-  test/                         the test program, 115 scenarios and their probes
+  test/                         the test program, 116 scenarios and their probes
   example/SdkDemo/              a small program with one controller
   scripts/                      building and checking
   docs/                         design notes and investigations
@@ -186,4 +186,4 @@ HIDMaestro/
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

@@ -32,10 +32,11 @@ A controller begins with one of two calls:
 | Call | Use it for |
 |---|---|
 | `Gamepad()` | Anything held like a gamepad |
-| `Joystick()` | Wheels, flight sticks, pedals, and everything with [force feedback](force-feedback.md) |
+| `Joystick()` | Wheels, flight sticks and pedals |
 
 Games and browsers treat the two differently. DirectInput lists them as different kinds of
-device, and a browser gives its standard button layout to a gamepad only.
+device, and a browser gives its standard button layout to a gamepad only. Both can have
+[force feedback](force-feedback.md).
 
 Other devices are complete in one call. Each writes its whole collection, and one builder can
 hold several of them with a report ID each:
@@ -167,16 +168,21 @@ more.
 ## Force feedback
 
 ```csharp
-.Joystick()
+.Joystick()                 // or .Gamepad()
 // sticks, buttons and hats
 .AddPidFfbBlock()
 ```
 
-This adds the reports of HID PID 1.0. It throws on a gamepad collection, because DirectInput's
-force feedback works with a joystick. When the descriptor has no report ID yet, the call
-gives the input report ID `0x01`. It declares one feature report. Do not add others to the
-same collection. [Force feedback](force-feedback.md) lists the reports and the calls that go
-with them.
+This adds the reports of HID PID 1.0, and games see force feedback as soon as the controller
+exists. When the descriptor has no report ID yet, the call gives the input report ID `0x01`.
+It also gives X and Y an entry each, so that DirectInput lists X first. The input report itself
+stays the same.
+
+The call can stand anywhere after `Joystick()` or `Gamepad()`, and the descriptor is the same byte
+for byte. The builder keeps these reports behind every stick, button and hat, also behind those you
+add later. Through 2.4.4 a control added after the call never moved. A second call changes nothing.
+
+[Force feedback](force-feedback.md) lists the reports and the calls that go with them.
 
 `HidDescriptorBuilder.MinimumViablePidFfbBlock` holds the same bytes, for tests that compare.
 
@@ -190,6 +196,12 @@ of the report, so set `InputReportSize` yourself when they add input.
 
 It does follow the usage page through them. A stick added after raw bytes lands on the right
 page, whatever page the raw bytes ended on.
+
+With `AddPidFfbBlock` three more rules hold:
+
+- Raw bytes that you add after the block stand in front of its reports, as a stick or a button does. Bytes that have a report ID, or that end the controller's collection, stand behind it. They have to state their own sizes, counts and ranges, since the block's last ones are in effect there.
+- When raw bytes behind the block begin a report of their own, the controls you add later belong to that report.
+- When your raw bytes hold a block load or a pool report, or another feature report `0x12` or `0x13`, the block leaves out its own block load, pool and state.
 
 ---
 
@@ -233,8 +245,6 @@ var profile = new HMProfileBuilder()
 
 using var stick = ctx.CreateController(profile);
 
-stick.PublishPidPool(ramPoolSize: 0x0400, simultaneousEffectsMax: 16,
-                     deviceManagedPool: false, sharedParameterBlocks: false);
 stick.OutputReceived += (_, packet) => SendToHardware(packet);
 
 stick.SubmitState(new HMGamepadState { HatDegrees = 22.5f });
@@ -251,7 +261,7 @@ stick.SubmitState(new HMGamepadState { HatDegrees = 22.5f });
 | `AddTrigger` | Sizes that are not a multiple of 8, and a trigger with no axis left |
 | `AddAxis` | Sizes that are not a multiple of 8 |
 | `AddHat` | Fewer than 4 positions |
-| `AddPidFfbBlock` | A gamepad collection |
+| `AddPidFfbBlock` | A call before `Gamepad` or `Joystick` |
 | `Mouse`, `Keyboard` and the other complete devices | Counts out of range, a report ID used twice, and a second device without a report ID |
 
 The formats come from three documents of the
@@ -261,4 +271,4 @@ HID Usage Tables and HID PID 1.0. More patterns are in
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

@@ -117,7 +117,8 @@ range, arrive as `HidOutput` with their report ID.
 
 ## In your handler
 
-Handlers run on the SDK's reader thread for that controller, not on your window's thread.
+Handlers run on the SDK's reader thread for that controller, not on your window's thread. The thread
+runs at `ThreadPriority.Highest`, so that it gets its turn while a game keeps every processor busy.
 Several events in a row are normal: the reader wakes for each packet and takes all that are
 there.
 
@@ -125,8 +126,9 @@ there.
 before you hand it to another thread.
 
 Return quickly. The driver holds the last 64 packets of up to 256 bytes, and a handler that
-stalls while a game sends more loses the oldest. Put the packet in a queue and do the slow
-part elsewhere:
+stalls while a game sends more loses the oldest. With DirectInput force feedback the game waits
+for the handler instead, for 500 ms at most. Put the packet in a queue and do the slow part
+elsewhere:
 
 ```csharp
 controller.OutputReceived += (sender, packet) =>
@@ -211,4 +213,4 @@ has the layout, [UMDF2 driver internals](../reference/umdf2-driver-internals.md)
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

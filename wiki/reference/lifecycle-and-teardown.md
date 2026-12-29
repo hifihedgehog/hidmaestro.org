@@ -225,4 +225,4 @@ A program had its first controller 467 ms after it started. The
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

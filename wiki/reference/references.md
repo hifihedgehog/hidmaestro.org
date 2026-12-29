@@ -50,7 +50,7 @@ that DLL and from `xusb22.sys`, and the [XInput companion](xusb-companion.md) pa
 |---|---|
 | [GameInput](https://learn.microsoft.com/gaming/gdk/docs/features/common/input/overviews/input-overview), [Windows.Gaming.Input](https://learn.microsoft.com/uwp/api/windows.gaming.input), [DirectInput](https://learn.microsoft.com/previous-versions/windows/desktop/ee416842(v=vs.85)) | What [each API](cross-api-coverage.md) reads from a controller |
 | [RAWMOUSE](https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawmouse) | Five buttons, absolute pointers and merged moves of a [virtual mouse](../sdk/keyboards-and-mice.md) |
-| [HIDAPI](https://github.com/libusb/hidapi) | How it tells USB from Bluetooth, and how a descriptor is rebuilt from Windows' parsed form, which the [profile extractor](../profiles/profile-extractor.md) does the same way |
+| [HIDAPI](https://github.com/libusb/hidapi) | How it tells USB from Bluetooth, and, with Chromium's code, the layout of the table that Windows makes of a descriptor. The [profile extractor](../profiles/profile-extractor.md) rebuilds a descriptor from that table |
 | [SDL](https://github.com/libsdl-org/SDL) and its [controller database](https://github.com/mdqinc/SDL_GameControllerDB) | Start sequences, reports and sensor scales that a virtual controller has to answer, and the order of buttons |
 | [Chromium's gamepad code](https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/), the [Gamepad API](https://www.w3.org/TR/gamepad/) and [WebHID](https://wicg.github.io/webhid/) | What a web page sees |
 | [libusb](https://github.com/libusb/libusb) | How a program opens a device on WinUSB |
@@ -97,4 +97,4 @@ version.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

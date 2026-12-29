@@ -148,4 +148,4 @@ HIDMaestro writes no log by default. Two environment variables turn one on, both
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

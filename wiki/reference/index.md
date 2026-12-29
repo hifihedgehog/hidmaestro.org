@@ -43,7 +43,7 @@
 - **[Build and release](build-and-release.md)**
   From the source to the release ZIP, for x64 and ARM64.
 - **[Testing and verification](testing-and-verification.md)**
-  The 115 scenarios, and how to run them.
+  The 116 scenarios, and how to run them.
 - **[References](references.md)**
   The specifications, documents and projects that the facts in these pages come from.
 
@@ -51,4 +51,4 @@
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

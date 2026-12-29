@@ -162,6 +162,16 @@ Axes and buttons that a device lacks are left out without an error.
 Controllers place their sticks on different axes. Set them through `HMGamepadStateHelpers.StandardAxes`, or
 through the axes that `HMProfile.Sticks` and `HMProfile.Triggers` name.
 
+### The sticks of an extracted profile stay in a corner
+
+The profile was read with 2.4.4 or older, which could write the range of a stick wrong. Read the device
+again with the [profile extractor](profiles/profile-extractor.md).
+
+### A control of a force feedback stick never moves
+
+It was added after `AddPidFfbBlock` with 2.4.4 or older. Build the descriptor again. Since 2.4.5 the
+order of the calls does not matter.
+
 ### A hat has only eight directions
 
 `Hat` knows eight. Set `HatDegrees`, `HatHundredths` or `HatRaw` for more
@@ -191,11 +201,18 @@ An exception in a handler is caught, so that it cannot stop the others. Turn on 
 
 ### Force feedback effects do not play
 
-- `PublishPidPool` was not called. Until then a game sees a device without force feedback.
-- The profile is a gamepad. DirectInput's force feedback works with a joystick.
-- A descriptor of your own names no PID usage page, or declares more than one feature report.
+- The profile has no force feedback reports. `AddPidFfbBlock` writes them, and of the catalog's profiles `sidewinder-force-feedback-2` has them.
+- A descriptor of your own names no PID usage page, or leaves out the block load report. Windows then numbers the effects itself, and the reports with their strengths carry the number 0.
+- The game makes more effects than the pool holds. That is 40, or 15 on `sidewinder-force-feedback-2`, or the number your program gave `PublishPidPool`.
+- Your program gives a report to the effect made last. Go by the first byte of the report, which is the effect's number.
 
 [Force feedback](sdk/force-feedback.md) shows a complete one.
+
+### A game thinks an effect still plays
+
+Your program has to say when an effect has ended. Call `PublishPidState` with the effect's number and
+without `EffectPlaying`, when the game stops the effect and when its time has run out
+([Force feedback](sdk/force-feedback.md#publishpidstate-tells-the-game-that-an-effect-has-ended)).
 
 ---
 
@@ -247,4 +264,4 @@ A profile that is missing or wrong has
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

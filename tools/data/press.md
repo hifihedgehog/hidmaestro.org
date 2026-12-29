@@ -3,7 +3,7 @@ tools/build_press.py writes all three. At a release, change the date, the
 second half of the news, the first rows of Releases and the row "Tested with".
 
 # Top
-date: 2026-12-27
+date: 2026-12-28
 title: HIDMaestro 2.4
 lede: The free SDK for controllers that do not exist and that Windows takes for real. This page has the texts, pictures and facts for your story.
 
@@ -16,11 +16,11 @@ HIDMaestro is a free C# SDK. A Windows program creates game controllers with it 
 
 ## Fingers, gestures | and a pen.
 picture: touch
-Version 2.4 brings touchscreens, precision touchpads and pens to HIDMaestro. A virtual touchpad answers what Windows asks before it turns gestures on, a touchscreen takes up to 20 fingers in one report, and a pen has its pressure, its tilt and its buttons. It came out on November 25, 2026. HIDMaestro has since learned every form in which a game writes to a DualSense over Bluetooth, and Xbox controllers carry the names that Windows gives the real ones. Since December 24, 2026 a virtual mouse delivers its clicks while somebody types. The newest build is 2.4.4 of December 27.
+Version 2.4 brings touchscreens, precision touchpads and pens to HIDMaestro. A virtual touchpad answers what Windows asks before it turns gestures on, a touchscreen takes up to 20 fingers in one report, and a pen has its pressure, its tilt and its buttons. It came out on November 25, 2026. HIDMaestro has since learned every form in which a game writes to a DualSense over Bluetooth, and Xbox controllers carry the names that Windows gives the real ones. Since December 24, 2026 a virtual mouse delivers its clicks while somebody types. The newest build is 2.4.5 of December 28.
 [Release notes](https://github.com/hifihedgehog/HIDMaestro/releases) [Touch and pen in the documentation](/docs/sdk/touch-and-pen/)
 
 # Pictures
-The devices are renderings. The names, the numbers and the seats in the chart are those of HIDMaestro 2.4.4.
+The devices are renderings. The names, the numbers and the seats in the chart are those of HIDMaestro 2.4.5.
 
 - hidmaestro-dualsense | Half drawn, half real | A DualSense at the moment its profile becomes a device. | A DualSense whose left half is drawn in thin lines of light and whose right half is solid, with a glowing seam between them
 =
@@ -46,7 +46,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 # Facts
 
 ## HIDMaestro {version}
-| Version | {version} | December 27, 2026 |
+| Version | {version} | December 28, 2026 |
 | Price | Free | No paid version, no account, no telemetry |
 | License | MIT | Commercial products may ship it |
 | Runs on | Windows 10 and 11 on x64, Windows 11 on ARM64 | |
@@ -62,6 +62,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 | Download | {size} | A ZIP for x64 and one for ARM64. The DLL alone has {dll} |
 
 ## The 2.4 releases
+| 2.4.5 | December 28, 2026 | In a DirectInput game each force on a virtual controller has its own number, a game can hold 40 of them at once and learns when one has ended, and gamepads take force feedback as well as joysticks |
 | 2.4.4 | December 27, 2026 | The pedals of 16 wheels and the throttles of five flight sticks read as on the real devices, controls are on the real devices' axes, the triggers of the Xbox 360 pads move their shared DirectInput axis as Windows' own driver does, and every profile reads under the same names and IDs on both drivers |
 | 2.4.3 | December 24, 2026 | Virtual mice keep their clicks while somebody types. The virtual Switch 2 Pro sends its motion in the report that Steam's client of December 21 reads |
 | 2.4.2 | November 30, 2026 | Every form in which a game writes to a DualSense over Bluetooth reaches the program decoded |
@@ -71,7 +72,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 ## Behind it
 | On GitHub | Since April 2026 | [github.com/hifihedgehog/HIDMaestro](https://github.com/hifihedgehog/HIDMaestro) |
 | Used by | {projects} public projects | PadForge, foundation-sunshine, Vibepollo, Sunshine Control Panel, Kitsune Input, HHL Gamepad WLAN and JoystickGremlinEx are among them. [The whole list](/specs.html#adopters) |
-| Tested with | {scenarios} scenarios | 2.4.4 passed all 115 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D. On a Microsoft Surface Pro with a Snapdragon X2 Plus it passed 111 and skipped 4 |
+| Tested with | {scenarios} scenarios | 2.4.5 passed all 116 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D. On a Microsoft Surface Pro with a Snapdragon X2 Plus it passed 112 and skipped 4 |
 | Timed | 20 paths, release by release | 18 of them take less time in 2.4.4 than in 1.12.0. The other two take 1% and 9% more. [Performance](/performance.html) |
 
 ## What it does not do

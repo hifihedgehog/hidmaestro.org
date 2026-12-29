@@ -144,7 +144,7 @@ A key you leave out answers as a wired gamepad does.
 |---|---|
 | `deviceModelFrom` | The model whose answers and commands this profile takes, such as `"sony-dualsense"` ([Device models](report-formats.md#device-models)) |
 | `deviceModel` | `"none"` takes no model at all |
-| `featureStubs`, `valueSources` | The answers the device gives to feature requests, and where their changing parts come from ([Report formats](report-formats.md#answers-to-feature-requests)) |
+| `featureStubs`, `valueSources` | The answers the device gives to feature requests, and where their changing parts come from. On a force feedback device, an entry for the PID Pool report gives the pool it starts with ([Report formats](report-formats.md#answers-to-feature-requests)) |
 | `protocol` | The commands the device understands and its replies ([Report formats](report-formats.md#commands-and-replies)) |
 | `sixaxisCompatible` | `true` for a DualShock 3 in the form that PCSX2 and RPCS3 read |
 
@@ -314,4 +314,4 @@ and 4 connect through a wireless receiver. [Every profile](catalog.md) lists the
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

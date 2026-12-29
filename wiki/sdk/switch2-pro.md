@@ -151,4 +151,4 @@ A real Switch 2 Pro Controller has not been run beside it. The probe is
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

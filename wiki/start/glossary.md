@@ -31,8 +31,8 @@
 | **Usage** | The number that says what a value is, such as "X axis" or "brake". Usages are grouped in pages |
 | **Collection** | A group inside a descriptor. Windows lists each top-level one as a device of its own |
 | **HID PID** | Physical Interface Device, the part of HID that covers force feedback |
-| **Effect block index** | The number a force feedback device gives an effect that a game makes |
-| **Preparsed data** | Windows' own form of a descriptor. The [profile extractor](../profiles/profile-extractor.md) rebuilds the descriptor from it |
+| **Effect block index** | The number a force feedback device gives an effect that a game makes, from 1 to 40 on a HIDMaestro controller. Every report about the effect starts with it |
+| **Preparsed data** | The table Windows makes of a descriptor, with its collections and fields in their order. The [profile extractor](../profiles/profile-extractor.md) rebuilds the descriptor from it |
 | **Vx, Vy** | Two axes on which three Xbox 360 gamepads on HIDMaestro's own driver report each trigger alone. DirectInput counts them, but the joystick state a game reads has no place for them, so the game gets the one trigger axis of a real Xbox controller. SDL's raw input driver reads the triggers there |
 
 ---
@@ -96,8 +96,8 @@
 | **Trusted publisher** | A list in Windows of signers whose drivers install without a question. HIDMaestro adds a certificate that it makes on each computer ([Driver install and signing](../reference/driver-install-and-signing.md)) |
 | **NativeAOT** | A way to publish a .NET program as a single native file. HIDMaestro works in one |
 | **Seqlock** | A counter that lets one side write shared memory while another reads it, without waiting for each other |
-| **Battery** | The 115 test scenarios that every release has to pass ([Testing and verification](../reference/testing-and-verification.md)) |
+| **Battery** | The 116 test scenarios that every release has to pass ([Testing and verification](../reference/testing-and-verification.md)) |
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

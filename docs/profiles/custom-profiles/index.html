@@ -2217,9 +2217,12 @@ every frame:</p>
 <p>An axis the profile does not have is ignored, so one mapping window can serve every device.
 <code>profile.AvailableAxes</code> lists the ones it has.</p>
 <h3 id="force-feedback">Force feedback<a class="headerlink" href="#force-feedback" title="Permanent link">¶</a></h3>
-<p>Add <code>AddPidFfbBlock()</code> to a joystick descriptor and call <code>PublishPidPool</code> once after the
-create. DirectInput games then send their effects to your program.
+<p>Add <code>AddPidFfbBlock()</code> to a joystick or gamepad descriptor, before or after its sticks and buttons.
+DirectInput games then send their effects to your program, each with its number, and your program
+tells the game with <code>PublishPidState</code> when one has ended.
 <a href="../../sdk/force-feedback/">Force feedback</a> has a complete stick to copy.</p>
+<p>A profile saved with 2.4.4 or older needs no change. The library adds the reports its descriptor
+lacks when it loads the file.</p>
 <hr/>
 <h2 id="take-a-devices-identity">Take a device’s identity<a class="headerlink" href="#take-a-devices-identity" title="Permanent link">¶</a></h2>
 <p>Games, Steam and SDL look a controller up by its vendor and product ID. A profile with the
@@ -2233,7 +2236,8 @@ right IDs gets the layout, the icons and the settings they keep for that device.
 </code></pre></div>
 <p>The copy has the device’s IDs, its names, its report format and, since 2.4.4, its version
 number. The <a href="../profile-extractor/">profile extractor</a> does the same in a window and saves the
-profile as a file.</p>
+profile as a file. Read a device again when its profile comes from 2.4.4 or older, because the
+report format could differ from the device’s in those releases.</p>
 <h3 id="from-a-descriptor-on-file">From a descriptor on file<a class="headerlink" href="#from-a-descriptor-on-file" title="Permanent link">¶</a></h3>
 <div class="language-csharp highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">wheel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HMProfileBuilder</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">Id</span><span class="p">(</span><span class="s">"my-wheel"</span><span class="p">).</span><span class="n">Name</span><span class="p">(</span><span class="s">"The wheel's name"</span><span class="p">).</span><span class="n">Vendor</span><span class="p">(</span><span class="s">"Its maker"</span><span class="p">)</span>
@@ -2321,7 +2325,7 @@ swaps it with catalog profiles, and S23 runs it beside four others.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

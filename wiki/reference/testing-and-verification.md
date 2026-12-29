@@ -1,6 +1,6 @@
 # Testing and verification
 
-*The 115 scenarios every release has to pass, how to run them, and a script that checks one running controller.*
+*The 116 scenarios every release has to pass, how to run them, and a script that checks one running controller.*
 
 Every release passes the same suite of scenarios on real computers, with the files that go into its
 ZIP. Most of them create controllers and read them back the way games do. The others compare the
@@ -28,7 +28,7 @@ from the source. `scripts\pre-tag-validate.cmd` builds everything and then runs 
 .\test\regression\regression_battery.ps1 -Backend Usbip
 ```
 
-All 115 take 50 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.
+All 116 take 52 minutes on a Lenovo Legion Pro 7. The exit code is 0 when all of them pass.
 
 A scenario passes when its own checks do and no controller is left in Windows afterward. When one
 fails, the suite prints what is left, and `%TEMP%\HIDMaestro\teardown_diag.log` has every step of
@@ -155,10 +155,11 @@ has every check of each scenario.
 
 | | What it does |
 |---|---|
-| S24 | The force feedback memory and the state a driver reports |
-| S25 | Effects made and freed in a burst on two controllers |
-| S26 | Force feedback through DirectInput |
-| S35 | A SideWinder force feedback stick |
+| S24 | The force feedback reports one at a time: the pool, the state, the numbers of new effects and a full pool |
+| S25 | The numbers 1 to 40, the 41st effect refused, numbers freed in three ways, a reset, and two controllers with numbers of their own |
+| S26 | A constant force from a DirectInput program, every report with its effect's number |
+| S35 | The SideWinder Force Feedback 2: its descriptor against the real stick's, its pool and the numbers of its effects |
+| S117 | A DirectInput game, 64-bit and 32-bit, on a joystick and a gamepad: every report arrives as it was sent, and the game learns when an effect has ended |
 | S85 | An exception in one of your event handlers stops nothing else |
 
 ### PlayStation controllers
@@ -278,8 +279,8 @@ has every check of each scenario.
 | S93 | The driver reads its settings on every way it can start |
 | S94 | Report programs computed in three ways, *no device* |
 | S95 | The protocol engine and the device clock, *no device* |
-| S96 | Catalog data against its sources, *no device* |
+| S96 | Catalog data against its sources, and the descriptors the profile extractor rebuilds against Windows' own parser, *no device* |
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

@@ -97,7 +97,7 @@ Tip, buttons, pressure and tilt, in the layout of Microsoft's sample pen. On a S
 What a game writes to a controller reaches your code as an event about 0.15 ms later: rumble, force feedback, trigger effects, lightbar and player lights, as raw bytes and as decoded values. Passing it on to a real controller is your program's part. See [Output](/docs/sdk/output-passthrough/).
 
 ## Force feedback wheels
-A DirectInput game talks to a wheel in HID PID 1.0, creates its effects there and waits for answers. HIDMaestro gives them, so the game finds a wheel with force feedback. See [Force feedback](/docs/sdk/force-feedback/).
+A DirectInput game talks to a wheel in HID PID 1.0, creates its effects there and waits for answers. HIDMaestro gives them, so the game finds a wheel with force feedback. It can hold 40 effects at once, each under its own number, and your program tells it when one has ended. Flight sticks and gamepads can have force feedback too. See [Force feedback](/docs/sdk/force-feedback/).
 
 ## Reports while nothing moves
 21 profiles repeat their last report at rest, because the real device does: a DualSense over Bluetooth every 1.25 ms, a DualShock 4 every 4 ms. All others cost no measurable processor time while they rest.
@@ -165,7 +165,7 @@ Windows 10 or 11 on x64, or Windows 11 on ARM64. .NET 10, a 64-bit program, and 
 # Tested {tested}
 
 ## {scenarios} scenarios
-They create, swap and remove controllers, kill programs in the middle, and read each device back through every API above. Version 2.4.4 passed all 115 on a Lenovo Legion Pro 7. On an ARM64 Surface Pro it passed 111 and skipped 4. See [Testing](/docs/reference/testing-and-verification/).
+They create, swap and remove controllers, kill programs in the middle, and read each device back through every API above. Version 2.4.5 passed all 116 on a Lenovo Legion Pro 7. On an ARM64 Surface Pro it passed 112 and skipped 4. See [Testing](/docs/reference/testing-and-verification/).
 
 ## Judged by the programs people use
 The Steam client has to claim each of Valve's controllers, and its firmware updater has to leave them alone. Dolphin's and Slippi's own code reads the GameCube adapter. A stock SDL has to bind each pad with the right one of its drivers.

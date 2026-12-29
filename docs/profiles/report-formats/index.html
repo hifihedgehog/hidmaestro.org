@@ -1346,6 +1346,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Answers to feature requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pool-of-a-force-feedback-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pool of a force feedback device
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2110,6 +2127,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Answers to feature requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pool-of-a-force-feedback-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pool of a force feedback device
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2852,6 +2886,22 @@ entry there names a file and a key, such as the firmware date that Steam keeps f
 Controller of 2026. Only the USB/IP driver can read such a file.</p>
 <p>A profile can have 64 answers of up to 64 bytes. A report without an answer fails, as it does on a
 real device.</p>
+<h3 id="the-pool-of-a-force-feedback-device">The pool of a force feedback device<a class="headerlink" href="#the-pool-of-a-force-feedback-device" title="Permanent link">¶</a></h3>
+<p>An entry for the PID Pool report says how many <a href="../../sdk/force-feedback/">force feedback</a> effects the
+device holds, since 2.4.5. HIDMaestro publishes it as the pool when it creates the controller, and
+<code>PublishPidPool</code> can replace it later. <code>sidewinder-force-feedback-2</code> has the answer of the real stick:</p>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"featureStubs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"reports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x13"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1346050F03"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The 5 bytes are the report ID, the RAM size with its low byte first, here 1,350, the number of effects,
+here 15, and two flags: 1 when the device manages the pool, and 2 when effects can share their
+parameters. The RAM size is 32,767 at most. The number of effects is 40 at most, and no more than the
+descriptor’s block load report can count. The entry takes <code>id</code>, <code>size</code>, <code>data</code> and <code>comment</code> alone.
+Without one, the pool has 40 effects in 32,767 bytes. The other force feedback reports take no entry,
+because the driver answers them.</p>
 <hr/>
 <h2 id="whole-usb-devices">Whole USB devices<a class="headerlink" href="#whole-usb-devices" title="Permanent link">¶</a></h2>
 <p><code>usbConfiguration</code> describes the USB device itself. The USB/IP driver works without it: it builds one
@@ -2985,7 +3035,7 @@ They need no build of the SDK.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

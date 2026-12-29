@@ -176,7 +176,7 @@ that no running program holds the controller ([How programs share a computer](co
 
 ## What is tested
 
-Four of the [115 scenarios](testing-and-verification.md) check the identity. S58 checks the values that
+Four of the [116 scenarios](testing-and-verification.md) check the identity. S58 checks the values that
 come from a key. S59 takes one controller of each kind through five lives and compares its paths,
 container ID, DirectInput GUID, SDL path and serial number. S108 reads every Bluetooth profile as
 hidapi and SDL do. S115 compares what five readers call each profile on each driver, and checks that
@@ -188,4 +188,4 @@ behind this page are in the repository.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

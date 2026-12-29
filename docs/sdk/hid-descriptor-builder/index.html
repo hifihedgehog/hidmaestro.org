@@ -2054,12 +2054,13 @@ with the report ID when there is one.</p>
 </tr>
 <tr>
 <td><code>Joystick()</code></td>
-<td>Wheels, flight sticks, pedals, and everything with <a href="../force-feedback/">force feedback</a></td>
+<td>Wheels, flight sticks and pedals</td>
 </tr>
 </tbody>
 </table></div>
 <p>Games and browsers treat the two differently. DirectInput lists them as different kinds of
-device, and a browser gives its standard button layout to a gamepad only.</p>
+device, and a browser gives its standard button layout to a gamepad only. Both can have
+<a href="../force-feedback/">force feedback</a>.</p>
 <p>Other devices are complete in one call. Each writes its whole collection, and one builder can
 hold several of them with a report ID each:</p>
 <div class="pf-table-frame"><table class="pf-table pf-table--3 pf-table--rows" data-long="2 3" style='--c2:"Device";--c3:"Page"'>
@@ -2235,15 +2236,18 @@ value outside its range means “not pressed”.</p>
 more.</p>
 <hr/>
 <h2 id="force-feedback">Force feedback<a class="headerlink" href="#force-feedback" title="Permanent link">¶</a></h2>
-<div class="language-csharp highlight"><pre><span></span><code><span class="p">.</span><span class="n">Joystick</span><span class="p">()</span>
+<div class="language-csharp highlight"><pre><span></span><code><span class="p">.</span><span class="n">Joystick</span><span class="p">()</span><span class="w">                 </span><span class="c1">// or .Gamepad()</span>
 <span class="c1">// sticks, buttons and hats</span>
 <span class="p">.</span><span class="n">AddPidFfbBlock</span><span class="p">()</span>
 </code></pre></div>
-<p>This adds the reports of HID PID 1.0. It throws on a gamepad collection, because DirectInput’s
-force feedback works with a joystick. When the descriptor has no report ID yet, the call
-gives the input report ID <code>0x01</code>. It declares one feature report. Do not add others to the
-same collection. <a href="../force-feedback/">Force feedback</a> lists the reports and the calls that go
-with them.</p>
+<p>This adds the reports of HID PID 1.0, and games see force feedback as soon as the controller
+exists. When the descriptor has no report ID yet, the call gives the input report ID <code>0x01</code>.
+It also gives X and Y an entry each, so that DirectInput lists X first. The input report itself
+stays the same.</p>
+<p>The call can stand anywhere after <code>Joystick()</code> or <code>Gamepad()</code>, and the descriptor is the same byte
+for byte. The builder keeps these reports behind every stick, button and hat, also behind those you
+add later. Through 2.4.4 a control added after the call never moved. A second call changes nothing.</p>
+<p><a href="../force-feedback/">Force feedback</a> lists the reports and the calls that go with them.</p>
 <p><code>HidDescriptorBuilder.<wbr/>Minimum<wbr/>Viable<wbr/>PidFfb<wbr/>Block</code> holds the same bytes, for tests that compare.</p>
 <hr/>
 <h2 id="raw-bytes">Raw bytes<a class="headerlink" href="#raw-bytes" title="Permanent link">¶</a></h2>
@@ -2252,6 +2256,12 @@ of a real device. The builder does not check them, and it does not count them in
 of the report, so set <code>InputReportSize</code> yourself when they add input.</p>
 <p>It does follow the usage page through them. A stick added after raw bytes lands on the right
 page, whatever page the raw bytes ended on.</p>
+<p>With <code>AddPidFfbBlock</code> three more rules hold:</p>
+<ul>
+<li>Raw bytes that you add after the block stand in front of its reports, as a stick or a button does. Bytes that have a report ID, or that end the controller’s collection, stand behind it. They have to state their own sizes, counts and ranges, since the block’s last ones are in effect there.</li>
+<li>When raw bytes behind the block begin a report of their own, the controls you add later belong to that report.</li>
+<li>When your raw bytes hold a block load or a pool report, or another feature report <code>0x12</code> or <code>0x13</code>, the block leaves out its own block load, pool and state.</li>
+</ul>
 <hr/>
 <h2 id="the-finished-descriptor">The finished descriptor<a class="headerlink" href="#the-finished-descriptor" title="Permanent link">¶</a></h2>
 <div class="language-csharp highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="nf">Build</span><span class="p">();</span>
@@ -2286,8 +2296,6 @@ one’s report. <code>FromDescriptorBuilder</code> calls all of this for you.</p
 
 <span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">stick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="n">CreateController</span><span class="p">(</span><span class="n">profile</span><span class="p">);</span>
 
-<span class="n">stick</span><span class="p">.</span><span class="n">PublishPidPool</span><span class="p">(</span><span class="n">ramPoolSize</span><span class="p">:</span><span class="w"> </span><span class="mh">0x0400</span><span class="p">,</span><span class="w"> </span><span class="n">simultaneousEffectsMax</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
-<span class="w">                     </span><span class="n">deviceManagedPool</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="n">sharedParameterBlocks</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">);</span>
 <span class="n">stick</span><span class="p">.</span><span class="n">OutputReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">packet</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">SendToHardware</span><span class="p">(</span><span class="n">packet</span><span class="p">);</span>
 
 <span class="n">stick</span><span class="p">.</span><span class="n">SubmitState</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HMGamepadState</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">HatDegrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">22.5f</span><span class="w"> </span><span class="p">});</span>
@@ -2324,7 +2332,7 @@ one’s report. <code>FromDescriptorBuilder</code> calls all of this for you.</p
 </tr>
 <tr>
 <td><code>AddPidFfbBlock</code></td>
-<td>A gamepad collection</td>
+<td>A call before <code>Gamepad</code> or <code>Joystick</code></td>
 </tr>
 <tr>
 <td><code>Mouse</code>, <code>Keyboard</code> and the other complete devices</td>
@@ -2356,7 +2364,7 @@ HID Usage Tables and HID PID 1.0. More patterns are in
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

@@ -19,7 +19,7 @@ use HIDMaestro, so take the names from `HMController.SectionNames` or build them
 |---|---|---|---|
 | `Global\HIDMaestroInput<N>` | 362 | SDK | The newest input report |
 | `Global\HIDMaestroOutput<N>` | 16,904 | Drivers | The last 64 output reports |
-| `Global\HIDMaestroPidState<N>` | 40 | Both | Force feedback state. Made by the first `PublishPidPool` |
+| `Global\HIDMaestroPidState<N>` | 108 | Both | Force feedback state. Made with a controller whose descriptor has a block load or pool report, or by the first `PublishPidPool` |
 | `Global\HIDMaestroInputAck<N>` | 688 | Both | What Windows has read, and the reports that let go of held keys |
 | `Global\HIDMaestroWideFrames<N>` | 33,936 | SDK | Reports longer than 80 bytes |
 | `Global\HIDMaestroVersion<N>` | 64 | Both | Versions, protocols and the controller's identity |
@@ -27,7 +27,7 @@ use HIDMaestro, so take the names from `HMController.SectionNames` or build them
 
 | Event or pipe | Signaled by | Meaning |
 |---|---|---|
-| `Global\HIDMaestroInputEvent<N>` | SDK | A new input report, while the driver's worker waits for one |
+| `Global\HIDMaestroInputEvent<N>` | SDK | A new input report, while the driver's worker waits for one, or a new force feedback state |
 | `Global\HIDMaestroCompanionInputEvent<N>` | SDK | The same for the XUSB companion |
 | `Global\HIDMaestroOutputEvent<N>` | Drivers | A new output report |
 | `Global\HIDMaestroInputAckEvent<N>` | Driver | Windows has read a report, when something in the SDK waits for it |
@@ -107,7 +107,8 @@ driver has acknowledged one before it writes the next.
 ## Output section
 
 A ring of 64 slots, `HIDMAESTRO_SHARED_OUTPUT`. It begins with `Head`, the number of reports ever
-written, and four reserved bytes. Each slot has 264 bytes:
+written, and `ReaderNext`, the number of the report the reader takes next, 0 for no reader. Each slot
+has 264 bytes:
 
 | Offset | Field | Content |
 |---|---|---|
@@ -127,7 +128,12 @@ written, and four reserved bytes. Each slot has 264 bytes:
 The driver and the companion both write to the ring, from two processes. Each takes its number with
 `InterlockedIncrement` on `Head`, fills slot `(number - 1) % 64`, and writes `SeqNo` last. The reader
 checks `SeqNo` before and after its copy, so it never sees a half-written report. The SDK's reader
-thread wakes with each report. Only a handler that blocks for more than 64 reports loses the oldest.
+thread wakes with each report and then writes the number of the next one into `ReaderNext`.
+
+A handler that blocks for more than 64 reports loses the oldest. On a device with DirectInput force
+feedback none is lost, because the driver keeps the game's next report waiting while all 64 are unread.
+It waits for 500 ms at most when the reader takes nothing. SDKs before 2.4.5 leave `ReaderNext` at 0,
+and for them the driver does not wait.
 
 The drivers do not interpret the bytes. [Output passthrough](../sdk/output-passthrough.md) shows how
 your program receives them.
@@ -143,21 +149,48 @@ methods in your program.
 | Offset | Field | Content |
 |---|---|---|
 | 0 | `SeqNo` | Odd while someone writes |
-| 4 | `PidEnabled` | 0 until the first `PublishPidPool` |
+| 4 | `PidEnabled` | 1 once there is a pool, which a controller with force feedback has from its creation |
 | 8 | `BL_EffectBlockIndex`, `BL_LoadStatus`, `BL_RAMPoolAvailable` | The answer to the game's last new effect: its number, 1 for success, 2 for full, 3 for an error, and the memory left |
-| 12 | `Pool_RAMPoolSize`, `Pool_MaxSimultaneousEffects`, `Pool_MemoryManagement` | What `PublishPidPool` was given |
-| 16 | `State_EffectBlockIndex`, `State_Flags` | What `PublishPidState` was given |
-| 20 | `EbiAllocBitmap` | One bit for each effect in use, up to 32 |
+| 12 | `Pool_RAMPoolSize`, `Pool_MaxSimultaneousEffects`, `Pool_MemoryManagement` | At first the pool of the [profile](../profiles/report-formats.md#the-pool-of-a-force-feedback-device), or 32767, 40 and both flags. Then what `PublishPidPool` was given, with a size of 32767 at most |
+| 16 | `State_EffectBlockIndex`, `State_Flags` | No effect, motors on and with power at first, then what `PublishPidState` was given |
+| 20 | `EbiAllocBitmap` | One bit for each effect in use, the numbers 1 to 32 |
 | 24 | `EbiAllocatedCount` | How many are in use |
 | 28 | Six report IDs | Pool, state, block load, new effect, block free and device control, from the profile's descriptor. 0 is the usual number |
+| 34 | `BlockLoadIndexMax` | The highest effect number the block load report can carry. 0 when the descriptor has no such report |
+| 35 | `StateReportAtReset` | 1 when the descriptor has a state input report that can go out without an effect's number. The driver then sends the state after a reset |
+| 36 | `EbiAllocBitmapHigh` | The effects 33 to 40, as at offset 20 |
+| 40 | `StateReportCount` | Goes up with each state the SDK leaves for the driver to send |
+| 44 | `StateWaiting[8]` | 256 bits, one for each effect number: this effect's state waits for a read. Bit 0 is the state of the device alone |
+| 76 | `StatePlaying[8]` | 256 bits in the same order: this effect is playing |
+
+The section had 40 bytes through 2.4.4. The fields from offset 34 on are new in 2.4.5.
 
 While `PidEnabled` is 0, the driver answers a game's question for the pool with
 `STATUS_NO_SUCH_DEVICE`. DirectInput then lists the controller without force feedback.
 
 The driver chooses the effect's number itself. A game creates an effect with one call and asks for its
 number with the next, too soon for a round trip to your program. A Block Free report or a device reset
-frees numbers when it arrives by `HidD_SetOutputReport` or `HidD_SetFeature`. One that arrives by
-`WriteFile` is passed on to your program and frees nothing.
+frees numbers in whichever way it arrives, by `WriteFile`, as DirectInput sends it, by
+`HidD_SetOutputReport` or by `HidD_SetFeature`. When no number is free, the answer is 2 with the number
+after the last one, which no effect has.
+
+### How a state reaches the game
+
+`PublishPidState` writes the two fields at offset 16, sets or clears the effect's bit in
+`StatePlaying`, sets its bit in `StateWaiting` and raises `StateReportCount`, all between the odd and
+the even `SeqNo`. Then it signals the input event.
+
+For each state it sends, the driver clears the bit in `StateWaiting` first and then reads the newest
+flags. It makes the state input report from the effect's number, its bit in `StatePlaying` and the
+flags of the device. So one state waits for each effect while nothing reads the controller, and it is
+the newest one. When a state and an input report both wait, they take turns. After each state the
+search goes on behind its number, so no effect holds up another.
+
+A device reset clears `StatePlaying` and takes back every state that waits. With `StateReportAtReset`
+the driver then sets bit 0 of `StateWaiting`, and the state after the reset goes out.
+
+On the USB/IP driver the SDK is the device itself. It keeps the states that wait in its own memory and
+does not read the last three fields.
 
 ---
 
@@ -256,4 +289,4 @@ time `CreateController` returns.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

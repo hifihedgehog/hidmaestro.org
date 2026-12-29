@@ -1926,6 +1926,10 @@ DualSense, the profile also has <code>deviceModelFrom</code> with the name of th
 <p><code>versionNumber</code> is the version number the device reports: 256 is version 1.00, and a controller
 on Bluetooth Classic has 0. Through 2.4.3 the extractor left it out, and the controller made from
 such a profile reports 1.00. Read the device again, or add the key to the file.</p>
+<p><code>featureStubs</code> in the profile of a force feedback device says how many effects the device holds
+at once and how much memory it has for them, as the device itself answered. The key is absent
+when the device has the limits every virtual controller starts with. Through 2.4.4 the extractor
+did not ask.</p>
 <hr/>
 <h2 id="use-the-profile">Use the profile<a class="headerlink" href="#use-the-profile" title="Permanent link">¶</a></h2>
 <p>Put the file in a folder of its own and load the folder:</p>
@@ -1956,20 +1960,29 @@ rights. The members of the class are in the
 <a href="../../sdk/sdk-reference/#hmdeviceextractor">SDK reference</a>.</p>
 <hr/>
 <h2 id="how-it-reads-the-descriptor">How it reads the descriptor<a class="headerlink" href="#how-it-reads-the-descriptor" title="Permanent link">¶</a></h2>
-<p>Windows reads a device’s report descriptor when the device arrives and keeps only its own
-digest of it, the preparsed data. The extractor asks for that digest and rebuilds a descriptor
-from it, with the method of
-<a href="https://github.com/libusb/hidapi/blob/master/windows/hidapi_descriptor_reconstruct.c">hidapi</a>.</p>
-<p>The result has the same reports, fields and ranges as the original. The bytes can differ,
-because one layout can be written in more than one way. Programs read the layout, so they see
-the same controller.</p>
+<p>Windows reads a device’s report descriptor when the device arrives and keeps only a table of
+it, the preparsed data. The table has the collections and the fields of the descriptor in their
+order. The extractor asks for that table and writes a descriptor in the same order.</p>
+<p>The result has the same report IDs, reports, fields, ranges, units and collections as the
+original. Windows makes the same table of it, so every program that asks Windows sees the same
+controller. The bytes can differ, because one layout can be written in more than one way.</p>
+<p>One thing is not in the table. Of the input reports Windows keeps the length of the longest
+alone, and the same goes for output and feature reports. A shorter report that ends in unused
+bytes gets them from the catalog when the catalog has the device. For any other device it comes
+without them.</p>
+<p>Through 2.4.4 the extractor worked from the bit positions of the fields. Some ranges came out
+wrong, two triggers side by side could become a stick, and unused bits were lost. Read a device
+again when its profile comes from one of those releases
+(<a href="../../start/migration/#245">Migration</a> has the list).</p>
 <p>The type of connection comes from the device’s parent in Windows. A controller on Bluetooth
 gives a Bluetooth profile, and it says whether that is Bluetooth Classic or Bluetooth Low
 Energy.</p>
 <hr/>
 <h2 id="when-a-device-cannot-be-read">When a device cannot be read<a class="headerlink" href="#when-a-device-cannot-be-read" title="Permanent link">¶</a></h2>
-<p>A few devices keep a digest the method cannot turn back. The tool then says:</p>
-<div class="language-text highlight"><pre><span></span><code>Extract failed: Descriptor reconstruction returned 0 bytes.
+<p>When Windows’ table gives no descriptor, the tool says:</p>
+<div class="language-text highlight"><pre><span></span><code>Extract failed: The report descriptor of this device cannot be rebuilt from what Windows
+keeps of it. A capture of the descriptor is needed (Wireshark and USBPcap on Windows, or
+hidraw on Linux).
 </code></pre></div>
 <p>Read the descriptor from the bus instead. On Linux it is one command:</p>
 <div class="language-bash highlight"><pre><span></span><code>xxd<span class="w"> </span>-p<span class="w"> </span>-c<span class="w"> </span><span class="m">256</span><span class="w"> </span>/sys/class/hidraw/hidraw0/device/report_descriptor
@@ -1998,7 +2011,7 @@ the HID report descriptor. Put the bytes in the <code>descriptor</code> field of
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

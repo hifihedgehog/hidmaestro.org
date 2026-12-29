@@ -698,9 +698,12 @@ public sealed class HMHidDeviceInfo
 `ListDevices` returns one entry per HID interface, so a device with several shows up several times.
 Pick by `TopLevelUsage`.
 
-`Extract` rebuilds the descriptor from what Windows keeps of it. The result has the same reports,
-fields, ranges and sizes as the original. The bytes themselves can differ. The profile also has the
-device's IDs, its names and, since 2.4.4, its version number. `Extract` throws
+`Extract` rebuilds the descriptor from the table Windows keeps of it. The result has the same reports,
+fields, ranges and collections as the original, and the bytes themselves can differ. Profiles read with
+2.4.4 or older can have wrong ranges, so read those devices again
+([How it reads the descriptor](../profiles/profile-extractor.md#how-it-reads-the-descriptor)). The profile also has the
+device's IDs, its names and, since 2.4.4, its version number. Since 2.4.5 the profile of a force
+feedback device has the number of effects the device holds and its memory for them. `Extract` throws
 `InvalidOperationException` when the device was unplugged or cannot be read. `ExtractByVidPid` takes the
 first device with the given IDs.
 
@@ -872,4 +875,4 @@ handler is done.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

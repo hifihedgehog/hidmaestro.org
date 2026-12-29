@@ -154,9 +154,13 @@ An axis the profile does not have is ignored, so one mapping window can serve ev
 
 ### Force feedback
 
-Add `AddPidFfbBlock()` to a joystick descriptor and call `PublishPidPool` once after the
-create. DirectInput games then send their effects to your program.
+Add `AddPidFfbBlock()` to a joystick or gamepad descriptor, before or after its sticks and buttons.
+DirectInput games then send their effects to your program, each with its number, and your program
+tells the game with `PublishPidState` when one has ended.
 [Force feedback](../sdk/force-feedback.md) has a complete stick to copy.
+
+A profile saved with 2.4.4 or older needs no change. The library adds the reports its descriptor
+lacks when it loads the file.
 
 ---
 
@@ -177,7 +181,8 @@ using var controller = ctx.CreateController(copy);
 
 The copy has the device's IDs, its names, its report format and, since 2.4.4, its version
 number. The [profile extractor](profile-extractor.md) does the same in a window and saves the
-profile as a file.
+profile as a file. Read a device again when its profile comes from 2.4.4 or older, because the
+report format could differ from the device's in those releases.
 
 ### From a descriptor on file
 
@@ -247,4 +252,4 @@ To send in the profile of a device you own, see [Contributing profiles](contribu
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

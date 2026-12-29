@@ -382,4 +382,4 @@ Pass the ID to `ctx.GetProfile(...)`. The name links to the profile's JSON file.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

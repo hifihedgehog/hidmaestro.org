@@ -107,15 +107,15 @@ files installs nothing.
 1. Commit everything and set the tag. The version inside the DLL names the commit.
 2. Run `scripts\pre-tag-validate.cmd` as administrator. It builds everything from the tag, builds the
    native parts once more from each kind of WDK folder, and runs
-   [all 115 scenarios](testing-and-verification.md).
+   [all 116 scenarios](testing-and-verification.md).
 3. Run the scenarios on the other test computers with the same files.
 4. Pack the files that were tested.
 
-A release has one ZIP for x64, `HIDMaestro-v2.4.4.zip`, and one for ARM64,
-`HIDMaestro-v2.4.4-arm64.zip`. Both have the same layout:
+A release has one ZIP for x64, `HIDMaestro-v2.4.5.zip`, and one for ARM64,
+`HIDMaestro-v2.4.5-arm64.zip`. Both have the same layout:
 
 ```text
-HIDMaestro-v2.4.4/
+HIDMaestro-v2.4.5/
   HIDMaestro.Core.dll           the SDK, the same file in both ZIPs
   HIDMaestroTest/
   HIDMaestroProfileExtractor/
@@ -134,4 +134,4 @@ test\regression\regression_battery.ps1 -Filter 'S08*'
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

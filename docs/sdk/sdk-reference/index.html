@@ -3217,9 +3217,12 @@ administrator rights are needed.</p>
 </code></pre></div>
 <p><code>ListDevices</code> returns one entry per HID interface, so a device with several shows up several times.
 Pick by <code>TopLevelUsage</code>.</p>
-<p><code>Extract</code> rebuilds the descriptor from what Windows keeps of it. The result has the same reports,
-fields, ranges and sizes as the original. The bytes themselves can differ. The profile also has the
-device’s IDs, its names and, since 2.4.4, its version number. <code>Extract</code> throws
+<p><code>Extract</code> rebuilds the descriptor from the table Windows keeps of it. The result has the same reports,
+fields, ranges and collections as the original, and the bytes themselves can differ. Profiles read with
+2.4.4 or older can have wrong ranges, so read those devices again
+(<a href="../../profiles/profile-extractor/#how-it-reads-the-descriptor">How it reads the descriptor</a>). The profile also has the
+device’s IDs, its names and, since 2.4.4, its version number. Since 2.4.5 the profile of a force
+feedback device has the number of effects the device holds and its memory for them. <code>Extract</code> throws
 <code>Invalid<wbr/>Operation<wbr/>Exception</code> when the device was unplugged or cannot be read. <code>ExtractByVidPid</code> takes the
 first device with the given IDs.</p>
 <p><code>ToJson</code> writes the profile in the catalog’s format, ready for a file that
@@ -3430,7 +3433,7 @@ handler is done.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

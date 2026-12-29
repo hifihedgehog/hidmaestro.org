@@ -223,4 +223,4 @@ It returns 0 when every API sees them.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

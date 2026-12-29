@@ -50,7 +50,7 @@ A device without settings, or with the settings of another controller, refuses t
 | `IOCTL_UMDF_HID_GET_INPUT_REPORT` | The latest report with the ID asked for, in its full length. `STATUS_NOT_SUPPORTED` if none was sent yet |
 | `IOCTL_HID_WRITE_REPORT`, `IOCTL_UMDF_HID_SET_OUTPUT_REPORT` | Goes to your program |
 | `IOCTL_UMDF_HID_SET_FEATURE` | Goes to your program |
-| `IOCTL_UMDF_HID_GET_FEATURE` | From the profile's table of answers, or the force feedback state |
+| `IOCTL_UMDF_HID_GET_FEATURE` | From the profile's table of answers, or for force feedback the pool and the number of the last new effect |
 
 ---
 
@@ -77,6 +77,14 @@ the next one after that.
 The worker wakes at least every half second to see whether the device is going away. After four seconds
 without input it opens its events and sections again.
 
+### The force feedback state
+
+On a controller with force feedback the driver sends a second kind of input report: the state that
+`PublishPidState` left in the [force feedback section](shared-memory-protocol.md#how-a-state-reaches-the-game).
+The game learns from it that an effect has ended. The report has the layout the descriptor gives it. It
+takes turns with your input when both wait, so neither holds up the other. The driver also sends it by
+itself after the game has reset the device. `HidD_GetInputReport` gets the latest state at any time.
+
 ### When your program ends
 
 The SDK holds one end of a pipe for each controller, and the driver the other. When your program ends in
@@ -88,8 +96,10 @@ fingers.
 ## Output reports
 
 What a game writes goes into the [output ring](shared-memory-protocol.md#output-section) as it came. The
-driver looks into two kinds of force feedback report only: a new effect gets its number in the same
-call, and freeing an effect gives the number back ([Force feedback](../sdk/force-feedback.md)).
+driver looks into three kinds of force feedback report only: a new effect gets its number in the same
+call, freeing an effect gives the number back, and a reset of the device gives all of them back and
+sends the new state ([Force feedback](../sdk/force-feedback.md)). On a device with force feedback a
+report waits while the ring is full, as it does for a real device.
 
 ---
 
@@ -150,4 +160,4 @@ the SDK has code for a single device, and S93 that a driver and an SDK that do n
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

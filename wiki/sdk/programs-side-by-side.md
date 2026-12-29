@@ -131,4 +131,4 @@ numbers, the cleanup rules and the locks behind this page.
 
 ---
 
-*Last updated for HIDMaestro 2.4.4.*
+*Last updated for HIDMaestro 2.4.5.*

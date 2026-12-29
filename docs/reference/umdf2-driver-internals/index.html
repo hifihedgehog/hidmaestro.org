@@ -1436,6 +1436,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-force-feedback-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The force feedback state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-your-program-ends" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1926,6 +1937,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-force-feedback-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The force feedback state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-your-program-ends" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2138,7 +2160,7 @@ the game down, a request passes these layers:</p>
 </tr>
 <tr>
 <td><code class="pf-long">IOCTL_<wbr/>UMDF_<wbr/>HID_<wbr/>GET_<wbr/>FEATURE</code></td>
-<td>From the profile’s table of answers, or the force feedback state</td>
+<td>From the profile’s table of answers, or for force feedback the pool and the number of the last new effect</td>
 </tr>
 </tbody>
 </table></div>
@@ -2161,6 +2183,12 @@ taken the last report, so the driver acknowledges a report when that next read a
 the next one after that.</p>
 <p>The worker wakes at least every half second to see whether the device is going away. After four seconds
 without input it opens its events and sections again.</p>
+<h3 id="the-force-feedback-state">The force feedback state<a class="headerlink" href="#the-force-feedback-state" title="Permanent link">¶</a></h3>
+<p>On a controller with force feedback the driver sends a second kind of input report: the state that
+<code>PublishPidState</code> left in the <a href="../shared-memory-protocol/#how-a-state-reaches-the-game">force feedback section</a>.
+The game learns from it that an effect has ended. The report has the layout the descriptor gives it. It
+takes turns with your input when both wait, so neither holds up the other. The driver also sends it by
+itself after the game has reset the device. <code>HidD_GetInputReport</code> gets the latest state at any time.</p>
 <h3 id="when-your-program-ends">When your program ends<a class="headerlink" href="#when-your-program-ends" title="Permanent link">¶</a></h3>
 <p>The SDK holds one end of a pipe for each controller, and the driver the other. When your program ends in
 any way, the pipe closes. The driver then sends the reports that let go of held keys, buttons and
@@ -2168,8 +2196,10 @@ fingers.</p>
 <hr/>
 <h2 id="output-reports">Output reports<a class="headerlink" href="#output-reports" title="Permanent link">¶</a></h2>
 <p>What a game writes goes into the <a href="../shared-memory-protocol/#output-section">output ring</a> as it came. The
-driver looks into two kinds of force feedback report only: a new effect gets its number in the same
-call, and freeing an effect gives the number back (<a href="../../sdk/force-feedback/">Force feedback</a>).</p>
+driver looks into three kinds of force feedback report only: a new effect gets its number in the same
+call, freeing an effect gives the number back, and a reset of the device gives all of them back and
+sends the new state (<a href="../../sdk/force-feedback/">Force feedback</a>). On a device with force feedback a
+report waits while the ring is full, as it does for a real device.</p>
 <hr/>
 <h2 id="feature-answers">Feature answers<a class="headerlink" href="#feature-answers" title="Permanent link">¶</a></h2>
 <p>A game or a driver asks a controller for calibration, a serial number or a firmware version with a
@@ -2232,7 +2262,7 @@ the SDK has code for a single device, and S93 that a driver and an SDK that do n
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

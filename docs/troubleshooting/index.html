@@ -1501,6 +1501,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-sticks-of-an-extracted-profile-stay-in-a-corner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sticks of an extracted profile stay in a corner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-control-of-a-force-feedback-stick-never-moves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A control of a force feedback stick never moves
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-hat-has-only-eight-directions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1566,6 +1588,17 @@
     <span class="md-ellipsis">
       
         Force feedback effects do not play
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-game-thinks-an-effect-still-plays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A game thinks an effect still plays
       
     </span>
   </a>
@@ -2385,6 +2418,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-sticks-of-an-extracted-profile-stay-in-a-corner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sticks of an extracted profile stay in a corner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-control-of-a-force-feedback-stick-never-moves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A control of a force feedback stick never moves
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-hat-has-only-eight-directions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2450,6 +2505,17 @@
     <span class="md-ellipsis">
       
         Force feedback effects do not play
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-game-thinks-an-effect-still-plays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A game thinks an effect still plays
       
     </span>
   </a>
@@ -2699,6 +2765,12 @@ controller was being created. Create the controller again, and Windows installs 
 <h3 id="the-right-stick-moves-the-triggers">The right stick moves the triggers<a class="headerlink" href="#the-right-stick-moves-the-triggers" title="Permanent link">¶</a></h3>
 <p>Controllers place their sticks on different axes. Set them through <code>HMGamepadStateHelpers.<wbr/>StandardAxes</code>, or
 through the axes that <code>HMProfile.Sticks</code> and <code>HMProfile.Triggers</code> name.</p>
+<h3 id="the-sticks-of-an-extracted-profile-stay-in-a-corner">The sticks of an extracted profile stay in a corner<a class="headerlink" href="#the-sticks-of-an-extracted-profile-stay-in-a-corner" title="Permanent link">¶</a></h3>
+<p>The profile was read with 2.4.4 or older, which could write the range of a stick wrong. Read the device
+again with the <a href="../profiles/profile-extractor/">profile extractor</a>.</p>
+<h3 id="a-control-of-a-force-feedback-stick-never-moves">A control of a force feedback stick never moves<a class="headerlink" href="#a-control-of-a-force-feedback-stick-never-moves" title="Permanent link">¶</a></h3>
+<p>It was added after <code>AddPidFfbBlock</code> with 2.4.4 or older. Build the descriptor again. Since 2.4.5 the
+order of the calls does not matter.</p>
 <h3 id="a-hat-has-only-eight-directions">A hat has only eight directions<a class="headerlink" href="#a-hat-has-only-eight-directions" title="Permanent link">¶</a></h3>
 <p><code>Hat</code> knows eight. Set <code>HatDegrees</code>, <code>HatHundredths</code> or <code>HatRaw</code> for more
 (<a href="../sdk/hid-descriptor-builder/#hats">Hats</a>).</p>
@@ -2717,11 +2789,16 @@ sends rumble to the first XInput slot.</p>
 <code>handler threw</code>.</p>
 <h3 id="force-feedback-effects-do-not-play">Force feedback effects do not play<a class="headerlink" href="#force-feedback-effects-do-not-play" title="Permanent link">¶</a></h3>
 <ul>
-<li><code>PublishPidPool</code> was not called. Until then a game sees a device without force feedback.</li>
-<li>The profile is a gamepad. DirectInput’s force feedback works with a joystick.</li>
-<li>A descriptor of your own names no PID usage page, or declares more than one feature report.</li>
+<li>The profile has no force feedback reports. <code>AddPidFfbBlock</code> writes them, and of the catalog’s profiles <code>sidewinder-force-feedback-2</code> has them.</li>
+<li>A descriptor of your own names no PID usage page, or leaves out the block load report. Windows then numbers the effects itself, and the reports with their strengths carry the number 0.</li>
+<li>The game makes more effects than the pool holds. That is 40, or 15 on <code>sidewinder-force-feedback-2</code>, or the number your program gave <code>PublishPidPool</code>.</li>
+<li>Your program gives a report to the effect made last. Go by the first byte of the report, which is the effect’s number.</li>
 </ul>
 <p><a href="../sdk/force-feedback/">Force feedback</a> shows a complete one.</p>
+<h3 id="a-game-thinks-an-effect-still-plays">A game thinks an effect still plays<a class="headerlink" href="#a-game-thinks-an-effect-still-plays" title="Permanent link">¶</a></h3>
+<p>Your program has to say when an effect has ended. Call <code>PublishPidState</code> with the effect’s number and
+without <code>EffectPlaying</code>, when the game stops the effect and when its time has run out
+(<a href="../sdk/force-feedback/#publishpidstate-tells-the-game-that-an-effect-has-ended">Force feedback</a>).</p>
 <hr/>
 <h2 id="several-controllers">Several controllers<a class="headerlink" href="#several-controllers" title="Permanent link">¶</a></h2>
 <h3 id="every-controller-has-the-same-name">Every controller has the same name<a class="headerlink" href="#every-controller-has-the-same-name" title="Permanent link">¶</a></h3>
@@ -2791,7 +2868,7 @@ takes its devices down. Use <code>HIDMaestroTest.exe cleanup</code> instead.</p>
   </nav>
 
 
-  <p class="pf-updated">Last updated for HIDMaestro 2.4.4</p>
+  <p class="pf-updated">Last updated for HIDMaestro 2.4.5</p>
 
                 
               </article>

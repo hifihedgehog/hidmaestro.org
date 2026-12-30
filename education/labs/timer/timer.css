@@ -1,0 +1,75 @@
+/* The timer lab: one pile of tries or two above each other, the second of a game under them, and the table. */
+
+#source:empty { display: none; }
+.bar #tools { margin-left: auto; }
+.stage { scroll-margin-top: calc(var(--bar) + var(--gap)); }
+/* One line of words takes as much room as two, so that the pile keeps its size when the words change. */
+.word { flex-wrap: nowrap; min-height: 68px; }
+.word > span { min-width: 0; }
+.word .row { flex: none; flex-wrap: nowrap; }
+.word button { white-space: nowrap; }
+.scene { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* ---- a pile ---- */
+
+.pile { position: relative; flex: 1 1 0; min-height: 0; margin: 2px 8px 3px 10px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pile > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pile .axes { position: absolute; inset: 0; height: auto; }
+.pile:focus-visible { outline-offset: 0; border-radius: 8px; }
+.pile-name { position: absolute; top: 5px; right: 8px; color: var(--text-1); font-size: 15px; font-weight: 600; line-height: 1.3; pointer-events: none; }
+.pile-tip { position: absolute; z-index: 2; padding: 7px 12px; border-radius: 11px; background: var(--lift); color: var(--text-1); font-size: 15px; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.scene.two .pile:last-child { flex-basis: 22px; }
+.scene.two .pile + .pile { border-top: 1px solid var(--line-soft); }
+
+/* ---- the hand ---- */
+
+.from, .look { display: grid; gap: 10px; }
+.from > *:empty, .from > .quiet[hidden] { display: none; }
+.from button.ember { min-height: 46px; font-size: 16px; }
+.from button.again { background: var(--raised); color: var(--text-1); min-height: 40px; font-size: 15px; }
+.from button.again:hover { background: var(--lift); }
+.look { gap: 8px; }
+.look .chips { flex-wrap: nowrap; gap: 5px; }
+.look .chips span { padding: 0 6px; gap: 6px; }
+.line { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 14px; color: var(--text-sub); }
+.line .choice-row span { padding-inline: 4px; }
+.look .slider.slim { --name: 6.4em; }
+.stats .stat { padding-inline: 11px 6px; }
+.stat-value { font-size: 24px; }
+
+/* ---- one second of a game ---- */
+
+.game { flex: none; padding: 9px 18px 14px; border-top: 1px solid var(--line-soft); }
+.game-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14.5px; line-height: 1.35; color: var(--text-sub); }
+.game-head button { flex: none; }
+.cells { display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); align-items: end; gap: 2px; height: 34px; margin-top: 7px; }
+.cells i { height: 15px; border-radius: 2px; background: color-mix(in srgb, var(--text-3) 62%, var(--field)); }
+.cells i.late { height: 34px; background: var(--ember); }
+.cells i.off { opacity: .3; height: 15px; background: color-mix(in srgb, var(--text-3) 62%, var(--field)); }
+
+/* ---- the table ---- */
+
+.numbers .readings-head { margin-bottom: 2px; }
+.numbers { padding-block: 9px 7px; }
+.numbers.old table { opacity: .4; }
+.numbers table { font-size: 14.5px; }
+.numbers th, .numbers td { padding: 3px 3px; white-space: nowrap; }
+/* With the quartiles the table has six rows, and on a laptop it still fits under the steps. */
+.numbers.long :is(th, td) { padding-block: 1px; }
+.numbers thead th { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+.numbers tbody th { text-align: left; font-weight: 600; color: var(--text-1); }
+.numbers td { color: var(--text-1); }
+.numbers tr:last-child :is(th, td) { border-bottom: 0; }
+
+@media (max-width: 779px) {
+    .word { flex-wrap: wrap; min-height: 58px; }
+    .word .row { flex-wrap: wrap; }
+    .pile { flex: none; height: 330px; }
+    .scene.two .pile { height: 230px; }
+    .scene.two .pile:last-child { flex-basis: auto; height: 250px; }
+    .pile-name { font-size: 13.5px; right: 12px; }
+    .cells { grid-template-columns: repeat(30, minmax(0, 1fr)); height: auto; row-gap: 5px; }
+}
+/* On a small phone the name of the source has a line of its own. */
+@media (max-width: 379px) { .pile { margin-top: 21px; } .pile-name { top: -19px; } }
+@media (min-width: 1700px) { .stat-value { font-size: 28px; } .pile-name { font-size: 18px; } .line { grid-template-columns: 80px minmax(0, 1fr); } }

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swing | PadForge Education</title>
+<meta name="description" content="Small steps in time turn a law into motion. Two lines in the wrong order break it. A free lesson for grades 11-12, college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://hidmaestro.org/education/lessons/swing/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/lessons/swing/">
+<meta property="og:title" content="Swing">
+<meta property="og:description" content="Small steps in time turn a law into motion. Two lines in the wrong order break it. A free lesson for grades 11-12, college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://hidmaestro.org/education/lessons/swing/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A steel ball on a thread swings through the middle. Thin blue rings show where it was at equal steps of time, close together at the side and far apart in the middle. A glowing orange arc below them shows the way of the ball.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/lesson.css">
+<script src="/education/lesson.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Swing",
+ "description": "Small steps in time turn a law into motion. Two lines in the wrong order break it.",
+ "url": "https://hidmaestro.org/education/lessons/swing/",
+ "image": "https://hidmaestro.org/education/lessons/swing/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 11-12, college",
+ "about": [
+  "Physics",
+  "Computer science"
+ ],
+ "timeRequired": "PT75M",
+ "license": [
+  "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "https://opensource.org/license/mit"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://hidmaestro.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A steel ball on a thread swings through the middle. Thin blue rings show where it was at equal steps of time, close together at the side and far apart in the middle. A glowing orange arc below them shows the way of the ball." fetchpriority="high" style="object-position: 50% 66%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Swing</h1>
+    <div class="ls-go">
+      <p class="t-lede">Small steps in time turn a law into motion. Two lines in the wrong order break it.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/code/#do=swing">Open the lab</a>
+        <a class="btn btn-steel" href="C04-swing.zip" download>Get everything<span class="ls-size">1.8 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>11-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Physics, Computer science</dd></div>
+    <div><dt>Time</dt><dd>75 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet and a calculator with cosine, one for each student</li><li>A string of <span class="nb">1.20 m,</span> a nut or a key, a tape measure, and a door frame about <span class="nb">2 m</span> high</li><li>A stopwatch for every two students. A phone has one.</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students write a pendulum’s law of motion as three lines of C#. In the lab they run a program with the same three lines in another order. It runs without a message, but its pendulum swings wider and wider, and nobody pushes it. Students repair it with a swap of two lines, time a real weight on a string, and use energy to say which program is true.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="C04-swing-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="C04-swing-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="C04-swing-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="C04-swing-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="C04-swing-student-sheet.docx" download aria-label="Student sheet, Word, 49 KB">Word<span>49 KB</span></a><a href="C04-swing-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="C04-swing-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="C04-swing-quiz.pdf" download aria-label="Quiz, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="C04-swing-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="C04-swing-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="C04-swing-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C04-swing-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="C04-swing-student-sheet.docx" download aria-label="Student sheet, Word, 49 KB">Word<span>49 KB</span></a><a href="C04-swing-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="C04-swing-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="C04-swing-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="C04-swing-quiz.docx" download aria-label="Quiz, Word, 39 KB">Word<span>39 KB</span></a><a href="C04-swing-quiz.pdf" download aria-label="Quiz, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="C04-swing-home.zip" download aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.jpg" data-slide aria-label="Open slide 1: Swing"><img src="media/slide-01.webp" width="560" height="315" alt="Swing A steel ball on a thread swings through the middle. Thin blue rings show where it was at equal steps of time, close together at the side and far apart in the middle. A glowing orange arc below them shows the way of the ball. Small steps in time turn a law into motion. Two lines in the wrong order break it." loading="lazy"></a></li>
+    <li><a href="slides/02.jpg" data-slide aria-label="Open slide 2: Will it hit my chin?"><img src="media/slide-02.webp" width="560" height="315" alt="Will it hit my chin? I let go of the weight and stand still. Nobody pushes it." loading="lazy"></a></li>
+    <li><a href="slides/03.jpg" data-slide aria-label="Open slide 3: Gravity pulls it back"><img src="media/slide-03.webp" width="560" height="315" alt="Gravity pulls it back A weight hangs on a string, out to the right. The string is marked length, and the angle stands between the string and the straight line down. An arrow at the weight, back toward the middle, is marked pull. Beside it: pull = -(g / length) · sin(angle). For a string of 1 meter the pull is 0 at 0 rad, −0.98 at 0.1 rad and −4.70 at 0.5 rad, in rad/s². The farther out the weight hangs, the harder the pull." loading="lazy"></a></li>
+    <li><a href="slides/04.jpg" data-slide aria-label="Open slide 4: One step of time"><img src="media/slide-04.webp" width="560" height="315" alt="One step of time One step of time as a ring of three boxes. The angle sets the pull. The pull changes the speed. The speed changes the angle. Then 0.016 seconds have passed, and it starts over. Below, for a car: place += speed * dt; which adds the way of one step to the place. The program goes around this ring about 60 times a second." loading="lazy"></a></li>
+    <li><a href="slides/05.jpg" data-slide aria-label="Open slide 5: The same lines in two orders"><img src="media/slide-05.webp" width="560" height="315" alt="The same lines in two orders Line 8 is the same in both programs: double pull = −g / length * Math.Sin(angle); Angle first has line 9 angle += speed * dt; and line 10 speed += pull * dt; and moves with the old speed. Speed first has the two lines the other way round and moves with the new speed. Does the order matter? Not at all, a little, or a lot?" loading="lazy"></a></li>
+    <li><a href="slides/06.jpg" data-slide aria-label="Open slide 6: Your turn"><img src="media/slide-06.webp" width="560" height="315" alt="Your turn Open the lab and press Run. Watch for . 30 seconds. Swap lines 9 and 10, and run it again. In Speed first, try a length of 0.25. Then take 1.0 again and start at 0.5 rad. Fill in task 2. Work out the theory yourself. QR code that opens hidmaestro.org/education/labs/code/#do=swing. hidmaestro.org/education. /labs/code/#do=swing." loading="lazy"></a></li>
+    <li><a href="slides/07.jpg" data-slide aria-label="Open slide 7: Time a real weight"><img src="media/slide-07.webp" width="560" height="315" alt="Time a real weight Pull the weight 10 cm to the side and let go. It passes the middle. Start your stopwatch and say “zero”. It passes the middle again the same way. Say “one”. Stop at “ten”. Divide your time by 10. Do it once more, and fill in task 3." loading="lazy"></a></li>
+    <li><a href="slides/08.jpg" data-slide aria-label="Open slide 8: One law, two results"><img src="media/slide-08.webp" width="560" height="315" alt="One law, two results Two graphs of the angle over 30 seconds, from −1 to 1 rad. Angle first starts at 0.1 rad and swings wider each time, up to 0.976 rad, 976 percent of its start. Speed first stays between −0.1 and 0.1 rad all the time, 100 percent. Nobody pushes either of them. Which one breaks the rule on the board?" loading="lazy"></a></li>
+    <li><a href="slides/09.jpg" data-slide aria-label="Open slide 9: From half a centimeter to 44"><img src="media/slide-09.webp" width="560" height="315" alt="From half a centimeter to 44 A string of 1 meter, drawn to scale. At the start the weight hangs at 0.1 rad, only 0.0050 meters above its lowest point, with 0.049 joules for each kilogram. After 30 seconds of Angle first it swings up to 0.976 rad. There it is 0.4397 meters high and has 4.31 joules for each kilogram, 88 times as much. Angle first has 88 times the energy, and nobody gave it any." loading="lazy"></a></li>
+    <li><a href="slides/10.jpg" data-slide aria-label="Open slide 10: Angle first starts at 0.1 rad with no speed. Where is the weight after one pass?"><img src="media/slide-10.webp" width="560" height="315" alt="Angle first starts at 0.1 rad with no speed. Where is the weight after one pass? At 0 rad. At 0.084 rad. At 0.09975 rad. Still at 0.1 rad." loading="lazy"></a></li>
+    <li><a href="slides/11.jpg" data-slide aria-label="Open slide 11: Angle first starts at 0.1 rad with no speed. Where is the weight after one pass?"><img src="media/slide-11.webp" width="560" height="315" alt="Angle first starts at 0.1 rad with no speed. Where is the weight after one pass? At 0 rad. At 0.084 rad. At 0.09975 rad. Still at 0.1 rad  ✓. Line 9 works with the old speed, and that is 0. The weight is one step late." loading="lazy"></a></li>
+    <li><a href="slides/12.jpg" data-slide aria-label="Open slide 12: Why the swing grows"><img src="media/slide-12.webp" width="560" height="315" alt="Why the swing grows Angle first. Each step ends a little too far out. Each step ends a little too fast. Both add energy, about 0.25 percent a step. Speed first. Each step ends a little too far in. Each step ends a little too fast. Over a full swing the two cancel." loading="lazy"></a></li>
+    <li><a href="slides/13.jpg" data-slide aria-label="Open slide 13: Words for today"><img src="media/slide-13.webp" width="560" height="315" alt="Words for today angular acceleration. How fast the speed of a turn changes. The program calls it pull. time step. The short time that a program moves on in one pass. Here it is 0.016 seconds. period. The time of one full swing, there and back. energy. What a raised or a moving weight has. Nobody can make it out of nothing." loading="lazy"></a></li>
+    <li><a href="slides/14.jpg" data-slide aria-label="Open slide 14: Does a shorter step help?"><img src="media/slide-14.webp" width="560" height="315" alt="Does a shorter step help? Time step, Steps in 30 s, Swing, Angle first, Swing, Speed first. 0.004 s, 7,500, 176 %, 100 %. 0.016 s, 1,875, 976 %, 100 %. 0.05 s, 600, over the top, 100 %." loading="lazy"></a></li>
+    <li><a href="slides/15.jpg" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go The period of Angle first is only about 1 percent off. A friend says that is good enough. What do you answer?" loading="lazy"></a></li>
+    <li><a href="slides/16.jpg" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0 for the text and pictures, MIT for the code samples.. hidmaestro.org/education. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: The period is 2π√(L/g) for swings of less than about 15 degrees, whatever the mass: OpenStax, College Physics 2e, The Simple Pendulum. Math.Sin takes its angle in radians: Microsoft, Math.Sin. Why the swing stays the same with the new speed: Alan Cromer, Stable solutions using the Euler approximation, American Journal of Physics 49, 1981. The student who swapped two lines: E. Fuselier, A Comparison of Numerical Techniques Through the Study of the Nonlinear Pendulum." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="C04" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>8 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>30 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>17 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>12 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>6 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-on-a-windows-pc">On a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Write a pendulum’s law of motion as lines of a program that run again and again.</li><li>Measure the period of a simulated and of a real pendulum and compare it with 2π√(L/g).</li><li>Decide from the swing and its energy which of two programs is true to physics.</li><li>Say what a shorter time step changes and what it can’t repair.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Hang up the weight. It is <span class="nb">1.00 m</span> from the knot at the top to the middle of the nut. Measure with the string tight.</li><li>Open the lab on one student device and press Run. The pendulum swings wider and wider for <span class="nb">30 seconds.</span> It is meant to.</li><li>Print the sheet. It is one page, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>angular acceleration</dt><dd>How fast the speed of a turn changes. The program calls it pull.</dd></div><div><dt>time step</dt><dd>The short time that a program moves on in one pass. Here it is <span class="nb">0.016 seconds.</span></dd></div><div><dt>simulation</dt><dd>A program that imitates something real, step by step.</dd></div><div><dt>period</dt><dd>The time of one full swing, there and back.</dd></div><div><dt>energy</dt><dd>What a raised or a moving weight has. Nobody can make it out of nothing.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A weight swings on a string. Gravity pulls it back to the middle, the pull changes its speed, and the speed changes its place. A program can do the same in small steps of time. A step is <span class="nb">0.016 seconds</span> long here, and <span class="nb">lines 8</span> to 10 are the whole law:</p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 9, 10"><code><span>var pad = new Pad();
+</span><span>double g = 9.81, length = 1.0;
+</span><span>double angle = 0.1, speed = 0;
+</span><span>double dt = 0.016;
+</span><span>
+</span><span>for (double t = 0; t &lt; 30; t += dt)
+</span><span>{
+</span><span>    double pull = -g / length * Math.Sin(angle);
+</span><mark>    angle += speed * dt;
+</mark><mark>    speed += pull * dt;
+</mark><span>    pad.Stick(angle, 0);
+</span><span>    pad.WaitUntil(t * 1000);
+</span><span>}
+</span></code></pre><p>The angle goes to the stick of a game controller, and the lab draws a pendulum that hangs at this angle.</p><p>Every line is right, and the program runs without a message. But after <span class="nb">30 seconds</span> its pendulum swings to <span class="nb">976 percent</span> of its start, and nobody has pushed it. <span class="nb">Line 9</span> is the reason. It moves the weight with the speed from before the step. Swap <span class="nb">lines 9</span> and 10, and the weight moves with the new speed. Then the swing stays at <span class="nb">100 percent.</span> The lab calls the two orders Angle first and Speed first.</p><figure><div class="scroll broad"><img src="media/runs.svg" width="600" height="272" alt="Two graphs of the angle over 30 seconds, from −1 to 1 rad. Angle first starts at 0.1 rad and swings wider each time, up to 0.976 rad, 976 percent of its start. Speed first stays between −0.1 and 0.1 rad all the time, 100 percent." loading="lazy"></div><figcaption>One law in two orders. Only Speed first keeps the swing.</figcaption></figure><p>Students find this out themselves. They write the three lines on paper, run both orders, time a real weight on a string, and work out the energy. The energy settles it. A swing that grows without a push has its energy from nowhere.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">8 minutes</span></h3>
+      <p>Show <span class="nb">slide 2.</span> Hold the weight to your chin with its string tight.</p><div class="say loud"><b>Ask</b><p>I let go, and nobody pushes it. Will it hit my chin when it comes back?</p></div><div class="say"><b>Expect</b><p>Some say yes. Let go and stand still. It turns around a little short of your chin, because the air has taken some of its energy.</p></div><p>Write on the board: “Nobody pushes it, so it never swings farther than at the start.”</p><p>Show <span class="nb">slide 3.</span> Gravity pulls the weight back to the middle, and it pulls harder the farther out the weight hangs. The minus sign says that the pull always goes back.</p><p>Show <span class="nb">slide 4.</span> A program moves the weight in small steps of time. In each step the angle sets the pull, the pull changes the speed, and the speed changes the angle.</p><div class="say loud"><b>Say</b><p>A car moves on by its speed times the time. In C# that is <code>place += speed * dt;</code>. The sign += adds to what is there, and dt is the length of one step.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">30 minutes</span></h3>
+      <ol><li><span class="nb">Task 1,</span> six minutes. Leave <span class="nb">slide 4</span> up. Students write the three lines of one step on paper. The lab stays closed, because it shows them.</li><li>A vote, two minutes. Show <span class="nb">slide 5</span> with both orders. Does the order matter? Count the hands for not at all, a little and a lot, and keep the numbers on the board.</li><li>The lab and <span class="nb">task 2,</span> twelve minutes. Show <span class="nb">slide 6.</span> Pairs run Angle first as it stands. Then they swap <span class="nb">lines 9</span> and 10, run Speed first, and try another length and another start.</li><li>The real weight and <span class="nb">task 3,</span> ten minutes. Show <span class="nb">slide 7.</span> Pull the weight <span class="nb">10 cm</span> to the side and let go. All count aloud: “zero” when it passes the middle for the first time, “one” when it passes the middle again the same way. At “ten” everybody stops the stopwatch. Do it twice.</li></ol><div class="say"><b>Look for</b><p>Pairs who think that they broke something when the swing grows. Let them read <span class="nb">lines 8</span> to 10 aloud. No line has a mistake.</p></div><div class="say"><b>Look for</b><p>A pair that swaps <span class="nb">lines 8</span> and 9 and gets <span class="nb">100 percent</span> too. That is right. The loop goes around, and after the pull the speed comes next.</p></div><div class="say"><b>Look for</b><p>Runs that end early. The numbers in the key are for the whole <span class="nb">30 seconds.</span></p></div><div class="say"><b>Look for</b><p>Somebody who starts with “one”. They count nine swings and get <span class="nb">18.1 s,</span> so <span class="nb">1.81 s</span> each.</p></div><p>Ten swings take between 19.7 and <span class="nb">20.5 s</span> when the string is right to <span class="nb">2 cm</span> and the thumb to <span class="nb">0.2 s.</span> No place that is high enough? Take <span class="nb">50 cm</span> of string and pull it <span class="nb">5 cm</span> to the side. The theory says <span class="nb">1.419 s</span> for one swing then, and <code>length = 0.5</code> belongs in the program.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">17 minutes</span></h3>
+      <p>Show <span class="nb">slide 8,</span> both runs, and point at the sentence on the board.</p><div class="say loud"><b>Ask</b><p>Which program breaks this rule?</p></div><div class="say"><b>Expect</b><p>Angle first. Nobody pushes its weight, and it swings almost ten times as far. Then look at the vote. Two lines in another order made all the difference.</p></div><p>Leave <span class="nb">slide 8</span> up for <span class="nb">task 4,</span> seven minutes. Students work out how high the weight hangs at the end of a swing, and how much energy it has there. Then show <span class="nb">slide 9.</span> The weight of Angle first climbs from half a centimeter to <span class="nb">44 centimeters,</span> and it has <span class="nb">88 times</span> the energy.</p><p>Show <span class="nb">slides 10</span> and 11. The speed is 0 at the start, so <span class="nb">line 9</span> doesn’t move the weight in the first pass. From then on Angle first is always one step behind.</p><p>Show <span class="nb">slide 12.</span> Each step of Angle first ends a little too far out and a little too fast. Both add energy, about <span class="nb">0.25 percent</span> in each step, and there are 1,875 steps. Speed first makes two mistakes as well, but one gives energy and the other one takes it. Over a full swing they cancel.</p><div class="say loud"><b>Say</b><p>Around 1980 a high school student, Abby Aspel, wrote a program of this kind. It went wrong, so she swapped two lines, and the motion came out right. The physicist Alan Cromer worked out why, and published it in 1981.</p></div><p>Angle first is Euler’s method, and Speed first is the Euler-Cromer method. Close with <span class="nb">slide 13,</span> the words.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">12 minutes</span></h3>
+      <p>Leave <span class="nb">slide 13</span> up. Students do <span class="nb">task 5,</span> nine minutes. They press Reset and change only <code>dt</code>.</p><div class="say loud"><b>Ask</b><p>“Take shorter steps, then Angle first is right.” What do you say to that?</p></div><div class="say"><b>Expect</b><p>The growth gets smaller, but it doesn’t stop. With <span class="nb">0.004 s</span> the swing still reaches <span class="nb">176 percent,</span> and the computer has four times as many steps to do.</p></div><p>Show <span class="nb">slide 14.</span> Speed first holds its swing even with a step of <span class="nb">0.05 s.</span></p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">6 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 6</span> alone and hand in the sheet.</p><p>The answer is no. Angle first makes energy out of nothing, and a period that is nearly right doesn’t change that. A student who writes only that the swing grows gets one point of two. For another day there is a quiz of <span class="nb">10 minutes</span> with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the last two rows of <span class="nb">task 2</span> and the question under them. Still short? Time the real weight once.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“Both lines are right, so their order can’t matter.” Let them do the first pass by hand, with a speed of 0. In Angle first the weight doesn’t move.</li><li>They leave out the minus sign. The weight falls away from the middle, past 1 rad in under a second.</li><li>They write <code>speed = pull * dt;</code> without the +. The weight creeps to the middle and never swings.</li><li>Their calculator is set to degrees. Then cos(0.1) shows 1.000 in place of 0.995, and the heights come out as almost nothing.</li><li>“A shorter step makes it right.” It makes the growth smaller. With <span class="nb">0.004 s</span> it is still <span class="nb">176 percent.</span></li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English tell a partner what one step does before they write it: “The angle sets the pull. The pull changes the speed.” The names in the program are the same words. Two sentence starters help with <span class="nb">tasks 4</span> and 6: “The swing of Angle first gets ___, so its energy ___.” and “That can’t be true, because nobody ___.”</p><p>Students with an IEP or a 504 plan can build <span class="nb">task 1</span> in the lab. Insert lists the lines in plain words, such as “The pull changes the speed”, and puts in the one they pick. They can say their answers and leave out the last two rows of <span class="nb">task 2.</span> The lab works with the keyboard alone. Period and swing stand there as numbers, and a sentence under the program says what happened, so nobody has to judge the picture. Slowly runs a program at a speed the eye can follow. The Light button at the top gives dark type on a light ground.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Set <code>length = 0.25</code> in Angle first, and guess before you run it. The swing goes over the top. For small swings, each step multiplies the energy by 1 + (g / L) · dt². For <span class="nb">1 m</span> that is 1.0025, for <span class="nb">0.25 m</span> it is 1.0100, so the energy grows four times as fast.</p><p>College students can prove it. Write θ for the angle, ω for the speed and k for g / L. The energy goes with <span class="nb"><i>ω</i><sup>2</sup> + <i>k</i> <i>θ</i><sup>2</sup></span>. Put in <span class="nb"><i>θ</i> + <i>ω</i> dt</span> and <span class="nb"><i>ω</i> − <i>k</i> <i>θ</i> dt</span>. The mixed terms cancel, and (<i>ω</i><sup>2</sup> + <i>k</i> <i>θ</i><sup>2</sup>)(1 + <i>k</i> dt<sup>2</sup>) is left.</p>
+    </section>
+    <section id="p-on-a-windows-pc" aria-labelledby="p-on-a-windows-pc-h">
+      <h3 id="p-on-a-windows-pc-h">On a Windows PC</h3>
+      <p>The same text runs on a PC with HIDMaestro. There the program makes a controller that Windows and games see as a DualShock 4, and its left stick swings with nobody near it. The lab in the browser listens to that stick and measures its period. On a Windows 11 laptop it showed <span class="nb">2.031 s</span> and <span class="nb">976 percent,</span> and <span class="nb">2.007 s</span> and <span class="nb">100 percent</span> after the swap, the same as without <span class="nb">a PC.</span></p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>dotnet run C04-swing.cs</b>
+</span><span>Your controller is ready.
+</span></code></pre><p>This needs the starter folder, the .NET SDK and an administrator’s yes. The <a href="https://hidmaestro.org/education/setup/">setup page</a> has the steps, for you and for your IT department.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-18, 70 minutes, about 25 of them on a screen. Counts as Physics.</p>
+    <p class="ls-gets"><a href="C04-swing-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C04-swing-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child writes three lines that make a pendulum swing in a program, and finds out that the program breaks a law of physics. A nut on a string in your door frame is the judge.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>A computer or a tablet for the lab, and a phone with a stopwatch.</li><li>A string of <span class="nb">1.20 m,</span> a metal nut or a key, strong tape, and a tape measure.</li><li>The student sheet, a pencil, a calculator with cosine, and the answer key for you.</li></ul>
+    </section>
+    <section id="h-let-go" aria-labelledby="h-let-go-h">
+      <h3 id="h-let-go-h">Let go <span class="min">8 minutes</span></h3>
+      <ol><li>Tape the string under the top of a door frame, so that the nut swings through the doorway. It is <span class="nb">1.00 m</span> from there to the middle of the nut.</li><li>Your child holds the nut to the chin, with the string tight, lets go, and stands still.</li></ol><div class="say loud"><b>Ask</b><p>Will it hit you when it comes back?</p></div><div class="say"><b>Expect</b><p>It won’t. It turns around a little short of the chin, because the air takes some of its energy. Nobody pushes it, so it never swings farther than at the start. Write that sentence down. It decides everything later.</p></div>
+    </section>
+    <section id="h-write-and-run" aria-labelledby="h-write-and-run-h">
+      <h3 id="h-write-and-run-h">Write and run <span class="min">22 minutes</span></h3>
+      <ol><li>Your child does <span class="nb">task 1</span> on paper, before the lab is open. The answer key has the three lines.</li><li>Open the lab, press Run, and watch for <span class="nb">30 seconds.</span> The pendulum swings wider and wider. The lab calls this program Angle first.</li><li>Ask for a guess: does the order of two lines matter? Your child swaps <span class="nb">lines 9</span> and 10. Now it is Speed first. Run it, and fill in <span class="nb">task 2.</span></li></ol><div class="say loud"><b>Ask</b><p>Nobody pushes this pendulum. What can’t be true about the first run?</p></div><div class="say"><b>Expect</b><p>That each swing goes farther than the last one. No line has a mistake. Only the order of two lines is wrong.</p></div><p>This is a good place to stop for the day.</p>
+    </section>
+    <section id="h-time-the-real-one" aria-labelledby="h-time-the-real-one-h">
+      <h3 id="h-time-the-real-one-h">Time the real one <span class="min">10 minutes</span></h3>
+      <p>Do <span class="nb">task 3</span> together. Your child pulls the nut <span class="nb">10 cm</span> to the side, lets go, and holds the stopwatch. You count aloud. Say “zero” when the nut passes the middle, “one” when it passes the middle again the same way, and “ten” at the end.</p><p>Ten swings take about <span class="nb">20 seconds.</span> Anything from 19.7 to 20.5 is a good result. With 18.1 you have started at “one” and counted nine swings.</p>
+    </section>
+    <section id="h-where-does-the-energy-come-from" aria-labelledby="h-where-does-the-energy-come-from-h">
+      <h3 id="h-where-does-the-energy-come-from-h">Where does the energy come from? <span class="min">20 minutes</span></h3>
+      <p>Your child does <span class="nb">task 4</span> with the calculator, set to radians. It is right when cos(0.1) shows 0.995. Then comes <span class="nb">task 5</span> in the lab.</p><div class="say loud"><b>Ask</b><p>Angle first ends with <span class="nb">88 times</span> the energy it started with. Who gave it that?</p></div><div class="say"><b>Expect</b><p>Nobody. Each step of the program adds a little, about <span class="nb">0.25 percent,</span> and there are 1,875 steps.</p></div>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone and explains the answer to you. It is no. The time of one swing is nearly right, but the swing grows, and no real weight does that when nobody pushes it.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 13 to 15: Leave out <span class="nb">tasks 1</span> and 4. Run both programs, time the nut, and say which program breaks the rule from the door frame.</li><li>First year of college: In Angle first, set <code>length = 0.25</code> and guess before you run it. The swing goes over the top. For small swings each step multiplies the energy by 1 + (g / L) · dt², and a short string makes that number larger.</li><li>Two children: One takes Angle first and the other one Speed first. Then they compare their numbers.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Wrote the law of a pendulum as a program in C#, measured the period in two simulations and on a real weight, compared it with the formula, and used energy to find out which simulation is right. Keep the student sheet. The Save button in the lab keeps the program as a file.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Calculus BC</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>AP® Computer Science A</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>AP® Physics 1</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw13"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw14"><span>Virginia</span></label>
+      <label><input type="radio" name="fw" id="fw15"><span>ACM CSTransfer2017</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]),.ls-tables:has(#fw13:checked) [data-fw]:not([data-fw="13"]),.ls-tables:has(#fw14:checked) [data-fw]:not([data-fw="14"]),.ls-tables:has(#fw15:checked) [data-fw]:not([data-fw="15"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=7">MP4</a></td><td role="cell">Describe a real situation with math, then check the model against reality and improve it</td><td role="cell">Part</td><td role="cell">Students describe a swinging weight with three lines of a program, test the result against a real weight on a string and correct the order of two lines.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=65"><span class="nb">A-CED.A.2</span></a></td><td role="cell">Write an equation that ties two or more quantities together, and graph it with labels and scales on the axes</td><td role="cell">Part</td><td role="cell">Students write two equations for a pendulum’s next speed and next angle in terms of the old ones and the time step, and the lab draws the graph.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-BF.A.1a</span></a></td><td role="cell">Turn a situation into a formula, a recursive rule or a list of steps to calculate</td><td role="cell">Full</td><td role="cell">From a pendulum’s law of motion, students write the steps that turn the old angle and speed into the new ones, and repeat them every 0.016 seconds.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=69"><span class="nb">F-IF.B.4</span></a></td><td role="cell">Say what the main features of a graph or table mean for the real situation, and draw a graph from a description</td><td role="cell">Part</td><td role="cell">Students see from two graphs of the angle over time that one swing grows and one stays, and say what that means for the energy, and they sketch no graph from a description.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-LE.A.1c</span></a></td><td role="cell">Spot growth or decay by the same percent in every equal step</td><td role="cell">Part</td><td role="cell">Students see a faulty program add about 0.25 percent to a pendulum’s energy in every step until it swings far too wide, for growth alone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20G%20-%20Crosscutting%20Concepts%20FINAL%20edited%204.10.13.pdf#page=16">CCC Systems and System Models <span class="nb">(9-12)</span></a></td><td role="cell">Know that a model predicts no better than its assumptions and shortcuts allow</td><td role="cell">Full</td><td role="cell">Students run one law of motion with two orders of steps and with shorter and longer ones, and see how far a model’s answer depends on such choices.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ps3-1-energy"><span class="nb">HS-PS3-1</span></a></td><td role="cell">Write a program or a spreadsheet that works out the change of energy in one part of a system from what is known about the rest of it</td><td role="cell">Part</td><td role="cell">Students write the lines that move a pendulum in a program, work out its energy from the height of the swing and see one version gain energy though none flows in, without the energy of motion.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/dci-arrangement/hs-ps2-motion-and-stability-forces-and-interactions">HS.PS2.A</a></td><td role="cell">Know that Newton’s second law tells in advance how the motion of everyday objects will change</td><td role="cell">Part</td><td role="cell">Students use a law of motion to predict a pendulum’s next place in steps of 0.016 seconds and check the period on a real weight, without momentum.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(9-12)</span></a></td><td role="cell">State a claim about nature or a design and defend it with evidence</td><td role="cell">Full</td><td role="cell">Students decide which of two programs is true to a pendulum and defend the choice with the size of the swing and its energy.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12),</span> limit cases</a></td><td role="cell">Test a program or a formula on an easy case whose real answer is known</td><td role="cell">Full</td><td role="cell">Students test their program on small swings, where theory gives 2.006 seconds for 1 meter, and against a real weight on a string of that length.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12),</span> simulation</a></td><td role="cell">Write or improve a program that imitates a device or something in nature</td><td role="cell">Full</td><td role="cell">Students write the three lines at the heart of a pendulum simulation, run it, and revise it with a swap of two lines, so that its swing no longer grows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g3">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=28"><span class="nb">3B-AP-11</span></a></td><td role="cell">Judge algorithms by whether they are right, how much work they take and how clear they are</td><td role="cell">Part</td><td role="cell">Students compare two programs that differ in the order of two lines by how far the swing grows, which is the check for correctness only.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=28"><span class="nb">3B-DA-07</span></a></td><td role="cell">Judge how well a model or a simulation can test a guess and sharpen it</td><td role="cell">Part</td><td role="cell">Students judge two simulations of a pendulum by energy, by theory and by a real weight on a string, and they do not refine a hypothesis with them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=44"><span class="nb">HS-ALG-PS-03</span></a></td><td role="cell">Judge algorithms by how correct, how fast and how readable they are, with tests or measurements</td><td role="cell">Part</td><td role="cell">Students run two programs that differ in the order of two lines and see that one swing grows to 976 percent, which tests correctness only.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=76"><span class="nb">HS-DAT-DI-26</span></a></td><td role="cell">Judge whether a simulation or a graph answers a question, and where its limits are</td><td role="cell">Full</td><td role="cell">Students use the size of the swing and its energy to decide which of two pendulum simulations is right, and say what a shorter time step changes.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=160"><span class="nb">S1-XCS-XC-02</span></a></td><td role="cell">Work out a step-by-step solution for a problem from another subject</td><td role="cell">Full</td><td role="cell">Students turn a pendulum’s law of motion into lines of a program that repeat in small steps of time.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=161"><span class="nb">S1-XCS-XC-05</span></a></td><td role="cell">Judge how well an algorithm serves another subject by its accuracy, its cost and its use for the goal</td><td role="cell">Part</td><td role="cell">Students check a pendulum program against energy, theory and a real weight on a string, which is the check for accuracy only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.c</a></td><td role="cell">Take a problem apart, pull out what matters and describe how a complex system works</td><td role="cell">Full</td><td role="cell">Students split the motion of a pendulum into pull, speed and angle, build a model from them and use it to find the period.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Calculus BC</h3>
+<p class="fine">Effective Fall 2020, with clarifications for 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf">Calculus BC <span class="nb">FUN-7.C</span></a></td><td role="cell">Find an approximate answer to a differential equation, by steps or from a slope field</td><td role="cell">Part</td><td role="cell">Students step a pendulum’s angle and speed forward with Euler’s method and see what a shorter step changes, without slope fields.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">AP® Computer Science A</h3>
+<p class="fine">Effective Fall 2025, in force for 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf">CSA 1.6.A</a></td><td role="cell">Write lines with += and the like, and say what the variable holds afterward</td><td role="cell">Part</td><td role="cell">Students write two lines with += and show how their order changes what speed and angle hold, in C# instead of Java.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">AAP-2.L</span></a></td><td role="cell">Compare algorithms and say whether they do the same thing</td><td role="cell">Full</td><td role="cell">Students run two programs that differ in the order of two lines and find that one keeps the swing and the other lets it grow.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">AAP-3.F</span></a></td><td role="cell">Explain how a simulation stands for something real, and compare the two</td><td role="cell">Full</td><td role="cell">Students build a simulation from a pendulum’s law of motion and compare its period with theory and with a real weight on a string.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.I</span></a></td><td role="cell">Find a mistake in a program and repair it</td><td role="cell">Part</td><td role="cell">Students see that a swing nobody pushes can’t grow, find the two lines in the wrong order and swap them, which covers one logic error.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">AP® Physics 1: Algebra-Based</h3>
+<p class="fine">Effective Fall 2024, in force for 2026-27</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 3.4.B</a></td><td role="cell">Say what a system does from the rule that its energy of motion and its stored energy add up to the same amount</td><td role="cell">Part</td><td role="cell">Students reject a program whose pendulum gains energy with nothing to supply it, and they check the energy where the weight stands still and nowhere else.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 5.1.A</a></td><td role="cell">Describe turning by angle, turning rate and change of rate</td><td role="cell">Part</td><td role="cell">Students write the lines in which angular acceleration changes angular velocity and angular velocity changes the angle, without the equations for constant acceleration.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 7.2.A</a></td><td role="cell">Say how long one swing takes and how many there are in a second</td><td role="cell">Part</td><td role="cell">Students measure a simulated pendulum’s period, 2.007 seconds for 1 meter, and compare it with 2π√(L/g), without springs or frequency.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf">Physics 1 7.4.A</a></td><td role="cell">Follow the energy of something that swings back and forth</td><td role="cell">Part</td><td role="cell">Students work out a pendulum’s energy at the end of a swing and find it constant in one program and 88 times as large after 30 seconds in the other, without kinetic energy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">GIT-Simulation</span> outcome 1</a></td><td role="cell">Program simple motion from Newton’s laws, step by step</td><td role="cell">Part</td><td role="cell">Students turn the law of a pendulum into three lines that run every 16 ms and find that the swing stays true when the new speed moves the angle, for a single weight.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">MSF-Calculus</span> outcome 7c</a></td><td role="cell">Step linked quantities through time with Euler’s method</td><td role="cell">Full</td><td role="cell">Students step a pendulum’s angle and speed through 30 seconds with Euler’s method, in two orders, and compare the size of the swing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.DA.11</span></a></td><td role="cell">Improve a computer model until it matches the data better</td><td role="cell">Part</td><td role="cell">Students swap two lines of a simulated pendulum, so that it keeps its swing and agrees with theory and with a real weight on a string, for one set of measurements.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12S.DA.9</span></a></td><td role="cell">Judge how well a model or simulation can test an idea and help improve it</td><td role="cell">Part</td><td role="cell">Students decide which of two pendulum programs is true, by the size of the swing, its energy and a real weight on a string, without refining an idea of their own.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">Florida: Computer Science</h3>
+<p class="fine">Florida&#39;s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119951">SC.912.PE.3.3</a></td><td role="cell">Plan and write a small simulation of something in nature</td><td role="cell">Full</td><td role="cell">Students write the law of a pendulum as three lines that run again every 0.016 seconds and see the weight swing.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119963">SC.912.PE.3.15</a></td><td role="cell">Check with a simulation how well a scientific claim holds</td><td role="cell">Full</td><td role="cell">Students compare the period of a simulated pendulum with 2 pi times the root of L over g and find that the formula fits small swings, 2.007 against 2.006 seconds, better than large ones.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g13">Florida: NGSSS Science</h3>
+<p class="fine">Next Generation Sunshine State Standards for Science (2008, 2016 rule text), taught in 2026-27. The B.E.S.T. science standards approved in December 2026 enter classrooms from 2028-29, with full use in 2029-30.</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1856">SC.912.N.1.1</a></td><td role="cell">Set a problem in a science, investigate it, measure with care, and explain and defend the result</td><td role="cell">Part</td><td role="cell">Students time ten swings of a weight on a string of one meter and use the result to test a formula and a simulation, in an experiment they don’t plan themselves.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1917">SC.912.P.10.2</a></td><td role="cell">Explain why the energy of an isolated system stays the same</td><td role="cell">Part</td><td role="cell">Students find that a simulated swing gains energy, from 0.049 to 4.31 joules for each kilogram, and use the law to call the program wrong, without telling open from closed systems.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/1932">SC.912.P.12.2</a></td><td role="cell">Analyze motion by position, velocity and acceleration over time</td><td role="cell">Part</td><td role="cell">Students write the lines that work out the angular acceleration, speed and angle of a pendulum step by step, and the lab graphs the angle over time, without graphs of speed and acceleration.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g14">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.1</span></a></td><td role="cell">Make a small computer model that predicts what will happen</td><td role="cell">Full</td><td role="cell">Students write the three lines that move a pendulum in a program, predict its period and its swing with them, and check both on a real weight on a string.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g15">New York: P-12 Science</h3>
+<p class="fine">2016, in force in 2026-27</p>      <table role="table" aria-labelledby="g15">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">HS-PS2-1</span></a></td><td role="cell">Show with data that force, mass and acceleration follow Newton’s second law</td><td role="cell">Part</td><td role="cell">Students program how the pull of gravity changes a pendulum’s speed and find the period of a real weight in the result, for one object and without varying its mass.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">HS-PS3-1</span></a></td><td role="cell">Build a computer model that works out how energy moves between the parts of a system</td><td role="cell">Part</td><td role="cell">Students write the lines that move a pendulum in a program, work out its energy from the height of the swing and see one version gain energy though none flows in, without the energy of motion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g16">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g16">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(1)(G)</a></td><td role="cell">Build models of things and processes and work with them</td><td role="cell">Full</td><td role="cell">Students write the law of a pendulum as lines of a program that run in small time steps, and use the program to find the period for two lengths.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(2)(A)</a></td><td role="cell">Name what a model does well and where it falls short</td><td role="cell">Part</td><td role="cell">Students name a limit of a simulation: with two lines in the wrong order its swing grows, however short the time step is. They don’t name its advantages.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=15">§112.45(c)(2)(C)</a></td><td role="cell">Use calculations to judge how quantities in the data relate</td><td role="cell">Full</td><td role="cell">Students work out 2 pi times the root of L over g and set the 2.006 seconds against the 2.007 seconds they measure in the simulation.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=16">§112.45(c)(5)(A)</a></td><td role="cell">Analyze motion by making and reading graphs of position, velocity and acceleration over time</td><td role="cell">Part</td><td role="cell">Students tell from two graphs of the angle over time that one swing grows and the other one stays the same, without graphs of speed and acceleration.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=17">§112.45(c)(7)(B)</a></td><td role="cell">Study and calculate the energy of a system: motion, position and both together</td><td role="cell">Part</td><td role="cell">Students calculate the potential energy of a pendulum at its highest point, 0.049 joules for each kilogram at the start and 4.31 after 30 seconds, without the kinetic energy.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=17">§112.45(c)(7)(C)</a></td><td role="cell">Use the conservation of energy with the work-energy theorem, diagrams and equations</td><td role="cell">Part</td><td role="cell">Students use the conservation of energy to show that a swing that grows without a push can’t be true, without the work-energy theorem and without diagrams.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch112c.pdf#page=17">§112.45(c)(8)(A)</a></td><td role="cell">Study and describe the swings of springs and pendulums, and waves that carry energy through a medium</td><td role="cell">Part</td><td role="cell">Students time ten swings of a weight on a string of 1.00 meter, measure the period of a simulated pendulum and describe both motions, without waves.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(G)</a></td><td role="cell">Understand what events, timing and the loop that redraws the picture do in a game</td><td role="cell">Part</td><td role="cell">Students write the lines that a loop repeats to move a pendulum by one time step, and see what the length of that step changes, without game events.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=51">§127.403(d)(5)(B)</a></td><td role="cell">Change code that was written before and use it to make programs better</td><td role="cell">Full</td><td role="cell">Students swap two lines of a written simulation, so that the largest swing after 30 seconds is 100 percent of the first one and no longer 976 percent.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=52">§127.687(d)(6)(G)</a></td><td role="cell">Understand what events, timing and the loop that redraws the picture do in a game</td><td role="cell">Part</td><td role="cell">Students write the lines that a loop repeats to move a pendulum by one time step, and see what the length of that step changes, without game events.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(8)(H)</a></td><td role="cell">Judge models and explain what they are good for and where they fail</td><td role="cell">Full</td><td role="cell">Students judge two simulations of one pendulum by the size of the swing or its energy and explain why one is true to physics and the other is not.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(9)(B)</a></td><td role="cell">Repeat a calculation again and again in a program</td><td role="cell">Part</td><td role="cell">Students write the three calculations that a loop repeats for each 0.016 seconds of a pendulum’s swing, while the loop itself is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=11">§127.674(d)(2)(B)</a></td><td role="cell">Read, analyze and change programs and the documents that come with them</td><td role="cell">Part</td><td role="cell">Students read a simulation line by line, find out why its swing grows and swap two lines, without documents beside the program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="14">
+      <h3 id="g17">Virginia: Standards of Learning, Science</h3>
+<p class="fine">2018, still in force. The 2025 addition covers eleven other high school courses</p>      <table role="table" aria-labelledby="g17">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PH.1</a></td><td role="cell">Investigate, analyze, model and explain the way physicists do</td><td role="cell">Part</td><td role="cell">Students write a model of a pendulum, test it against theory and a real weight on a string and say where it fails, with an investigation that is planned for them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning">PH.2</a></td><td role="cell">Relate position and time by math and by experiment</td><td role="cell">Part</td><td role="cell">Students get each new angle from the speed and a small step of time, and time a real weight on a string beside it, without uniform acceleration, circles or projectiles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="15">
+      <h3 id="g18">ACM CSTransfer2017</h3>
+<p class="fine">2017, current guidance for transfer programs at two-year colleges</p>      <table role="table" aria-labelledby="g18">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://ccecc.acm.org/assessment/metrics/programs/computer-science"><span class="nb">CN-02</span></a></td><td role="cell">Show how a model and its simulation belong together</td><td role="cell">Full</td><td role="cell">Students turn one model, the law of a pendulum, into two simulations and show that only one of them keeps the energy that the model asks for.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g19">California: C-ID, courses that transfer</h3>
+<p class="fine">final course descriptors, as the C-ID site lists them in December 2026</p>      <table role="table" aria-labelledby="g19">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/420">ENGR 220 objective 3</a></td><td role="cell">Use numerical methods and simulation on engineering problems</td><td role="cell">Part</td><td role="cell">Students step a pendulum through time with Euler’s method and find which order of two lines keeps its energy, in C# and for a problem of physics.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/221">PHYS 205 laboratory objective 2</a></td><td role="cell">Connect lab data with the physics of the lecture</td><td role="cell">Part</td><td role="cell">Students time ten swings of a real weight and compare the period with the formula and with their program, in one experiment.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g20">California: career and technical education</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g20">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">ICT D3.0</a></td><td role="cell">Make a game or simulation that runs, alone or in a team</td><td role="cell">Part</td><td role="cell">Students write the three lines that make a pendulum swing on the page, from a law they are given, without a storyboard or a design document.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g21">Florida: career and technical education</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g21">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61369">CTE-IT.912.8208330.2.5</a></td><td role="cell">Judge a program by what its tests show</td><td role="cell">Full</td><td role="cell">Students run two programs for 30 seconds, one whose swing grows to 976 percent and one that stays at 100 percent, and decide which is true to physics.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61387">CTE-IT.912.8208330.4.4</a></td><td role="cell">Write programs for games and simulations in a language such as C#</td><td role="cell">Full</td><td role="cell">Students write the three lines of C# that move a pendulum, put them in the right order in a program and see it swing on the screen.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/64677">CTE-IT.912.9005220.5.2</a></td><td role="cell">Say what a finer or coarser model changes</td><td role="cell">Part</td><td role="cell">Students run one program with a time step of 0.016 and 0.004 seconds and the other one with 0.016 and 0.05, and say what that does to the size of the swing.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/64766">CTE-IT.912.9005230.2.4</a></td><td role="cell">Make a small simulation out of a few variables</td><td role="cell">Full</td><td role="cell">Students write the lines that move a pendulum from its gravity, length, angle, speed and time step, and run it as a small simulation.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/64989">CTE-IT.912.9007220.3.8</a></td><td role="cell">Plan and write an algorithm that simulates something in nature</td><td role="cell">Full</td><td role="cell">Students write the steps that turn the pull on a pendulum into speed and angle, and find which order of two lines keeps the swing true.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g22">Florida: college career programs</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g22">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://flrules.org/gateway/readRefFile.asp?refId=19541&amp;filename=Information%20Technology%202026-27-clean.pdf">AS 1550041100, 17.39</a></td><td role="cell">Write simple math that makes a game move like the real world</td><td role="cell">Full</td><td role="cell">Students write the law of a pendulum as a few lines of arithmetic that run every 16 ms and check the period against a weight on a string.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g23">Texas: Academic Course Guide Manual</h3>
+<p class="fine">Lower-Division Academic Course Guide Manual, Spring 2021, the newest edition the state links to in December 2026</p>      <table role="table" aria-labelledby="g23">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">PHYS 2125 outcome 3</a></td><td role="cell">Connect what you measure in the lab with the theory of mechanics</td><td role="cell">Part</td><td role="cell">Students time ten swings of a weight on a string of 1.00 m and compare the period with the formula and with their program, for this one motion.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">PHYS 2325 outcome 5</a></td><td role="cell">Use the fact that energy is conserved to solve problems</td><td role="cell">Part</td><td role="cell">Students use the energy of one pendulum to reject a program in which the swing ends with 88 times the energy it began with.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">PHYS 2325 outcome 12</a></td><td role="cell">Explain swings that repeat, and where they occur</td><td role="cell">Part</td><td role="cell">Students measure the period of a simulated and of a real pendulum and compare both with the formula for small swings, for this one kind of oscillation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g24">Texas: innovative courses</h3>
+      <table role="table" aria-labelledby="g24">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/curriculum-and-instruction/learning-support-and-programs/innovative-courses/video-game-programming-2017.pdf#page=2">N1300994(c)(2)(B)</a></td><td role="cell">Read how a program is built, find its faults, compile it and run it</td><td role="cell">Part</td><td role="cell">Students read a simulation line by line, find the order of two lines that makes the swing grow, repair it and run it, without a separate step to compile.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/curriculum-and-instruction/learning-support-and-programs/innovative-courses/video-game-programming-2017.pdf#page=3">N1300994(c)(7)(E)</a></td><td role="cell">Use math and physics to judge how a game behaves and to improve its logic</td><td role="cell">Part</td><td role="cell">Students judge a written simulation with the law of the pendulum and its period and repair its core, for a simulation and not for a game.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/curriculum-and-instruction/learning-support-and-programs/innovative-courses/intro-to-c-programming-applications.pdf#page=3">N1302812(c)(5)(H)</a></td><td role="cell">Explain and show how to find faults and how to handle exceptions</td><td role="cell">Part</td><td role="cell">Students find the order of two lines that makes a simulated swing grow, repair it and say why it was wrong, without exceptions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="14">
+      <h3 id="g25">Virginia: career and technical education</h3>
+      <table role="table" aria-labelledby="g25">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/digital-technology/19180/">6640 Task 59</a></td><td role="cell">Write a program that calculates, with operators and with functions the language has</td><td role="cell">Part</td><td role="cell">Students write a pendulum’s law with division, multiplication and a sine and add up speed and angle in small steps, without remainders.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/digital-technology/19180/">6640 Task 69</a></td><td role="cell">Write a program that makes something on the screen move</td><td role="cell">Full</td><td role="cell">Students move a pendulum on the page with a program that sets its angle about every 16 milliseconds.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/digital-technology/modeling---simulation-technology/">8460 Task 67</a></td><td role="cell">Run a simulation many times and change one thing at a time to learn from it</td><td role="cell">Part</td><td role="cell">Students run a pendulum program with another time step, another length or two lines swapped, one change at a time, without calibrating or optimizing it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale. The text and pictures are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under <a href="https://opensource.org/license/mit">MIT</a>. Give credit as “PadForge Education, hidmaestro.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>The period is 2π√(L/g) for swings of less than about <span class="nb">15 degrees,</span> whatever the mass: <a href="https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum">OpenStax, College Physics 2e, The Simple Pendulum</a>.</li><li><code>Math.Sin</code> takes its angle in radians: <a href="https://learn.microsoft.com/en-us/dotnet/api/system.math.sin">Microsoft, Math.Sin</a>.</li><li>Why the swing stays the same with the new speed: <a href="https://doi.org/10.1119/1.12478">Alan Cromer, Stable solutions using the Euler approximation, American Journal of Physics 49, 1981</a>.</li><li>The student who swapped two lines: <a href="https://qubeshub.org/publications/3110">E. Fuselier, A Comparison of Numerical Techniques Through the Study of the Nonlinear Pendulum</a>.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Windows is a trademark of Microsoft.</p><p>DualShock is a trademark of Sony Interactive Entertainment.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

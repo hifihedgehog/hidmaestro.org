@@ -1,0 +1,77 @@
+/* The looks of the stage "switch". Every class starts with switch-. */
+
+/* The list, and under it on one line of sight: what is wanted, the switch, what is lit. The message always has room for two
+   lines, so that the switch stays where it is while somebody plays. */
+.do-switch .word { min-height: calc(2.6em + 21px); text-wrap: balance; } .switch-keep { white-space: nowrap; }
+.do-switch .scene { container: switch / size; }
+.switch-box { --key: min(47cqw, (100cqh - 98px) * 1.083); --face: min(190px, 100cqh - 128px, (100cqh - 98px) * .69); flex: 1; min-height: 0; display: grid; grid-template: "list list list" auto "want key lit" minmax(0, 1fr) / minmax(0, 1fr) var(--key) minmax(0, 1fr); place-items: center; gap: 6px 9px; padding: 13px 12px 12px; }
+@container switch (min-height: 440px) { .switch-box { padding-block: 24px 22px; } }
+@container switch (max-height: 230px) { .switch-box { --key: min(47cqw, (100cqh - 76px) * 1.083); --face: min(190px, 100cqh - 108px, (100cqh - 76px) * .69); padding-block: 11px 9px; } }
+
+/* The ten. */
+.switch-list { grid-area: list; width: 100%; max-width: 680px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 1.1cqw; font-size: 12.5px; }
+@container switch (min-height: 440px) { .switch-list { font-size: 15px; } }
+@container switch (max-height: 230px) { .switch-list small { display: none; } }
+.switch-list li { position: relative; }
+.switch-list span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 27%; background: var(--raised); color: var(--text-1); }
+.switch-list svg { width: 60%; height: 60%; }
+.switch-list small { display: block; min-height: 1.3em; margin-top: 3px; font-size: inherit; font-weight: 600; line-height: 1.3; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-sub); }
+.switch-list i { position: absolute; top: -5px; right: -4px; padding: 0 4px; border-radius: 99px; background: var(--ember); color: var(--ember-ink); font: 700 11px/16px var(--font); }
+.switch-list i:empty { display: none; }
+.switch-list .switch-next span { background: none; box-shadow: inset 0 0 0 2.5px var(--cold); color: var(--cold-text); }
+.switch-list .switch-done span { background: none; box-shadow: inset 0 0 0 1px var(--line-soft); color: var(--text-3); }
+
+/* What is wanted and what is lit: two signs of one size, so that a glance tells whether they agree. */
+.switch-side { justify-self: stretch; display: grid; justify-items: center; gap: 3px; min-width: 0; text-align: center; }
+.switch-want { grid-area: want; } .switch-lit { grid-area: lit; }
+.switch-side > small { font-size: 14px; line-height: 1.3; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.switch-side > b { min-height: 1.3em; font-size: 16.5px; line-height: 1.3; font-weight: 600; color: var(--text-1); white-space: nowrap; }
+.switch-face { position: relative; width: min(var(--face), 100%); aspect-ratio: 716 / 713; display: grid; place-items: center; }
+.switch-want .switch-face::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--cold); }
+.switch-want .switch-face { color: var(--cold-text); } .switch-want svg { width: 50%; height: 50%; }
+.switch-good .switch-face { color: var(--good); } .switch-good .switch-face::before { box-shadow: inset 0 0 0 3px var(--good); }
+.switch-no { animation: shut .32s; }
+.switch-face img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.switch-on, .switch-left { opacity: 0; } .switch-lights :is(.switch-on, .switch-left) { opacity: 1; }
+.switch-signs { position: relative; width: 53%; height: 53%; margin-top: 3.4%; display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); place-items: center; align-content: center; gap: 4%; color: #2a1206; }
+.switch-signs svg { width: 100%; height: auto; }
+.switch-left { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke: var(--ember); stroke-width: 4.5; stroke-dasharray: 1 1; }
+
+/* The switch: the render of a big push button. Its face has one color in each row, so a patch with the same colors takes the letter
+   away. The render is open between the key and its housing, so something dark lies behind it. */
+.switch-key { grid-area: key; position: relative; width: var(--key); min-height: 0; aspect-ratio: 560 / 517; padding: 0; border-radius: 50%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.switch-key, .switch-key:hover { background: none; }
+.switch-key:disabled { opacity: 1; }
+.switch-key:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.switch-key i { position: absolute; inset: 0; background: var(--patch) no-repeat, var(--art) 0 0 / 100% 100% no-repeat, radial-gradient(closest-side, #0b0d10 80%, transparent 81%); }
+.switch-up { --patch: linear-gradient(#2a2c30, #2c2f33 12.5%, #2f3135 25%, #32363c 37.5%, #383c41 50%, #3e4247 62.5%, #44474d 75%, #484b50 87.5%, #484c52) 50.27% 63.22% / 33.21% 36.36%; }
+.switch-in { --patch: linear-gradient(#2a2c30, #2b2e32 12.5%, #303236 25%, #34373d 37.5%, #393d43 50%, #40444a 62.5%, #45494e 75%, #484c51 87.5%, #494c52) 50.27% 59.19% / 34.64% 37.91%; opacity: 0; }
+.switch-down .switch-in { opacity: 1; } .switch-down .switch-up { opacity: 0; }
+
+/* On the controller the ring is the light itself, so it stands still and stays bright. */
+.switch-pad .pad-ring { animation: none; stroke-width: 13; }
+.switch-wide { width: 100%; min-height: 38px; } .panel > .switch-wide { margin-top: 9px; }
+/* Two settings side by side under the controller, so that the stage keeps its height. */
+body:not(.pc) .do-switch ~ .hand .panel { display: flex; flex-wrap: wrap; gap: 8px 12px; } body:not(.pc) .do-switch ~ .hand .choice { flex: 1 1 auto; }
+@media (min-width: 960px) {
+    body:not(.pc) .do-switch ~ .hand { grid-template-columns: minmax(0, 33.5%) minmax(0, 1fr); gap: 8px 12px; } body:not(.pc) .do-switch ~ .hand .panel { grid-area: 3 / 1 / auto / span 2; }
+}
+
+/* The versions side by side. */
+.switch-more > .quiet { margin-top: 2px; font-size: 13.5px; line-height: 1.36; }
+.switch-table { margin-top: 5px; font-size: 14px; }
+.switch-table :is(th, td) { padding: 2px 0 2px 6px; }
+.switch-table thead th { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.switch-table th:first-child { width: 99%; padding-left: 0; text-align: left; white-space: nowrap; }
+.switch-table tbody th div { display: flex; align-items: baseline; gap: 4px; }
+.switch-table input { flex: 1; min-width: 0; width: 4.9em; min-height: 24px; padding: 0 4px; margin-left: -4px; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--text-1); font-weight: 600; text-overflow: ellipsis; }
+.switch-table input:hover, .switch-table input:focus { border-color: var(--line); background: var(--field); }
+.switch-table small { font-size: 12.5px; font-weight: 400; color: var(--text-2); }
+.switch-table .switch-calc { color: var(--cold-text); font-weight: 600; }
+.switch-table .switch-new td:nth-child(3) { color: var(--ember-text); font-weight: 600; }
+.switch-form { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; font-size: 14px; white-space: nowrap; }
+.switch-form .field { width: 3.9em; min-height: 32px; }
+.switch-note { font-size: 13.5px; line-height: 1.38; } .switch-note:not(:empty) { margin-top: 6px; }
+
+@media (min-width: 1700px) { .switch-side > small { font-size: 17px; } .switch-side > b { font-size: 21px; } .switch-table { font-size: 16px; } .switch-table thead th, .switch-table small { font-size: 14px; } .switch-more > .quiet, .switch-note, .switch-form { font-size: 15.5px; } }
+@media (forced-colors: active) { .switch-list .switch-next span, .switch-want .switch-face::before { outline: 3px solid Highlight; } .switch-signs { forced-color-adjust: none; } }

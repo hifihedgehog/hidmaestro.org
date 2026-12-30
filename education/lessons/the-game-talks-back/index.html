@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Game Talks Back | PadForge Education</title>
+<meta name="description" content="Some code waits to be called. A game shakes the controller, and your program answers. A free lesson for grades 9-12, college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://hidmaestro.org/education/lessons/the-game-talks-back/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/lessons/the-game-talks-back/">
+<meta property="og:title" content="The Game Talks Back">
+<meta property="og:description" content="Some code waits to be called. A game shakes the controller, and your program answers. A free lesson for grades 9-12, college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://hidmaestro.org/education/lessons/the-game-talks-back/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two small electric motors lie side by side. Each has a half-round weight on its axle, a large one on the left and a small one on the right. Thin orange arcs show how the weights turn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/lesson.css">
+<script src="/education/lesson.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "The Game Talks Back",
+ "description": "Some code waits to be called. A game shakes the controller, and your program answers.",
+ "url": "https://hidmaestro.org/education/lessons/the-game-talks-back/",
+ "image": "https://hidmaestro.org/education/lessons/the-game-talks-back/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 9-12, college",
+ "about": [
+  "Computer science"
+ ],
+ "timeRequired": "PT50M",
+ "license": [
+  "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "https://opensource.org/license/mit"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://hidmaestro.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Two small electric motors lie side by side. Each has a half-round weight on its axle, a large one on the left and a small one on the right. Thin orange arcs show how the weights turn." fetchpriority="high" style="object-position: 50% 40%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">The Game Talks Back</h1>
+    <div class="ls-go">
+      <p class="t-lede">Some code waits to be called. A game shakes the controller, and your program answers.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/code/#do=talk">Open the lab</a>
+        <a class="btn btn-steel" href="C07-the-game-talks-back.zip" download>Get everything<span class="ls-size">1.8 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Computer science</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet, one for each student</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students play the game. They run a program, shake its controller with a button on the screen, and see that lines from the middle of the program run last, and run again with every message. They work out by hand how a strength becomes a byte. Then they write lines that draw a bar and answer the game with a button.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="C07-the-game-talks-back-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="C07-the-game-talks-back-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-student-sheet.docx" download aria-label="Student sheet, Word, 72 KB">Word<span>72 KB</span></a><a href="C07-the-game-talks-back-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="C07-the-game-talks-back-quiz.pdf" download aria-label="Quiz, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-answer-keys.docx" download aria-label="Answer keys, Word, 48 KB">Word<span>48 KB</span></a><a href="C07-the-game-talks-back-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C07-the-game-talks-back-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-student-sheet.docx" download aria-label="Student sheet, Word, 72 KB">Word<span>72 KB</span></a><a href="C07-the-game-talks-back-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-answer-keys.docx" download aria-label="Answer keys, Word, 48 KB">Word<span>48 KB</span></a><a href="C07-the-game-talks-back-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="C07-the-game-talks-back-quiz.pdf" download aria-label="Quiz, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="C07-the-game-talks-back-home.zip" download aria-label="Everything for home, ZIP, 0.8 MB">ZIP<span>0.8 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.jpg" data-slide aria-label="Open slide 1: The Game Talks Back"><img src="media/slide-01.webp" width="560" height="315" alt="The Game Talks Back Two small electric motors lie side by side. Each has a half-round weight on its axle, a large one on the left and a small one on the right. Thin orange arcs show how the weights turn. Some code waits to be called. A game shakes the controller, and your program answers." loading="lazy"></a></li>
+    <li><a href="slides/02.jpg" data-slide aria-label="Open slide 2: When does a line of code run?"><img src="media/slide-02.webp" width="560" height="315" alt="When does a line of code run? When I raise my hand, knock on your desk once." loading="lazy"></a></li>
+    <li><a href="slides/03.jpg" data-slide aria-label="Open slide 3: Two lines print. Which one is first?"><img src="media/slide-03.webp" width="560" height="315" alt="Two lines print. Which one is first? The program with its line numbers. Lines 1 to 5 make a controller. Line 7 is pad.OutputReceived += (sender, message) =&gt;, and lines 9 to 11 are in its braces: byte weak = message.Data.Span[3], byte strong = message.Data.Span[4], and a Console.WriteLine that prints strong and weak. Lines 14 to 19 press Cross once. Line 21 prints “Shake me. Enter ends the program.” Line 22 is Console.ReadLine(). Lines 11 and 21, the two that print, are marked. Line 11 or line 21? Write down your guess before anybody runs it." loading="lazy"></a></li>
+    <li><a href="slides/04.jpg" data-slide aria-label="Open slide 4: You are the game"><img src="media/slide-04.webp" width="560" height="315" alt="You are the game Open the lab and press Run. Read the list beside the program. Press Shake once. Which lines run? Press Enter. Fill in the rest of task 1. Press Run again. Shake with strong 1, with 0.2 and with 0. QR code that opens hidmaestro.org/education/labs/code/#do=talk. hidmaestro.org/education. /labs/code/#do=talk." loading="lazy"></a></li>
+    <li><a href="slides/05.jpg" data-slide aria-label="Open slide 5: You shake three times and press Enter. How many times does line 11 run?"><img src="media/slide-05.webp" width="560" height="315" alt="You shake three times and press Enter. How many times does line 11 run? Once. 3 times. 4 times. 6 times." loading="lazy"></a></li>
+    <li><a href="slides/06.jpg" data-slide aria-label="Open slide 6: You shake three times and press Enter. How many times does line 11 run?"><img src="media/slide-06.webp" width="560" height="315" alt="You shake three times and press Enter. How many times does line 11 run? Once. 3 times. 4 times. 6 times  ✓. Each shake is two messages: one with its strength, and one with zeros when it is over." loading="lazy"></a></li>
+    <li><a href="slides/07.jpg" data-slide aria-label="Open slide 7: The program goes on, and the handler waits"><img src="media/slide-07.webp" width="560" height="315" alt="The program goes on, and the handler waits Time goes from top to bottom. On the left are the program’s own lines: line 7 keeps lines 9 to 11 for later, line 21 prints “Shake me”, and line 22 waits for Enter. On the right lines 9 to 11 wait. The game shakes with 0.80 and 0.40, and lines 9 to 11 run and print strong 204, weak 102. 0.30 seconds later the shake is over, and they run again and print strong 0, weak 0. At last Enter comes, line 22 is done, and the program ends. Line 7 keeps lines 9 to 11 for later. Each message runs them once." loading="lazy"></a></li>
+    <li><a href="slides/08.jpg" data-slide aria-label="Open slide 8: From 0.80 to CC"><img src="media/slide-08.webp" width="560" height="315" alt="From 0.80 to CC A byte goes up to 255. 0.80 × 255 = 204. 204 is 12 sixteens and 12 ones. After 9 comes A for 10, B for 11, C for 12. So 204 is written CC. A square of 16 columns with 16 small squares each. 204 of its 256 squares are filled: 12 full columns, and 12 squares of the next one. 12 is written C, so 204 is CC." loading="lazy"></a></li>
+    <li><a href="slides/09.jpg" data-slide aria-label="Open slide 9: A student counts from 1. What goes wrong?"><img src="media/slide-09.webp" width="560" height="315" alt="A student counts from 1. What goes wrong? The message of a shake with strong 0.80 and weak 0.40. Its ID is 05. Its bytes have the numbers 0 to 5: 01, 00, 00, 66, CC, 00. Byte 3 is 66, the weak motor. Byte 4 is CC, the strong motor. Their program reads byte 4 for weak and byte 5 for strong." loading="lazy"></a></li>
+    <li><a href="slides/10.jpg" data-slide aria-label="Open slide 10: Words for today"><img src="media/slide-10.webp" width="560" height="315" alt="Words for today event. Something that happens while a program runs, such as a message that comes in. handler. Lines of a program that wait for an event and run each time it happens. callback. Code that you hand over so that somebody else calls it later. A handler is one. byte. Eight bits. One byte holds a whole number from 0 to 255." loading="lazy"></a></li>
+    <li><a href="slides/11.jpg" data-slide aria-label="Open slide 11: Print a bar"><img src="media/slide-11.webp" width="560" height="315" alt="Print a bar Task 3: write a new line 12 on paper. Then type it into the lab. Press Run. Shake with strong 0.80 and with 0.35. Count the characters. Which numbers did you expect? QR code that opens hidmaestro.org/education/labs/code/#do=talk. hidmaestro.org/education. /labs/code/#do=talk." loading="lazy"></a></li>
+    <li><a href="slides/12.jpg" data-slide aria-label="Open slide 12: Two ways to read the same message"><img src="media/slide-12.webp" width="560" height="315" alt="Two ways to read the same message HIDMaestro’s own calls. You read byte 3 and . byte 4. strong goes from 0 to 255. if (strong &gt; 127). With the helper. It reads the two bytes for you. strong goes from 0 to 1. if (strong &gt; 0.5)." loading="lazy"></a></li>
+    <li><a href="slides/13.jpg" data-slide aria-label="Open slide 13: A program that answers"><img src="media/slide-13.webp" width="560" height="315" alt="A program that answers var pad = new Pad();. pad.Shaken += (strong, weak) =&gt;. {.     Console.WriteLine($&#34;strong {strong:F2} weak {weak:F2}&#34;);.     if (strong &gt; 0.5).     {.         pad.Tap(Button.Cross);.     }. };. 0.80 gets an answer. 0.35 gets none." loading="lazy"></a></li>
+    <li><a href="slides/14.jpg" data-slide aria-label="Open slide 14: Before you go"><img src="media/slide-14.webp" width="560" height="315" alt="Before you go The game shakes the program of task 5 once. In which order do A, B and C come?" loading="lazy"></a></li>
+    <li><a href="slides/15.jpg" data-slide aria-label="Open slide 15: Credits"><img src="media/slide-15.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0 for the text and pictures, MIT for the code samples.. hidmaestro.org/education. PlayStation and DualShock are trademarks of Sony Interactive Entertainment. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: A page gives the strength of each motor as a number from 0 to 1, and it sees a controller only after somebody has used it: W3C, Gamepad. In C#, a program subscribes to an event with +=, and its code is called each time the event is raised: Microsoft, How to subscribe to and unsubscribe from events. In the message to a DualShock 4, the byte of the weak motor comes before the byte of the strong one: Linux, the driver for PlayStation controllers." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="C07" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-engage">Engage<span>5 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>12 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>13 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>13 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-on-a-windows-pc">On a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Say in which order the lines of a program run when some of them wait for an event.</li><li>Turn a strength from 0 to 1 into a byte and write it in hexadecimal.</li><li>Write a handler that reacts to a message, with a bar and with a button.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab on one student device, press Run, and then press Shake. One shake prints two new lines.</li><li>Write the lines of <span class="nb">tasks 3</span> and 4 yourself. The answer key has them.</li><li>Print the sheet. It is one page, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>event</dt><dd>Something that happens while a program runs, such as a message that comes in.</dd></div><div><dt>handler</dt><dd>Lines of a program that wait for an event and run each time it happens.</dd></div><div><dt>callback</dt><dd>Code that you hand over so that somebody else calls it later. A handler is one.</dd></div><div><dt>byte</dt><dd>Eight bits. One byte holds a whole number from 0 to 255.</dd></div><div><dt>hexadecimal</dt><dd>A way to write numbers with <span class="nb">16 digits,</span> 0 to 9 and A to F. Two digits make one byte.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A program runs from the top to the bottom, and whoever wrote it knows what comes next. But nobody knows when a game will shake the controller. So a program can hand some of its lines over and say: run these when a message comes. The message is an event, and the lines that wait for it are a handler.</p><figure><div class="scroll broad"><img src="media/program.svg" width="600" height="192" alt="The program with its line numbers. Lines 1 to 5 make a controller. Line 7 is pad.OutputReceived += (sender, message) =&gt;, and lines 9 to 11 are in its braces: byte weak = message.Data.Span[3], byte strong = message.Data.Span[4], and a Console.WriteLine that prints strong and weak. Lines 14 to 19 press Cross once. Line 21 prints &quot;Shake me. Enter ends the program.&quot; Line 22 is Console.ReadLine(). Lines 11 and 21, the two that print, are marked." loading="lazy"></div><figcaption>The program, with the numbers its lines have in the lab. It hands over <span class="nb">lines 9</span> to 11, says that it is ready, and waits.</figcaption></figure><p><span class="nb">Line 11</span> is far above <span class="nb">line 21,</span> and yet <span class="nb">line 21</span> prints first. <span class="nb">Line 7</span> only keeps <span class="nb">lines 9</span> to 11 for later. They run when a game shakes the controller, and they run again with each message. One shake is two messages: one with its strength, and one with zeros when it is over.</p><p>The game in the lab gives the strength of each motor as a number from 0 to 1, as a web page does. The message has one byte for it. The strength times 255 is rounded to the nearest whole number, and a half goes up. So 0.80 becomes 204, which is CC in hexadecimal.</p><p><span class="nb">Lines 1</span> to 5 use HIDMaestro, a free C# library that makes a controller out of a program. <span class="nb">Lines 14</span> to 19 press Cross once, because a web page sees a controller only after its first press. The lab doesn’t take that press for an answer.</p><p>The lab plays both sides, the game and the controller, so nobody needs a real one. Students should have written an <code>if</code> before. Hexadecimal can be new to them.</p>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 2</span> and give the class a rule.</p><div class="say loud"><b>Say</b><p>When I raise my hand, knock on your desk once. Now write your name on the sheet.</p></div><p>Raise your hand while they write. Wait a moment, and raise it again.</p><div class="say loud"><b>Ask</b><p>I said the rule once. When did you follow it?</p></div><div class="say"><b>Expect</b><p>Later, when the hand went up, and then once more. In between they wrote their names.</p></div><p>Show <span class="nb">slide 3.</span> Two lines of this program print something. Each student writes the guesses for <span class="nb">task 1.</span> Then the class votes.</p><div class="say loud"><b>Ask</b><p>Which one prints first, <span class="nb">line 11</span> or <span class="nb">line 21?</span></p></div><div class="say"><b>Expect</b><p>Many will say <span class="nb">line 11,</span> because it is higher up. Write both counts on the board and leave them there. Don’t say who is right. The lab will.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">12 minutes</span></h3>
+      <p>Show <span class="nb">slide 4.</span> Two students share one device. One plays the game, the other one writes. They swap for the last step.</p><ol><li><span class="nb">Task 1,</span> seven minutes. Pairs press Run, press Shake once, and press Enter. The list on the page shows from top to bottom what happened, with the numbers of the lines.</li><li>Other strengths, five minutes. Pairs press Run again and shake with strong 1, with 0.2 and with 0. They read the line above the game each time.</li></ol><div class="say loud"><b>Ask</b><p>What does the lab do with a strength before it becomes a byte?</p></div><div class="say"><b>Expect</b><p>It multiplies the strength by 255 and rounds. So 0.2 becomes 51, and 1 becomes 255, the largest number of a byte.</p></div><div class="say"><b>Look for</b><p>Pairs that press Run before they have written their guesses. A wrong guess costs no point, so nobody has to wait for the lab.</p></div><div class="say"><b>Look for</b><p>“It stopped working.” They pressed Enter, and the program is over. Run starts it again.</p></div><p>Close with <span class="nb">slides 5</span> and 6. Students show A to D with one to four fingers.</p>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">13 minutes</span></h3>
+      <p>Show <span class="nb">slide 7</span> and go back to the vote on the board.</p><div class="say loud"><b>Ask</b><p><span class="nb">Line 11</span> is higher up. Why did <span class="nb">line 21</span> print first?</p></div><div class="say"><b>Expect</b><p><span class="nb">Line 7</span> only keeps <span class="nb">lines 9</span> to 11 for later. When the program gets to <span class="nb">line 21,</span> nobody has shaken the controller yet.</p></div><p>Now raise your hand without a word. The class knocks, because the rule still holds.</p><div class="say loud"><b>Ask</b><p>Which line of the program is my rule? And what is my hand?</p></div><div class="say"><b>Expect</b><p><span class="nb">Line 7</span> is the rule, and a message is the hand. The lines that wait for it are the handler. The program never calls them itself. The library does that when a message comes, so a handler is also a callback.</p></div><p>Show <span class="nb">slide 8</span> and go through 0.80 step by step. Then students do <span class="nb">task 2,</span> six minutes. They work on paper and check each row in the lab. For the last row, one partner turns the screen away, sets Strong, presses Shake and reads out the byte. The slider moves in steps of 0.05, so there are 21 strengths to find.</p><p>Show <span class="nb">slide 9.</span></p><div class="say loud"><b>Ask</b><p>A student counts from 1. The program reads byte 4 for weak and byte 5 for strong. What does it print for this shake?</p></div><div class="say"><b>Expect</b><p>Weak gets 204, because byte 4 is the strong motor. Strong gets 0, because byte 5 is 00 here. The program runs, and no error warns the student.</p></div><p><span class="nb">Slide 10</span> has four of the words.</p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">13 minutes</span></h3>
+      <p>Show <span class="nb">slide 11.</span> In <span class="nb">task 3,</span> four minutes, pairs write a new <span class="nb">line 12</span> that prints a bar. They run it and count the characters at 0.80 and at 0.35.</p><div class="say"><b>Look for</b><p>A new line below the brace of <span class="nb">line 12.</span> It has to go above the brace, inside the handler.</p></div><p>Show <span class="nb">slide 12</span> and leave it up during <span class="nb">task 4.</span></p><div class="say loud"><b>Say</b><p>The helper reads the message for you. It finds the two bytes and divides each one by 255.</p></div><div class="say loud"><b>Ask</b><p>Which bytes does it hide from you?</p></div><div class="say"><b>Expect</b><p>Byte 3 and byte 4. The message is still the same, and the list in the lab shows 66 and CC as before.</p></div><p>In <span class="nb">task 4,</span> seven minutes, pairs first write down what their answer is for. Then they choose With the helper under The program and write the handler. They test it with 0.80 and with 0.35. Before each shake they say which lines will run. With 0.50 there is an answer too, because <span class="nb">128 ÷ 255</span> is 0.502.</p><div class="say"><b>Look for</b><p>Pairs that try one strong shake and stop. Only the weak one shows whether the <code>if</code> does its work.</p></div><p>Show <span class="nb">slide 13</span> and let two pairs with different purposes read out their text.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 14.</span> Students do <span class="nb">task 5</span> alone and hand in the sheet.</p><p>The letters come out as A, C, B, B. The program prints A and C on its way down. B waits for a message, and one shake is two messages. A student who writes A, C, B knows the order and has forgotten the second message. For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the last row of <span class="nb">task 2.</span> If you are still short, leave out <span class="nb">task 3.</span> <span class="nb">Task 4</span> doesn’t need it.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li><span class="nb">“Line 11</span> runs first, because it is higher up.” Ask which numbers it should print at that moment. Nobody has shaken the controller yet.</li><li>“One shake, one run.” Ask how the controller learns that the shake is over. That takes a second message, and the handler runs for it too.</li><li>They count the bytes from 1. C# counts from 0, and the lab has these numbers over the boxes.</li><li>Their new line is below the handler. The lab says <code>The name 'strong' does not exist in the current context</code>. Only the lines inside the braces know this name.</li><li>They compare with the wrong number. In HIDMaestro’s own calls, <code>strong &gt; 0.5</code> is true even for the weakest shake. With the helper, <code>strong &gt; 127</code> is never true. No error says so. Ask how large <code>strong</code> can get in this program.</li><li>They put a semicolon after the <code>if</code>. Then every message gets an answer, even the one with zeros. The lab names the line: <code>Possible mistaken empty statement</code>.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English can use two sentence starters: “Line ___ prints first, because ___.” and “If strong is above ___, the program ___.” The sliders are called Strong and Weak, so shake your hand hard for one word and a little for the other. In many countries people write 0,5. C# wants a point there, and with a comma the program doesn’t start.</p><p>Students with an IEP or a 504 plan can write both programs almost without typing, because Insert puts in whole lines. Step runs one line at a time, and the list says which line is next. They can say their answers, and one row of <span class="nb">task 2</span> shows the whole idea. A nod counts as a knock. Nobody has to feel or hear a shake, because it arrives as numbers. The lab works with the keyboard alone, and a screen reader reads the line above the game aloud. On a device that is set to reduce motion, the controller on the screen stays still. The Light button at the top gives dark type on a light ground.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <ul><li>Count the hits with the helper. <code>int hits = 0;</code> goes above the handler, and <code>hits++;</code> and a line that prints <code>hits</code> go inside it. After three shakes the program says 6. Why, and how do you repair it? The three messages with zeros count too. An <code>if (strong &gt; 0)</code> around both lines gives 3. A shake of the weak motor alone would still be missed, and <code>if (strong + weak &gt; 0)</code> counts that one as well.</li><li>Delete <span class="nb">line 22</span> and run the program. What happens? It prints <span class="nb">line 21</span> and ends, and after that no shake can reach it. A handler can only run as long as its program does.</li></ul>
+    </section>
+    <section id="p-on-a-windows-pc" aria-labelledby="p-on-a-windows-pc-h">
+      <h3 id="p-on-a-windows-pc-h">On a Windows PC</h3>
+      <p>The same program runs on a PC with HIDMaestro. There the program makes a controller that Windows and games see as a DualShock 4. On a Windows 11 laptop, a page in the browser shook it with strong 0.80 and weak 0.40, and the program printed the lines below. The program of <span class="nb">slide 13</span> ran there too, and the page saw its answer <span class="nb">15 milliseconds</span> after the shake.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>dotnet run C07-talk.cs</b>
+</span><span>Shake me. Enter ends the program.
+</span><span>strong 204  weak 102
+</span><span>strong   0  weak   0
+</span></code></pre><p>This needs the starter folder, the .NET SDK and an administrator’s yes. The <a href="https://hidmaestro.org/education/setup/">setup page</a> has the steps, for you and for your IT department.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 14-18, 45 minutes, about 25 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="C07-the-game-talks-back-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C07-the-game-talks-back-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child writes lines of a program that wait for a message, and you send the messages. Nobody needs a controller, and you don’t have to know how to program.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer or tablet. A phone works too, but typing is slower on it.</li><li>The student sheet, a pencil, and the answer key for you.</li></ul>
+    </section>
+    <section id="h-a-rule-for-later" aria-labelledby="h-a-rule-for-later-h">
+      <h3 id="h-a-rule-for-later-h">A rule for later <span class="min">5 minutes</span></h3>
+      <div class="say loud"><b>Say</b><p>When I clap my hands, you say “now”. So, what would you like for dinner?</p></div><p>Talk about dinner. Clap once in the middle of it, and once more a little later.</p><div class="say loud"><b>Ask</b><p>I told you the rule once. When did you follow it?</p></div><div class="say"><b>Expect</b><p>Later, when you clapped, and again the second time. In between you both talked about dinner. A program can keep a rule like this.</p></div>
+    </section>
+    <section id="h-which-line-prints-first" aria-labelledby="h-which-line-prints-first-h">
+      <h3 id="h-which-line-prints-first-h">Which line prints first? <span class="min">10 minutes</span></h3>
+      <ol><li>Your child reads the program at the top of the sheet. Both of you write down a guess for the two questions of <span class="nb">task 1.</span></li><li>Your child opens the lab and presses Run. You press Shake once, and then Enter.</li><li>Fill in the other two columns together.</li></ol><div class="say loud"><b>Ask</b><p><span class="nb">Line 11</span> is higher up. Why does <span class="nb">line 21</span> print first?</p></div><div class="say"><b>Expect</b><p><span class="nb">Line 11</span> waits for a message, as your child waited for the clap. It runs twice, because a shake is two messages. The second one says that it is over.</p></div><p>This is a good place to stop for the day.</p>
+    </section>
+    <section id="h-from-strength-to-byte" aria-labelledby="h-from-strength-to-byte-h">
+      <h3 id="h-from-strength-to-byte-h">From strength to byte <span class="min">12 minutes</span></h3>
+      <ol><li>Your child does the rows for 0.40 and 0.50 of <span class="nb">task 2</span> on paper. The row above them shows how. Then your child checks both in the lab.</li><li>Then turn the screen to you. Set Strong to a number of your choice, press Shake, and read out the two characters under “strong”. Your child finds your number. The answer key has a list of all of them.</li></ol>
+    </section>
+    <section id="h-answer-the-game" aria-labelledby="h-answer-the-game-h">
+      <h3 id="h-answer-the-game-h">Answer the game <span class="min">13 minutes</span></h3>
+      <ol><li><span class="nb">Task 3</span> needs one new line. Your child writes it on paper first, then in the lab. You shake with 0.80 and with 0.35, and your child counts the characters.</li><li>In <span class="nb">task 4,</span> talk about what the answer is for before your child writes the lines. Then you shake again, once hard and once a little.</li></ol><div class="say loud"><b>Ask</b><p>Which lines will run this time?</p></div><div class="say"><b>Expect</b><p>With 0.80 all of them. With 0.35 the program looks at the condition and goes past the button.</p></div>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 5</span> alone and explains it to you. The letters come out as A, C, <span class="nb">B, B.</span></p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 11 to 13: Do <span class="nb">task 1,</span> and then <span class="nb">tasks 3</span> and 4 with the Insert button. It writes whole lines. Leave out <span class="nb">task 2.</span></li><li>Age 17 and up: Count the shakes. <code>int hits = 0;</code> goes above the handler. <code>hits++;</code> and a line that prints <code>hits</code> go inside it. After three shakes the program says 6, because the messages with zeros count too. An <code>if (strong &gt; 0)</code> around both lines repairs it.</li><li>Two children: One is the game and sets the strength, the other one says which lines will run. Then they swap.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Wrote a C# program that reacts to messages, turned strengths into bytes in hexadecimal and back, and explained in which order its lines run. Keep the student sheet. The Save button in the lab keeps the program as a file.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Virginia</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>ACM CSTransfer2017</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>IT Skill Standards 2020 and Beyond</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=23"><span class="nb">3A-AP-16</span></a></td><td role="cell">Build programs that do something when an event happens</td><td role="cell">Full</td><td role="cell">Students write a handler that starts when a game shakes the controller, first to print a bar and then to answer with a button.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=19"><span class="nb">3A-CS-01</span></a></td><td role="cell">Explain how everyday devices hide the way they work inside</td><td role="cell">Part</td><td role="cell">Students find the bytes that a one-line helper hides from them, for one message of one device.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=21"><span class="nb">3A-DA-09</span></a></td><td role="cell">Change numbers, letters or pictures from one bit form to another</td><td role="cell">Full</td><td role="cell">Students turn the strength of a shake, such as 0.8, into the byte 204 and into CC in hexadecimal, and read it back from the message.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=58"><span class="nb">HS-PRO-PD-13</span></a></td><td role="cell">Write programs with the help of documentation, libraries and other tools</td><td role="cell">Part</td><td role="cell">Students write the lines of a handler for an event of a library, and reading the library’s documentation is left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=63"><span class="nb">HS-PRO-RD-17</span></a></td><td role="cell">Explain how a piece of code works, from what goes in to what comes back</td><td role="cell">Part</td><td role="cell">Students say in which order the lines run when a handler waits for a shake and which byte holds which motor, and return values are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.1.d</a></td><td role="cell">Know the basic ideas behind technology, choose tools well and explore new ones with care</td><td role="cell">Part</td><td role="cell">Students follow a message from a game to a controller and find the strengths of both motors in its bytes, which is the part about how technology works.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.d</a></td><td role="cell">Think in steps to build and test a solution that runs by itself</td><td role="cell">Full</td><td role="cell">Students write a program that answers a shake by itself with the press of a button, and test it with weak and strong shakes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">AAP-2.H</span></a></td><td role="cell">Write conditions and say which lines will run</td><td role="cell">Part</td><td role="cell">Students write an if that answers a shake when it is stronger than half, which is the part on writing conditions.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.B</span></a></td><td role="cell">Explain what a program does and how its parts do it</td><td role="cell">Full</td><td role="cell">Students explain what the line with += does, in which order the lines run when some of them wait for a shake, and why one shake prints two lines.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.C</span></a></td><td role="cell">Name what goes into a program</td><td role="cell">Part</td><td role="cell">Students say which event sets their lines off, a message from a game, and find the strengths of both motors in it, which is the part on events.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.C.5</span></a></td><td role="cell">Know that in a program with events some lines run only when something sets them off</td><td role="cell">Full</td><td role="cell">Students predict which printed line comes first when a handler waits for a shake, run the program and explain the order.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students turn a strength between 0 and 1 into one byte, which is the part on numbers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">FPL-Event-Driven</span> outcome 1</a></td><td role="cell">Write code that runs when something happens</td><td role="cell">Full</td><td role="cell">Students write handlers that run when a game shakes the controller. One prints a bar for the strength, and the other one answers with a button.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">SDF-Fundamentals</span> outcome 13</a></td><td role="cell">Follow which line of a program runs when</td><td role="cell">Full</td><td role="cell">Students say in which order the lines of a program run when some of them wait for a message, and check it against what the program prints.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.15</span></a></td><td role="cell">Build a program step by step that reacts to events</td><td role="cell">Part</td><td role="cell">Students write a handler that runs when a game shakes the controller. It prints a bar at first and then presses a button for a purpose they choose, in two short steps without a design.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.DA.8</span></a></td><td role="cell">Translate between different ways to represent real things as data</td><td role="cell">Part</td><td role="cell">Students turn a strength such as 0.8 into the byte 204 and write it as CC, with numbers and no characters or images.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">Florida: Computer Science</h3>
+<p class="fine">Florida&#39;s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119973">SC.912.PE.4.6</a></td><td role="cell">Write a program that takes something in and gives something out</td><td role="cell">Full</td><td role="cell">Students complete a program for a partner who sets the strength of a shake. The program takes it in and prints it as a bar of # signs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.4</span></a></td><td role="cell">Build a program from functions of one’s own and functions from a library</td><td role="cell">Part</td><td role="cell">Students write a handler that a library calls when a message comes, and answer with a call of that library, with one function of theirs and no larger plan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(C)</a></td><td role="cell">Write a program that makes decisions with conditions</td><td role="cell">Full</td><td role="cell">Students write a handler that presses a button only when the strong motor runs above half strength.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(F)</a></td><td role="cell">Understand the basics of game programming: events, messages and the handling of devices</td><td role="cell">Part</td><td role="cell">Students write a handler that runs when the game’s message to shake the controller comes in, which covers events and messages, without device management.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(L)</a></td><td role="cell">Understand what sets off code in a game: listeners, triggers and events on a timer</td><td role="cell">Part</td><td role="cell">Students write the handler that listens for a shake and say in which order the lines run when the game triggers it, without timed events.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=9">§127.673(d)(4)(R)</a></td><td role="cell">Solve problems that need decisions with branches in the program</td><td role="cell">Full</td><td role="cell">Students write a handler that presses a button only when the strong motor runs above half strength.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=52">§127.687(d)(6)(C)</a></td><td role="cell">Write a program that makes decisions with conditions</td><td role="cell">Full</td><td role="cell">Students write a handler that presses a button only when the strong motor runs above half strength.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=52">§127.687(d)(6)(F)</a></td><td role="cell">Understand the basics of game programming: events, messages and the handling of devices</td><td role="cell">Part</td><td role="cell">Students write a handler that runs when the game’s message to shake the controller comes in, which covers events and messages, without device management.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=52">§127.687(d)(6)(N)</a></td><td role="cell">Understand what sets off code in a game: listeners, triggers and events on a timer</td><td role="cell">Part</td><td role="cell">Students write the handler that listens for a shake and say in which order the lines run when the game triggers it, without timed events.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=70">§127.696(d)(12)(C)</a></td><td role="cell">Write programs that take in data and turn it into results, messages and commands</td><td role="cell">Full</td><td role="cell">Students write handlers that take the strengths of a shake from the game. One prints a bar, and the other one answers a strong shake with a button and a line of text.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=12">§127.674(d)(5)(N)</a></td><td role="cell">Count, convert and calculate in decimal, binary, octal and hexadecimal</td><td role="cell">Part</td><td role="cell">Students turn strengths such as 0.4 into whole numbers up to 255 and write them in hexadecimal, such as 102 as 66, without binary and octal numbers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">CM.DRS.1</a></td><td role="cell">Write data in different number systems and convert between them</td><td role="cell">Part</td><td role="cell">Students turn a strength into a whole number and write it in hexadecimal, such as 204 as CC, and leave binary numbers out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">ACM CSTransfer2017</h3>
+<p class="fine">2017, current guidance for transfer programs at two-year colleges</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://ccecc.acm.org/assessment/metrics/programs/computer-science"><span class="nb">PL-07</span></a></td><td role="cell">Write a program that waits for people or other programs and answers them</td><td role="cell">Full</td><td role="cell">Students write a program that waits for a game to shake the controller and answers a strong shake with a button and a line of text.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g12">California: career and technical education</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">ICT 5.11</a></td><td role="cell">Know how number systems such as binary and hexadecimal work</td><td role="cell">Part</td><td role="cell">Students write a strength as a byte in hexadecimal, such as 204 as CC, and leave binary out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">ICT C4.5</a></td><td role="cell">Know several styles of programming, event-driven code among them</td><td role="cell">Part</td><td role="cell">Students tell lines that run in order from lines that wait for a message, which covers event-driven code beside procedural code and no other style.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g13">Florida: career and technical education</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61346">CTE-IT.912.8208330.1.7</a></td><td role="cell">Change numbers from one number system to another</td><td role="cell">Full</td><td role="cell">Students turn the strengths 0.4 and 0.5 into 102 and 128 and write them in hexadecimal as the bytes 66 and 80.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61379">CTE-IT.912.8208330.3.6</a></td><td role="cell">Follow a program by hand and check that it does what its design says</td><td role="cell">Part</td><td role="cell">Students write down in which order the lines run when some of them wait for an event, and check it against a run, without a written design to compare with.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61382">CTE-IT.912.8208330.4.11</a></td><td role="cell">Write programs that react when something happens</td><td role="cell">Full</td><td role="cell">Students write a handler that runs when a game shakes the controller, prints the strength and answers with a button.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/64926">CTE-IT.912.9007210.3.9</a></td><td role="cell">Write data in number systems other than decimal</td><td role="cell">Full</td><td role="cell">Students turn strengths from 0 to 1 into numbers up to 255 and write them as bytes in hexadecimal, 0.4 as 66 and 0.8 as CC.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g14">IT Skill Standards 2020 and Beyond</h3>
+<p class="fine">Software Development job cluster, updated in 2023</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://atecentral.net/downloads/37385/Cluster%20packet%20-%20Software%20Development.pdf">Knowledge <span class="nb">K-9</span></a></td><td role="cell">Know how a program reacts to what happens around it</td><td role="cell">Part</td><td role="cell">Students write a handler for a message from a game and say when its lines run, without a window of their own.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g15">Texas: innovative courses</h3>
+<p class="fine">Approved since 2009-10, on the state&#39;s list for 2026-27</p>      <table role="table" aria-labelledby="g15">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/curriculum-and-instruction/learning-support-and-programs/innovative-courses/video-game-programming-2017.pdf#page=2">N1300994(c)(3)(B)</a></td><td role="cell">Use the logic and the techniques that games are programmed with</td><td role="cell">Part</td><td role="cell">Students write the handler that runs when a game shakes the controller, which is one technique of game programming, the use of events.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g16">Virginia: career and technical education</h3>
+<p class="fine">2025 framework, current in December 2026</p>      <table role="table" aria-labelledby="g16">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/digital-technology/19180/">6640 Task 42</a></td><td role="cell">Explain how a computer turns data into bits and bytes and works with them</td><td role="cell">Part</td><td role="cell">Students turn a strength from 0 to 1 into one byte and find that byte in a message, without binary numbers, ASCII or Unicode.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale. The text and pictures are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under <a href="https://opensource.org/license/mit">MIT</a>. Give credit as “PadForge Education, hidmaestro.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>A page gives the strength of each motor as a number from 0 to 1, and it sees a controller only after somebody has used it: <a href="https://w3c.github.io/gamepad/">W3C, Gamepad</a>.</li><li>In C#, a program subscribes to an event with <code>+=</code>, and its code is called each time the event is raised: <a href="https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/how-to-subscribe-to-and-unsubscribe-from-events">Microsoft, How to subscribe to and unsubscribe from events</a>.</li><li>In the message to a DualShock 4, the byte of the weak motor comes before the byte of the strong one: <a href="https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-playstation.c">Linux, the driver for PlayStation controllers</a>.</li></ul>
+    <div class="ls-notes"><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Windows is a trademark of Microsoft.</p><p>PlayStation and DualShock are trademarks of Sony Interactive Entertainment.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

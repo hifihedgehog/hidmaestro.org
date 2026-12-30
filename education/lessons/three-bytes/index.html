@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Bytes | PadForge Education</title>
+<meta name="description" content="A controller sends bytes without names. Both sides agreed what each bit means. A free lesson for college: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://hidmaestro.org/education/lessons/three-bytes/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/lessons/three-bytes/">
+<meta property="og:title" content="Three Bytes">
+<meta property="og:description" content="A controller sends bytes without names. Both sides agreed what each bit means. A free lesson for college: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://hidmaestro.org/education/lessons/three-bytes/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three steel blocks, one above the other, marked C8, 32 and 24. Each has eight small switches with a lamp above each switch. Eight of the 24 switches are up, and their lamps glow orange.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/lesson.css">
+<script src="/education/lesson.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Three Bytes",
+ "description": "A controller sends bytes without names. Both sides agreed what each bit means.",
+ "url": "https://hidmaestro.org/education/lessons/three-bytes/",
+ "image": "https://hidmaestro.org/education/lessons/three-bytes/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades College",
+ "about": [
+  "Computer science"
+ ],
+ "timeRequired": "PT150M",
+ "license": [
+  "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "https://opensource.org/license/mit"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://hidmaestro.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="Three steel blocks, one above the other, marked C8, 32 and 24. Each has eight small switches with a lamp above each switch. Eight of the 24 switches are up, and their lamps glow orange." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Three Bytes</h1>
+    <div class="ls-go">
+      <p class="t-lede">A controller sends bytes without names. Both sides agreed what each bit means.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/label/#do=pack">Open the lab</a>
+        <a class="btn btn-steel" href="C11-three-bytes.zip" download>Get everything<span class="ls-size">2.0 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>For</dt><dd>College</dd></div>
+    <div><dt>Subject</dt><dd>Computer science</dd></div>
+    <div><dt>Time</dt><dd>2 periods of 75 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet, one for each student</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students turn two numbers and eight buttons into three bytes, first by hand and then in C# with shifts and masks. On the second day the numbers grow to <span class="nb">10 bits,</span> and one of them crosses the border between two bytes. Students write the functions that pack and unpack a state, test them with 1,000 random states, and find a mistake that this test can’t see.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-slides.pptx" download aria-label="Slides, PowerPoint, 0.4 MB">PowerPoint<span>0.4 MB</span></a><a href="C11-three-bytes-slides.pdf" download aria-label="Slides, PDF, 0.5 MB">PDF<span>0.5 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="C11-three-bytes-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-student-sheet.docx" download aria-label="Student sheet, Word, 72 KB">Word<span>72 KB</span></a><a href="C11-three-bytes-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="C11-three-bytes-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-answer-keys.docx" download aria-label="Answer keys, Word, 76 KB">Word<span>76 KB</span></a><a href="C11-three-bytes-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-home-guide.docx" download aria-label="Home guide, Word, 41 KB">Word<span>41 KB</span></a><a href="C11-three-bytes-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-student-sheet.docx" download aria-label="Student sheet, Word, 72 KB">Word<span>72 KB</span></a><a href="C11-three-bytes-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-answer-keys.docx" download aria-label="Answer keys, Word, 76 KB">Word<span>76 KB</span></a><a href="C11-three-bytes-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="C11-three-bytes-quiz.pdf" download aria-label="Quiz, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="C11-three-bytes-home.zip" download aria-label="Everything for home, ZIP, 0.8 MB">ZIP<span>0.8 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.jpg" data-slide aria-label="Open slide 1: Three Bytes"><img src="media/slide-01.webp" width="560" height="315" alt="Three Bytes Three steel blocks, one above the other, marked C8, 32 and 24. Each has eight small switches with a lamp above each switch. Eight of the 24 switches are up, and their lamps glow orange. A controller sends bytes without names. Both sides agreed what each bit means." loading="lazy"></a></li>
+    <li><a href="slides/02.jpg" data-slide aria-label="Open slide 2: How many bytes does a controller send?"><img src="media/slide-02.webp" width="560" height="315" alt="How many bytes does a controller send? One stick, with x and y from 0 to 255, and eight buttons that are up or down." loading="lazy"></a></li>
+    <li><a href="slides/03.jpg" data-slide aria-label="Open slide 3: The bytes have no names. This is the agreement."><img src="media/slide-03.webp" width="560" height="315" alt="The bytes have no names. This is the agreement. Three rows of eight boxes, one row for each byte, with the bits 7 to 0 from left to right. Byte 0 is x = 5: 0000 0101, in hexadecimal 05. Byte 1 is y = 255: 1111 1111, FF. Byte 2 holds the buttons, and 1 and 6 are down: 0100 0010, 42. On the wire the three bytes are 05 FF 42. Bits are counted from 0, and bit 0 stands at the right. Button 0 is bit 0." loading="lazy"></a></li>
+    <li><a href="slides/04.jpg" data-slide aria-label="Open slide 4: Your turn"><img src="media/slide-04.webp" width="560" height="315" alt="Your turn Do task 1 on paper. Write all three bytes. Open the lab. Its first state is the one of task 1. Type your bytes or click the bits. Then . press Check. Pack two more states. Then choose Bytes to state and read one back. QR code that opens hidmaestro.org/education/labs/label/#do=pack. hidmaestro.org/education. /labs/label/#do=pack." loading="lazy"></a></li>
+    <li><a href="slides/05.jpg" data-slide aria-label="Open slide 5: Set, clear and test one bit"><img src="media/slide-05.webp" width="560" height="315" alt="Set, clear and test one bit Three columns. Set, buttons |= 1 &lt;&lt; 2: buttons is 0010 0000, the mask is 0000 0100, and the result is 0010 0100. Bit 2 becomes 1. All others stay. Clear, buttons &amp;= ~(1 &lt;&lt; 2): buttons is 0010 0100, the mask is 1111 1011, and the result is 0010 0000. Bit 2 becomes 0. All others stay. Test, (buttons &amp; 1 &lt;&lt; 2) != 0: buttons is 0010 0100, the mask is 0000 0100, and the result is 0000 0100. Only bit 2 is left. Not 0, so it is down. 1 &lt;&lt; 2 is a 1 that has moved two places to the left. It is the mask for bit 2." loading="lazy"></a></li>
+    <li><a href="slides/06.jpg" data-slide aria-label="Open slide 6: What does this program print?"><img src="media/slide-06.webp" width="560" height="315" alt="What does this program print? int x = 200, y = 50, buttons = 0;. buttons |= 1 &lt;&lt; 2;. buttons |= 1 &lt;&lt; 5;. byte[] report = [(byte)x, (byte)y, (byte)buttons];. Console.WriteLine(Convert.ToHexString(report));. You know these three bytes from task 1." loading="lazy"></a></li>
+    <li><a href="slides/07.jpg" data-slide aria-label="Open slide 7: Is button 2 down? Line 9 asks."><img src="media/slide-07.webp" width="560" height="315" alt="Is button 2 down? Line 9 asks. int x = 200, y = 50, buttons = 0;. buttons |= 1 &lt;&lt; 2;. buttons |= 1 &lt;&lt; 5;. buttons |= 1 &lt;&lt; 7;. buttons &amp;= ~(1 &lt;&lt; 2);. buttons |= 1 &lt;&lt; 5;. buttons |= 1 &lt;&lt; 0;. buttons &amp;= ~(1 &lt;&lt; 5);. bool down = buttons &amp; 1 &lt;&lt; 2 != 0;. True or false? Vote first. Then type line 9 and run it." loading="lazy"></a></li>
+    <li><a href="slides/08.jpg" data-slide aria-label="Open slide 8: C# compares before it masks"><img src="media/slide-08.webp" width="560" height="315" alt="C# compares before it masks bool down = buttons &amp; 1 &lt;&lt; 2 != 0;        // what we wrote. bool down = buttons &amp; ((1 &lt;&lt; 2) != 0);    // what C# reads. bool down = (buttons &amp; 1 &lt;&lt; 2) != 0;      // what we mean. C# says: Operator ‘&amp;’ cannot be applied to operands of type ‘int’ and ‘bool’." loading="lazy"></a></li>
+    <li><a href="slides/09.jpg" data-slide aria-label="Open slide 9: The end of Day 1"><img src="media/slide-09.webp" width="560" height="315" alt="The end of Day 1 Buttons 2 and 5 are down. Button 5 is let go. Write the line that does it." loading="lazy"></a></li>
+    <li><a href="slides/10.jpg" data-slide aria-label="Open slide 10: Now x and y run from 0 to 1,023. How many bytes?"><img src="media/slide-10.webp" width="560" height="315" alt="Now x and y run from 0 to 1,023. How many bytes? Each number needs 10 bits. The eight buttons are still there." loading="lazy"></a></li>
+    <li><a href="slides/11.jpg" data-slide aria-label="Open slide 11: Your turn: across the border"><img src="media/slide-11.webp" width="560" height="315" alt="Your turn: across the border Do task 4 on paper. Fill in the bits from bit 0 on, then the bytes. Open the lab with 10 bits. Its first state is the one of task 4. Type your bytes and press Check. Point at a bit. It lights up in its byte and in its number. QR code that opens hidmaestro.org/education/labs/label/#do=pack&amp;bits=10. hidmaestro.org/education. /labs/label/#do=pack. &amp;bits=10." loading="lazy"></a></li>
+    <li><a href="slides/12.jpg" data-slide aria-label="Open slide 12: Byte 1 belongs to x and to y"><img src="media/slide-12.webp" width="560" height="315" alt="Byte 1 belongs to x and to y 32 bits in a row, the highest at the left. Four spare bits are 0000. The buttons are 1000 0001, y = 300 is 0100101100 and x = 700 is 1010111100. Below, the same bits cut into bytes: byte 3 is 08, byte 2 is 14, byte 1 is B2 and byte 0 is BC. Byte 1 holds six bits of y and two bits of x. Byte 2 holds four bits of the buttons and four bits of y. On the wire byte 0 goes first: BC B2 14 08. Two bits of x and six bits of y share byte 1. The low byte goes first." loading="lazy"></a></li>
+    <li><a href="slides/13.jpg" data-slide aria-label="Open slide 13: One number, two bytes"><img src="media/slide-13.webp" width="560" height="315" alt="One number, two bytes int x = 700;. byte low = (byte)x;              // BC. byte high = (byte)(x &gt;&gt; 8);      // 02. int back = low | high &lt;&lt; 8;      // 700. int all = 700 | 300 &lt;&lt; 10;       // x and y in one number. int y = all &gt;&gt; 10 &amp; 1023;        // 300. 1023 is ten ones in a row, the mask for 10 bits." loading="lazy"></a></li>
+    <li><a href="slides/14.jpg" data-slide aria-label="Open slide 14: The round trip finds nothing"><img src="media/slide-14.webp" width="560" height="315" alt="The round trip finds nothing The other team’s functions. The state x = 700, y = 300 goes through Pack and becomes the bytes 08 14 B2 BC. Their Unpack turns them back into x = 700, y = 300, so the round trip finds nothing wrong. The other side of the cable reads the same bytes by the agreement and gets x = 8, y = 133. By the agreement the bytes are BC B2 14 08. Both functions put the high byte first. They agree with each other and with nobody else." loading="lazy"></a></li>
+    <li><a href="slides/15.jpg" data-slide aria-label="Open slide 15: A real stick shares a byte too"><img src="media/slide-15.webp" width="560" height="315" alt="A real stick shares a byte too Three bytes, each with its bits 7 to 0. Byte 0 holds the bits 7 to 0 of x. In byte 1, the left half holds the bits 3 to 0 of y, and the right half the bits 11 to 8 of x. Byte 2 holds the bits 11 to 4 of y. Below, the same bits put together: x is the right half of byte 1 and then byte 0, and y is byte 2 and then the left half of byte 1. Two numbers of 12 bits fill three bytes. Byte 1 holds four bits of each." loading="lazy"></a></li>
+    <li><a href="slides/16.jpg" data-slide aria-label="Open slide 16: Before you go"><img src="media/slide-16.webp" width="560" height="315" alt="Before you go Two teams pass their own round trips and still can’t read each other’s bytes. What should they compare?" loading="lazy"></a></li>
+    <li><a href="slides/17.jpg" data-slide aria-label="Open slide 17: Credits"><img src="media/slide-17.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0 for the text and pictures, MIT for the code samples.. hidmaestro.org/education. DualShock is a trademark of Sony Interactive Entertainment. Nintendo Switch is a trademark of Nintendo. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: Shifts, masks, and the order of the operators: Microsoft, Bitwise and shift operators and C# operators and expressions. A cast to byte drops the bits that don’t fit: Microsoft, Numeric conversions. The low byte first in USB reports: USB-IF, Device Class Definition for HID 1.11, 5.8. Four bytes, low byte first, ready-made: Microsoft, BinaryPrimitives. The sentence on the parentheses: Ritchie, The Development of the C Language, 1993. The stick of a Switch Pro Controller: dekuNukem, Nintendo Switch reverse engineering. The touch pad of a DualShock 4: SDL 3.4, SDL_hidapi_ps4.c, lines 1015 and 1016." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="C11" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-one-byte-eight-switches">Day 1: One byte, eight switches<span>75 min</span></a></li>
+      <li><a href="#p-day-2-across-the-border">Day 2: Across the border<span>75 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-on-a-windows-pc">On a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Set, clear and test single bits with shifts and masks.</li><li>Work out by hand which bits of which bytes hold a value, also when it crosses a byte border.</li><li>Write a function that packs a state and one that unpacks it, test the pair, and say what the test can’t show.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab on one student device. Type C8, 32 and 24 for its first state and press Check.</li><li>Put three links where students can click them: <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1ZVFLTwIxEL7vr5hw6iakLiBKAh4EEjVRY8TowXAo7MA2lnbTHWQx_nin-1CjvXT69XvMtNoSlHAB_STpwpGLIe-rPZGzBZ-ScdQePi-gB5MJ9P9Dw3EUrY6Er0vwmDtPrHwVAYnLLtTFsS0a8XIczXhzBuWL14S32qJg5B09ySd3jeWCvLZbUTvGMWecnMAlrJ0l74xBDwdNGTiLUJBev4GyKaDeZtQOEL0rD9mOu7F4gOs7ticsSbBXtpM3tiBlzNxrzgxYYBu1QtMKdDrHYu11Ts5P99qkgRcBL3mldpirVMTyMk0XIV50bnFDnS6MKmxatyBGjTGT2ZZjZx4V4ex7ClH39uDdRhv8E3PPMaLzlHlEmPLrFZ1YPutUJGWvPziN5UNVD8_OR43gp2FRjSIrQxE31zc239Nj9aIL_YEN5xcaQsJNw2_V4yj0oFK5MIi56CVJwlgegP1qp-lRHWp9-11_BINa8AU">three bytes</a> for <span class="nb">Day 1,</span> <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1hZFPT8MwDMXv-RRPE0KNFm1l_JXKduGKEEJCHKoemjZlFV2C0pRtmvbdcZKhDS74Utd-ev7ZkVun8gLPZfWRtNpR2nNgOkWPpenqHhuBLUpdwy0V5OCc0T3bMVCQHmXXYY40CwWr3GA18kSSK6eWQEwTL1sscMdFEP5EKpAWGdszFme_6k8PIiOUjCTyQOIBGjNY-Pa_DL54jot0dilOxnyVFnVbKdJrtcYLLWZWyS3PPADW1uj3aNUYC38QtOGfPvdklvpsPObH4f5gimRz5N538qQ2LqGpV1zgb-HX6jGOktn1DS-yE1tJlyDbw0nCA_lJnFhpkwd6BtOpyZttnXpstUrORrvAv4dpAiqqcqWiTWiMeMa-AQ">the unfinished pair</a> and <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1ZZJdT8IwFIbv9yuOxJg1LHOMD0kQboyJF8YY0Xix7GKFThdGq10nM8p_95x2SIBebO35fJ_T8m8jkhQes8XKL6TBbcUALi-hgndVLitoAviGTC7BvAvgtTFKVt6PB7gwHrKyhClUSZTCL_56KVxfQy-yh9ge4mhio7UwtZaQ-BxbMp8SZzOIByyAQ1NvxAKbsVuH7vF_AhrSibf1PCf8RX4QBXdE3GHwFoPU56rWQO5TAE4AJHaAyvkOY2QPDmNs9_30EIayL5A37gewkx8dW2KyxMOhE_uVaVgWC4FdpdjAE85Wrf0rNiEM2Ggl39CFQ8uVBroTKOwZfzTZiHbdLtsj0J0JDJtCQnXDB9EYHwXQZI8NB3N1ax8SD0es5XNlOc4Ty7aDtW-EOjHWBuXgn1FMOBeftZALcftZZ2Ub41C6XYK-wUejShG-6sKI-0IK_7zzY_1bULmlgkW2Fq6jdXSwSXuVK6k2EnVYAclVFAXQp0_UjHsphp1WR8uX0CZ8VneimRtdyDffViHpfw">the other team’s program</a> for <span class="nb">Day 2.</span></li><li>Do <span class="nb">task 5</span> once yourself. It has five short lines of C#.</li><li>Print the sheet. The front is for <span class="nb">Day 1,</span> the back for <span class="nb">Day 2.</span></li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>byte</dt><dd>Eight bits. A bit is a 0 or a 1, and a byte holds a number from 0 to 255.</dd></div><div><dt>mask</dt><dd>A number that picks some bits of another number. It has a 1 where the work is.</dd></div><div><dt>shift</dt><dd>To move all bits of a number to the left or to the right.</dd></div><div><dt>bit field</dt><dd>Bits at an agreed place that together hold one value.</dd></div><div><dt>little-endian</dt><dd>The low byte comes first, the high byte last.</dd></div><div><dt>round trip</dt><dd>Pack a state, unpack the bytes, and compare the result with the start.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A game controller sends its state as a few bytes, over and over. The bytes carry no names. Nothing in C8 32 24 says that C8 belongs to the stick and 24 to the buttons. Both sides have agreed on it. Data is bits at agreed places.</p><p>On <span class="nb">Day 1</span> a state has two numbers from 0 to 255 and eight buttons. That is three bytes, and each button is one bit. Students turn single bits on and off, first on paper, then with the lines that programs use for it.</p><p>On <span class="nb">Day 2</span> the numbers grow to <span class="nb">10 bits,</span> and one of them crosses the border between two bytes. Students write a function that packs a state and one that unpacks it. A loop sends 1,000 random states through both, a round trip.</p><figure><div class="scroll broad"><img src="media/border.svg" width="600" height="272" alt="32 bits in a row, the highest at the left. Four spare bits are 0000. The buttons are 1000 0001, y = 300 is 0100101100 and x = 700 is 1010111100. Below, the same bits cut into bytes: byte 3 is 08, byte 2 is 14, byte 1 is B2 and byte 0 is BC. Byte 1 holds six bits of y and two bits of x. Byte 2 holds four bits of the buttons and four bits of y. On the wire byte 0 goes first: BC B2 14 08." loading="lazy"></div><figcaption><span class="nb">Day 2:</span> <span class="nb">28 bits</span> in four bytes. Byte 1 holds two bits of x and six bits of y.</figcaption></figure><p>That day <code>0 of 1000 came back wrong</code> stands on the screen three times. The first time nobody compares. The second time the pair is right. The third time both functions share a mistake, and only the other side of the cable notices.</p><p>Students should know bits and hex. The lesson <a href="https://padforge.org/education/lessons/eight-switches/">Eight Switches, One Number</a> shows them. They should have written a function and a loop before, in any language.</p>
+    </section>
+    <section id="p-day-1-one-byte-eight-switches" aria-labelledby="p-day-1-one-byte-eight-switches-h">
+      <h3 id="p-day-1-one-byte-eight-switches-h">Day 1: One byte, eight switches <span class="min">75 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">7 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Ask</b><p>One stick and eight buttons. How many bytes does this controller have to send?</p></div><div class="say"><b>Expect</b><p>Ten, if every value gets a byte of its own. Somebody will say three. A button needs only one bit, so eight buttons fit into one byte.</p></div><p>Show <span class="nb">slide 3,</span> the agreement. Its example is <span class="nb">x = 5,</span> <span class="nb">y = 255,</span> and buttons 1 and 6 down.</p><div class="say loud"><b>Say</b><p>Bits are counted from 0, and bit 0 stands at the right. Button 0 is <span class="nb">bit 0.</span></p></div><div class="say loud"><b>Ask</b><p>Somebody gets 05 FF 42 and doesn’t know our agreement. What is it?</p></div><div class="say"><b>Expect</b><p>It could be anything. Read as red, green and blue, it is a bright green.</p></div><h3><span>Explore</span> <span class="min">20 minutes</span></h3><p>Show <span class="nb">slide 4.</span> Two students share one device.</p><ol><li><span class="nb">Task 1</span> on paper, eight minutes. Each half of a byte is one hexadecimal digit, so nobody has to divide <span class="nb">by 16.</span></li><li>The lab, twelve minutes. Its first state is the one of <span class="nb">task 1.</span> Students type their bytes or click the bits, and press Check. They pack two more states. Then they choose Bytes to state and read three bytes back. Pairs who are done early type a code word, which gives them six new states.</li></ol><div class="say"><b>Look for</b><p>“Each button is one bit too low. They are counted from 0.” Button 2 is the third bit from the right.</p></div><div class="say"><b>Look for</b><p>“The buttons run the wrong way. Button 0 is bit 0, at the right.”</p></div><h3><span>Explain</span> <span class="min">14 minutes</span></h3><p>Show <span class="nb">slide 5.</span></p><div class="say loud"><b>Say</b><p>On paper you wrote a 1 into one box. C# works on whole numbers. So we need a second number, the mask, that says which box we mean.</p></div><p><code>1 &lt;&lt; 2</code> moves a 1 two places to the left. That makes <span class="nb">0000 0100,</span> the mask for <span class="nb">bit 2.</span></p><ul><li>Set with <code>|=</code>. A bit becomes 1 if it was 1 or if the mask has <span class="nb">a 1.</span></li><li>Clear with <code>&amp;= ~</code>. The <code>~</code> turns all bits of the mask around, and <code>&amp;</code> keeps a bit only where the mask has <span class="nb">a 1.</span></li><li>Test with <code>&amp;</code>. All other bits become 0, so the result is 4 <span class="nb">or 0.</span></li></ul><div class="say loud"><b>Ask</b><p>Bit 2 is worth 4. Why not write <code>buttons += 4</code>?</p></div><div class="say"><b>Expect</b><p>If button 2 is down already, <span class="nb">4 + 4</span> is 8. Button 2 goes up and button 3 goes down. <code>|=</code> leaves a 1 as it is.</p></div><p>Students fill in the table of <span class="nb">task 2</span> with a partner, six minutes. Compare the three results aloud: A4, A0 <span class="nb">and A0.</span></p><h3><span>Elaborate</span> <span class="min">24 minutes</span></h3><p>Show <span class="nb">slide 6.</span> Everybody says what the program prints. Then students open <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1ZVFLTwIxEL7vr5hw6iakLiBKAh4EEjVRY8TowXAo7MA2lnbTHWQx_nin-1CjvXT69XvMtNoSlHAB_STpwpGLIe-rPZGzBZ-ScdQePi-gB5MJ9P9Dw3EUrY6Er0vwmDtPrHwVAYnLLtTFsS0a8XIczXhzBuWL14S32qJg5B09ySd3jeWCvLZbUTvGMWecnMAlrJ0l74xBDwdNGTiLUJBev4GyKaDeZtQOEL0rD9mOu7F4gOs7ticsSbBXtpM3tiBlzNxrzgxYYBu1QtMKdDrHYu11Ts5P99qkgRcBL3mldpirVMTyMk0XIV50bnFDnS6MKmxatyBGjTGT2ZZjZx4V4ex7ClH39uDdRhv8E3PPMaLzlHlEmPLrFZ1YPutUJGWvPziN5UNVD8_OR43gp2FRjSIrQxE31zc239Nj9aIL_YEN5xcaQsJNw2_V4yj0oFK5MIi56CVJwlgegP1qp-lRHWp9-11_BINa8AU">the program</a> and press Run. It prints C83224. The lines from <span class="nb">line 8</span> on make a controller with this agreement and send it the bytes. Nobody has to read them today. In the picture of the controller, Square and R1 light up for buttons 2 and 5. The stick goes right and up, because a controller counts y from the top.</p><p>Then students write their own lines in <span class="nb">task 2,</span> nine minutes. They type the first five lines of the task below <span class="nb">line 3</span> and press Run. The program has to print C83281.</p><div class="say"><b>Look for</b><p>C83201. <code>buttons = 1 &lt;&lt; 0;</code> has no <code>|</code>, and all other buttons go up.</p></div><div class="say"><b>Look for</b><p>C83280. In <code>~1 &lt;&lt; 5</code> the <code>~</code> comes first, and the mask clears buttons 0 to 5. No message says so. The shift needs its parentheses.</p></div><p>Show <span class="nb">slide 7.</span> Its <span class="nb">line 9</span> asks whether button 2 is down. Students vote, true or false. Then everybody types it below the other five and runs it.</p><div class="say"><b>Expect</b><p>False is the right thought, because <span class="nb">line 5</span> let go of button 2. But C# refuses <span class="nb">line 9:</span> “Operator ‘&amp;’ cannot be applied to operands of type ‘int’ and ‘bool’”.</p></div><p>Show <span class="nb">slide 8.</span> <code>&lt;&lt;</code> binds tighter than <code>!=</code>, and <code>!=</code> binds tighter than <code>&amp;</code>. So C# compares first and gets true or false, and <code>&amp;</code> can’t mix that with a number. Students do <span class="nb">task 3,</span> five minutes, and look at their own line with <code>down</code> in <span class="nb">task 2</span> again. Then they correct <span class="nb">line 9.</span> Now the lab shows <code>False</code> for <code>down</code>.</p><p>C reads the line in the same order, compiles it and tests button 0. Dennis Ritchie, who made C, wrote in 1993 that the parentheses “are required but easily forgotten.”</p><h3><span>Evaluate</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 9.</span> Students write one line on a slip of paper. Try two of them below <span class="nb">line 3</span> of the first program. <code>buttons &amp;= ~(1 &lt;&lt; 5);</code> prints C83204. Without the inner parentheses it is C83200, and button 2 has gone up too.</p><div class="say loud"><b>Say</b><p>Today every value fit into its byte. Next time two numbers don’t.</p></div><p>Keep the sheets for <span class="nb">Day 2.</span></p>
+    </section>
+    <section id="p-day-2-across-the-border" aria-labelledby="p-day-2-across-the-border-h">
+      <h3 id="p-day-2-across-the-border-h">Day 2: Across the border <span class="min">75 minutes</span></h3>
+      <h3><span>Engage</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 10.</span></p><div class="say loud"><b>Ask</b><p>How many bytes does a state need now?</p></div><div class="say"><b>Expect</b><p>Five, two for each number and one for the buttons. That works. Now count the bits: 10 + 10 + 8 = 28, and four bytes <span class="nb">have 32.</span></p></div><div class="say loud"><b>Ask</b><p>If we use four, where does x end?</p></div><div class="say"><b>Expect</b><p>In the middle of a byte. Nothing marks the place. Both sides have to know it.</p></div><h3><span>Explore</span> <span class="min">16 minutes</span></h3><p>Show <span class="nb">slide 11.</span></p><ol><li><span class="nb">Task 4</span> on paper, ten minutes. Students write 700 and 300 with <span class="nb">10 bits</span> each, 10 <span class="nb">1011 1100</span> and 01 <span class="nb">0010 1100.</span> Then they fill in the boxes from bit 0 on.</li><li>The lab with <span class="nb">10 bits,</span> six minutes. Its first state is the one of <span class="nb">task 4,</span> so it checks the paper. BC B2 14 08 is right.</li></ol><div class="say"><b>Look for</b><p>“x has lost its top bits. It is 512 too small.” Two bits of x belong into byte 1, at its right end.</p></div><div class="say"><b>Look for</b><p>“The bytes stand the wrong way around. The low bits come first.” Somebody typed 08 14 B2 BC, the way one writes a number on paper.</p></div><h3><span>Explain</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 12.</span> Byte 1 holds two bits of x and six bits of y. Ten bits at an agreed place that hold one number are a bit field. The low byte goes first. This order is called little-endian, and the USB standard for keyboards, mice and game controllers asks for it.</p><p>Show <span class="nb">slide 13.</span> The same cuts in code. <code>(byte)x</code> keeps the low eight bits and drops the others. <code>x &gt;&gt; 8</code> moves the others down, so that the next cast can take them. Below, x and y share one number. <code>300 &lt;&lt; 10</code> leaves room for the <span class="nb">10 bits</span> of x, and <code>&amp; 1023</code> cuts y out again, because 1,023 is ten ones.</p><div class="say loud"><b>Ask</b><p>Eight buttons follow in bits 20 to 27. Which mask cuts them out after the shift?</p></div><div class="say"><b>Expect</b><p>255, eight ones.</p></div><p><code>(sbyte)</code> keeps the same eight bits as <code>(byte)</code> and reads them as a number from −128 to 127, so 200 becomes −56. The bits don’t say which one is meant. The agreement does.</p><p>C# has this ready-made. On a PC, <code>BinaryPrimitives.WriteInt32LittleEndian</code> writes the four bytes of a number, the low byte first. The lab doesn’t have it, and today students do it themselves.</p><h3><span>Elaborate</span> <span class="min">29 minutes</span></h3><p>Leave <span class="nb">slide 13</span> up. Students open <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1hZFPT8MwDMXv-RRPE0KNFm1l_JXKduGKEEJCHKoemjZlFV2C0pRtmvbdcZKhDS74Utd-ev7ZkVun8gLPZfWRtNpR2nNgOkWPpenqHhuBLUpdwy0V5OCc0T3bMVCQHmXXYY40CwWr3GA18kSSK6eWQEwTL1sscMdFEP5EKpAWGdszFme_6k8PIiOUjCTyQOIBGjNY-Pa_DL54jot0dilOxnyVFnVbKdJrtcYLLWZWyS3PPADW1uj3aNUYC38QtOGfPvdklvpsPObH4f5gimRz5N538qQ2LqGpV1zgb-HX6jGOktn1DS-yE1tJlyDbw0nCA_lJnFhpkwd6BtOpyZttnXpstUrORrvAv4dpAiqqcqWiTWiMeMa-AQ">the unfinished pair</a> and do <span class="nb">task 5.</span></p><ol><li>The test, four minutes. Read <span class="nb">lines 14</span> to 23 together. The loop makes 1,000 random states and sends each one through <code>Pack</code> and <code>Unpack</code>. Each 0 in the two functions is a gap. Everybody presses Run. The lab shows the last state below the program. <code>sent</code> was 368, 776 and 95, and <code>back</code> is 0, 0 <span class="nb">and 0.</span></li></ol><div class="say loud"><b>Ask</b><p>And still it says <code>0 of 1000 came back wrong</code>. How can that be?</p></div><div class="say"><b>Expect</b><p>Nobody compares. <span class="nb">Line 21</span> is empty.</p></div><p>Students write <span class="nb">line 21</span> and run it again. Now all 1,000 come back wrong. The test has shown that it can fail.</p><ol start="2"><li>The two functions, ten minutes. One student works out <code>Pack</code> from <span class="nb">task 4,</span> the other one <code>Unpack</code>. Then they type both, and 0 come back wrong again. This time it means something.</li></ol><div class="say"><b>Look for</b><p>All 1,000 wrong, without a message. <code>s[0] + s[1] &lt;&lt; 10</code> adds before it shifts. Use <code>|</code>.</p></div><div class="say"><b>Look for</b><p>“Cannot implicitly convert type ‘int’ to ‘byte’” at <code>(byte)all &gt;&gt; 8</code>. The cast comes first, and the shift needs parentheses.</p></div><ol start="3"><li>The wrong mask, five minutes. Students write their prediction before they press Run.</li></ol><div class="say loud"><b>Ask</b><p>With 255, x loses its two top bits. When does it still come back right?</p></div><div class="say"><b>Expect</b><p>When both were 0. That is one x in four, so about 750 of 1,000 states are wrong. The program says 724. If y loses its two top bits as well, 1/4 × 1/4 = 1/16 of the states come back right, and about 938 are wrong. The program says 923.</p></div><ol start="4"><li>The other side, ten minutes. Students open <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1ZZJdT8IwFIbv9yuOxJg1LHOMD0kQboyJF8YY0Xix7GKFThdGq10nM8p_95x2SIBebO35fJ_T8m8jkhQes8XKL6TBbcUALi-hgndVLitoAviGTC7BvAvgtTFKVt6PB7gwHrKyhClUSZTCL_56KVxfQy-yh9ge4mhio7UwtZaQ-BxbMp8SZzOIByyAQ1NvxAKbsVuH7vF_AhrSibf1PCf8RX4QBXdE3GHwFoPU56rWQO5TAE4AJHaAyvkOY2QPDmNs9_30EIayL5A37gewkx8dW2KyxMOhE_uVaVgWC4FdpdjAE85Wrf0rNiEM2Ggl39CFQ8uVBroTKOwZfzTZiHbdLtsj0J0JDJtCQnXDB9EYHwXQZI8NB3N1ax8SD0es5XNlOc4Ty7aDtW-EOjHWBuXgn1FMOBeftZALcftZZ2Ub41C6XYK-wUejShG-6sKI-0IK_7zzY_1bULmlgkW2Fq6jdXSwSXuVK6k2EnVYAclVFAXQp0_UjHsphp1WR8uX0CZ8VneimRtdyDffViHpfw">the other team’s program</a>. It says <code>0 of 1000 came back wrong</code> too. They type its four bytes into the lab, which knows the agreement, press Check, and do <span class="nb">task 6.</span></li></ol><div class="say loud"><b>Ask</b><p>Is the other team’s pair right?</p></div><div class="say"><b>Expect</b><p>The two functions agree with each other. A round trip can’t see a mistake that both of them share.</p></div><p>Show <span class="nb">slide 14.</span> A state whose bytes somebody worked out from the agreement finds the mistake at once. Students add such a test below <span class="nb">line 23</span> of their own program. It packs the state of <span class="nb">task 4</span> and prints the bytes, which have to be BCB21408. <span class="nb">Lines 24</span> and 25 of the other team’s program show how.</p><h3><span>Evaluate</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 15.</span> The stick of a Switch Pro Controller sends two numbers of <span class="nb">12 bits</span> in three bytes, and so does the touch pad of a DualShock 4. Students do <span class="nb">task 7</span> alone, six minutes. We made up the three bytes on the sheet.</p><p>Then show <span class="nb">slide 16.</span> Students write their answer on a slip of paper and hand it in with the sheet. The teams should compare the bytes of one state that somebody worked out from the agreement. Or one team packs and the other one unpacks.</p><p>For another day there is a quiz of ten minutes with two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>On <span class="nb">Day 1,</span> leave out Bytes to state. On <span class="nb">Day 2,</span> do <span class="nb">task 7</span> together on <span class="nb">slide 15.</span></p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“Button 2 is the second button.” Let them count aloud from the right: 0, <span class="nb">1, 2.</span></li><li>“0 of 1000, so it is right.” Ask what the test compares. It compares the pair with itself.</li><li>“The low byte stands at the right, so it goes last.” On paper it stands at the right. On the wire it goes first.</li><li>They write <code>back != sent</code> in <span class="nb">line 21.</span> All 1,000 states come back wrong even when both functions are right. It asks whether the two are the same array, and they never are.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English say each line aloud before they run it: “Set bit 7. Clear bit 2. Test bit 7.” Two sentence starters help: “Byte 1 holds ___ bits of x and ___ bits of y.” and “Their test finds nothing, because ___.”</p><p>Students with an IEP, a 504 plan or another accommodation can lay the bits of a byte with eight coins, heads for 1, before they write them. The lab works with the keyboard alone: the arrows move, and 0 and 1 set a bit. Under each bit stands a pattern, so nobody has to tell colors apart. The links under Before class save typing, and a partner can type what they say.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>There are 268,435,456 states, and the test tries 1,000 of them. Which 28 states would show more?</p><p>Those with a single 1, one state for each bit. Both functions only move bits, and each bit travels on its own. If all 28 arrive, every state does. In the finished program, these lines take the place of <span class="nb">lines 16</span> to 19, and <span class="nb">line 23</span> says 28:</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>for (int i = 0; i &lt; 28; i++)
+</span><span>{
+</span><span>    int one = 1 &lt;&lt; i;
+</span><span>    int[] sent = [one &amp; 1023, one &gt;&gt; 10 &amp; 1023, one &gt;&gt; 20];
+</span></code></pre><p>With the wrong mask, 2 of 28 come back wrong, the two lost bits. A mistake that both functions share stays hidden here too.</p><p>For those who go on: add a fourth number of <span class="nb">10 bits.</span> That makes <span class="nb">38 bits,</span> and an <code>int</code> has 32. <code>s[3] &lt;&lt; 28</code> loses the top six without a message. <code>Pack</code> needs <code>long all</code>, <code>(long)s[3] &lt;&lt; 28</code> and a fifth byte. <code>Unpack</code> needs <code>(long)</code> before <code>b[3]</code> and <code>b[4]</code>. Without the first of them, about half of the states come back wrong, because bit 31 of an <code>int</code> is its sign.</p>
+    </section>
+    <section id="p-on-a-windows-pc" aria-labelledby="p-on-a-windows-pc-h">
+      <h3 id="p-on-a-windows-pc-h">On a Windows PC</h3>
+      <p>The same text runs on a PC with HIDMaestro. There <span class="nb">lines 8</span> to 20 make a controller with one stick and eight buttons, and <span class="nb">lines 11</span> and 12 tell Windows our agreement. On a Windows 11 PC, a page in the browser saw buttons 2 and 5 down. A browser counts a stick from −1 to 1, and this one stood at 0.5686 and −0.6078. That is 200 ÷ 255 × 2 − 1, and the same with 50. This run was made on December 30, 2026, with HIDMaestro 2.4.5.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>dotnet run C11-three.cs</b>
+</span><span>C83224
+</span></code></pre><p>This needs the starter folder, the .NET SDK and an administrator’s yes. The <a href="https://hidmaestro.org/education/setup/">setup page</a> has the steps, for you and for your IT department.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-19, 110 minutes, about 60 of them on a screen. Counts as Computer science.</p>
+    <p class="ls-gets"><a href="C11-three-bytes-home-guide.docx" download aria-label="Home guide, Word, 41 KB">Word<span>41 KB</span></a><a href="C11-three-bytes-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child finds out how a controller puts all it has to say into a few bytes, writes the two functions that pack and unpack them, and tests the pair. You are the other side of the cable. It helps if your child has written functions and loops before, in any language. It fits two sittings.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone. A keyboard makes the typing easier.</li><li>Eight coins, paper and a pencil.</li><li>The student sheet, and the answer key for you.</li></ul>
+    </section>
+    <section id="h-send-numbers-without-names" aria-labelledby="h-send-numbers-without-names-h">
+      <h3 id="h-send-numbers-without-names-h">Send numbers without names <span class="min">10 minutes</span></h3>
+      <ol><li>Agree on a rule: two numbers from 0 to 99, two digits each, the first number first. 7 and 42 become 0742. Send each other three slips and read them.</li><li>Now turn the rule around, the second number first. 7 and 42 become 4207. Send three more slips.</li></ol><div class="say loud"><b>Ask</b><p>Both rules worked for the two of us. Who would read 4207 wrong?</p></div><div class="say"><b>Expect</b><p>Everybody who knows only the first rule. Nothing on the slip says which rule it is.</p></div>
+    </section>
+    <section id="h-one-byte-eight-switches" aria-labelledby="h-one-byte-eight-switches-h">
+      <h3 id="h-one-byte-eight-switches-h">One byte, eight switches <span class="min">35 minutes</span></h3>
+      <ol><li>Your child does <span class="nb">task 1</span> on paper and checks it in the lab. The first state there is the one of the task.</li><li>For <span class="nb">task 2,</span> lay eight coins in a row, heads for 1, so that they show <span class="nb">0010 0100.</span> Read the lines aloud. Your child turns the coins and writes the result. Then your child opens <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1ZVFLTwIxEL7vr5hw6iakLiBKAh4EEjVRY8TowXAo7MA2lnbTHWQx_nin-1CjvXT69XvMtNoSlHAB_STpwpGLIe-rPZGzBZ-ScdQePi-gB5MJ9P9Dw3EUrY6Er0vwmDtPrHwVAYnLLtTFsS0a8XIczXhzBuWL14S32qJg5B09ySd3jeWCvLZbUTvGMWecnMAlrJ0l74xBDwdNGTiLUJBev4GyKaDeZtQOEL0rD9mOu7F4gOs7ticsSbBXtpM3tiBlzNxrzgxYYBu1QtMKdDrHYu11Ts5P99qkgRcBL3mldpirVMTyMk0XIV50bnFDnS6MKmxatyBGjTGT2ZZjZx4V4ex7ClH39uDdRhv8E3PPMaLzlHlEmPLrFZ1YPutUJGWvPziN5UNVD8_OR43gp2FRjSIrQxE31zc239Nj9aIL_YEN5xcaQsJNw2_V4yj0oFK5MIi56CVJwlgegP1qp-lRHWp9-11_BINa8AU">the program</a> and types the five lines. On the lesson’s page, these words are a link.</li><li>Your child does <span class="nb">task 3</span> and types the refused line below the other five, to see the message.</li></ol><p>This is a good place to stop for the day.</p>
+    </section>
+    <section id="h-across-the-border" aria-labelledby="h-across-the-border-h">
+      <h3 id="h-across-the-border-h">Across the border <span class="min">20 minutes</span></h3>
+      <p>Your child does <span class="nb">task 4</span> on paper. Then choose <span class="nb">10 bits</span> in the lab and type the four bytes.</p><div class="say loud"><b>Ask</b><p>Where does x end and y begin?</p></div><div class="say"><b>Expect</b><p>In the middle of byte 1. Its two bits at the right belong to x, the other six to y.</p></div>
+    </section>
+    <section id="h-write-the-pair-and-test-it" aria-labelledby="h-write-the-pair-and-test-it-h">
+      <h3 id="h-write-the-pair-and-test-it-h">Write the pair and test it <span class="min">35 minutes</span></h3>
+      <ol><li>Your child opens <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1hZFPT8MwDMXv-RRPE0KNFm1l_JXKduGKEEJCHKoemjZlFV2C0pRtmvbdcZKhDS74Utd-ev7ZkVun8gLPZfWRtNpR2nNgOkWPpenqHhuBLUpdwy0V5OCc0T3bMVCQHmXXYY40CwWr3GA18kSSK6eWQEwTL1sscMdFEP5EKpAWGdszFme_6k8PIiOUjCTyQOIBGjNY-Pa_DL54jot0dilOxnyVFnVbKdJrtcYLLWZWyS3PPADW1uj3aNUYC38QtOGfPvdklvpsPObH4f5gimRz5N538qQ2LqGpV1zgb-HX6jGOktn1DS-yE1tJlyDbw0nCA_lJnFhpkwd6BtOpyZttnXpstUrORrvAv4dpAiqqcqWiTWiMeMa-AQ">the unfinished pair</a> and does <span class="nb">task 5.</span> It is a program with five gaps. Ask for the prediction before the mask changes.</li><li>For <span class="nb">task 6,</span> open <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1ZZJdT8IwFIbv9yuOxJg1LHOMD0kQboyJF8YY0Xix7GKFThdGq10nM8p_95x2SIBebO35fJ_T8m8jkhQes8XKL6TBbcUALi-hgndVLitoAviGTC7BvAvgtTFKVt6PB7gwHrKyhClUSZTCL_56KVxfQy-yh9ge4mhio7UwtZaQ-BxbMp8SZzOIByyAQ1NvxAKbsVuH7vF_AhrSibf1PCf8RX4QBXdE3GHwFoPU56rWQO5TAE4AJHaAyvkOY2QPDmNs9_30EIayL5A37gewkx8dW2KyxMOhE_uVaVgWC4FdpdjAE85Wrf0rNiEM2Ggl39CFQ8uVBroTKOwZfzTZiHbdLtsj0J0JDJtCQnXDB9EYHwXQZI8NB3N1ax8SD0es5XNlOc4Ty7aDtW-EOjHWBuXgn1FMOBeftZALcftZZ2Ub41C6XYK-wUejShG-6sKI-0IK_7zzY_1bULmlgkW2Fq6jdXSwSXuVK6k2EnVYAclVFAXQp0_UjHsphp1WR8uX0CZ8VneimRtdyDffViHpfw">the other team’s program</a> and run it. Then type its four bytes into the first lab, with <span class="nb">10 bits,</span> and press Check.</li></ol><div class="say loud"><b>Ask</b><p>Their test finds nothing. Why does the other side still read nonsense?</p></div><div class="say"><b>Expect</b><p>Both functions turned the order around, as the two of us did with 4207. They understand each other, and nobody else understands them.</p></div>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">10 minutes</span></h3>
+      <p>Your child does <span class="nb">task 7</span> alone and explains it to you. x is 1,000 and y is 600.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 13 to 15: Play the game and do <span class="nb">tasks 1</span> and 2 with the coins. Then pack the six states of <span class="nb">8 bits</span> in the lab. The code can wait.</li><li>After a first college course: Add a fourth number of <span class="nb">10 bits</span> to the state. That makes <span class="nb">38 bits,</span> and an <code>int</code> has 32. It takes the type <code>long</code> and a fifth byte.</li><li>Two children: One writes <code>Pack</code>, the other one <code>Unpack</code>, and they share only the rule from <span class="nb">task 4.</span> Two people seldom make the same mistake.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Worked out by hand which bits of which bytes hold a value, set and tested single bits with shifts and masks, and wrote two C# functions that pack and unpack a state, with a test of 1,000 random states. Keep the student sheet. The Save button in the lab keeps the program as a file.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>IT Skill Standards 2020 and Beyond</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>National Career Clusters Framework</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=29"><span class="nb">3B-AP-14</span></a></td><td role="cell">Solve problems with procedures and other building blocks that students write themselves</td><td role="cell">Full</td><td role="cell">Students write the lines inside Pack and Unpack and send 1,000 states through both. A practice question asks for a whole function for another layout.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=29"><span class="nb">3B-AP-21</span></a></td><td role="cell">Write tests that show whether a program does what its plan asks for</td><td role="cell">Part</td><td role="cell">Students send 1,000 random states through the pair and add a second test with a state worked out by hand. Cases at the edges come only in the stretch.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="1">
+      <h3 id="g2">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=57"><span class="nb">HS-PRO-PD-12</span></a></td><td role="cell">Split a program into procedures, libraries or objects that are easy to read and to use again</td><td role="cell">Part</td><td role="cell">Students write what two functions do, one that packs and one that unpacks, and a test uses both. The split into these two is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=156"><span class="nb">S1-SWD-TR-07</span></a></td><td role="cell">Plan tests with usual, extreme and wrong inputs</td><td role="cell">Part</td><td role="cell">Students say what a test with 1,000 random states can’t show and plan a second one with a known state. Wrong inputs and errors are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">AAP-3.C</span></a></td><td role="cell">Write procedures that keep a program simple</td><td role="cell">Full</td><td role="cell">Students write what a function that packs a state does and what one that unpacks it does, each with an array in and an array out. A practice question asks for a whole function.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.J</span></a></td><td role="cell">Name inputs and what should come out of them, to check that a program is right</td><td role="cell">Part</td><td role="cell">Students work out by hand which bytes a state has to give and compare them with what the program prints. Values at the edges are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.A</span></a></td><td role="cell">Say how bits stand for numbers, letters, colors and measured values</td><td role="cell">Part</td><td role="cell">Students place two numbers of 10 bits and eight buttons in four bytes, so that the place of a bit gives it its meaning. Letters and sound are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">DAT-1.B</span></a></td><td role="cell">Say what goes wrong when a value has a fixed number of bits</td><td role="cell">Part</td><td role="cell">Students predict how many of 1,000 states a mask of 8 bits in place of 10 spoils, and run it. This is the part on limited range.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf">AR-Representation</a></td><td role="cell">How a machine stores numbers, letters and records</td><td role="cell">Part</td><td role="cell">Students pack two numbers of 10 bits and eight buttons into four bytes with the low byte first and unpack them again, without signed or fractional numbers.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">SDF-Fundamentals</span> outcome 2</a></td><td role="cell">Write programs with functions that take values and give one back</td><td role="cell">Full</td><td role="cell">Students write the lines of two functions that take an array, pack or unpack it and give an array back, and test the pair. A practice question asks for a whole function.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">SE-Construction</span> outcome 1</a></td><td role="cell">Test a small piece of code with code</td><td role="cell">Full</td><td role="cell">Students write the line that compares 1,000 random states with what comes back, and then a test of their own with a state worked out by hand.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">Texas: TEKS</h3>
+<p class="fine">2022 adoption, taught since 2023-24</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=15">§127.675(d)(5)(A)</a></td><td role="cell">Work out expressions with operators that act on single bits</td><td role="cell">Full</td><td role="cell">Students set, clear and test single bits with shifts and masks, first by hand and then in a program, and cut numbers of 10 bits out of four bytes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">California: C-ID, courses that transfer</h3>
+<p class="fine">final course descriptors, as the C-ID site lists them in December 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/341">COMP 122 objective 1</a></td><td role="cell">Write and test a program with calculations, input and output, conditions, loops and functions</td><td role="cell">Part</td><td role="cell">Students write the lines of two functions that pack and unpack a state, and a condition that counts what came back wrong. The loop is given, and nobody types anything in.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/343">COMP 142 content</a></td><td role="cell">How bits, bytes and words hold numbers and records</td><td role="cell">Part</td><td role="cell">Students pack a record of two numbers and eight buttons into 32 bits with shifts and masks, without assembly language.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">Florida: college career programs</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://flrules.org/gateway/readRefFile.asp?refId=19541&amp;filename=Information%20Technology%202026-27-clean.pdf">AS 1550041100, 07.10</a></td><td role="cell">Plan tests for a program and run them</td><td role="cell">Full</td><td role="cell">Students run a test with 1,000 random states, find a mistake that it can’t see, and write a second test with a state worked out by hand.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/54708">CTE-IT.3031.CTS0032.2.15</a></td><td role="cell">Change a value from one type to another in the code</td><td role="cell">Full</td><td role="cell">Students write the casts that cut the two high bytes out of a number of 32 bits, as in (byte)(all &gt;&gt; 16).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/54643">CTE-IT.3031.CTS0032.12.3</a></td><td role="cell">Write a method that receives an array</td><td role="cell">Full</td><td role="cell">Students write what Unpack does with an array of four bytes, and a practice question asks for a whole method that takes an array.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/54644">CTE-IT.3031.CTS0032.12.4</a></td><td role="cell">Write a method that gives an array back</td><td role="cell">Full</td><td role="cell">Students write the lines of Pack, which gives a state back as an array of four bytes, and a practice question asks for a whole method of this kind.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/58230">CTE-IT.3031.DIG0075.1.7</a></td><td role="cell">Change numbers from one number system to another</td><td role="cell">Full</td><td role="cell">Students work out by hand that x = 200, y = 50 and the buttons 2 and 5 make the bytes C8 32 24, and read three other bytes back as 1,000 and 600.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/58231">CTE-IT.3031.DIG0075.1.8</a></td><td role="cell">Say how numbers and other data are stored as bits</td><td role="cell">Part</td><td role="cell">Students find which bytes and bits hold a number of 10 bits that crosses a byte border, lowest byte first, without letters or text.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/58254">CTE-IT.3031.DIG0075.2.2</a></td><td role="cell">Write code that tests other code</td><td role="cell">Part</td><td role="cell">Students complete a loop that sends 1,000 random states through two functions and counts the wrong ones, and add a test with a known state. The loop itself is given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/68757">CTE-IT.College.1511100400.4.3</a></td><td role="cell">Write a number in base ten, two and sixteen</td><td role="cell">Full</td><td role="cell">Students turn 200 and 50 into bits and into the bytes C8 and 32 by hand, and read E8 83 25 back as 1,000 and 600.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">IT Skill Standards 2020 and Beyond</h3>
+<p class="fine">Software Development job cluster, updated in 2023</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://atecentral.net/downloads/37385/Cluster%20packet%20-%20Software%20Development.pdf">Task <span class="nb">T-23</span></a></td><td role="cell">Test the code you wrote, piece by piece</td><td role="cell">Full</td><td role="cell">Students test their two functions with 1,000 random states and one known state, and count how many come back wrong.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">National Career Clusters Framework</h3>
+<p class="fine">modernized framework, October 2024</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/11/Guidebook_-National-Career-Clusters-Framework-1.pdf">Digital Technology: Software Solutions</a></td><td role="cell">Field of work: building software and keeping it running</td><td role="cell">Part</td><td role="cell">Students write what two functions do that pack and unpack data, and test the pair in two ways, which is a small job of this field.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g10">Texas: Academic Course Guide Manual</h3>
+<p class="fine">Lower-Division Academic Course Guide Manual, Spring 2021, the newest edition the state links to in December 2026</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">COSC 2325 outcome 2</a></td><td role="cell">Explain how a computer stores data</td><td role="cell">Part</td><td role="cell">Students work out by hand which bytes hold a number of 10 bits that crosses a byte border, with the low byte first, for whole numbers without a sign.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">ENGR 2306 outcome 1</a></td><td role="cell">Work with numbers in base two and base sixteen</td><td role="cell">Full</td><td role="cell">Students set, clear and test single bits with shifts and masks, predict the bytes C8 32 24 in hexadecimal and check them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale. The text and pictures are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under <a href="https://opensource.org/license/mit">MIT</a>. Give credit as “PadForge Education, hidmaestro.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>Shifts, masks, and the order of the operators: <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators">Microsoft, Bitwise and shift operators</a> and <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/">C# operators and expressions</a>.</li><li>A cast to <code>byte</code> drops the bits that don’t fit: <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/numeric-conversions">Microsoft, Numeric conversions</a>.</li><li>The low byte first in USB reports: <a href="https://www.usb.org/sites/default/files/hid1_11.pdf">USB-IF, Device Class Definition for HID 1.11, 5.8</a>.</li><li>Four bytes, low byte first, ready-made: <a href="https://learn.microsoft.com/en-us/dotnet/api/system.buffers.binary.binaryprimitives">Microsoft, BinaryPrimitives</a>.</li><li>The sentence on the parentheses: <a href="https://csapp.cs.cmu.edu/3e/docs/chistory.html">Ritchie, The Development of the C Language, 1993</a>.</li><li>The stick of a Switch Pro Controller: <a href="https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering/blob/master/bluetooth_hid_notes.md#standard-input-report---stick-data">dekuNukem, Nintendo Switch reverse engineering</a>.</li><li>The touch pad of a DualShock 4: <a href="https://github.com/libsdl-org/SDL/blob/release-3.4.0/src/joystick/hidapi/SDL_hidapi_ps4.c#L1015-L1016">SDL 3.4, SDL_hidapi_ps4.c, lines 1015 and 1016</a>.</li></ul>
+    <div class="ls-notes"><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Windows is a trademark of Microsoft.</p><p>DualShock is a trademark of Sony Interactive Entertainment.</p><p>Nintendo and Nintendo Switch are trademarks of Nintendo.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

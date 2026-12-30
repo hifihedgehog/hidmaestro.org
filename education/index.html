@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C# lessons with a game controller | HIDMaestro</title>
+<meta name="description" content="Free C# lessons with a game controller for grades 6 to 12 and first college courses. Twelve lessons and two projects with plans, slides, quizzes and answers. They run in the browser.">
+<link rel="canonical" href="https://hidmaestro.org/education/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/">
+<meta property="og:title" content="Code that plays. C# lessons with a game controller.">
+<meta property="og:description" content="Free C# lessons with a game controller for grades 6 to 12 and first college courses. Twelve lessons and two projects with plans, slides, quizzes and answers. They run in the browser.">
+<meta property="og:image" content="https://hidmaestro.org/education/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A DualShock 4, its left half drawn in thin lines of light and its right half solid, beside three lines of C#.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/assets/hero/dualshock4-half-900.avif 900w, /assets/hero/dualshock4-half-1400.avif 1400w, /assets/hero/dualshock4-half-2200.avif 2200w, /assets/hero/dualshock4-half-3200.avif 3200w" imagesizes="(max-width: 900px) 150vw, min(88vw, 178vh)">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/hub.css?v=8b59be24">
+<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : innerHeight < 520 ? "low" : "move");</script>
+<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/edge.js?v=1" defer></script>
+<script type="module" src="/education/hub.js?v=8b59be24"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Code that plays.",
+ "description": "Free C# lessons with a game controller for grades 6 to 12 and first college courses. Twelve lessons and two projects with plans, slides, quizzes and answers. They run in the browser.",
+ "url": "https://hidmaestro.org/education/",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ },
+ "hasPart": [
+  {
+   "@type": "LearningResource",
+   "name": "Open the Lock",
+   "url": "https://hidmaestro.org/education/lessons/open-the-lock/",
+   "educationalLevel": "Grades 6 to 8"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Keep the Beat",
+   "url": "https://hidmaestro.org/education/lessons/keep-the-beat/",
+   "educationalLevel": "Grades 6 to 9"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "344 Controllers, One Question",
+   "url": "https://hidmaestro.org/education/lessons/344-controllers/",
+   "educationalLevel": "Grades 8 to 12"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "One Switch, Every Button",
+   "url": "https://hidmaestro.org/education/lessons/one-switch/",
+   "educationalLevel": "Grades 8 to 12"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Draw With a Stick",
+   "url": "https://hidmaestro.org/education/lessons/draw-with-a-stick/",
+   "educationalLevel": "Grades 9 to 12"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "A Controller of Your Own",
+   "url": "https://hidmaestro.org/education/lessons/a-controller-of-your-own/",
+   "educationalLevel": "Grades 9 to 12"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Swing",
+   "url": "https://hidmaestro.org/education/lessons/swing/",
+   "educationalLevel": "Grades 11 to 12 and college"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Write Your Own Label",
+   "url": "https://hidmaestro.org/education/lessons/your-own-label/",
+   "educationalLevel": "Grades 10 to 12 and college"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "The Game Talks Back",
+   "url": "https://hidmaestro.org/education/lessons/the-game-talks-back/",
+   "educationalLevel": "Grades 9 to 12 and college"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Too Little, Too Much",
+   "url": "https://hidmaestro.org/education/lessons/too-little-too-much/",
+   "educationalLevel": "Grades 11 to 12 and college"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "How Long Is a Millisecond?",
+   "url": "https://hidmaestro.org/education/lessons/how-long-is-a-millisecond/",
+   "educationalLevel": "Grades 11 to 12 and college"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Autopilot",
+   "url": "https://hidmaestro.org/education/lessons/autopilot/",
+   "educationalLevel": "Grades 11 to 12 and college"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "Three Bytes",
+   "url": "https://hidmaestro.org/education/lessons/three-bytes/",
+   "educationalLevel": "College"
+  },
+  {
+   "@type": "LearningResource",
+   "name": "The Torn Circle",
+   "url": "https://hidmaestro.org/education/lessons/the-torn-circle/",
+   "educationalLevel": "College"
+  }
+ ]
+}
+</script>
+</head>
+<body class="gs">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh sh-clear" data-clear>
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="page">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="page">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="gh" aria-labelledby="gh-h">
+  <div class="gh-art" id="ghArt">
+    <picture><source type="image/avif" srcset="/assets/hero/dualshock4-half-900.avif 900w, /assets/hero/dualshock4-half-1400.avif 1400w, /assets/hero/dualshock4-half-2200.avif 2200w, /assets/hero/dualshock4-half-3200.avif 3200w" sizes="(max-width: 900px) 150vw, min(88vw, 178vh)"><img src="/assets/hero/dualshock4-half.jpg" width="1600" height="900" alt="A DualShock 4. Its left half is drawn in thin lines of light, its right half is solid." fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap gh-in">
+    <h1 class="t-hero" id="gh-h"><span>Code</span> <span>that plays.</span></h1>
+    <p class="t-lede">Free C# lessons for grades 6 to 12 and first college courses. Students write a few lines, and a game controller does what they say.</p>
+    <div class="gh-code" id="ghCode" role="group" aria-label="A program in C#">
+      <ol>
+        <li data-line="1"><code><b>var</b> pad = <b>new</b> <i>Pad</i>();</code></li>
+        <li data-line="2"><code>pad.<i>Tap</i>(<i>Button</i>.<label><span class="vh">Line 2, the button</span><select data-tap><option selected>Up</option><option>Down</option><option>Left</option><option>Right</option><option>Cross</option><option>Circle</option><option>Square</option><option>Triangle</option></select><span class="gh-still">Up</span></label>);</code></li>
+        <li data-line="3"><code>pad.<i>Tap</i>(<i>Button</i>.<label><span class="vh">Line 3, the button</span><select data-tap><option>Up</option><option>Down</option><option>Left</option><option selected>Right</option><option>Cross</option><option>Circle</option><option>Square</option><option>Triangle</option></select><span class="gh-still">Right</span></label>);</code></li>
+        <li data-line="4"><code>pad.<i>Tap</i>(<i>Button</i>.<label><span class="vh">Line 4, the button</span><select data-tap><option>Up</option><option>Down</option><option>Left</option><option>Right</option><option selected>Cross</option><option>Circle</option><option>Square</option><option>Triangle</option></select><span class="gh-still">Cross</span></label>);</code></li>
+      </ol>
+      <p class="gh-run"><button class="btn btn-ember" type="button" id="ghRun">Run</button><a class="gh-open" id="ghOpen" href="/education/labs/code/#do=free&amp;p=1K0ssUihITFGwVchLLVcISEzR0LTm4gKK6IUkFmg4lZaU5OfphRYABdHEgjLTM0owhZ2L8ouLNa25AA">Open it in the code lab</a></p>
+      <p class="vh" role="status" id="ghSay"></p>
+    </div>
+    <p class="fine">Runs in the browser. Nothing to install, no account.</p>
+  </div>
+</section>
+
+<section class="wrap gu" id="lessons" aria-labelledby="gu-h">
+  <div class="gu-top">
+    <h2 class="t-1" id="gu-h"><span>From the first line</span> <span>to the last bit.</span></h2>
+    <p class="t-lede">Twelve lessons in four units. Each has a plan, slides, a student sheet, a quiz, the answers and a guide for home.</p>
+  </div>
+  <section class="gu-unit" aria-labelledby="cu1">
+    <div class="gu-say">
+      <h3 id="cu1">First Programs</h3>
+      <p>Put statements in order. Repeat them. Time them. Then let one switch press every button.</p>
+      <p class="more"><a href="https://padforge.org/education/exams/#exam=CU1">The exam, 45 minutes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <ul class="gu-row">
+      <li class="gc"><a href="/education/lessons/open-the-lock/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/open-the-lock-480.avif 480w, /education/img/tiles/open-the-lock-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/open-the-lock.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Open the Lock</strong><span>A program is a list of steps. Six of them in the right order open this lock.</span><small>Grades 6 to 8, computer science, 45 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/keep-the-beat/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/keep-the-beat-480.avif 480w, /education/img/tiles/keep-the-beat-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/keep-the-beat.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Keep the Beat</strong><span>A loop plays a drum 40 times. Does it stay on time?</span><small>Grades 6 to 9, computer science, 50 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/one-switch/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/one-switch-480.avif 480w, /education/img/tiles/one-switch-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/one-switch.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>One Switch, Every Button</strong><span>An algorithm can give someone a way in, and its order decides how fast it is.</span><small>Grades 8 to 12, computer science, 2 periods</small></span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="gu-unit" aria-labelledby="cu2">
+    <div class="gu-say">
+      <h3 id="cu2">Motion in Code</h3>
+      <p>Draw a circle with a stick, make a pendulum keep its swing, and write a program that corrects itself.</p>
+      <p class="more"><a href="https://padforge.org/education/exams/#exam=CU2">The exam, 50 minutes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <ul class="gu-row">
+      <li class="gc"><a href="/education/lessons/draw-with-a-stick/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/draw-with-a-stick-480.avif 480w, /education/img/tiles/draw-with-a-stick-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/draw-with-a-stick.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Draw With a Stick</strong><span>Cosine and sine turn time into a point on a circle.</span><small>Grades 9 to 12, math, 50 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/swing/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/swing-480.avif 480w, /education/img/tiles/swing-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/swing.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Swing</strong><span>Small steps in time turn a law into motion. Two lines in the wrong order break it.</span><small>Grades 11 to 12 and college, physics, 75 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/too-little-too-much/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/too-little-too-much-480.avif 480w, /education/img/tiles/too-little-too-much-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/too-little-too-much.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Too Little, Too Much</strong><span>Feedback measures, compares and corrects. Too strong, and it comes back as a swing.</span><small>Grades 11 to 12 and college, engineering, 75 minutes</small></span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="gu-unit" aria-labelledby="cu3">
+    <div class="gu-say">
+      <h3 id="cu3">Data and Devices</h3>
+      <p>Question a list of 344 real devices, write the label that tells Windows what a controller is, and answer when the game talks back.</p>
+      <p class="more"><a href="https://padforge.org/education/exams/#exam=CU3">The exam, 50 minutes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <ul class="gu-row">
+      <li class="gc"><a href="/education/lessons/344-controllers/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/344-controllers-480.avif 480w, /education/img/tiles/344-controllers-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/344-controllers.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>344 Controllers, One Question</strong><span>A program counts what a person can’t. What it says depends on what you count.</span><small>Grades 8 to 12, computer science, 50 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/your-own-label/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/your-own-label-480.avif 480w, /education/img/tiles/your-own-label-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/your-own-label.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Write Your Own Label</strong><span>A device describes itself, and the computer believes the description.</span><small>Grades 10 to 12 and college, computer science, 75 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/the-game-talks-back/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/the-game-talks-back-480.avif 480w, /education/img/tiles/the-game-talks-back-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/the-game-talks-back.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>The Game Talks Back</strong><span>Some code waits to be called. A game shakes the controller, and your program answers.</span><small>Grades 9 to 12 and college, computer science, 50 minutes</small></span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="gu-unit" aria-labelledby="cu4">
+    <div class="gu-say">
+      <h3 id="cu4">Close to the Machine</h3>
+      <p>Measure a millisecond, pack a controller into three bytes, and find out what two threads do to a circle.</p>
+<p class="fine">It starts with <a href="/education/lessons/your-own-label/">Write Your Own Label</a></p>      <p class="more"><a href="https://padforge.org/education/exams/#exam=CU4">The exam, 75 minutes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <ul class="gu-row">
+      <li class="gc"><a href="/education/lessons/how-long-is-a-millisecond/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/how-long-is-a-millisecond-480.avif 480w, /education/img/tiles/how-long-is-a-millisecond-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/how-long-is-a-millisecond.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>How Long Is a Millisecond?</strong><span>Ask for one millisecond, 500 times. The answers say more than an average can.</span><small>Grades 11 to 12 and college, statistics, 60 minutes</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/three-bytes/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/three-bytes-480.avif 480w, /education/img/tiles/three-bytes-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/three-bytes.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>Three Bytes</strong><span>A controller sends bytes without names. Both sides agreed what each bit means.</span><small>College, computer science, 2 periods</small></span>
+      </a></li>
+      <li class="gc"><a href="/education/lessons/the-torn-circle/">
+        <picture><source type="image/avif" srcset="/education/img/tiles/the-torn-circle-480.avif 480w, /education/img/tiles/the-torn-circle-900.avif 900w" sizes="(max-width: 700px) 132px, (max-width: 1100px) 31vw, 360px"><img src="/education/img/tiles/the-torn-circle.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+        <span class="gc-say"><strong>The Torn Circle</strong><span>Two threads share x and y. Almost half of the points on the screen never existed.</span><small>College, computer science, 75 minutes</small></span>
+      </a></li>
+    </ul>
+  </section>
+</section>
+
+<section class="wrap gp" id="projects" aria-labelledby="gp-h">
+  <h2 class="t-1" id="gp-h">Then make it yours.</h2>
+  <ul class="gp-pair">
+    <li class="tile"><a href="/education/lessons/a-controller-of-your-own/">
+      <picture class="tile-art"><source type="image/avif" srcset="/education/img/tiles/a-controller-of-your-own-900.avif 900w, /education/img/tiles/a-controller-of-your-own-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 710px"><img src="/education/img/tiles/a-controller-of-your-own.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <span class="gp-say"><strong>A Controller of Your Own</strong><span>Choose what it is for, write its program, let three people try it, and say why you changed it.</span><small>Grades 9 to 12, computer science, 10 days</small></span>
+    </a></li>
+    <li class="tile"><a href="/education/lessons/autopilot/">
+      <picture class="tile-art"><source type="image/avif" srcset="/education/img/tiles/autopilot-900.avif 900w, /education/img/tiles/autopilot-1600.avif 1600w" sizes="(max-width: 900px) 92vw, 710px"><img src="/education/img/tiles/autopilot.jpg" width="640" height="360" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <span class="gp-say"><strong>Autopilot</strong><span>A program steers a small car along a road, and the car swings. Find out why, and build a better one.</span><small>Grades 11 to 12 and college, engineering, 10 days</small></span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="gw" aria-labelledby="gw-h">
+  <div class="wrap gw-in">
+    <div class="gw-copy">
+      <h2 class="t-1" id="gw-h"><span>Then Windows</span> <span>sees it.</span></h2>
+      <p class="t-lede">Run the same file on a Windows PC, and HIDMaestro makes the controller there. Windows lists it, games play with it, and the lab in the browser listens to it.</p>
+      <p>No lesson needs this. It takes the .NET 10 SDK and an administrator’s yes.</p>
+      <p class="more"><a href="/education/setup/">Set up a PC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/">What HIDMaestro is <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <div class="gw-art">
+      <div class="gw-term" role="group" aria-label="A terminal"><p class="gw-bar" aria-hidden="true">Terminal</p><pre><code><span>&gt;</span> <b>dotnet run C01-lock.cs</b>
+Your controller is ready.</code></pre></div>
+      <figure class="gw-page"><picture><source type="image/avif" srcset="/education/img/pc-page-900.avif 900w, /education/img/pc-page-1600.avif 1600w" sizes="(max-width: 900px) 88vw, 700px"><img src="/education/img/pc-page.jpg" width="1366" height="768" alt="The code lab in the browser, connected to a controller with the name Wireless Controller. Its Cross button is pressed, all six lamps are lit, and the lock is open." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</figure>
+      <figure class="gw-list"><picture><source type="image/avif" srcset="/education/img/pc-list-380.avif 380w, /education/img/pc-list-567.avif 567w" sizes="(max-width: 560px) 72vw, 300px"><img src="/education/img/pc-list.jpg" width="567" height="495" alt="The window Game Controllers of Windows 11. It lists one controller, Wireless Controller, with the status OK." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap gl" id="labs" aria-labelledby="gl-h">
+  <h2 class="t-1" id="gl-h">Four labs. Open one.</h2>
+  <div class="gl-in">
+    <fieldset class="gl-list">
+      <legend class="vh">Pick a lab</legend>
+      <div class="gl-part">
+        <label><input type="radio" name="lab" value="code" checked><span>Code lab</span></label>
+        <div class="gl-more"><p>Write C# and run it, line by line if you like. Nine stages show what the program does.</p><p class="more"><a href="/education/labs/code/">Open it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+      </div>
+      <div class="gl-part">
+        <label><input type="radio" name="lab" value="label"><span>Label lab</span></label>
+        <div class="gl-more"><p>Put a controller together, byte by byte, and see what Windows makes of it.</p><p class="more"><a href="/education/labs/label/">Open it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+      </div>
+      <div class="gl-part">
+        <label><input type="radio" name="lab" value="timer"><span>Timer lab</span></label>
+        <div class="gl-more"><p>Ask a computer to wait one millisecond, 500 times.</p><p class="more"><a href="/education/labs/timer/">Open it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+      </div>
+      <div class="gl-part">
+        <label><input type="radio" name="lab" value="crowd"><span>344 devices</span></label>
+        <div class="gl-more"><p>Filter, sort and count 344 real controllers, wheels, mice and keyboards.</p><p class="more"><a href="/education/labs/crowd/">Open it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+      </div>
+    </fieldset>
+    <div class="gl-art" aria-hidden="true">
+      <picture class="gl-code"><source type="image/avif" srcset="/education/img/labs/code-700.avif 700w, /education/img/labs/code-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 860px"><img src="/education/img/labs/code.jpg" width="1366" height="768" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="gl-label"><source type="image/avif" srcset="/education/img/labs/label-700.avif 700w, /education/img/labs/label-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 860px"><img src="/education/img/labs/label.jpg" width="1366" height="768" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="gl-timer"><source type="image/avif" srcset="/education/img/labs/timer-700.avif 700w, /education/img/labs/timer-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 860px"><img src="/education/img/labs/timer.jpg" width="1366" height="768" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+      <picture class="gl-crowd"><source type="image/avif" srcset="/education/img/labs/crowd-700.avif 700w, /education/img/labs/crowd-1400.avif 1400w" sizes="(max-width: 900px) 92vw, 860px"><img src="/education/img/labs/crowd.jpg" width="1366" height="768" alt="" loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+
+    </div>
+  </div>
+</section>
+
+<section class="gr" aria-labelledby="gr-h">
+  <div class="wrap gr-top">
+    <h2 class="t-1" id="gr-h">Ready for Monday.</h2>
+    <p class="t-lede">The plan says what to ask, what students will answer and what they often get wrong, minute by minute. The Word and PowerPoint files are yours to change.</p>
+  </div>
+  <ul class="gr-row" tabindex="0" aria-label="The papers of Open the Lock">
+    <li><a href="/education/lessons/open-the-lock/C01-open-the-lock-lesson-plan.pdf"><picture><source type="image/avif" srcset="/education/img/papers/plan-300.avif 300w, /education/img/papers/plan-600.avif 600w" sizes="(max-width: 900px) 46vw, 260px"><img src="/education/img/papers/plan.jpg" width="600" height="776" alt="A page of the lesson plan. It shows the six buttons of the lock and what the teacher says and asks." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<strong>The plan</strong><span>Minute by minute, with the words to say and the answers to expect.</span></a></li>
+    <li><a href="/education/lessons/open-the-lock/C01-open-the-lock-slides.pdf"><picture><source type="image/avif" srcset="/education/img/papers/slides-300.avif 300w, /education/img/papers/slides-600.avif 600w" sizes="(max-width: 900px) 46vw, 260px"><img src="/education/img/papers/slides.jpg" width="600" height="688" alt="Two slides: the title with the door of a safe, and a program with the lamps that are lit after each line." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<strong>The slides</strong><span>15 for the wall, with notes for you.</span></a></li>
+    <li><a href="/education/lessons/open-the-lock/C01-open-the-lock-student-sheet.pdf"><picture><source type="image/avif" srcset="/education/img/papers/sheet-300.avif 300w, /education/img/papers/sheet-600.avif 600w" sizes="(max-width: 900px) 46vw, 260px"><img src="/education/img/papers/sheet.jpg" width="600" height="776" alt="The first page of the student sheet with two tables to fill in." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<strong>The student sheet</strong><span>One sheet, front and back.</span></a></li>
+    <li><a href="/education/lessons/open-the-lock/C01-open-the-lock-quiz.pdf"><picture><source type="image/avif" srcset="/education/img/papers/quiz-300.avif 300w, /education/img/papers/quiz-600.avif 600w" sizes="(max-width: 900px) 46vw, 260px"><img src="/education/img/papers/quiz.jpg" width="600" height="776" alt="The first page of the quiz, form A." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<strong>The quiz</strong><span>Ten minutes, in two versions.</span></a></li>
+    <li><a href="/education/lessons/open-the-lock/C01-open-the-lock-answer-keys.pdf"><picture><source type="image/avif" srcset="/education/img/papers/key-300.avif 300w, /education/img/papers/key-600.avif 600w" sizes="(max-width: 900px) 46vw, 260px"><img src="/education/img/papers/key.jpg" width="600" height="776" alt="The first page of the answer keys." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<strong>The answers</strong><span>With the points, and what each wrong answer tells you.</span></a></li>
+    <li><a href="/education/lessons/open-the-lock/C01-open-the-lock-home-guide.pdf"><picture><source type="image/avif" srcset="/education/img/papers/home-300.avif 300w, /education/img/papers/home-600.avif 600w" sizes="(max-width: 900px) 46vw, 260px"><img src="/education/img/papers/home.jpg" width="600" height="776" alt="The first page of the home guide." loading=&#34;lazy&#34; decoding=&#34;async&#34;></picture>
+<strong>The home guide</strong><span>For one child and one adult.</span></a></li>
+  </ul>
+  <p class="wrap fine">These are the papers of <a href="/education/lessons/open-the-lock/">Open the Lock</a>. <a href="https://padforge.org/education/exams/">The quiz and exam maker</a> turns any word into new numbers and a key that fits them. <a href="https://padforge.org/education/homeschool/">Learning at home</a> has a page of its own.</p>
+</section>
+
+<section class="wrap gk" id="standards" aria-labelledby="gk-h">
+  <div class="gk-copy">
+    <h2 class="t-1" id="gk-h"><span>It counts</span> <span>in your course.</span></h2>
+    <p class="t-lede">Each lesson says which standards it meets, how, and whether in full or in part. The numbers are for all fourteen together.</p>
+    <p class="more"><a href="https://padforge.org/education/standards/">Find a standard <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+  <ul class="gk-list" aria-label="How many standards the code lessons meet">
+    <li><a href="https://padforge.org/education/standards/#math">Common Core math<span>26</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#science">Next Generation Science Standards*<span>13</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#computer-science">CSTA computer science<span>60</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#engineering">Engineering and technology (STEL)<span>10</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#digital">ISTE Standards for Students<span>8</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#exam-courses">AP® courses<span>56</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#california">California<span>49</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#florida">Florida<span>95</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#new-york">New York<span>30</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#texas">Texas<span>107</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#virginia">Virginia<span>17</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#college">College frameworks<span>28</span></a></li>
+    <li><a href="https://padforge.org/education/standards/#careers">Career clusters<span>8</span></a></li>
+  </ul>
+</section>
+
+<section class="wrap gq" aria-labelledby="gq-h">
+  <h2 class="t-1" id="gq-h"><span>Good questions</span> <span>before you start.</span></h2>
+  <div>
+    <details class="fold"><summary>Do we need Windows?</summary><div><p>No. Every lesson runs in the browser of a Chromebook, a Mac, a PC or a tablet. A keyboard helps, since students type.</p><p>A Windows PC is for the step after that, where the same program makes a controller that Windows and games can see.</p></div></details>
+    <details class="fold"><summary>Is it real C#?</summary><div><p>Yes, a part of it. The lab knows what the lessons use: variables, conditions, loops, functions, arrays, lists, classes and threads. It checks names and types before a program starts and reports a mistake with the number that C# itself gives it.</p><p>The same file runs on a PC as it is.</p></div></details>
+    <details class="fold"><summary>Do we need game controllers?</summary><div><p>No. The program is the controller, and the page draws it. If you have one, plug it in and press a button. Then the lab listens to it too.</p></div></details>
+    <details class="fold"><summary>What do students sign up for?</summary><div><p>Nothing. No account, no name, no cookies, no ads and no analytics. What students write stays in the browser. Our web host, GitHub, logs IP addresses for security.</p></div></details>
+    <details class="fold"><summary>What does our IT department have to do?</summary><div><p>For the lessons, allow hidmaestro.org and padforge.org. Nothing gets installed.</p><p>For the step on a PC they install the .NET 10 SDK, and the first program asks for an administrator. <a href="/education/setup/">The setup page</a> says what is added to Windows and how it is removed.</p></div></details>
+    <details class="fold"><summary>I have never written C#. Can I teach this?</summary><div><p>Yes. The plan of the first lesson starts from zero. It has the words to say, the questions to ask, the answers to expect and the two kinds of mistakes that students make. The answer key has every program in full.</p></div></details>
+    <details class="fold"><summary>Can students find the answers here?</summary><div><p>The answer keys of the student sheets and of the printed quizzes stand on this site for everybody.</p><p>For a quiz that counts, <a href="https://padforge.org/education/exams/">make one with a word of your own</a>. Its numbers and its key are on no page.</p></div></details>
+    <details class="fold"><summary>May I change the papers?</summary><div><p>Yes. Share them and change them with credit, not for sale. The license is <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p><p>The code samples have the MIT license, so students can use them in programs of any kind.</p></div></details>
+    <details class="fold"><summary>What comes after these lessons?</summary><div><p>HIDMaestro itself. It is a free C# library with the MIT license, and the lessons already run on it. <a href="/docs/start/quickstart/">The quickstart</a> goes on where they end.</p></div></details>
+  </div>
+</section>
+
+<section class="get ge" aria-labelledby="ge-h">
+  <div class="wrap">
+    <h2 class="t-1" id="ge-h">Start with one lesson.</h2>
+    <p class="t-lede">Open the Lock takes 45 minutes and a browser. Students put six steps in the right order, and the lock opens.</p>
+    <p class="actions"><a class="btn btn-ember" href="/education/lessons/open-the-lock/">Open the Lock</a><a class="btn btn-steel" href="/education/labs/code/#do=lock">Open the code lab</a><a class="btn btn-steel" href="https://padforge.org/education/">All subjects</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p>
+      <p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p>
+      <p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p>
+      <p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p>
+      <p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p>
+      <p>ABET did not review these lessons.</p>
+      <p>Windows is a trademark of Microsoft.</p>
+      <p>Chromebook and Google are trademarks of Google LLC.</p>
+      <p>Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p>
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

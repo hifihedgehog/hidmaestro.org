@@ -1,0 +1,285 @@
+/* The label lab: what to do at the left, the label and its report in the middle, the controller that the computer sees at the right.
+
+   Every part has a color and a pattern of its own, t1 to t8, by the name that the label gives it: X and Y, Z, Rx, Ry, buttons, the
+   D-pad, slider, dial. t0 is for all other names. The hues are ordered so that parts that often stand side by side stay apart for
+   color-blind eyes, too, and the pattern says the same without any color. */
+
+:root { --t1: #338ced; --t2: #d28e05; --t3: #00a888; --t4: #9887ef; --t5: #e24d8b; --t6: #0aac23; --t7: #8693a6; --t8: #8693a6; --t0: #5d6b80; --c-word: #7cc7ea; --c-text: #9ad8a6; --c-num: #ff9b6e; --c-note: #8693a6; --bad: #ff8f8f; --bad-wash: rgba(255, 110, 110, .13); }
+:root[data-look="light"] { --t1: #257de0; --t2: #f2a600; --t3: #00b894; --t4: #6a4ce2; --t5: #ee7fac; --t6: #008a17; --t7: #586780; --t8: #586780; --t0: #8c97a8; --c-word: #1a628f; --c-text: #1a6b3c; --c-num: #b8430d; --c-note: #586780; --bad: #b3261e; --bad-wash: rgba(179, 38, 30, .09); }
+.c-word { color: var(--c-word); } .c-text { color: var(--c-text); } .c-num { color: var(--c-num); } .c-note { color: var(--c-note); } .label-same b, .label-same i { font: inherit; }
+
+.label :is(.t2, .t3, .t4, .t5, .t6, .t7, .t8) { --cut: color-mix(in srgb, var(--c) 38%, var(--field)); }
+.label .t0 { --c: var(--t0); --fill: var(--c); }
+.label .t1 { --c: var(--t1); --fill: var(--c); }
+.label .t2 { --c: var(--t2); --fill: repeating-linear-gradient(45deg, var(--c) 0 3px, var(--cut) 3px 5px); }
+.label .t3 { --c: var(--t3); --fill: radial-gradient(circle, var(--cut) 1.3px, transparent 1.7px) 0 0 / 5px 5px, var(--c); }
+.label .t4 { --c: var(--t4); --fill: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--cut) 3px 5px); }
+.label .t5 { --c: var(--t5); --fill: repeating-linear-gradient(90deg, var(--c) 0 4px, var(--cut) 4px 6px); }
+.label .t6 { --c: var(--t6); --fill: conic-gradient(var(--c) 25%, var(--cut) 0 50%, var(--c) 0 75%, var(--cut) 0) 0 0 / 7px 7px; }
+.label .t7 { --c: var(--t7); --fill: repeating-linear-gradient(0deg, var(--c) 0 2px, var(--cut) 2px 4px); }
+.label .t8 { --c: var(--t8); --fill: radial-gradient(circle, var(--c) 1.6px, transparent 2px) 0 0 / 5px 5px, var(--cut); }
+.label .empty { --c: transparent; --fill: none; }
+
+.bench.label { grid-template-columns: 316px minmax(0, 1fr) 308px; grid-template-areas: "hand stage notes"; }
+.label .hand, .label .notes { gap: 10px; overflow-y: auto; scrollbar-width: thin; }
+.label-side { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; }
+.label-side > * { flex: none; }
+.label .panel { padding: 10px 12px; }
+.label .stat { padding-inline: 10px; } .label .stat-value { font-size: 25px; }
+.label .label-slim .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 6px 13px 7px; } .label-slim .stat-name { font-size: 14.5px; color: var(--text-1); }
+.label-was { grid-auto-flow: row; grid-template-columns: 1.25fr 1fr 1fr; } .label .label-was .stat-value { font-size: 20px; line-height: 1.3; }
+
+/* What a light on one part does to the others. */
+.label [data-ref], .label-byte-box p { transition: opacity .12s; }
+.label-lit .label-row:not(.on), .label-lit .label-part:not(.on), .label-lit .label-line.part:not(.on), .label-lit .label-seg:not(.on), .label-lit .label-run:not(.on), .label-lit .label-pad [data-ref]:not(.on) { opacity: .34; }
+
+/* ---- the parts and their C# ---- */
+
+.label-list { display: grid; gap: 1px; margin: 0 -6px; }
+.label-part { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 30px; align-items: center; gap: 9px; min-height: 38px; padding: 1px 2px 1px 8px; border-radius: 11px; color: var(--text-1); font-size: 15px; font-weight: 600; cursor: pointer; }
+.label-part > i { width: 18px; height: 18px; border-radius: 5px; background: var(--fill); }
+.label-part > span:nth-child(2) { white-space: nowrap; }
+.label-part.on { background: var(--raised); }
+.label-part select.field { width: auto; min-width: 88px; padding: 0 4px 0 6px; text-align: left; font-size: 14.5px; }
+.label-count { display: inline-flex; align-items: center; }
+.label-count .field { width: 2.7em; padding: 0 4px; text-align: center; }
+.label-part button.bare { min-width: 30px; } .label-part > button { grid-column: 4; } .label-part :is(button, .field) { min-height: 32px; }
+.label-list:has(> :nth-child(5)) .label-part { min-height: 34px; }
+.label-add { display: grid; grid-template-columns: repeat(4, auto); gap: 5px; margin-top: 7px; }
+.label-add button { padding: 0 4px; font-size: 13px; white-space: nowrap; }
+
+.label .label-same { flex: 1 1 146px; display: flex; flex-direction: column; gap: 7px; min-height: 146px; padding-block: 8px 9px; }
+.label-same .choice legend { float: left; margin: 7px 10px 0 2px; font-weight: 600; color: var(--text-1); }
+.label-same .choice-row { width: max-content; margin-left: auto; }
+.label-same .choice-row span { padding: 5px 10px; font-size: 13.5px; }
+.label-same pre { flex: 1; min-height: 48px; margin: 0 -12px; padding: 8px 12px; overflow: auto; scrollbar-width: thin; background: var(--field); border-block: 1px solid var(--line-soft); font: 500 13px/1.5 var(--mono); color: var(--text-1); tab-size: 4; }
+.label-same pre:focus-visible { outline-offset: -3px; }
+.label-line { display: block; min-width: max-content; }
+.label-line.part { cursor: pointer; border-radius: 5px; }
+.label-line.on { background: var(--raised); box-shadow: -4px 0 0 var(--raised), 4px 0 0 var(--raised); }
+.label-open { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--ember); color: var(--ember-ink); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.label-open:hover { background: var(--ember-lift); }
+.label-same .row { flex: none; flex-wrap: nowrap; gap: 6px; } .label-same .row > * { padding-inline: 12px; white-space: nowrap; }
+
+/* ---- the label ---- */
+
+.label .word { min-height: 54px; padding: 4px 16px; font-size: 16.5px; line-height: 1.32; flex-wrap: nowrap; }
+.label .word p { min-width: 0; } .label .word p span { white-space: nowrap; }
+.label .word b { font-family: var(--mono); font-size: .95em; font-weight: 600; }
+.label .word.bad { color: var(--bad); background: var(--bad-wash); }
+.label-act:empty { display: none; } .label-act button { white-space: nowrap; }
+.label-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.label-rows { display: grid; grid-template-columns: 9px max-content minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 12px; align-content: start; flex: 1 1 auto; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 0; --line-h: 19.5px; font-size: 14px; line-height: var(--line-h); }
+.label-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-right: 12px; color: var(--text-sub); cursor: default; }
+.label-row > i { background: var(--fill, none); margin-left: 0; }
+.label-hex { font-family: var(--mono); font-weight: 500; color: var(--text-sub); white-space: nowrap; font-size: .96em; } .label-hex b { font-weight: 700; color: var(--text-1); }
+.label-name { padding-left: calc(var(--deep) * 13px); color: var(--text-1); } .label-name i { font-style: normal; color: var(--text-sub); }
+.label-says { color: var(--text-2); }
+.label-row.on, .label-row:hover { background: var(--raised); }
+.label-row.on .label-says { color: var(--text-1); }
+.label-row:focus-visible { outline-offset: -2px; border-radius: 6px; }
+.label-row.bad { background: var(--bad-wash); }
+.label-row.bad .label-says, .label-row.bad .label-name { color: var(--bad); }
+.label-byte { width: 24px; height: calc(var(--line-h) - 1.5px); margin: 0 1px 0 0; padding: 0; border: 0; border-radius: 5px; background: var(--raised); font: 600 1em/1 var(--mono); color: var(--text-1); text-align: center; vertical-align: top; cursor: text; }
+.label-byte:hover { background: var(--lift); }
+.label-byte:focus { outline: 2px solid var(--ember); outline-offset: -1px; background: var(--ember-wash); }
+
+/* ---- one report ---- */
+
+.label-strip { flex: none; max-height: 45%; min-height: 80px; overflow-y: auto; scrollbar-width: thin; padding: 8px 14px 9px; border-top: 1px solid var(--line-soft); }
+.label-which select { max-width: 100%; min-height: 30px; margin-bottom: 7px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--field); font-size: 14px; font-weight: 600; color: var(--text-1); }
+.label-bytes { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px 13px; }
+.label-byte-box p { display: flex; justify-content: space-between; font-size: 13.5px; line-height: 17px; color: var(--text-2); }
+.label-byte-box p b { font: 700 15px/17px var(--mono); color: var(--ember-text); }
+.label-bits { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 2px; }
+.label-seg { grid-column: span var(--n); min-width: 0; border-radius: 6px; cursor: default; }
+.label-seg > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 20px; border-radius: 5px 5px 0 0; background: var(--raised); overflow: hidden; }
+.label-seg span { font: 600 13.5px/20px var(--mono); text-align: center; color: var(--text-2); }
+.label-seg span + span { box-shadow: -1px 0 0 var(--field); }
+.label-seg span.up { color: var(--ember-text); background: var(--ember-wash); }
+.label-seg span.one { background: var(--lift); color: var(--text-1); }
+.label-seg > i { display: block; height: 6px; border-radius: 0 0 4px 4px; background: var(--fill); }
+.label-seg small.two { font-size: 12px; letter-spacing: -.5px; }
+.label-seg small { display: block; height: 15px; overflow: hidden; font-size: 12.5px; font-weight: 600; line-height: 15px; text-align: center; white-space: nowrap; color: var(--text-sub); }
+.label-seg.empty > div { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.label-seg.gone > div { height: 20px; background: var(--bad-wash); box-shadow: inset 0 0 0 1.5px var(--bad); } .label-seg.gone small { color: var(--bad); }
+.label-seg:focus-visible, .label-run:focus-visible { outline-offset: 1px; }
+.label-run { display: grid; grid-template-rows: 20px 6px; border-radius: 6px; }
+.label-run span { grid-row: 1; padding: 0 8px; border-radius: 5px 5px 0 0; background: var(--raised); font-size: 13px; font-weight: 600; line-height: 20px; color: var(--text-1); white-space: nowrap; }
+.label-run i { grid-row: 2; border-radius: 0 0 4px 4px; background: var(--fill, var(--line)); }
+.label-run.empty span { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); }
+
+/* ---- the controller that the computer sees ---- */
+
+.label .label-see { padding: 10px 14px 11px; }
+.label-head p { text-wrap: balance; margin: 1px 0 8px; font-size: 14.5px; line-height: 1.35; color: var(--text-2); } .label-head p span { white-space: nowrap; }
+.label-pad { --key: 28px; --space: 6px; --stick: 98px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 12px 14px; min-height: 140px; padding: 12px 10px; border-radius: 40px 40px 56px 56px; background: linear-gradient(var(--raised), var(--field)); box-shadow: inset 0 0 0 1.5px var(--line); }
+.label-pad.full { --key: 27px; --space: 5px; --stick: 74px; gap: 8px 12px; padding: 11px 10px; }
+.label-pad.crowd { --key: 21px; --space: 4px; }
+.label-pad.many { --stick: 44px; } .label-pad.many .label-sticks { align-items: start; gap: 6px 7px; } .label-pad.many :is(.label-stick, .label-hat) { width: var(--stick); text-align: center; } .label-pad.many .label-hat { white-space: nowrap; }
+.label-pad.none { min-height: 90px; background: none; box-shadow: none; border: 2px dashed var(--line); }
+.label-pad > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; }
+.label-pad button { min-height: 0; padding: 0; touch-action: none; }
+.label-sticks { gap: 6px 10px; }
+.label-stick, .label-hat, .label-move { display: grid; justify-items: center; gap: 3px; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--text-sub); }
+.label-stick button, .label-hat button, .label-move button { position: relative; display: grid; place-items: center; width: var(--stick); height: var(--stick); border-radius: 50%; background: var(--field); box-shadow: inset 0 0 0 2px var(--line); cursor: grab; }
+.label-stick button i { width: 52%; height: 52%; border-radius: 50%; background: var(--fill); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.label-stick.live button { box-shadow: inset 0 0 0 2.5px var(--ember); }
+.label-stick button.held { cursor: grabbing; }
+.label-move button { border-radius: 14px; }
+.label-move button i { width: 26%; height: 26%; border-radius: 50%; background: var(--fill); }
+.label-move.live button { box-shadow: inset 0 0 0 2.5px var(--ember); }
+.label-hat button { width: calc(var(--stick) * .82); height: calc(var(--stick) * .82); background: none; box-shadow: none; cursor: pointer; }
+.label-hat button i { position: absolute; inset: 0; background: var(--fill); clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); }
+.label-hat button b { position: relative; width: 22%; height: 22%; border-radius: 50%; background: var(--field); }
+.label-hat.live button b { background: var(--ember); box-shadow: 0 0 0 2px var(--field); }
+.label-bars { width: 100%; }
+.label-bar { flex: 1 1 44%; min-width: 0; }
+.label-bar button { position: relative; display: flex; align-items: center; width: 100%; height: 26px; padding: 0 10px; border-radius: 9px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; cursor: ew-resize; }
+.label-bar button span { position: relative; z-index: 1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--text-1); }
+.label-bar button i { position: absolute; left: calc(var(--from) * 100%); top: 0; bottom: 0; width: calc(var(--long) * 100%); background: var(--ember); opacity: .55; }
+.label-bar.mid button::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--line); }
+.label-bar button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--fill); }
+.label-pad .label-keys { gap: var(--space); max-width: calc(var(--row) * (var(--key) + var(--space)) - var(--space)); }
+.label-key { display: grid; place-items: center; width: var(--key); height: var(--key); border-radius: 50%; background: radial-gradient(circle closest-side, var(--field) 74%, transparent 76%), var(--fill); font-size: calc(var(--key) * .4); font-weight: 700; line-height: 1; }
+.label-key.live, .label-key.live:hover { background: var(--ember); color: var(--ember-ink); }
+.label-lists { width: 100%; }
+.label-lamp { min-height: 26px !important; padding: 4px 10px !important; border-radius: 9px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--text-1); }
+.label-lamp.still { color: var(--text-sub); }
+.label-lamp.live { background: var(--ember); color: var(--ember-ink); box-shadow: none; }
+.label-pad .still { cursor: default; --lift: var(--field); } .label-key.still:not(.live):hover { background: radial-gradient(circle closest-side, var(--field) 74%, transparent 76%), var(--fill); } .label-hat .still:hover { background: none; }
+.label-reads { min-height: 20px; margin-top: 7px; font-size: 14.5px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.label-real { font-size: 14.5px; line-height: 1.4; }
+.label-real-name { font-size: 17px; font-weight: 600; color: var(--text-1); }
+
+.label .tasks { padding: 11px 14px 10px; }
+.label .tasks ol { gap: 6px; margin-top: 6px; }
+.label .tasks li { font-size: 14.5px; line-height: 1.34; }
+@media (max-height: 760px) and (min-width: 1180px) { .label .tasks li.ok p:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .label .tasks li.ok > div { min-width: 0; } }
+
+/* ---- other bytes ---- */
+
+.label-edit { display: grid; gap: 8px; }
+.label-pick { font-size: 15px; color: var(--text-1); }
+.label-pick b { font: 600 14.5px var(--mono); color: var(--ember-text); }
+.label-tools { display: grid; gap: 7px; }
+.label-tools button { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.label-tools .row { flex-wrap: nowrap; } .label-tools div > button:first-child { flex: 1; }
+.label-tools .field { flex: 1; width: auto; min-width: 0; min-height: 34px; text-align: left; font: 600 14px var(--mono); }
+.label-tools .field[aria-invalid] { border-color: var(--bad); }
+.label .label-log { flex: 1 1 110px; display: flex; flex-direction: column; min-height: 100px; }
+.label-log-head { display: flex; align-items: center; gap: 6px; }
+.label-log-head h2 { margin-right: auto; }
+.label-log ol { flex: 1; min-height: 0; margin-top: 6px; overflow-y: auto; scrollbar-width: thin; list-style: none; font-size: 14.5px; line-height: 1.55; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.stats.off .stat-value { color: var(--text-3); }
+
+/* The pad in the hand. It is small, because the drawing of what the computer sees stands beside it. */
+.label .label-held { padding: 8px 12px 10px; }
+.label-held .label-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; margin-bottom: 6px; } .label-held .label-head b { font: 700 15px/20px var(--mono); color: var(--ember-text); }
+.label-held .label-pad, .label-held .label-pad.full { --key: 24px; --space: 4px; --stick: 70px; gap: 6px 12px; min-height: 92px; padding: 7px 10px; border-radius: 32px 32px 44px 44px; } .label-held .label-pad.full { --stick: 60px; } .label-held .label-pad.crowd { --key: 20px; } .label-held .label-pad.many { --stick: 40px; }
+
+/* ---- pasted ---- */
+
+.label .label-paste label { display: block; font-size: 15px; font-weight: 600; color: var(--text-1); }
+.label-paste textarea { font-size: 13.5px; }
+.label-paste .quiet { margin-top: 8px; }
+.label-paste .off { color: var(--bad); }
+
+/* ---- a state in the bits ---- */
+
+.pack { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; min-height: 0; padding: 10px 18px 14px; overflow-y: auto; scrollbar-width: thin; }
+.pack-bytes { display: grid; gap: 7px; }
+.pack-byte { display: grid; grid-template-columns: 56px minmax(0, 1fr) 62px; align-items: center; gap: 14px; font-size: 15px; font-weight: 600; color: var(--text-1); }
+.pack-byte.head { font-size: 13.5px; color: var(--text-2); }
+.pack-byte.head span:last-child { text-align: center; }
+.pack-cells { display: grid; grid-template-columns: repeat(var(--of, 8), minmax(0, 1fr)); gap: 5px; }
+.pack-cells > small { text-align: center; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.pack-cell { position: relative; display: grid; grid-template-rows: 1fr 8px; min-height: 48px; padding: 0; border-radius: 10px; background: var(--raised); overflow: hidden; }
+.pack-cell b { display: grid; place-items: center; font: 600 20px/1 var(--mono); color: var(--text-2); }
+.pack-cell > i { background: var(--fill); }
+.pack-cell.up { background: color-mix(in srgb, var(--ember) 26%, var(--raised)); }
+.pack-cell.up b { color: var(--text-1); }
+.pack-cell.empty { box-shadow: inset 0 0 0 1.5px var(--line); }
+.pack-cell.on { box-shadow: inset 0 0 0 2px var(--text-1); }
+button.pack-cell:hover { background: var(--lift); }
+button.pack-cell.up:hover { background: color-mix(in srgb, var(--ember) 36%, var(--raised)); }
+.pack-cell[aria-pressed="true"] { background: color-mix(in srgb, var(--ember) 26%, var(--raised)) !important; color: var(--text-1) !important; }
+.pack-hex { width: 100%; min-height: 48px; font: 700 21px var(--mono); text-align: center; color: var(--ember-text); }
+.pack-hex[readonly] { background: none; }
+.pack-lines { display: grid; gap: 9px; }
+.pack-line { display: grid; grid-template-columns: 62px minmax(0, 1fr) 68px; align-items: end; gap: 8px; }
+.pack-line > b { padding-bottom: 14px; font-size: 16px; font-weight: 600; color: var(--text-1); }
+.pack-line .pack-cells { display: flex; gap: 14px; }
+.pack-group { flex: var(--n) 1 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 16px auto; gap: 2px 3px; }
+.pack-group > small { grid-column: 1 / -1; grid-row: 1; justify-self: start; font-size: 12.5px; font-weight: 600; line-height: 15px; color: var(--text-2); white-space: nowrap; }
+.pack-group .pack-cell { grid-row: 2; grid-template-rows: 21px 5px 15px; min-height: 0; border-radius: 7px; }
+.pack-group .pack-cell b { font-size: 15px; }
+.pack-group .pack-cell small { font-size: 11.5px; font-weight: 600; line-height: 15px; text-align: center; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.pack-value { padding-bottom: 4px; text-align: right; }
+.pack-value output { display: block; font: 700 21px var(--font-display); font-variant-numeric: tabular-nums; color: var(--ember-text); white-space: nowrap; } .pack-value output.names { font-size: 16.5px; line-height: 1.15; white-space: normal; text-wrap: balance; }
+.pack-value .field { width: 100%; min-height: 40px; font-size: 18px; }
+.pack-value.eight { grid-column: 2; display: flex; gap: 14px; padding: 0; } .pack-chips { flex: var(--n) 1 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+.pack-chip { min-width: 0; min-height: 32px; padding: 0; border-radius: 999px; font-size: 15px; } .pack-chip[aria-pressed="true"] { background: var(--ember); color: var(--ember-ink); }
+.pack.back .pack-byte :is(.pack-cell, .pack-hex) { min-height: 40px; } .pack.back .pack-byte .pack-cell b { font-size: 18px; } .pack.back .pack-lines { gap: 7px; }
+.pack-count { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 9px; }
+.pack-dots { display: flex; gap: 4px; }
+.pack-dot { min-height: 27px; width: 27px; padding: 0; font-size: 13px; }
+.pack-dot.now { box-shadow: inset 0 0 0 2px var(--ember); }
+.pack-dot.ok { background: var(--good); color: var(--good-ink); }
+.pack-round label { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.pack-round .field { width: 7.4em; text-align: left; }
+.pack-round .quiet { margin-top: 8px; }
+.pack-told .table { margin-top: 4px; }
+.pack-told .table tbody th { text-align: left; font-weight: 600; color: var(--text-1); }
+.pack-told .off td:last-child { color: var(--bad); font-weight: 600; }
+.pack-told .ok td:last-child { color: var(--good); font-weight: 600; }
+.pack-told .why td { padding-top: 0; text-align: left; font-size: 14px; line-height: 1.35; color: var(--text-1); }
+.pack-told tr:has(+ .why) :is(th, td) { border-bottom: 0; }
+
+/* ---- other windows ---- */
+
+@media (min-width: 1700px) {
+    .bench.label { grid-template-columns: 380px minmax(0, 1fr) 380px; }
+    .label .word { min-height: 66px; padding-inline: 22px; font-size: 20px; }
+    .label-rows { grid-template-columns: 12px max-content minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; font-size: 17px; --line-h: 29px; padding: 8px 0; }
+    .label-name { padding-left: calc(var(--deep) * 20px); }
+    .label-byte { width: 30px; }
+    .label-strip { padding: 14px 22px 16px; }
+    .label-bytes { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 24px; }
+    .label-byte-box p { font-size: 16px; line-height: 24px; } .label-byte-box p b { font-size: 20px; line-height: 24px; }
+    .label-seg > div { min-height: 32px; } .label-seg span { font-size: 18px; line-height: 32px; } .label-seg > i { height: 9px; } .label-seg small, .label-seg small.two { height: 20px; font-size: 15px; letter-spacing: 0; line-height: 20px; } .label-seg.gone > div { height: 32px; } .label-run { grid-template-rows: 32px 9px; } .label-run span { font-size: 16px; line-height: 32px; }
+    .label .label-was .stat-value { font-size: 25px; } .label-same pre { font-size: 14.5px; } .label-part { min-height: 46px; font-size: 16.5px; } .label-add button { font-size: 14px; }
+    .label-pad { --key: 42px; --stick: 132px; min-height: 210px; padding: 20px 16px; } .label-pad.full { --key: 34px; --stick: 98px; gap: 14px 16px; padding: 18px 14px; } .label-pad.crowd { --key: 26px; } .label-pad.many { --stick: 58px; } .label-bar button { height: 32px; } .label-held .label-pad { --key: 32px; --space: 5px; --stick: 100px; min-height: 134px; padding: 10px 14px; } .label-held .label-pad.full { --key: 27px; --stick: 76px; } .label-held .label-pad.crowd { --key: 23px; } .label-held .label-pad.many { --stick: 50px; }
+    .label .tasks li { font-size: 16.5px; } .label-stick, .label-hat, .label-move { font-size: 15px; }
+    .pack { padding: 24px 40px; } .pack-byte { grid-template-columns: 74px minmax(0, 1fr) 90px; font-size: 18px; } .pack-cell { min-height: 74px; } .pack-cell b { font-size: 28px; } .pack-hex { min-height: 74px; font-size: 30px; }
+    .pack-line { grid-template-columns: 80px minmax(0, 1fr) 96px; } .pack-line > b { font-size: 19px; } .pack-group .pack-cell { grid-template-rows: 34px 7px 20px; } .pack-group .pack-cell b { font-size: 21px; } .pack-group .pack-cell small, .pack-group > small { font-size: 14.5px; } .pack-value output { font-size: 28px; } .pack-value output.names { font-size: 22px; }
+}
+@media (min-width: 1180px) and (max-width: 1300px) { .bench.label { grid-template-columns: 300px minmax(0, 1fr) 284px; } .label-pad.crowd { --key: 20px; --space: 3px; } }
+/* Two columns: at the left what to do and the drawing, at the right the label. The steps and the program stand below. */
+@media (max-width: 1179px) {
+    .bench.label { grid-template: repeat(7, auto) 1fr auto auto / 300px minmax(0, 1fr); }
+    .label .hand, .label .notes, .label-side { display: contents; }
+    .label :is(.hand, .notes, .label-side) > * { grid-column: 1; align-self: start; }
+    .label .stage { grid-area: 1 / 2 / 9 / 3; height: calc(100dvh - var(--bar) - 2 * var(--gap)); min-height: 560px; max-height: 820px; }
+    .label .label-steps, .label :is(.label-same, .label-paste, .label-log) { grid-row: 9; align-self: stretch; } .label :is(.label-same, .label-paste, .label-log) { grid-column: 2; }
+    .label .label-real, [data-do="pack"] .label .label-steps { grid-column: 1 / -1; }
+    .label .label-was { grid-area: 10 / 2; } .label-held .label-pad { --stick: 64px; min-height: 84px; padding-block: 5px; }          /* both drawings stay in the window */
+}
+@media (max-width: 779px) {
+    .bench.label { grid-template: none / minmax(0, 1fr); }
+    .label .stage, .label :is(.hand, .notes, .label-side) > *, .label .label-steps, .label :is(.label-same, .label-paste, .label-log, .label-was) { grid-area: auto / 1; }
+    .label .stage { order: 1; height: auto; min-height: 0; max-height: none; } .label-see, .label-told { order: 2; } .label-steps { order: 3; } .label-same, .label-paste, .label-log, .label-real { order: 4; }
+    .label .word { font-size: 16px; padding-inline: 14px; }
+    .label-rows { flex: none; height: 330px; overscroll-behavior: auto; --line-h: 21px; } .label-byte { width: 32px; height: 38px; margin-right: 2px; font-size: 1.1em; }
+    .label-part, .label-list:has(> :nth-child(5)) .label-part { grid-template-columns: 18px minmax(0, 1fr) auto 44px; min-height: 46px; } .label-part :is(button, .field), .label-add button, .label-tools :is(button, .field) { min-height: 42px; } .label-part button.bare { min-width: 42px; } .label-same .choice-row span { padding-block: 9px; } .label-rows { grid-template-columns: 8px max-content minmax(0, 1fr); column-gap: 9px; } .label-row { padding-block: 2px; } .label-says { grid-column: 3; } .label-row > i { grid-row: 1 / span 2; margin-block: -2px; }
+    .label-hex { grid-row: 1 / span 2; } .label-name { padding-left: calc(var(--deep) * 9px); } .label-says { padding-left: calc(var(--deep) * 9px); }
+    .label-strip { max-height: none; }
+    .pack { padding: 10px 12px 14px; } .pack-byte { grid-template-columns: minmax(0, 1fr) 62px; gap: 3px 10px; } .pack-byte > span:first-child { grid-column: 1 / -1; } .pack-cells { gap: 3px; } .pack-byte.head > span { display: none; }
+    .pack-line { grid-template-columns: minmax(0, 1fr) 70px; } .pack-line > b { grid-column: 1 / -1; padding: 0; } .pack-value.eight { grid-column: 1 / -1; }
+}
+/* A theme with high contrast takes all grounds away. The marks of the parts stay. */
+@media (forced-colors: active) {
+    .label :is(.label-part, .label-row, .label-seg, .label-run, .pack-cell, button) > i, .label-bar button::after { forced-color-adjust: none; }
+    .label-part.on, .label-seg.on, .pack-cell.on, .label-row.bad, .label-seg.gone { outline: 2px solid Highlight; }
+    .label :is(.label-key.live, .label-lamp.live, .pack-cell.up, .pack-cell.up :is(b, small), .pack-chip[aria-pressed="true"]) { background: Highlight !important; color: HighlightText !important; forced-color-adjust: none; }
+}

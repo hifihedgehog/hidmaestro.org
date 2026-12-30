@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Controller of Your Own | PadForge Education</title>
+<meta name="description" content="Choose what it is for, write its program, let three people try it, and say why you changed it. A free project for grades 9-12: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://hidmaestro.org/education/lessons/a-controller-of-your-own/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/lessons/a-controller-of-your-own/">
+<meta property="og:title" content="A Controller of Your Own">
+<meta property="og:description" content="Choose what it is for, write its program, let three people try it, and say why you changed it. A free project for grades 9-12: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://hidmaestro.org/education/lessons/a-controller-of-your-own/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white game controller with empty holes in its shell. Its two sticks, its D-pad and its four letter buttons float above it, and thin orange lines lead from each part to its place.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/lesson.css">
+<script src="/education/lesson.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "A Controller of Your Own",
+ "description": "Choose what it is for, write its program, let three people try it, and say why you changed it.",
+ "url": "https://hidmaestro.org/education/lessons/a-controller-of-your-own/",
+ "image": "https://hidmaestro.org/education/lessons/a-controller-of-your-own/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 9-12",
+ "about": [
+  "Computer science",
+  "Engineering",
+  "Design"
+ ],
+ "timeRequired": "PT450M",
+ "license": [
+  "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "https://opensource.org/license/mit"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://hidmaestro.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A white game controller with empty holes in its shell. Its two sticks, its D-pad and its four letter buttons float above it, and thin orange lines lead from each part to its place." fetchpriority="high" style="object-position: 50% 22%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">A Controller of Your Own</h1>
+    <div class="ls-go">
+      <p class="t-lede">Choose what it is for, write its program, let three people try it, and say why you changed it.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/code/#do=free">Open the lab</a>
+        <a class="btn btn-steel" href="C13-a-controller-of-your-own.zip" download>Get everything<span class="ls-size">1.4 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>9-12</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Engineering, Design</dd></div>
+    <div><dt>Time</dt><dd>10 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer with a keyboard and a browser for each team of three. Chromebooks are fine.</li><li>The project packet, one for each team, and its last page for each student</li><li>Index cards, nine for each team</li><li>Headphones for teams that make an instrument, if you have them</li><li>A place where teams keep links, such as a shared document with a row for each team</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Teams choose a purpose, such as a pad for one hand, an instrument or a stick that draws a table of numbers. They plan the keys on paper, write the program in C#, and watch three people try it without help. What they see decides what they change. A second test shows whether <span class="nb">version 2</span> is better, and a data sheet of one page lets a stranger use the controller.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-slides.pptx" download aria-label="Slides, PowerPoint, 0.2 MB">PowerPoint<span>0.2 MB</span></a><a href="C13-a-controller-of-your-own-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-project-plan.docx" download aria-label="Project plan, Word, 73 KB">Word<span>73 KB</span></a><a href="C13-a-controller-of-your-own-project-plan.pdf" download aria-label="Project plan, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-project-packet.docx" download aria-label="Project packet, Word, 66 KB">Word<span>66 KB</span></a><a href="C13-a-controller-of-your-own-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-answer-keys.docx" download aria-label="Answer keys, Word, 65 KB">Word<span>65 KB</span></a><a href="C13-a-controller-of-your-own-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-home-guide.docx" download aria-label="Home guide, Word, 42 KB">Word<span>42 KB</span></a><a href="C13-a-controller-of-your-own-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-project-packet.docx" download aria-label="Project packet, Word, 66 KB">Word<span>66 KB</span></a><a href="C13-a-controller-of-your-own-project-packet.pdf" download aria-label="Project packet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-answer-keys.docx" download aria-label="Answer keys, Word, 65 KB">Word<span>65 KB</span></a><a href="C13-a-controller-of-your-own-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="C13-a-controller-of-your-own-home.zip" download aria-label="Everything for home, ZIP, 0.6 MB">ZIP<span>0.6 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.jpg" data-slide aria-label="Open slide 1: A Controller of Your Own"><img src="media/slide-01.webp" width="560" height="315" alt="A Controller of Your Own A white game controller with empty holes in its shell. Its two sticks, its D-pad and its four letter buttons float above it, and thin orange lines lead from each part to its place. Choose what it is for, write its program, let three people try it, and say why you changed it." loading="lazy"></a></li>
+    <li><a href="slides/02.jpg" data-slide aria-label="Open slide 2: Three people try it. How many get it right at once?"><img src="media/slide-02.webp" width="560" height="315" alt="Three people try it. How many get it right at once? They have a card with the keys and no help. Write your guess on page 1." loading="lazy"></a></li>
+    <li><a href="slides/03.jpg" data-slide aria-label="Open slide 3: Three programs to play"><img src="media/slide-03.webp" width="560" height="315" alt="Three programs to play Three programs. One-Hand Pad: the keys A, S, D and F press Left, Down, Up and Right. After the space bar they press Square, Cross, Triangle and Circle. Drum Keys: key 1 plays a beat with the bass on steps 1 and 5 and the snare on step 5, key 2 one with the bass on steps 1, 4 and 7 and the snare on steps 5 and 8. The Day Draws: key S draws a day in July, which runs from 65.3 to 80.0 degrees Fahrenheit, key W a day in January, from 15.0 to 22.3 degrees. Press Run, and then the keys." loading="lazy"></a></li>
+    <li><a href="slides/04.jpg" data-slide aria-label="Open slide 4: One key, one job"><img src="media/slide-04.webp" width="560" height="315" alt="One key, one job The key map of the One-Hand Pad. A is Left, S is Down, D is Up, F is Right. After the space bar, A is Square, S is Cross, D is Triangle, F is Circle. Four fingers rest on A, S, D and F. The thumb has the space bar." loading="lazy"></a></li>
+    <li><a href="slides/05.jpg" data-slide aria-label="Open slide 5: What does this program wait for?"><img src="media/slide-05.webp" width="560" height="315" alt="What does this program wait for? // Three Keys. var pad = new Pad();. while (true). {.     char key = Console.ReadKey(true).KeyChar;.     if (key == &#39;a&#39;) pad.Tap(Button.Left);.     if (key == &#39;s&#39;) pad.Tap(Button.Cross);.     if (key == &#39;d&#39;) pad.Tap(Button.Right);. }. Which line waits? What happens when somebody presses K?" loading="lazy"></a></li>
+    <li><a href="slides/06.jpg" data-slide aria-label="Open slide 6: Version 1 is done when …"><img src="media/slide-06.webp" width="560" height="315" alt="Version 1 is done when … The first line has its name and “version 1”. Every key of your map does its job. You have held it against your five lines. A card says how to start and what each key does. Its link is in the list. Now nobody changes it." loading="lazy"></a></li>
+    <li><a href="slides/07.jpg" data-slide aria-label="Open slide 7: Watch. Don’t help."><img src="media/slide-07.webp" width="560" height="315" alt="Watch. Don’t help. We test the controller, not the person. The card is the only help. Write what the fingers do, not what you think. No names. The testers are A, B and C." loading="lazy"></a></li>
+    <li><a href="slides/08.jpg" data-slide aria-label="Open slide 8: What a controller says about itself"><img src="media/slide-08.webp" width="560" height="315" alt="What a controller says about itself hidmaestro.org/education/labs/label shows the label of a pad. Push the stick in the drawing. Which bytes of the . report change? Press + D-pad. How long is the label now? And the report? Build a pad with the parts that your list needs, and no others." loading="lazy"></a></li>
+    <li><a href="slides/09.jpg" data-slide aria-label="Open slide 9: A reason, or taste?"><img src="media/slide-09.webp" width="560" height="315" alt="A reason, or taste? A reason. B pressed D twice for Up and got Triangle. C looked down before every space bar. All three stopped before the same key. Taste. C said it was nice. More buttons would look better. We had a new idea last night." loading="lazy"></a></li>
+    <li><a href="slides/10.jpg" data-slide aria-label="Open slide 10: Is version 2 better?"><img src="media/slide-10.webp" width="560" height="315" alt="Is version 2 better? Seconds for six presses with version 1 and with version 2. Tester D: 12.3, then 8.6. Tester E: 16.7, then 12.4. Tester F: 7.7, then 8.7. Each tester played both. Two were faster with version 2, and one was slower." loading="lazy"></a></li>
+    <li><a href="slides/11.jpg" data-slide aria-label="Open slide 11: One page for a stranger"><img src="media/slide-11.webp" width="560" height="315" alt="One page for a stranger What is it for, and how do I start? What does each key do? What did three people do with it? What can’t it do? A data sheet of one page as a drawing. From the top: name and version, what it is for, what each key does with a table, parts with the bytes of label and report, three people tried it, one known limit, source and license." loading="lazy"></a></li>
+    <li><a href="slides/12.jpg" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go Which change mattered most, and which number in your table shows what it did?" loading="lazy"></a></li>
+    <li><a href="slides/13.jpg" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0 for the text and pictures, MIT for the code samples.. hidmaestro.org/education. Windows is a trademark of Microsoft. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: Watch and don’t teach, and help only when a session has stopped: U.S. Department of Homeland Security, Moderating Usability Testing. The hours of July 1 and January 1 in The Day Draws are the hourly temperature normals for 1991 to 2020 at the airport of Minneapolis and St. Paul: NOAA, July 1 and January 1. The twelve months in the answer key come from the same place. What the licenses allow and ask for: the MIT license and CC BY 4.0. Creative Commons advises against its licenses for software. Work without a license is under copyright, and nobody else may copy or change it: No License. The runs on a Windows 11 PC are our own, December 30, 2026." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li class="sub"><a href="#p-five-days-or-ten">Five days or ten</a></li>
+      <li><a href="#p-day-1-a-purpose-that-can-be-checked">Day 1: A purpose that can be checked<span>45 min</span></a></li>
+      <li><a href="#p-day-2-play-it-on-paper">Day 2: Play it on paper<span>45 min</span></a></li>
+      <li><a href="#p-day-3-the-first-keys-work">Day 3: The first keys work<span>45 min</span></a></li>
+      <li><a href="#p-day-4-version-1-is-done">Day 4: Version 1 is done<span>45 min</span></a></li>
+      <li><a href="#p-day-5-three-people-try-it">Day 5: Three people try it<span>45 min</span></a></li>
+      <li><a href="#p-day-6-what-a-controller-says-about-itself">Day 6: What a controller says about itself<span>45 min</span></a></li>
+      <li><a href="#p-day-7-change-it-for-a-reason">Day 7: Change it for a reason<span>45 min</span></a></li>
+      <li><a href="#p-day-8-did-it-help">Day 8: Did it help?<span>45 min</span></a></li>
+      <li><a href="#p-day-9-a-page-for-a-stranger">Day 9: A page for a stranger<span>45 min</span></a></li>
+      <li><a href="#p-day-10-publish">Day 10: Publish<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-on-a-windows-pc">On a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn a purpose into a list of things a controller has to do that anybody can check.</li><li>Plan a controller on paper and write the program that makes it work.</li><li>Let three people try it, and change it for reasons that stand in the table of the test.</li><li>Describe it on one page so that a stranger can use it.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1lZDBTsMwDIbveQpzWiuVVpyrXShCIECgUR4gLG4bkSUlTldNaO-OyUQPbJNKDpEdfc6XP0UBzxYv76RV8CJVBlv0pJ2FK1EUcOvdBurOI8ID7iiDTquNRAre5c63GTzd12D0Gi2h2EoPvVSwBIvjz2VJWop35wyQbi3xeSMNYSnE2GmDkAQ_YCq-BPBadzz9gTumKmfJGcxXKBVbD1jOVcVMGWndQBLhJSxgkU6Ci1iw4ReKfRrbg-fvtORpfnReyz65HkJwNn_9HKTHtDzJ0zFfeUd0BlfHeO21tK05J2hOCLRfT_w-7sgf-b9Uj9iE-Zlu3GjnR3rr54dZ6bYLU5a9-AY">One-Hand Pad</a>, press Run and press A. The controller presses Left.</li><li>Put the links of the four programs (see <span class="nb">Day 1)</span> where your class keeps its links.</li><li>Print the packet, and its last page once for each student.</li><li>Make teams of three and number the tables. In a team of four, two people write during tests.</li><li>Before <span class="nb">Day 9,</span> read your school’s rules on showing student work in public.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>key map</dt><dd>What each key does, as a drawing or a table.</dd></div><div><dt>tester</dt><dd>Somebody who tries your controller and has never seen it before.</dd></div><div><dt>version</dt><dd>A state of the program that stays as it is, so that you can compare it with the next one.</dd></div><div><dt>label</dt><dd>The list of bytes in which a controller says what it has.</dd></div><div><dt>report</dt><dd>The few bytes that a controller sends again and again, with numbers and no names.</dd></div><div><dt>data sheet</dt><dd>One page that says what a thing is for, how to use it and what it can’t do.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A team picks a purpose: a pad for one hand, an instrument, a stick that draws a table of numbers. It plans the keys on paper and writes the program. A person’s keys then move the controller on the page. This part goes fast. The program that every team can start from has 11 lines.</p><p>The work begins when somebody else sits down. A tester who has never seen the controller gets a card with the keys and no help, and the team watches the fingers. Where did they stop? Which key was wrong? Three testers fill a table, and the table says what to change. The grade is on these reasons. A controller with three keys can have all <span class="nb">40 points.</span></p><p>The answer key has a finished example, a pad for one hand. In <span class="nb">version 1</span> the space bar switches from arrows to signs, and the pad stays there. All four wrong presses of the first test came right after a sign. In <span class="nb">version 2</span> the arrows come back by themselves.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">Six presses from a card</th><th scope="col"><span class="nb">Version 1</span></th><th scope="col"><span class="nb">Version 2</span></th></tr></thead><tbody><tr><td><span class="nb">Tester D</span></td><td><span class="nb">12.3 s,</span> 1 wrong</td><td><span class="nb">8.6 s,</span> 0 wrong</td></tr><tr><td><span class="nb">Tester E</span></td><td><span class="nb">16.7 s,</span> 2 wrong</td><td><span class="nb">12.4 s,</span> 0 wrong</td></tr><tr><td><span class="nb">Tester F</span></td><td><span class="nb">7.7 s,</span> 0 wrong</td><td><span class="nb">8.7 s,</span> 1 wrong</td></tr></tbody></table></div><p>We made up these testers. A program pressed their keys, and the lab took the times.</p><p>All of the project runs in a browser, where the controller moves on the page. A Windows PC with HIDMaestro adds one thing: there, Windows and games take the controller for a real one. That is an extra at the end of this plan, and nothing on the way to the grade needs it.</p>
+    </section>
+    <section id="p-five-days-or-ten" aria-labelledby="p-five-days-or-ten-h">
+      <h3 id="p-five-days-or-ten-h">Five days or ten</h3>
+      <div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grades 9</span> <span class="nb">to 12</span></td><td>All ten days, after Open the Lock, Keep the Beat and One Switch, Every Button. Write Your Own Label helps on <span class="nb">Day 6</span> and isn’t needed.</td></tr><tr><td><span class="nb">Grades 6</span> <span class="nb">to 9</span></td><td><span class="nb">Days 1</span> to 5, after the same three lessons. <span class="nb">Day 5</span> ends with a whole project and a grade.</td></tr></tbody></table></div><p>A class that stops after <span class="nb">Day 5</span> crosses out <span class="nb">Days 6</span> to 10 on <span class="nb">page 1</span> of the packet and hands in <span class="nb">tasks 1</span> to 6, 9 and 10. The rubric and its <span class="nb">40 points</span> stay, without its words about <span class="nb">Day 8.</span> Three things differ:</p><ul><li>On <span class="nb">Day 4,</span> teams write the top of the data sheet <span class="nb">(task 9)</span> in place of a card. The testers get that page, so the test also shows whether a stranger can use it.</li><li>On <span class="nb">Day 5,</span> one member finishes the sheet while the others make the change: what three people did, one known limit, where the lines come from, the license. It says that they tried <span class="nb">version 1.</span> The bytes stay empty and cost nothing.</li><li><span class="nb">Task 10</span> is homework. Students say which number a second test should change, in place of what the change did. The last column of <span class="nb">task 6</span> stays empty and costs nothing.</li></ul><p>Testers come from other tables. With four teams or more, this plan sends nobody to the same table twice, so every tester is new. One table on is the next number, and after the last table comes table 1. A smaller class borrows testers from another class, or sends the link to somebody at home. When a member is absent, another one goes who hasn’t tried that controller yet. One host is enough then, and on <span class="nb">Day 10</span> one stranger.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col">Day</th><th scope="col">First member goes</th><th scope="col">Second member goes</th><th scope="col">Third member goes</th></tr></thead><tbody><tr><td>2</td><td>stays</td><td>stays</td><td>two tables on</td></tr><tr><td>5</td><td>one table on</td><td>two tables on</td><td>three tables on</td></tr><tr><td>8</td><td>two tables on</td><td>three tables on</td><td>one table on</td></tr><tr><td>10</td><td>three tables on</td><td>one table on</td><td>stays</td></tr></tbody></table></div>
+    </section>
+    <section id="p-day-1-a-purpose-that-can-be-checked" aria-labelledby="p-day-1-a-purpose-that-can-be-checked-h">
+      <h3 id="p-day-1-a-purpose-that-can-be-checked-h">Day 1: A purpose that can be checked <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a purpose in one sentence and five lines that say what its controller has to do. Sign <span class="nb">tasks 1</span> <span class="nb">and 2.</span></p><h3><span>Guess</span> <span class="min">3 minutes</span></h3><p>Show <span class="nb">slide 2.</span></p><div class="say loud"><b>Ask</b><p>On <span class="nb">Day 5,</span> three people will try your controller. They get a card with the keys and no help. How many of the three get it right at the first try?</p></div><div class="say"><b>Expect</b><p>Two or three, from most teams. The number goes on <span class="nb">page 1</span> of the packet. It comes back on <span class="nb">Day 5</span> and on the last day.</p></div><h3><span>Three programs to play</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 3.</span> Teams open three programs from your list, press Run and then the keys. While a program runs, its keys also stand in a row under Run, for a mouse or a finger. They write in <span class="nb">task 1</span> who could use each one, and what bothered them.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:3"><thead><tr><th scope="col">Program</th><th scope="col">Keys</th><th scope="col">What the controller does</th></tr></thead><tbody><tr><td><a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1lZDBTsMwDIbveQpzWiuVVpyrXShCIECgUR4gLG4bkSUlTldNaO-OyUQPbJNKDpEdfc6XP0UBzxYv76RV8CJVBlv0pJ2FK1EUcOvdBurOI8ID7iiDTquNRAre5c63GTzd12D0Gi2h2EoPvVSwBIvjz2VJWop35wyQbi3xeSMNYSnE2GmDkAQ_YCq-BPBadzz9gTumKmfJGcxXKBVbD1jOVcVMGWndQBLhJSxgkU6Ci1iw4ReKfRrbg-fvtORpfnReyz65HkJwNn_9HKTHtDzJ0zFfeUd0BlfHeO21tK05J2hOCLRfT_w-7sgf-b9Uj9iE-Zlu3GjnR3rr54dZ6bYLU5a9-AY">One-Hand Pad</a></td><td>A, S, D, F and the space bar</td><td>four arrows, and after the space bar four signs</td></tr><tr><td><a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;bpm=100&amp;sound=0&amp;p=1hVJNS8NAEL3vrxgC0o2WNK2XQuhB600PpSI9hBy2drSLcVN3N22K9L87u_loxYBDYCfz3puv3dEIHnT5CY94NEPYozayUDBmxmqp3tMM1sIYmEEaRI0FQwgqOquz778gS84qo4TGP7LoQtb4lZNJZUEVB-LHQzAWd85L2F5o2IkN_Sg8wEJseJgwdtjKHIFbXWLIvhmQyTfg80KZIseIBrnbC5mLdU64Q2uOs9ctZfzAI2Vs6UsUG5LU6Zx4TpykU7jMXjCDQTwI2y77CeOOMO4nTDrCpCacWN0_zS8p6ke_gmnSTSWdLg67dldaWnySCt0qHOkXwCm5W1GrdneXUixLZeYbqKgB2mi00GgMvy-tLVQ014Ux4bmmv7v_Zc9fJfEanUNXQlo-jS8iS8xRGOwr1AN3CT2heQb-uGkX2pZ5UVbm3GPXcBu7mif2Aw">Drum Keys</a></td><td>1, 2 <span class="nb">and 0</span></td><td>plays one of two beats, or stops</td></tr><tr><td><a href="https://hidmaestro.org/education/labs/code/#do=draw&amp;p=1XZFNb8IwDIbv_RW-0YouJIE0RR0nuO0ybZN2QBwyGkQHaqdC-dDEf5_tsI2th1eO_fi1kw4G8LL2MHNnmLXuuEvh4Ntd1dSgorLp3rZ-voD3bnuGCcwjwC8bi1EKWS40qhVD1EwYVCNy1pDJmDEp91hJZ6uJsCPWjFxsLiTq-Ko2hVxizD0cUdYwhzVrhUI1nB9yv2IvdF8UN-u6unPt78bK0q4qI1bxXFR0UoZcUQ2rZlVhuuIpV4Lnqpz6taT7aUUuWlMedRh6MDtmInDUw9srvh_2Z6yaHWnjg2vhw5W4aO2P8OjKOCmi6Liuth7ifdv5JPpk5-UayY2nK02betdsvXjyrnzw54AJjKbIFEz_PETpqIP-XihUK4jZZQK9Yy_5rofnwsnErJoW4qrew7rpWqzKIkT3oEch7PcTJsNqvwPhhHjM8B0oncAAVcjiP0YzYxw9J3SBrJHEmhsSH0U876vlJj6lcE7-Fl5dtY-1lNf0JbpEXw">The Day Draws</a></td><td>W, or any other key</td><td>draws a day in January, or one in July</td></tr><tr><td><a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1bc0xDsIwDAXQPafw1mRJD4C6kBEGVPUCFnFJRJVUSUpVIe6OAxvFk4f3_29bGFwighNtWTwwwYwWOgi0wgWtVAchVucnAlnSQko8BfBdHcs7bSxNDDlOpHtCyyVfpvkzbDhduR9BfnQHDTaqbugBZ3lcSolBn2ksPPQr816aFHP-Q-2e9v7mautLvAE">Three Keys</a>, for <span class="nb">Day 3</span></td><td>A, S <span class="nb">and D</span></td><td>Left, Cross and Right</td></tr></tbody></table></div><p>Drum Keys starts silent, because ten drum machines at once are loud. Its Sound switch is under Goal.</p><div class="say"><b>Look for</b><p>Letters that land in the program. Somebody clicked into the text. A click on the list beside it sends the keys to the controller again.</p></div><div class="say"><b>Look for</b><p>Caps Lock. A capital A is another letter, and the program doesn’t ask for it.</p></div><div class="say loud"><b>Ask</b><p>What bothered you?</p></div><div class="say"><b>Expect</b><p>In One-Hand Pad, nobody can see whether the signs are on. In Drum Keys, a beat breaks off when the key comes in the middle of it. In The Day Draws, nobody can tell the hour. All three are left in on purpose. <span class="nb">Version 2</span> of each repairs them, and its link is in the answer key.</p></div><h3><span>How it is scored</span> <span class="min">6 minutes</span></h3><p>Read the rubric on the last page together.</p><div class="say loud"><b>Ask</b><p>Where does it give points for many keys?</p></div><div class="say"><b>Expect</b><p>Nowhere. The points are for what the team saw, what it changed and why.</p></div><h3><span>Choose a purpose</span> <span class="min">8 minutes</span></h3><p>Teams read the cards in <span class="nb">task 1</span> and pick one, or write their own. Then they write one sentence. The three programs belong to the whole class: a team may take lines from them and hands in something that does another job.</p><div class="say"><b>Look for</b><p>“For everybody.” Ask for one person, and what this person wants to do.</p></div><div class="say"><b>Look for</b><p>A guess about why somebody plays with one hand. The card doesn’t say it, and the design doesn’t need it. Nobody in class is asked about it either.</p></div><h3><span>Five lines</span> <span class="min">12 minutes</span></h3><p>Take the first line together: “It is easy to use.”</p><div class="say loud"><b>Ask</b><p>How would we see that on <span class="nb">Day 5?</span></p></div><div class="say"><b>Expect</b><p>Somebody presses six signs from a card in less than <span class="nb">20 seconds.</span> Or: with at most one wrong press. That is a line that anybody can check.</p></div><p>Teams do <span class="nb">task 2.</span> At least three of the five lines are about what people do with the controller.</p><div class="say"><b>Look for</b><p>“It has eight buttons.” Anybody can check it, and it says nothing about whether the buttons help. One such line is enough.</p></div><h3><span>Before you go</span> <span class="min">2 minutes</span></h3><p>Each team reads one line to the table beside it. The others answer one question: could we check that?</p>
+    </section>
+    <section id="p-day-2-play-it-on-paper" aria-labelledby="p-day-2-play-it-on-paper-h">
+      <h3 id="p-day-2-play-it-on-paper-h">Day 2: Play it on paper <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a key map that somebody has played on paper. Sign <span class="nb">task 3.</span></p><h3><span>One key, one job</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 4,</span> the key map of the One-Hand Pad.</p><div class="say loud"><b>Say</b><p>Your fingers rest on four keys, and your thumb has the space bar. Everything else is a trip.</p></div><div class="say loud"><b>Ask</b><p>How many keys does your list ask for?</p></div><div class="say"><b>Expect</b><p>Six at most in <span class="nb">version 1.</span> Letters, digits and the space bar are the easy ones, because the program reads a character. An arrow key has none.</p></div><h3><span>Draw the map</span> <span class="min">14 minutes</span></h3><p><span class="nb">Task 3.</span> Teams write into the empty keyboard what each key does, and draw the signs.</p><div class="say"><b>Look for</b><p>U for up and D for down. The letters are easy to remember, and the fingers have to travel. Ask the team to lay a hand on the drawing.</p></div><div class="say"><b>Look for</b><p>A second job for a key, as in the One-Hand Pad. It saves keys, and it has to show which job is on.</p></div><h3><span>Somebody plays the paper</span> <span class="min">13 minutes</span></h3><p>The third member of each team goes two tables on and lays a hand on the drawing there. One host reads six presses aloud, such as “Left, Cross, Up”. The visitor points to a key. The other host is the computer.</p><div class="say loud"><b>Say</b><p>Computers, say what the key does. Don’t say what the visitor meant.</p></div><div class="say"><b>Look for</b><p>A computer that helps. “That was Down” is right. “Not that one” is help.</p></div><h3><span>Repair</span> <span class="min">6 minutes</span></h3><p>Teams write in <span class="nb">task 3</span> where the finger stopped and what they move. A new drawing goes on an index card.</p><h3><span>Who does what</span> <span class="min">4 minutes</span></h3><p>Three jobs for tomorrow: one member types, one reads each line aloud before Run, and one keeps the table of <span class="nb">task 4.</span> The jobs go around every eight minutes, so everybody writes code.</p>
+    </section>
+    <section id="p-day-3-the-first-keys-work" aria-labelledby="p-day-3-the-first-keys-work-h">
+      <h3 id="p-day-3-the-first-keys-work-h">Day 3: The first keys work <span class="min">45 minutes</span></h3>
+      <p>At the end of this day at least two keys of each controller work, and a link to the program is in your list.</p><h3><span>Read before you run</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 5.</span> Teams answer the three questions of <span class="nb">task 4</span> on paper. Then they open Three Keys and try it.</p><div class="say loud"><b>Ask</b><p>The program is in <span class="nb">line 6,</span> and nobody presses a key. What does the controller do?</p></div><div class="say"><b>Expect</b><p>Nothing. <code>Console.ReadKey</code> waits until a key comes.</p></div><div class="say loud"><b>Ask</b><p>And when somebody <span class="nb">presses K?</span></p></div><div class="say"><b>Expect</b><p>Nothing again. No line asks for K, and the loop goes back to <span class="nb">line 6.</span></p></div><h3><span>One line for each key</span> <span class="min">26 minutes</span></h3><p>Teams write the name of their controller into <span class="nb">line 1</span> and the source into a new <span class="nb">line 2.</span> Then they write one line for each key of the map and press Run after each one. An instrument starts from Drum Keys, with its two rows of beats. A stick that draws starts from The Day Draws, with its numbers, and one switch from the program that they know from One Switch, Every Button.</p><p>Three mistakes stop the program, and the lab names the line. The fourth one runs.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">In the program</th><th scope="col">What the lab says</th></tr></thead><tbody><tr><td><code>if (key = 'a')</code></td><td>Cannot implicitly convert type ‘char’ to ‘bool’</td></tr><tr><td><code>if (key == "a")</code></td><td>Operator ‘==’ cannot be applied to operands of type ‘char’ and ‘string’</td></tr><tr><td><code>Button.left</code></td><td>‘Button’ does not contain a definition for ‘left’</td></tr><tr><td><code>if (key == 'a');</code></td><td>Possible mistaken empty statement</td></tr></tbody></table></div><p>In the last one, a semicolon ends the <code>if</code> too early. The tap comes with every key.</p><div class="say"><b>Look for</b><p>One pair of hands that types all day. Call the change of jobs aloud every eight minutes.</p></div><div class="say loud"><b>Ask</b><p>Read me the message. Which line does it name? What stands there?</p></div><h3><span>Keep it</span> <span class="min">5 minutes</span></h3><p>Press Copy link and put the address into your list, with the day. It holds the whole program. The lab keeps nothing, and nobody needs an account. An old link never changes, so an old version is always there.</p><h3><span>Before you go</span> <span class="min">3 minutes</span></h3><p>Each team shows one key that works.</p>
+    </section>
+    <section id="p-day-4-version-1-is-done" aria-labelledby="p-day-4-version-1-is-done-h">
+      <h3 id="p-day-4-version-1-is-done-h">Day 4: Version 1 is done <span class="min">45 minutes</span></h3>
+      <p>At the end of this day <span class="nb">version 1</span> is ready, its card is written, and the test is planned. Sign <span class="nb">task 4.</span></p><h3><span>Finish</span> <span class="min">16 minutes</span></h3><p>Show <span class="nb">slide 6.</span> Teams bring the last keys to work and write <span class="nb">“version 1”</span> into <span class="nb">line 1.</span></p><div class="say"><b>Look for</b><p>A team with one more idea. It goes on a list for <span class="nb">version 2.</span> Nobody knows yet whether a tester needs it.</p></div><div class="say"><b>Look for</b><p>A team that isn’t ready. It tests the keys that work. Nobody loses points for having few of them.</p></div><h3><span>Hold it against the list</span> <span class="min">6 minutes</span></h3><p>In <span class="nb">task 2,</span> teams circle yes or no for each line that they can check themselves. Lines about people wait for <span class="nb">Day 5.</span></p><h3><span>The card</span> <span class="min">8 minutes</span></h3><p>Teams write a card for the testers: how to start, and what each key does. Nothing else goes on it. In a project of five days, this is the top of the data sheet in <span class="nb">task 9.</span></p><h3><span>Plan the test</span> <span class="min">9 minutes</span></h3><p>Teams fill in the first table of <span class="nb">task 5:</span> what people do, the two numbers, and a guess about what goes wrong. They write three small cards for three testers, each with another six signs. All members agree now on how they count.</p><div class="say"><b>Look for</b><p>A task that takes five minutes. Six presses are enough to see where a hand stops.</p></div><div class="say loud"><b>Ask</b><p>Which key will make trouble? Write it down before you see it.</p></div><h3><span>Leave it alone</span> <span class="min">4 minutes</span></h3><p>The link of <span class="nb">version 1</span> goes into your list. From now on nobody changes this version. <span class="nb">Day 8</span> needs it exactly as it is now, and <span class="nb">version 2</span> starts from a copy.</p>
+    </section>
+    <section id="p-day-5-three-people-try-it" aria-labelledby="p-day-5-three-people-try-it-h">
+      <h3 id="p-day-5-three-people-try-it-h">Day 5: Three people try it <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has watched three people and has made one change with a reason from the table. Sign <span class="nb">tasks 5</span> <span class="nb">and 6.</span></p><h3><span>Watch, don’t help</span> <span class="min">4 minutes</span></h3><p>Show <span class="nb">slide 7.</span></p><div class="say loud"><b>Say</b><p>You test the controller, not the person. Tell your testers that before they start.</p></div><div class="say loud"><b>Ask</b><p>A tester asks: “Is this the right key?” What do you say?</p></div><div class="say"><b>Expect</b><p>“What would you do if we weren’t here?” Help comes only when a try has stopped for good, and then it goes into the table.</p></div><div class="say loud"><b>Say</b><p>After the last press, ask one question: Where did you have to think? Then write, and say thank you.</p></div><h3><span>Three rounds</span> <span class="min">18 minutes</span></h3><p>Six minutes a round, with the way there. In <span class="nb">round 1</span> the first member of every team goes one table on, in <span class="nb">round 2</span> the second member two tables, in <span class="nb">round 3</span> the third member three tables. Two hosts stay: one hands over the cards and says nothing, the other one writes.</p><p>In Try anything, the list beside the program shows every press with its time, the newest on top. The time of the last press minus the time of the first one is the first number of a pad. For an instrument, each row of digits in the box is one bar, and a row such as 00111111 is a broken one. For numbers that play, one host has a clock.</p><div class="say"><b>Look for</b><p>A host whose finger moves toward the screen. Hands on the lap.</p></div><div class="say"><b>Look for</b><p>“Good” or “confused” in the table. Ask: What did the fingers do?</p></div><h3><span>Read the table</span> <span class="min">6 minutes</span></h3><p>Teams go back to their guess on <span class="nb">page 1</span> and write how many testers got it right at the first try, without a wrong press and without help. In <span class="nb">task 2</span> they circle what is still open under <span class="nb">Version 1.</span></p><div class="say loud"><b>Ask</b><p>Whose guess was too high?</p></div><div class="say"><b>Expect</b><p>Many. The team’s own hands know the controller by now. Nobody else’s do.</p></div><div class="say loud"><b>Ask</b><p>Where did more than one person stop, or press a wrong key?</p></div><h3><span>One change</span> <span class="min">11 minutes</span></h3><p>Teams pick the row with the strongest reason, fill in the first line of <span class="nb">task 6</span> and make this one change. The new link is the start of <span class="nb">version 2.</span></p><div class="say"><b>Look for</b><p>Three changes at once. Nobody will know later which one helped. One today.</p></div><div class="say loud"><b>Ask</b><p>Which person in your table is this change for?</p></div><h3><span>One sentence</span> <span class="min">4 minutes</span></h3><p>Each team says it aloud: “Tester ___ did ___, so we changed ___.” A class that stops here collects the packets now and gives <span class="nb">task 10</span> as homework.</p>
+    </section>
+    <section id="p-day-6-what-a-controller-says-about-itself" aria-labelledby="p-day-6-what-a-controller-says-about-itself-h">
+      <h3 id="p-day-6-what-a-controller-says-about-itself-h">Day 6: What a controller says about itself <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team knows which parts its controller needs, and how many bytes its label and its report have. Sign <span class="nb">task 7.</span></p><h3><span>Ten minutes about labels</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 8</span> and open the label lab in front of the class. It starts with a pad that has one stick and eight buttons.</p><div class="say loud"><b>Say</b><p>A jar has a label that says what is in it. A controller has one, too. When you plug it in, it first sends a list of bytes: I am a game pad, I have a stick, I have eight buttons. That is the label.</p></div><div class="say loud"><b>Say</b><p>After that it sends reports. A report is short. It has numbers and no names. The label says what the numbers mean.</p></div><p>Push the stick in the drawing under “What the computer sees”. Two bytes of the report change. Press button 1: the third byte goes from 00 <span class="nb">to 01.</span></p><div class="say loud"><b>Ask</b><p>The label has <span class="nb">41 bytes,</span> the report has 3. Why is the report the short one?</p></div><div class="say"><b>Expect</b><p>The label comes once. A report comes again with every move, all day long.</p></div><p>Press + <span class="nb">D-pad</span>. The label grows to <span class="nb">67 bytes,</span> the report <span class="nb">to 4.</span></p><h3><span>Your label</span> <span class="min">17 minutes</span></h3><p>Teams guess in <span class="nb">task 7</span> how long their report will be. Then they build a controller that has what their list asks for and nothing else. The pad that their program moves has every part there is. Their own needs only a few.</p><div class="say"><b>Look for</b><p>Parts that are there “because controllers have them”. Each part needs a line of the list.</p></div><div class="say"><b>Expect</b><p>A question about the buttons: four become eight. A report is made of whole bytes, and a byte has <span class="nb">8 bits,</span> so four buttons take as much room as eight.</p></div><h3><span>Press and read</span> <span class="min">8 minutes</span></h3><p>One member presses a button in the drawing while the others look away, and reads the report aloud. The others say which button it was. The first button is the bit on the right.</p><div class="say loud"><b>Ask</b><p>The report says 08 02. What is pressed?</p></div><div class="say"><b>Expect</b><p>On the pad of the example, with a <span class="nb">D-pad</span> and buttons, it is button 2. The 08 is the <span class="nb">D-pad</span> at rest.</p></div><h3><span>Compare</span> <span class="min">6 minutes</span></h3><p>Teams with the longest and the shortest label say what they need.</p><div class="say loud"><b>Ask</b><p>Take one part away. Which line of your list breaks?</p></div><div class="say"><b>Expect</b><p>If no line breaks, the part can go.</p></div><h3><span>Before you go</span> <span class="min">2 minutes</span></h3><p>The link of the label goes into your list.</p>
+    </section>
+    <section id="p-day-7-change-it-for-a-reason" aria-labelledby="p-day-7-change-it-for-a-reason-h">
+      <h3 id="p-day-7-change-it-for-a-reason-h">Day 7: Change it for a reason <span class="min">45 minutes</span></h3>
+      <p>At the end of this day <span class="nb">version 2</span> is ready, and each team has written down when it counts as better.</p><h3><span>Reason or taste?</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 9.</span></p><div class="say loud"><b>Ask</b><p>“We made it faster, because fast is cool.” Reason or taste?</p></div><div class="say"><b>Expect</b><p>Taste. A reason names a tester, a place and what happened there.</p></div><div class="say loud"><b>Ask</b><p>Tester C said that it was nice. What do we change?</p></div><div class="say"><b>Expect</b><p>Nothing. People are kind to each other. The fingers are honest.</p></div><h3><span>Choose the places</span> <span class="min">8 minutes</span></h3><p>Teams go through the table of <span class="nb">task 5</span> again and write one or two more lines in <span class="nb">task 6.</span></p><div class="say"><b>Look for</b><p>A wish in place of a row, such as “C wants more sounds”. It may be a good idea. What did C do?</p></div><h3><span>Build <span class="nb">version 2</span></span> <span class="min">19 minutes</span></h3><p>Teams make the changes one at a time and run the program after each one. A state that works gets a link. When something breaks, the last link brings it back.</p><div class="say"><b>Look for</b><p>Teams that are done. They play their own cards with <span class="nb">version 2</span> and look for what the change made worse.</p></div><h3><span>The rule comes before the test</span> <span class="min">8 minutes</span></h3><p><span class="nb">Task 8</span> begins with a rule: <span class="nb">Version 2</span> is better if ___.</p><div class="say loud"><b>Say</b><p>If we write the rule after the test, we’ll find one that says we won.</p></div><div class="say loud"><b>Ask</b><p>Three people are few. How large must a difference be until you believe it?</p></div><div class="say"><b>Expect</b><p>For example: at least two of the three are faster, and there are fewer wrong presses in all.</p></div><p>Teams also write three more small cards, so that they have six. If a key does something new, <span class="nb">version 2</span> gets its own card with the keys.</p><h3><span>Leave it alone</span> <span class="min">2 minutes</span></h3><p>The link of <span class="nb">version 2</span> goes into your list. Now nobody changes it, either.</p>
+    </section>
+    <section id="p-day-8-did-it-help" aria-labelledby="p-day-8-did-it-help-h">
+      <h3 id="p-day-8-did-it-help-h">Day 8: Did it help? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team can say by its own rule whether <span class="nb">version 2</span> is better. Sign <span class="nb">tasks 6</span> <span class="nb">and 8.</span></p><h3><span>Why <span class="nb">version 1</span> plays again</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 10.</span> Each arrow is one person.</p><div class="say loud"><b>Ask</b><p>We have three results for <span class="nb">version 1.</span> Why does it play again?</p></div><div class="say"><b>Expect</b><p>They came from other people. One of them may be quick with every keyboard. A person can be compared only with the same person.</p></div><div class="say loud"><b>Ask</b><p>What if everybody plays <span class="nb">version 1</span> first?</p></div><div class="say"><b>Expect</b><p>By the time <span class="nb">version 2</span> comes, they know the keys. So the second tester starts with <span class="nb">version 2.</span></p></div><h3><span>Three rounds</span> <span class="min">24 minutes</span></h3><p>Eight minutes a round. The first member goes two tables on, then the second one three tables, then the third one a single table. Each tester plays both versions, with a new small card each time, and the hosts fill in <span class="nb">task 8.</span></p><div class="say"><b>Look for</b><p>Hosts who say “This is the better one” before it starts. Testers hear “the first” and “the second”.</p></div><h3><span>By your rule</span> <span class="min">8 minutes</span></h3><p>Teams read the table with the rule from <span class="nb">Day 7.</span></p><div class="say loud"><b>Say</b><p>“We can’t see a clear difference” is worth as many points as “It is better”.</p></div><div class="say loud"><b>Ask</b><p>What did <span class="nb">version 2</span> make worse?</p></div><h3><span>What is gone?</span> <span class="min">6 minutes</span></h3><p>Teams fill in the last columns of <span class="nb">tasks 2</span> and 6, and the last box on <span class="nb">page 1.</span></p>
+    </section>
+    <section id="p-day-9-a-page-for-a-stranger" aria-labelledby="p-day-9-a-page-for-a-stranger-h">
+      <h3 id="p-day-9-a-page-for-a-stranger-h">Day 9: A page for a stranger <span class="min">45 minutes</span></h3>
+      <p>At the end of this day the data sheet is written and says where everything comes from.</p><h3><span>What does a stranger need?</span> <span class="min">6 minutes</span></h3><p>Show <span class="nb">slide 11.</span></p><div class="say loud"><b>Ask</b><p>You find a controller on a table, with one sheet of paper. What do you want to know first?</p></div><div class="say"><b>Expect</b><p>What it is for, and how to start it.</p></div><div class="say loud"><b>Ask</b><p>Which line is the hardest to write?</p></div><div class="say"><b>Expect</b><p>The known limit. It costs you nothing, and it saves the reader an evening.</p></div><h3><span>Write it</span> <span class="min">22 minutes</span></h3><p><span class="nb">Task 9.</span> One member writes, one checks every number against the packet, and one tries every line at the controller.</p><div class="say"><b>Look for</b><p>“Very fast” and “easy”. Ask for the number from the table.</p></div><h3><span>Whose work is it?</span> <span class="min">8 minutes</span></h3><p>Teams look at the table of <span class="nb">task 4</span> and fill in the row “Comes from”. The programs of these lessons are under the MIT license. Anybody may use and change them. <span class="nb">Line 2</span> of the team’s program names the source. A program that leaves the class also gets the text of the license, because the license asks for it. A line from a website or a chatbot isn’t your own, either. It gets a source, if your class may use it at all.</p><p>Then each team picks a license for its own work, with the two sentences under <span class="nb">task 9.</span> A team that keeps all rights writes that, and it costs no points.</p><h3><span>A reader who knows it</span> <span class="min">7 minutes</span></h3><p>Each team fetches the sheet of the table two places on. All three members have been there: two tried the controller, and one played it on paper. So they see what is wrong or missing. They write one question on the back.</p>
+    </section>
+    <section id="p-day-10-publish" aria-labelledby="p-day-10-publish-h">
+      <h3 id="p-day-10-publish-h">Day 10: Publish <span class="min">45 minutes</span></h3>
+      <p>At the end of this day a stranger has used each controller with nothing but its sheet, and the work is handed in. Sign <span class="nb">tasks 9</span> <span class="nb">and 10.</span></p><h3><span>A stranger and your sheet</span> <span class="min">16 minutes</span></h3><p>Two rounds of eight minutes. The first member goes three tables on, then the second one a single table. The stranger gets the data sheet and the computer. Nobody says a word. The team writes down every question.</p><h3><span>Repair the sheet</span> <span class="min">6 minutes</span></h3><p>A question from a stranger is a line that is missing. Teams add it.</p><h3><span>Show it</span> <span class="min">10 minutes</span></h3><p>Each team has one minute, with its controller on the screen: “We saw ___, so we changed ___, and then ___.” It ends with the three numbers on <span class="nb">page 1.</span></p><div class="say loud"><b>Ask</b><p>Whose guess from <span class="nb">Day 1</span> came true with <span class="nb">version 1?</span> With <span class="nb">version 2?</span></p></div><h3><span>Your own answer</span> <span class="min">9 minutes</span></h3><p>Show <span class="nb">slide 12.</span> Each student does <span class="nb">task 10</span> alone.</p><h3><span>Hand in</span> <span class="min">2 minutes</span></h3><p>The packet, the links of both versions and the link of the label. The data sheets go on a wall, or on the class page with the link of the program. They carry the team’s name and nobody’s own.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Eight days: leave out <span class="nb">Day 6,</span> the bytes on the data sheet and the show of <span class="nb">Day 10.</span> On <span class="nb">Day 9,</span> the first member of each team goes three tables on in place of the reading round, and uses the controller there with nothing but its sheet. <span class="nb">Task 10</span> is homework.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“We tried it, and it works.” Their hands know every key. Only somebody new can show what is hard.</li><li>They explain while the tester plays. Then the test is about the explanation. The card is the only help.</li><li>“Do you like it?” Nearly everybody says yes. Better: “What did you think this key would do?”</li><li>They repair what one person wished for, and leave the key where all three stopped.</li><li>“More keys make a better controller.” Which line of the list needs them?</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get the six words on the wall, each with the example of the One-Hand Pad: “label: <span class="nb">D-pad</span> and four buttons”. They say their five lines to a partner before they write. Sentence starters: “Tester ___ pressed ___ and wanted ___.” <span class="nb">“Version 2</span> is better, because ___.”</p><p>Students with an IEP or a 504 plan can start from a <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1Vc7PCoJAEAbw-z7F3FxBVujfwfCSEERFEb7AomMrrbuyrolE795Yl5zTfPAbvoljuPQOCmu8s1qjS1gcw97ZBnLlEOGIYxeBqstGYkdGWHeP4HzIQdcFmg7ZUzpoZQkpGBzgKksebhkbVK0RuHc9huzFgKZQJB84ksys6axGcUNZUsOPCdoyMnQ98boC_tUpBDIIpw6Ry5bveu-tESesPBVNkj6e4CL5T8tZWs3SepY2CXuzDw">program with empty lines</a>, one for each key, and work with step cards. Cut the table apart and give one card at a time.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">Step</th><th scope="col">Step</th></tr></thead><tbody><tr><td>1. Press Run.</td><td>5. Press Run again. Is there a message? Read it aloud.</td></tr><tr><td>2. <span class="nb">Press A.</span></td><td>6. Change one letter or one button in the line that you just wrote.</td></tr><tr><td>3. Read the newest line on the right.</td><td>7. It works: press Copy link.</td></tr><tr><td>4. Write the line for <span class="nb">key 2.</span></td><td>8. Put the link into the list. Write the day beside it.</td></tr></tbody></table></div><p>They can speak the reasons while a partner writes, and answer <span class="nb">task 10</span> aloud. A team that needs more time writes three lines in <span class="nb">task 2</span> and leaves out <span class="nb">task 7.</span> In the rubric, these three lines count as all five. The switch Slowly shows each line of a program as it runs. A student who works with one switch can drive a controller with it, as in One Switch, Every Button. On a tablet, testers tap the row of keys under Run.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>A second version for another person. <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1hZAxb8IwEIV3_4pTFhypDRDGKEthqAQSCBUxIAaruWBDeokcpxGq-t85J4IlRfXk8_vuPT2Px7AmfH1XlMFGZdAap0HBF1IjvpWFit9SIGy9KsNEzEuqywKjvTUOV4ZQBlMoMHeg2eMFYrDmpPspYP5Ts4sf2Oa-u0WVLfEqnW0wjPg2ZygRtbOGTnDBa81woOosDxJhcpD9fgqjeBQ-dH2-FKyLVpsCoTcTPwL4dKHM_Z_Z4T6io9PO_DA5hr549KEq-dY4V1K04obc5i96OqQXZUtP6HhI76on7GzIbv3nMv4rbg">One-Hand Pad with a menu</a> asks at the start which hand plays. Which question should your controller ask, and who tests the answer?</p><p>A real label. In the label lab, choose Read. The gamepad there has a label of <span class="nb">80 bytes</span> and a report of 8. Which byte of its report has no job? Answer: the last one. The label says that its <span class="nb">8 bits</span> only fill up the byte.</p><p>A controller with a label of its own. In this <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1jZNRa9swEMff_SmueakMret0WRcIfVhTtpTRLSRjL2MMObrUYrIUJLlpGPnuO8t2FlKbTQ_mzvrd_-4vpKsr-KLxcsa1gDkXsJU-B-kdmK0GxTNU0TO3dQS3oHELMynu0a2s3Hhj70qpBFoWR0Ar-cgL3HDRpu-FmHF_lN2V3hvt2CieREG4kBpb3ce5NWup8ETzQbCBoRlzmvGSxAdx8pnasMHx4IMG_iYFS1-G129GcTIP8dubd-Nmk_RFufJLb6V-6q7_YE3x2l2w3xDhH6vmLx3JQOUiLw4epkZ7fPEVkBfJg3aeK3Vv5XNlaHJUQ06oiJipRe6xqrNGKcKqMyE0M0aBk0_aEbfmyiH13OZ0QMC8LTGOfoeJVjmp_cIdUSTijMJkgVx8wl2NJRRNiZkEWq6BBfgWzuE8PjQ4CwF1aKGQ157rPqfVnKqXqAUbX0CapbR-psM0jSedtOug03TYQ4vXNEn3aa-7tIdd9NmJ6-ZYK2Qfvkj5_3i-oU7_cjrqZw7-0n7m4Or6L7OP9vRujBT1TrbzCIJu0gWEMKufV3szaCNZllkh_YJvF7gx1rPvDV6TPxrdrzldQoIV4oaN226d9dUZ95ftoz8">One-Hand Pad</a>, the program writes the label from <span class="nb">Day 6</span> itself and sends the two bytes of each report. Teams that try it put their own parts into <span class="nb">lines 2</span> <span class="nb">to 5.</span></p>
+    </section>
+    <section id="p-on-a-windows-pc" aria-labelledby="p-on-a-windows-pc-h">
+      <h3 id="p-on-a-windows-pc-h">On a Windows PC</h3>
+      <p>With HIDMaestro on a Windows PC, the same text makes a controller that Windows lists and games take. Press Save in the code lab, put the file into the starter folder and start it. The program hears its keys only while its window is in front, so try before class whether a game beside it plays on. This is <span class="nb">version 2</span> of the One-Hand Pad after the keys D, space bar, S and A:</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>dotnet run mine.cs</b>
+</span><span>Your controller is ready.
+</span><span>arrows
+</span><span>arrows
+</span><span>SIGNS
+</span><span>arrows
+</span><span>arrows
+</span></code></pre><p>The controller pressed Up, Cross and Left. With its own label, a page listed it as “One-Hand Pad”.</p><p>This needs the starter folder, the .NET SDK and an administrator’s yes. The <a href="https://hidmaestro.org/education/setup/">setup page</a> has the steps, for you and for your IT department.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 12-18, 270 minutes, about 130 of them on a screen. Counts as Computer science or engineering.</p>
+    <p class="ls-gets"><a href="C13-a-controller-of-your-own-home-guide.docx" download aria-label="Home guide, Word, 42 KB">Word<span>42 KB</span></a><a href="C13-a-controller-of-your-own-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child builds a controller for a purpose, lets three people try it, and changes it for reasons that both of you can see. It takes five sittings in about two weeks. Your child should have written a few short programs before, such as those of the lesson One Switch, Every Button.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer with a keyboard and a browser, and the project packet, printed once. Where it speaks of a team, that is your child.</li><li>Three people who have never seen the controller: you, a grandparent, a friend. A link works for somebody far away.</li><li>A few small cards, and a place to keep links. The lab keeps nothing. A link holds the whole program.</li></ul>
+    </section>
+    <section id="h-sitting-1-a-purpose" aria-labelledby="h-sitting-1-a-purpose-h">
+      <h3 id="h-sitting-1-a-purpose-h">Sitting 1: A purpose <span class="min">60 minutes</span></h3>
+      <div class="say loud"><b>Ask</b><p>Three people will try what you build. They get a card and no help. How many of the three get it right at once?</p></div><div class="say"><b>Expect</b><p>Two or three, probably. It goes on <span class="nb">page 1</span> of the packet and comes back at the end.</p></div><p>Your child plays three programs: <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1lZDBTsMwDIbveQpzWiuVVpyrXShCIECgUR4gLG4bkSUlTldNaO-OyUQPbJNKDpEdfc6XP0UBzxYv76RV8CJVBlv0pJ2FK1EUcOvdBurOI8ID7iiDTquNRAre5c63GTzd12D0Gi2h2EoPvVSwBIvjz2VJWop35wyQbi3xeSMNYSnE2GmDkAQ_YCq-BPBadzz9gTumKmfJGcxXKBVbD1jOVcVMGWndQBLhJSxgkU6Ci1iw4ReKfRrbg-fvtORpfnReyz65HkJwNn_9HKTHtDzJ0zFfeUd0BlfHeO21tK05J2hOCLRfT_w-7sgf-b9Uj9iE-Zlu3GjnR3rr54dZ6bYLU5a9-AY">One-Hand Pad</a>, <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;bpm=100&amp;p=1hVJNS8NAEL3vrxgC0o2WNK2XQuhB600PpSI9hBy2drSLcVN3N22K9L87u_loxYBDYCfz3puv3dEIHnT5CY94NEPYozayUDBmxmqp3tMM1sIYmEEaRI0FQwgqOquz778gS84qo4TGP7LoQtb4lZNJZUEVB-LHQzAWd85L2F5o2IkN_Sg8wEJseJgwdtjKHIFbXWLIvhmQyTfg80KZIseIBrnbC5mLdU64Q2uOs9ctZfzAI2Vs6UsUG5LU6Zx4TpykU7jMXjCDQTwI2y77CeOOMO4nTDrCpCacWN0_zS8p6ke_gmnSTSWdLg67dldaWnySCt0qHOkXwCm5W1GrdneXUixLZeYbqKgB2mi00GgMvy-tLVQ014Ux4bmmv7v_Zc9fJfEanUNXQlo-jS8iS8xRGOwr1AN3CT2heQb-uGkX2pZ5UVbm3GPXcBu7mif2Aw">Drum Keys</a> and <a href="https://hidmaestro.org/education/labs/code/#do=draw&amp;p=1XZFNb8IwDIbv_RW-0YouJIE0RR0nuO0ybZN2QBwyGkQHaqdC-dDEf5_tsI2th1eO_fi1kw4G8LL2MHNnmLXuuEvh4Ntd1dSgorLp3rZ-voD3bnuGCcwjwC8bi1EKWS40qhVD1EwYVCNy1pDJmDEp91hJZ6uJsCPWjFxsLiTq-Ko2hVxizD0cUdYwhzVrhUI1nB9yv2IvdF8UN-u6unPt78bK0q4qI1bxXFR0UoZcUQ2rZlVhuuIpV4Lnqpz6taT7aUUuWlMedRh6MDtmInDUw9srvh_2Z6yaHWnjg2vhw5W4aO2P8OjKOCmi6Liuth7ifdv5JPpk5-UayY2nK02betdsvXjyrnzw54AJjKbIFEz_PETpqIP-XihUK4jZZQK9Yy_5rofnwsnErJoW4qrew7rpWqzKIkT3oEch7PcTJsNqvwPhhHjM8B0oncAAVcjiP0YzYxw9J3SBrJHEmhsSH0U876vlJj6lcE7-Fl5dtY-1lNf0JbpEXw">The Day Draws</a>. If you have this on paper, click these names at hidmaestro.org/education/lessons/a-controller-of-your-own. Press Run, and then the keys. Then come <span class="nb">tasks 1</span> to 3. In <span class="nb">task 3</span> you lay your hand on the drawn keyboard. Your child reads six presses aloud, you point to the keys, and your child says what the controller does.</p>
+    </section>
+    <section id="h-sitting-2-the-program" aria-labelledby="h-sitting-2-the-program-h">
+      <h3 id="h-sitting-2-the-program-h">Sitting 2: The program <span class="min">60 minutes</span></h3>
+      <p><span class="nb">Task 4</span> starts from <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1bc0xDsIwDAXQPafw1mRJD4C6kBEGVPUCFnFJRJVUSUpVIe6OAxvFk4f3_29bGFwighNtWTwwwYwWOgi0wgWtVAchVucnAlnSQko8BfBdHcs7bSxNDDlOpHtCyyVfpvkzbDhduR9BfnQHDTaqbugBZ3lcSolBn2ksPPQr816aFHP-Q-2e9v7mautLvAE">Three Keys</a>. Your child writes one line for each key and presses Run after each one. If something is wrong, the lab names the line. Read the message aloud together. You don’t have to know the language. At the end your child writes a card with the keys, presses Copy link and keeps the link as <span class="nb">version 1.</span></p>
+    </section>
+    <section id="h-sitting-3-three-people-try-it" aria-labelledby="h-sitting-3-three-people-try-it-h">
+      <h3 id="h-sitting-3-three-people-try-it-h">Sitting 3: Three people try it <span class="min">45 minutes</span></h3>
+      <p>You are tester A. You have seen the drawing, and your child writes that beside the A. Play as well as you can, and don’t be polite. Your child watches your fingers, writes in <span class="nb">task 5</span> and doesn’t help. The list beside the program shows the time of each press: the last one minus the first one is number 1. The two others play in the same way. Somebody far away opens the link, shares the screen and says what the fingers do.</p><div class="say loud"><b>Ask</b><p>Which of us three is this change for?</p></div><div class="say"><b>Expect</b><p>A letter and what happened there. “It is nicer now” is taste.</p></div><p>Then comes <span class="nb">task 6:</span> one or two changes, each with a tester and a place.</p>
+    </section>
+    <section id="h-sitting-4-did-it-help" aria-labelledby="h-sitting-4-did-it-help-h">
+      <h3 id="h-sitting-4-did-it-help-h">Sitting 4: Did it help? <span class="min">60 minutes</span></h3>
+      <p>Your child makes the changes and writes the rule for “better” in <span class="nb">task 8.</span> If a key does something new, <span class="nb">version 2</span> gets its own card with the keys. Then you play both versions, with six new signs each time. The second tester starts with <span class="nb">version 2.</span> New people are best. If it has to be the same three, the data sheet says so.</p>
+    </section>
+    <section id="h-sitting-5-one-page" aria-labelledby="h-sitting-5-one-page-h">
+      <h3 id="h-sitting-5-one-page-h">Sitting 5: One page <span class="min">45 minutes</span></h3>
+      <p>Your child writes the data sheet <span class="nb">(task 9)</span> and the last answer <span class="nb">(task 10).</span> Then somebody uses the controller with the sheet alone. Score the packet together with the rubric. The answer key has a finished example with 36 of <span class="nb">40 points</span> and the reasons. <span class="nb">Task 7</span> is an extra: in the label lab your child sees how a controller tells a computer what it has.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 10 or 11: Three keys, two testers and <span class="nb">tasks 1</span> to 6. This <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1Vc7PCoJAEAbw-z7F3FxBVujfwfCSEERFEb7AomMrrbuyrolE795Yl5zTfPAbvoljuPQOCmu8s1qjS1gcw97ZBnLlEOGIYxeBqstGYkdGWHeP4HzIQdcFmg7ZUzpoZQkpGBzgKksebhkbVK0RuHc9huzFgKZQJB84ksys6axGcUNZUsOPCdoyMnQ98boC_tUpBDIIpw6Ry5bveu-tESesPBVNkj6e4CL5T8tZWs3SepY2CXuzDw">program with empty lines</a> helps.</li><li>Age 16 and up: <span class="nb">Task 7,</span> and then a <a href="https://hidmaestro.org/education/labs/code/#do=free&amp;p=1jZNRa9swEMff_SmueakMret0WRcIfVhTtpTRLSRjL2MMObrUYrIUJLlpGPnuO8t2FlKbTQ_mzvrd_-4vpKsr-KLxcsa1gDkXsJU-B-kdmK0GxTNU0TO3dQS3oHELMynu0a2s3Hhj70qpBFoWR0Ar-cgL3HDRpu-FmHF_lN2V3hvt2CieREG4kBpb3ce5NWup8ETzQbCBoRlzmvGSxAdx8pnasMHx4IMG_iYFS1-G129GcTIP8dubd-Nmk_RFufJLb6V-6q7_YE3x2l2w3xDhH6vmLx3JQOUiLw4epkZ7fPEVkBfJg3aeK3Vv5XNlaHJUQ06oiJipRe6xqrNGKcKqMyE0M0aBk0_aEbfmyiH13OZ0QMC8LTGOfoeJVjmp_cIdUSTijMJkgVx8wl2NJRRNiZkEWq6BBfgWzuE8PjQ4CwF1aKGQ157rPqfVnKqXqAUbX0CapbR-psM0jSedtOug03TYQ4vXNEn3aa-7tIdd9NmJ6-ZYK2Qfvkj5_3i-oU7_cjrqZw7-0n7m4Or6L7OP9vRujBT1TrbzCIJu0gWEMKufV3szaCNZllkh_YJvF7gx1rPvDV6TPxrdrzldQoIV4oaN226d9dUZ95ftoz8">pad with its own label</a>, 47 lines to read and change.</li><li>Two children: Each one builds a controller, and each one is a tester for the other.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child planned a controller for a stated purpose, wrote its program in C#, tested two versions with three people, gave a reason for each change, and wrote a data sheet of one page. Keep the packet and the links of both versions.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-2-engineering-design"><span class="nb">HS-ETS1-2</span></a></td><td role="cell">Split a hard real problem into smaller ones that engineering can solve, and design the answer</td><td role="cell">Part</td><td role="cell">Teams split a controller into its purpose, its keys, its program, its tests and its data sheet and solve each in turn, for a problem of modest size.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=13">SEP Engaging in Argument from Evidence <span class="nb">(9-12)</span></a></td><td role="cell">State a claim about nature or a design and defend it with evidence</td><td role="cell">Part</td><td role="cell">Teams write a rule for better before the second test, and defend or give up the claim that version 2 is better with the numbers of three people, without a theory from science.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=22"><span class="nb">3A-AP-13</span></a></td><td role="cell">Build a first working version of a program for something students care about</td><td role="cell">Full</td><td role="cell">Teams choose a purpose that matters to them, such as an instrument or a pad for one hand, and write a first version of a controller’s program that people can try.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=24"><span class="nb">3A-AP-19</span></a></td><td role="cell">Build programs for many kinds of people and let what users say shape them</td><td role="cell">Part</td><td role="cell">Teams let three people try their controller, change it by what those people did and test again with three others, which is feedback from users and no broad audience.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=24"><span class="nb">3A-AP-21</span></a></td><td role="cell">Test a digital product and change it so that more people can use it with ease</td><td role="cell">Part</td><td role="cell">Teams count what goes wrong for three people, make the controller easier to use and measure both versions, and access is covered where a team chooses that purpose.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=25"><span class="nb">3A-AP-23</span></a></td><td role="cell">Show in words, pictures or a talk why a large program was built the way it is</td><td role="cell">Part</td><td role="cell">Teams draw what their keys do, write the reason for each change beside the tester it came from and publish a data sheet of one page, for a small program.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=29"><span class="nb">3B-AP-16</span></a></td><td role="cell">Build programs on code that already stands in libraries</td><td role="cell">Full</td><td role="cell">Teams write the program of their own controller with the calls of a library, and reuse lines of other programs with the source named in line 2 and in a table.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=52"><span class="nb">HS-ALG-IM-09</span></a></td><td role="cell">Design technology by starting from the people who will use it</td><td role="cell">Part</td><td role="cell">Teams name one person and what this person wants to do, design the controls for it, test with people and improve them, and laws on access and wider effects are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=58"><span class="nb">HS-PRO-PD-15</span></a></td><td role="cell">Write a program as a team, with a plan on paper and a clear task for everyone</td><td role="cell">Full</td><td role="cell">Teams plan with five lines and a drawing of the keys, share three jobs that go around every eight minutes, and fill in a table that says who wrote which part.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=157"><span class="nb">S2-SWD-DD-03</span></a></td><td role="cell">Build a project in rounds and write down what changed in each one and why</td><td role="cell">Full</td><td role="cell">Teams build version 1, test it, build version 2 and test both, and write for each change what had happened, what they changed and whether the problem is gone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.a</a></td><td role="cell">Follow a planned design process to solve a real problem</td><td role="cell">Full</td><td role="cell">Teams go from a purpose to five lines that can be checked, a plan on paper, a program, a test with three people, a better version and a second test.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams build version 1 of a controller, let three people try it, change it for reasons from their table and test version 2 against version 1.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.6.b</a></td><td role="cell">Make something original, or turn existing material into something new in a fair way</td><td role="cell">Full</td><td role="cell">Teams make a controller for a purpose of their own, may take lines from given programs under the MIT license, and say on the data sheet where they come from.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Full</td><td role="cell">Three jobs go around while a team writes its program, and on test days the members take turns as hosts and as testers at other tables.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7Z</span></a></td><td role="cell">Design around the person who will use it</td><td role="cell">Full</td><td role="cell">Teams start from one person and what this person wants to do, watch three people use the controller without help, and change what stopped them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-1.A</span></a></td><td role="cell">Say how working with others makes a computing product better</td><td role="cell">Part</td><td role="cell">Each student explains which change mattered most and which tester it came from, which is the part on asking users.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.E</span></a></td><td role="cell">Go through planning, building and testing to make a program</td><td role="cell">Full</td><td role="cell">Teams find out what a person needs, design on paper, write a first program, test it with people, read their table and build the next version.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.F</span></a></td><td role="cell">Plan a program and the way a person works it</td><td role="cell">Full</td><td role="cell">Teams write five requirements, draw what the keys do on an empty keyboard, let somebody play the drawing on paper and repair it before they write the program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.18</span></a></td><td role="cell">Plan a program for many kinds of users and improve it with what they say</td><td role="cell">Part</td><td role="cell">Teams let three people try their controller, change it after what those people do and test both versions with three others, which is a small group and no broad audience.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.22</span></a></td><td role="cell">Record the decisions behind a program in text, pictures or a talk</td><td role="cell">Part</td><td role="cell">Teams write the reason for each change into a table, with the tester it came from, and describe their controller on one page, for a small program.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12S.AP.18</span></a></td><td role="cell">Write a program on top of code that others have made</td><td role="cell">Full</td><td role="cell">Teams write the program of their own controller with the calls of a public library, and take over lines of other programs with the source named.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">Florida: Computer Science</h3>
+<p class="fine">Florida&#39;s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119873">SC.912.CC.1.4</a></td><td role="cell">Make a digital product as a team and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams of three build a controller, read in their table what the testers did, and improve it in a second version that they test against the first.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.9</span></a></td><td role="cell">Test a program with many cases, the likely mistakes of users among them</td><td role="cell">Part</td><td role="cell">Teams guess before the test which mistakes people will make, watch three people and refine the program, with users as the test cases and no others.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.10</span></a></td><td role="cell">Make something with a computer as a team for certain users, and explain it in writing</td><td role="cell">Full</td><td role="cell">Teams of three design and program a controller for a person they name, and write a data sheet that tells a stranger what it does and how to use it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(J)</a></td><td role="cell">Read and steer input devices through the design of game controls</td><td role="cell">Full</td><td role="cell">Teams decide what a person’s keys do, read the keyboard in their program and turn it into presses and moves of a controller.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=49">§127.402(d)(12)(B)</a></td><td role="cell">Repeat steps of the design process to improve a solution</td><td role="cell">Full</td><td role="cell">Teams go through design, program and test twice, and write for each change what it should repair and whether it did.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=51">§127.403(d)(5)(I)</a></td><td role="cell">Let users test a program, judge it by that and improve it</td><td role="cell">Full</td><td role="cell">Three people try each team’s program without help. The team counts, writes what the fingers did, changes the program and lets three others play both versions.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=8">§127.673(d)(2)(B)</a></td><td role="cell">Ask others to judge a product and act on their advice</td><td role="cell">Full</td><td role="cell">Teams let classmates try their controller, write down what they did and where they had to think, and answer with changes that name the tester.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=8">§127.673(d)(4)(G)</a></td><td role="cell">Write a program that follows a plan made before</td><td role="cell">Full</td><td role="cell">Teams draw what their keys do, test the drawing on paper, and then write the program from it, one line for each of them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(8)(I)</a></td><td role="cell">Build a first version, test it against what was asked and improve it</td><td role="cell">Full</td><td role="cell">Teams build a first version, hold it against their five lines, test it with three people, change it and answer the five lines again for version 2.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=11">§127.674(d)(3)(B)</a></td><td role="cell">Turn a problem into a list of what the solution has to do</td><td role="cell">Full</td><td role="cell">Teams turn one sentence about a person and a purpose into five lines that say what the controller has to do and that another team could check.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g11">California: career and technical education</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/enginearchit.pdf">EA B1.5</a></td><td role="cell">Write reports and data sheets that say what a product has to do or can do</td><td role="cell">Part</td><td role="cell">Teams write a data sheet of one page about the controller that they made, and no longer report.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/enginearchit.pdf">EA B6.7</a></td><td role="cell">Test a prototype and redesign it with the results</td><td role="cell">Full</td><td role="cell">Teams redesign their controller with a reason from the table of three testers and test it again.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g12">Florida: career and technical education</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61374">CTE-IT.912.8208330.3.1</a></td><td role="cell">Plan alone or in a group what a program has to do</td><td role="cell">Full</td><td role="cell">Teams write five lines that say what their controller has to do before they write its program.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61377">CTE-IT.912.8208330.3.4</a></td><td role="cell">Lay out what goes into a program and what comes out</td><td role="cell">Full</td><td role="cell">Teams draw what a person’s keys do, and list the controller’s parts with the size of its report.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61381">CTE-IT.912.8208330.4.10</a></td><td role="cell">Write code as one member of a team</td><td role="cell">Full</td><td role="cell">Three students write one program with jobs that go around every eight minutes, and a table says who wrote which part.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61398">CTE-IT.912.8208330.6.1</a></td><td role="cell">Write instructions for the people who use a program</td><td role="cell">Full</td><td role="cell">Teams write a data sheet that tells a stranger how to start the controller and how to use it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61511">CTE-IT.912.8208400.10.7</a></td><td role="cell">Write down what the tests led to and why</td><td role="cell">Full</td><td role="cell">Teams write down each change, the test result that led to it and whether the problem is gone, and say by their own rule whether the new version is better.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g13">Texas: innovative courses</h3>
+<p class="fine">Approved since 2023-24, on the state&#39;s list for 2026-27</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/curriculum-and-instruction/learning-support-and-programs/innovative-courses/intro-to-c-programming-applications.pdf#page=3">N1302812(c)(5)(E)</a></td><td role="cell">Plan and write programs that run and do what they should</td><td role="cell">Full</td><td role="cell">Teams plan a controller, write its program in C# line by line and get it to work for three people.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g14">Virginia: career and technical education</h3>
+<p class="fine">2026 framework, current in December 2026</p>      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/arts-entertainment-and-design/game-design-and-development/">8400 Task 56</a></td><td role="cell">Test a trial version with people and improve its design</td><td role="cell">Part</td><td role="cell">Teams test a first version with three people, write down what went wrong and improve the design, with a controller and not a game as the prototype.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale. The text and pictures are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under <a href="https://opensource.org/license/mit">MIT</a>. Give credit as “PadForge Education, hidmaestro.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>Watch and don’t teach, and help only when a session has stopped: <a href="https://www.dhs.gov/cx/cx-learning/usability-testing/moderating-usability-testing">U.S. Department of Homeland Security, Moderating Usability Testing</a>.</li><li>The hours of July 1 and January 1 in The Day Draws are the hourly temperature normals for 1991 to 2020 at the airport of Minneapolis and St. Paul: <a href="https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-hourly-1991-2020&amp;stations=USW00014922&amp;startDate=0001-07-01&amp;endDate=0001-07-01&amp;dataTypes=HLY-TEMP-NORMAL&amp;format=json&amp;includeStationName=1">NOAA, <span class="nb">July 1</span></a> and <a href="https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-hourly-1991-2020&amp;stations=USW00014922&amp;startDate=0001-01-01&amp;endDate=0001-01-01&amp;dataTypes=HLY-TEMP-NORMAL&amp;format=json&amp;includeStationName=1"><span class="nb">January 1</span></a>. The <a href="https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&amp;stations=USW00014922&amp;startDate=0001-01-01&amp;endDate=0001-12-31&amp;dataTypes=MLY-TAVG-NORMAL&amp;format=json&amp;includeStationName=1">twelve months</a> in the answer key come from the same place.</li><li>What the licenses allow and ask for: <a href="https://opensource.org/license/mit">the MIT license</a> and <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Creative Commons advises against its licenses <a href="https://creativecommons.org/faq/">for software</a>.</li><li>Work without a license is under copyright, and nobody else may copy or change it: <a href="https://choosealicense.com/no-permission/">No License</a>.</li><li>The runs on a Windows 11 PC are our own, December 30, 2026.</li></ul>
+    <div class="ls-notes"><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>Windows is a trademark of Microsoft.</p><p>Chromebook and Google are trademarks of Google LLC.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

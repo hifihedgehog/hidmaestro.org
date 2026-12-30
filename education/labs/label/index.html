@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label lab | PadForge Education</title>
+<meta name="description" content="Put a controller together and see the list of bytes in which it tells the computer what it is. A free lab in the browser.">
+<link rel="canonical" href="https://hidmaestro.org/education/labs/label/">
+<meta property="og:title" content="Label lab">
+<meta property="og:description" content="Put a controller together and see the list of bytes in which it tells the computer what it is.">
+<meta property="og:url" content="https://hidmaestro.org/education/labs/label/">
+<meta property="og:image" content="https://hidmaestro.org/education/img/social.jpg">
+<meta name="theme-color" content="#0a0e15">
+<link rel="icon" type="image/png" href="/assets/icon-64.png">
+<link rel="stylesheet" href="../lib/lab.css">
+<link rel="stylesheet" href="../hm.css">
+<link rel="stylesheet" href="label.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the lab</a>
+<header class="bar"><a class="home" href="/education/" aria-label="PadForge Education"><img class="on-dark" src="/assets/icon-64.png" alt="" width="28" height="28"><img class="on-light" src="/assets/icon-dark-64.png" alt="" width="28" height="28"><span>PadForge Education</span></a><h1>Label lab</h1><div id="source"></div><div id="tools"></div></header>
+<noscript><p style="padding:20px">This lab is a program that runs in your browser. Turn on JavaScript for hidmaestro.org to use it.</p></noscript>
+<main class="bench label" id="bench">
+<section class="hand" id="hand" aria-label="What to do"></section>
+<section class="stage" id="stage" aria-label="The label and its report"></section>
+<section class="notes" id="notes" aria-label="What the computer sees, and steps"></section>
+</main>
+<div class="about"><section><h2>Lessons with this lab</h2><ul class="lessons"><li><a href="/education/lessons/your-own-label/">Write Your Own Label<span>C06, Grades 10-12 and first college courses</span></a></li><li><a href="/education/lessons/three-bytes/">Three Bytes<span>C11, First college course in computer systems</span></a></li><li><a href="/education/lessons/a-controller-of-your-own/">A Controller of Your Own<span>C13, Project, grades 9-12</span></a></li></ul></section><section><h2>What happens here</h2>
+<p>A jar has a label that says what is in it. Mice, keyboards and most game controllers have one, too. It is a list of bytes, called a report descriptor. The computer reads it when you plug the device in, before anything moves.</p>
+<p>The label names each thing that can move, says how many bits it takes, and in which order. After that the device sends reports: a few bytes with numbers and no names. Without the label nobody could tell what they mean.</p>
+<p>A row of the label starts with one byte that says what the row is and how many bytes follow. Some rows hold until another one of the same kind comes, such as the size and the largest number. A name counts once, for the values right after it.</p></section><section><h2>What the computer sees</h2>
+<p>A label has no word for "stick" or "trigger". It only has names such as X, Y and Z. So the drawing goes by a rule. X and Y are a stick, and so are two directions that share a row. When two sticks are there, a third pair needs a group of its own. Every other direction is a bar.</p>
+<p>That is why a real controller can look odd here. The drawing shows what its label says, not what its box looks like. The buttons have numbers, because a label doesn't say which one is A or where it sits. The three real labels under "Read" were read out of the devices and published by other people. Their sources stand in the program of this page, in model.js.</p></section><section><h2>What Windows takes and what it refuses</h2>
+<p>When this page says that Windows refuses a label, it goes by the reader inside Windows 11, the file hidparse.sys. We gave that reader the labels of 246 devices from HIDMaestro's list, and more than 100,000 changed ones. This page gave the same answer each time.</p>
+<p>We also made pads with faulty labels on Windows 11, with HIDMaestro. When the last C0 was gone, when X and Y had no names, or when the report wasn't whole bytes, the pad didn't start. Device Manager showed code 10. Other systems can be less strict. Linux starts a pad whose report isn't whole bytes.</p></section><section><h2>A label can be wrong</h2>
+<p>Windows checks that a label is well formed. Nobody checks that it is true. In our test, a pad whose label had the names of X and Y swapped started without a complaint. A push of its stick to the right arrived as Y 255.</p>
+<p>"Change" shows this. The pad in your hand goes on sending as it was built, and the other drawing shows what the computer makes of its bytes. When the label promises more bytes than the pad sends, nothing arrives. When it promises fewer, the rest is lost.</p></section><section><h2>The C# program</h2>
+<p>The program under "The same in C#" makes the label that you see, with HidDescriptorBuilder from HIDMaestro. "Print it" writes its bytes. "Be it" plugs a controller with this label into a Windows PC. Both run in the code lab.</p>
+<p>On a Windows PC with HIDMaestro, put the program into the starter folder and run it there. Then open this page beside it. It shows what the browser took from your label.</p></section><section><h2>Three Bytes</h2>
+<p>Pack turns the question around. The places in the report are given, and you put the numbers in. The state of a controller becomes a few bytes, and a few bytes become a state.</p>
+<p>A number with 10 bits doesn't fit into one byte. The low bits come first, so its first 8 bits stand in one byte and the other 2 in the next. This order is called little-endian. Buttons are counted from 0 here, like bits. In a label they are counted from 1.</p></section><section><h2>Keys</h2>
+<p><kbd>Tab</kbd> goes from part to part. In the label and in the report the arrow keys go from one row or one group of bits to the next, and <kbd>Enter</kbd> keeps the light on. <kbd>Esc</kbd> puts it out. When you change bytes, the arrow keys go from byte to byte.</p>
+<p>In the drawing of a controller, the arrow keys move a stick, a bar or the D-pad, and <kbd>Home</kbd> lets go. <kbd>Space</kbd> presses a button. When you pack, <kbd>1</kbd> and <kbd>0</kbd> write a bit and go on to the next one.</p></section></div>
+<footer class="foot"><p>No account, no name, no cookies, no ads and no analytics. What you write and measure stays in this page. Our web host, GitHub, logs IP addresses for security.</p><p>Text and pictures are free to use, copy and change in class under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under the MIT license. Controller models by hado and 3doverstock. Names of controllers belong to their makers.</p></footer>
+</body>
+</html>

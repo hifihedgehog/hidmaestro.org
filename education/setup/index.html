@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up a PC for the C# lessons | HIDMaestro</title>
+<meta name="description" content="Four steps, once: .NET from Microsoft, the free starter folder, one window and a check in the browser. Then a C# program makes a controller that Windows and games can see.">
+<link rel="canonical" href="https://hidmaestro.org/education/setup/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/setup/">
+<meta property="og:title" content="Set up a PC for the C# lessons.">
+<meta property="og:description" content="Four steps, once: .NET from Microsoft, the free starter folder, one window and a check in the browser. Then a C# program makes a controller that Windows and games can see.">
+<meta property="og:image" content="https://hidmaestro.org/education/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A DualShock 4, its left half drawn in thin lines of light and its right half solid, beside three lines of C#.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/setup/setup.css?v=9b1d4683">
+<script>document.documentElement.classList.add("js", matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : innerHeight < 520 ? "low" : "move");</script>
+<script src="/assets/site.js?v=1" defer></script>
+<script type="module" src="/education/setup/setup.js?v=9b1d4683"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Set up a PC for the C# lessons.",
+ "description": "Four steps, once: .NET from Microsoft, the free starter folder, one window and a check in the browser. Then a C# program makes a controller that Windows and games can see.",
+ "url": "https://hidmaestro.org/education/setup/",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://padforge.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ps">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap pu" aria-labelledby="pu-h">
+  <div class="pu-top">
+    <h1 class="t-hero" id="pu-h">Set up a PC.</h1>
+    <p class="t-lede">Four steps, once. Then a C# program makes a controller that Windows and games can see.</p>
+    <p class="pu-need">For Windows 10 and 11. The lessons work without this too, because every lab runs in the browser.</p>
+  </div>
+
+  <ol class="pu-steps">
+    <li>
+      <h2>Get .NET from Microsoft.</h2>
+      <p>It builds and runs C#. Take the <strong>SDK</strong> for Windows, <strong>x64</strong>, and install it. The installer has 218 MB. A PC with a Snapdragon processor takes Arm64.</p>
+      <p class="actions"><a class="btn btn-steel" href="https://dotnet.microsoft.com/download/dotnet/10.0">Get the .NET 10 SDK</a></p>
+    </li>
+    <li>
+      <h2>Get the starter folder.</h2>
+      <p>HIDMaestro and the programs of all lessons are in it.</p>
+      <p class="actions"><a class="btn btn-ember" href="/education/setup/hidmaestro-starter.zip" download>Download, 1.9 MB</a></p>
+      <p>Windows marks a file from the internet. Right-click it, choose Properties, check <strong>Unblock</strong> and press OK. Then right-click it again and choose <strong>Extract All</strong>.</p>
+    </li>
+    <li>
+      <h2>Open Start.</h2>
+      <p>In the new folder, double-click <strong>Start</strong>. Windows asks for an administrator, because these programs add a device to Windows. Choose Yes, and this window opens. No administrator around? <a href="#sandbox">Open Sandbox instead.</a></p>
+      <div class="pu-term" role="group" aria-label="The window that Start opens"><p class="pu-bar" aria-hidden="true">Programs of the lessons</p><pre><code>  The lessons: hidmaestro.org/education
+
+  Check this PC       dotnet run Check.cs
+  Run a program       dotnet run C01-lock.cs
+  Change a program    notepad C01-lock.cs
+  Stop a program      Ctrl+C
+
+&gt;</code></pre></div>
+    </li>
+    <li>
+      <h2>Run the check.</h2>
+      <p>Put that window beside this page, type this line and press Enter. The first run takes longer, because Windows gets the driver.</p>
+      <p><span class="pu-type"><code>dotnet run Check.cs</code><button class="pu-copy" type="button" data-copy="dotnet run Check.cs" hidden>Copy<span class="vh"> the line that runs the check</span></button></span></p>
+      <p>The program presses all 16 buttons and moves both sticks. This page counts what arrives.</p>
+    </li>
+  </ol>
+
+  <div class="pc" id="check" data-state="wait">
+    <h2 class="vh">The check</h2>
+    <div class="pc-pad" id="pcPad" aria-hidden="true"></div>
+    <p class="pc-now" id="pcNow" role="status">Waiting for a controller.</p>
+    <ul class="pc-list" id="pcList">
+      <li data-part="pad"><span>Windows has a controller</span><b></b></li>
+      <li data-part="buttons"><span>16 buttons</span><b></b></li>
+      <li data-part="sticks"><span>2 sticks</span><b></b></li>
+      <li data-part="triggers"><span>2 triggers</span><b></b></li>
+      <li data-part="shake"><span>The page shakes it, and the program answers</span><b></b></li>
+    </ul>
+    <p class="pc-next" id="pcNext" hidden><a class="btn btn-ember" href="/education/lessons/open-the-lock/">Go to the first lesson</a></p>
+    <noscript><p class="pc-next">This check needs JavaScript. The labs do too.</p></noscript>
+  </div>
+</section>
+
+<section class="wrap pb" id="sandbox" aria-labelledby="pb-h">
+  <figure class="pb-box">
+    <p class="pu-bar" aria-hidden="true">Windows Sandbox</p>
+    <button class="shot" type="button" data-zoom="/education/img/sandbox-1802.avif"><picture><source type="image/avif" srcset="/education/img/sandbox-900.avif 900w, /education/img/sandbox-1802.avif 1802w" sizes="(max-width: 1290px) calc(100vw - 40px), 1200px"><img src="/education/img/sandbox.jpg" width="1200" height="749" loading="lazy" alt="Windows inside a window. On the left C01-lock.cs taps six buttons and has just run, on the right the code lab shows the open lock with all six lamps lit."></picture></button>
+  </figure>
+  <div class="pb-text">
+    <h2 class="t-1" id="pb-h">No administrator? Open Sandbox.</h2>
+    <div>
+      <p class="t-lede">Double-click Sandbox in the starter folder. A second, empty Windows opens in a window, with the programs and this page side by side. When you close it, everything in it is gone except the starter folder.</p>
+      <p>Windows 11 Pro, Enterprise and Education have it. An administrator turns it on once: search for “Turn Windows features on or off”, choose Windows Sandbox and restart the PC.</p>
+      <p>The programs make an Xbox controller in there. Write Your Own Label and Three Bytes build controllers of their own, and those need the PC itself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap pt" id="programs" aria-labelledby="pt-h">
+  <div class="pt-top">
+    <h2 class="t-1" id="pt-h">The same programs, now on a PC.</h2>
+    <p class="t-lede">Type the line and open the lab beside it. The lab then listens to the controller that your program made.</p>
+  </div>
+  <table class="pt-table">
+    <thead><tr><th scope="col">Lesson</th><th scope="col">Type this</th><th scope="col">Open this beside it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="/education/lessons/open-the-lock/">Open the Lock</a></th><td><span class="pu-type"><code>dotnet run C01-lock.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C01-lock.cs" hidden>Copy<span class="vh"> the line for C01-lock.cs</span></button></span></td><td><a href="/education/labs/code/#do=lock&amp;pc=1">Open the lock</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/keep-the-beat/">Keep the Beat</a></th><td><span class="pu-type"><code>dotnet run C02-beat.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C02-beat.cs" hidden>Copy<span class="vh"> the line for C02-beat.cs</span></button></span></td><td><a href="/education/labs/code/#do=beat&amp;pc=1">Keep the beat</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/draw-with-a-stick/">Draw With a Stick</a></th><td><span class="pu-type"><code>dotnet run C03-draw.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C03-draw.cs" hidden>Copy<span class="vh"> the line for C03-draw.cs</span></button></span></td><td><a href="/education/labs/code/#do=draw&amp;pc=1">Draw with the stick</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/swing/">Swing</a></th><td><span class="pu-type"><code>dotnet run C04-swing.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C04-swing.cs" hidden>Copy<span class="vh"> the line for C04-swing.cs</span></button></span></td><td><a href="/education/labs/code/#do=swing&amp;pc=1">Swing</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/344-controllers/">344 Controllers, One Question</a></th><td><span class="pu-type"><code>dotnet run C05-count.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C05-count.cs" hidden>Copy<span class="vh"> the line for C05-count.cs</span></button></span><span class="pu-type"><code>dotnet run C05-table.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C05-table.cs" hidden>Copy<span class="vh"> the line for C05-table.cs</span></button></span></td><td>Nothing. They print a list.</td></tr>
+      <tr><th scope="row"><a href="/education/lessons/your-own-label/">Write Your Own Label</a></th><td><span class="pu-type"><code>dotnet run C06-real.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C06-real.cs" hidden>Copy<span class="vh"> the line for C06-real.cs</span></button></span></td><td><a href="/education/labs/label/#pc=1">Label lab</a><small>Not in the Sandbox.</small></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/the-game-talks-back/">The Game Talks Back</a></th><td><span class="pu-type"><code>dotnet run C07-talk.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C07-talk.cs" hidden>Copy<span class="vh"> the line for C07-talk.cs</span></button></span><span class="pu-type"><code>dotnet run C07-helper.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C07-helper.cs" hidden>Copy<span class="vh"> the line for C07-helper.cs</span></button></span></td><td><a href="/education/labs/code/#do=talk&amp;pc=1">The game talks back</a><small>In the Sandbox, take <span class="w">C07-helper</span>.</small></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/too-little-too-much/">Too Little, Too Much</a></th><td><span class="pu-type"><code>dotnet run C08-loop.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C08-loop.cs" hidden>Copy<span class="vh"> the line for C08-loop.cs</span></button></span></td><td><a href="/education/labs/code/#do=loop&amp;pc=1">Hit the target</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/how-long-is-a-millisecond/">How Long Is a Millisecond?</a></th><td><span class="pu-type"><code>dotnet run C09-timer.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C09-timer.cs" hidden>Copy<span class="vh"> the line for C09-timer.cs</span></button></span><span class="pu-type"><code>dotnet run C09-call.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C09-call.cs" hidden>Copy<span class="vh"> the line for C09-call.cs</span></button></span></td><td><a href="/education/labs/timer/">Timer lab</a><small>Paste the numbers there.</small></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/one-switch/">One Switch, Every Button</a></th><td><span class="pu-type"><code>dotnet run C10-switch.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C10-switch.cs" hidden>Copy<span class="vh"> the line for C10-switch.cs</span></button></span><span class="pu-type"><code>dotnet run C10-groups.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C10-groups.cs" hidden>Copy<span class="vh"> the line for C10-groups.cs</span></button></span></td><td><a href="/education/labs/code/#do=switch&amp;pc=1">One switch</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/three-bytes/">Three Bytes</a></th><td><span class="pu-type"><code>dotnet run C11-three.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C11-three.cs" hidden>Copy<span class="vh"> the line for C11-three.cs</span></button></span></td><td><a href="/education/labs/label/#pc=1">Label lab</a><small>Not in the Sandbox.</small></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/the-torn-circle/">The Torn Circle</a></th><td><span class="pu-type"><code>dotnet run C12-torn.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C12-torn.cs" hidden>Copy<span class="vh"> the line for C12-torn.cs</span></button></span></td><td><a href="/education/labs/code/#do=draw&amp;ring=1&amp;pc=1">Draw with the stick</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/a-controller-of-your-own/">A Controller of Your Own</a></th><td><span class="pu-type"><code>dotnet run C13-keys.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C13-keys.cs" hidden>Copy<span class="vh"> the line for C13-keys.cs</span></button></span></td><td><a href="/education/labs/code/#do=free&amp;pc=1">Try anything</a></td></tr>
+      <tr><th scope="row"><a href="/education/lessons/autopilot/">Autopilot</a></th><td><span class="pu-type"><code>dotnet run C14-road.cs</code><button class="pu-copy" type="button" data-copy="dotnet run C14-road.cs" hidden>Copy<span class="vh"> the line for C14-road.cs</span></button></span></td><td><a href="/education/labs/code/#do=road&amp;pc=1">Autopilot</a></td></tr>
+    </tbody>
+  </table>
+  <div class="pt-own">
+    <p><strong>Change a program.</strong> Type <code>notepad <span class="w">C01-lock.cs</span></code>, change it, save it and run it again. Any other editor works too.</p>
+    <p><strong>Bring one from the lab.</strong> Press Save there and move the file into the folder. Then type <code>dotnet run</code> and its name.</p>
+  </div>
+</section>
+
+<section class="pi" id="it" aria-labelledby="pi-h">
+  <div class="wrap">
+    <div class="pi-top">
+      <p class="pi-paper">The C# lessons of HIDMaestro on Windows PCs. The steps are at hidmaestro.org/education/setup</p>
+      <h2 class="t-1" id="pi-h">For your IT department.</h2>
+      <div><p class="t-lede">What it needs, what it adds to Windows, and how it leaves again.</p><p class="pi-print" hidden><button class="btn btn-steel" type="button" id="piPrint">Print this list</button></p></div>
+    </div>
+    <div class="pi-lists">
+      <section aria-labelledby="pi-1">
+        <h3 id="pi-1">What a PC needs</h3>
+        <dl><div><dt>Windows</dt><dd>Windows 10 or 11, 64-bit, in any edition. <span class='w'>S mode</span> allows no such programs.</dd></div><div><dt>.NET</dt><dd>The SDK of .NET 10 or 11. Version 10.0.405 takes about <span class='w'>900 MB</span> on the disk.</dd></div><div><dt>Silent install</dt><dd><p><code><span class="w">dotnet-sdk-10.0.405-win-x64.exe</span> /install /quiet /norestart</code></p><p>or <code>winget install Microsoft.DotNet.SDK.10</code></p></dd></div><div><dt>Rights</dt><dd>A program that makes a controller runs as an administrator. Start asks for that once for its window. C05 and <span class="w">C09-timer</span> need no such rights, and Sandbox asks for none.</dd></div><div><dt>The folder</dt><dd>On the PC’s own disk. A program that runs as an administrator doesn’t see the network drives of the user.</dd></div></dl>
+      </section>
+      <section aria-labelledby="pi-2">
+        <h3 id="pi-2">What the first run adds</h3>
+        <dl><div><dt>Two drivers</dt><dd><code>hidmaestro.inf</code> and <code>hidmaestro_xusb.inf</code>. They run in user mode. No restart is needed.</dd></div><div><dt>A certificate</dt><dd><code>CN=HIDMaestroTestCert</code>, RSA 2048, valid for ten years. Each PC makes its own and signs the two drivers with it. It stands in the computer’s trusted roots, trusted publishers and personal store. Its key stays on that PC.</dd></div><div><dt>Files</dt><dd>The folder <code>C:\Program Files\HIDMaestro</code>.</dd></div><div><dt>Registry</dt><dd>Keys with the name HIDMaestro under <code>HKLM\SOFTWARE</code>.</dd></div><div><dt>A service</dt><dd>Windows’ own GameInput service starts with Windows from then on. The removal sets it back to what it was.</dd></div><div><dt>Nothing else</dt><dd>No scheduled task, no program that starts with Windows, no window.</dd></div><div><dt>Snapdragon PCs</dt><dd>They need Windows 11 and get one other driver instead, <code>usbip2_ude.inf</code> from the open-source project usbip-win2, and no certificate. The IDs under Policies are those of Intel and AMD PCs.</dd></div></dl>
+      </section>
+      <section aria-labelledby="pi-3">
+        <h3 id="pi-3">Policies</h3>
+        <dl><div><dt>New devices</dt><dd>If you restrict them, allow the IDs <code>root\HIDMaestro</code> and <code>HID_DEVICE_SYSTEM_GAME</code>. The second one is the ID of every game controller. If only the first one is allowed, a program says that its controller is ready, and nothing sees it.</dd></div><div><dt>AppLocker, App Control</dt><dd><code>dotnet run</code> builds each student’s program in <code>%TEMP%\dotnet\runfile</code> and starts it there.</dd></div><div><dt>Smart App Control</dt><dd>It blocks the programs that students write. Windows leaves it off on PCs that an organization manages.</dd></div></dl>
+      </section>
+      <section aria-labelledby="pi-4">
+        <h3 id="pi-4">Windows Sandbox</h3>
+        <dl><div><dt>What it needs</dt><dd>Windows 11 Pro, Enterprise or Education on an Intel or AMD processor with two cores, virtualization turned on in the firmware, and <span class='w'>1 GB</span> of disk. <span class='w'>4 GB</span> of memory is the least, <span class='w'>8 GB</span> is better. .NET from step 1 has to be on the PC.</dd></div><div><dt>Turning it on</dt><dd><p><code><span class="w">Enable-WindowsOptionalFeature</span> <span class="w">-FeatureName</span> <span class="w">"Containers-DisposableClientVM"</span> <span class="w">-All</span> <span class="w">-Online</span></code></p><p>in PowerShell as an administrator, then restart the PC.</p></dd></div><div><dt>Rights</dt><dd>Sandbox.cmd runs without an administrator’s rights. Try it once with a student’s account before the lesson.</dd></div><div><dt>What it shares</dt><dd>The starter folder, which programs in there can write to. The .NET folder, which they can only read. The network and the clipboard. The microphone stays off.</dd></div><div><dt>What stays</dt><dd>The starter folder with the students’ programs. Drivers, certificate and controllers go with the Sandbox.</dd></div></dl>
+      </section>
+      <section aria-labelledby="pi-5">
+        <h3 id="pi-5">Network and data</h3>
+        <dl><div><dt>Addresses</dt><dd>hidmaestro.org for the lessons and the labs, padforge.org for the exams. <code>builds.dotnet.microsoft.com</code> for the SDK.</dd></div><div><dt>Offline</dt><dd>After the downloads, the programs run without a network.</dd></div><div><dt>HIDMaestro</dt><dd>It connects to nothing, sends nothing and looks for no updates.</dd></div><div><dt>.NET</dt><dd>Microsoft’s tools send usage data. The starter folder turns that off for its own window. To turn it off before the install, set <code>DOTNET_CLI_TELEMETRY_OPTOUT=1</code> for the whole PC.</dd></div><div><dt>Accounts</dt><dd>None. No name, no email, no license key.</dd></div></dl>
+      </section>
+      <section aria-labelledby="pi-6">
+        <h3 id="pi-6">How it leaves again</h3>
+        <dl><div><dt>By hand</dt><dd>Open Start and type <code>dotnet run Remove.cs</code>. It lists what is there and asks before it removes it. Nothing of HIDMaestro stays behind.</dd></div><div><dt>By script</dt><dd><p>The free download of <a href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">HIDMaestro</a> has <code>HIDMaestroUninstall.exe</code>.</p><p><code><span class="w">--yes</span> <span class="w">--json</span></code> asks nothing and writes a report. Exit code 0 is done, 3 is done after the next restart, 2 means that a program still uses it, 1 is an error.</p></dd></div><div><dt>.NET</dt><dd>In Windows’ Settings, under Installed apps.</dd></div></dl>
+      </section>
+      <section aria-labelledby="pi-7">
+        <h3 id="pi-7">License and files</h3>
+        <dl><div><dt>Price</dt><dd>Free, on any number of PCs.</dd></div><div><dt>License</dt><dd>MIT for HIDMaestro and for the programs. <a href="https://github.com/hifihedgehog/HIDMaestro">The source code</a> is open.</dd></div><div><dt>The ZIP</dt><dd>hidmaestro-starter.zip, 1,850,128 bytes<br>SHA-256 <code>8d43e2fa25ca2160<wbr>e1e9cfcea150088a<wbr>6f744d4bb4facff8<wbr>c54c1bc52ddf05c0</code></dd></div><div><dt>The library</dt><dd>HIDMaestro.Core.dll 2.4.5, 5,231,104 bytes<br>SHA-256 <code>c6d26cdd10a7b5d2<wbr>82ee5edce79e9b20<wbr>dd6820f236c52daf<wbr>6a9cd95cc6a01cc1</code></dd></div></dl>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="wrap pq" aria-labelledby="pq-h">
+  <h2 class="t-1" id="pq-h"><span>When it doesn’t</span> <span>work.</span></h2>
+  <div>
+    <details class="fold"><summary>Windows says that it protected the PC.</summary><div><p>The files still have the mark of the internet. Choose More info, then Run anyway. Or delete the folder, check Unblock in the properties of the ZIP as in step 2, and extract it again.</p></div></details>
+    <details class="fold"><summary>Start doesn’t find .NET.</summary><div><p>It needs the SDK. The runtime alone can’t build a program. Install the SDK from step 1, then close the window and open Start again.</p></div></details>
+    <details class="fold"><summary>“An Application Control policy has blocked this file.”</summary><div><p>Smart App Control or a rule of your school blocks programs that nobody has signed, and a program that you just wrote is one of them. On a school’s PC, ask the IT department. On your own PC you find Smart App Control in Windows Security, under App and browser control. It has no exception for a single program.</p></div></details>
+    <details class="fold"><summary>“Run the program elevated.”</summary><div><p>The program ran in a window without an administrator’s rights. Close it, open Start and choose Yes when Windows asks.</p></div></details>
+    <details class="fold"><summary>The page sees no controller.</summary><div><p>A page gets controllers only while you can see it. Put the two windows side by side, and use Edge or Chrome. If the page was opened later than the program, run the program once more.</p></div></details>
+    <details class="fold"><summary>The mouse moves by itself, or a keyboard appears.</summary><div><p>Another program listens to the controller too, often Steam. Close it, also in the corner beside the clock.</p></div></details>
+    <details class="fold"><summary>Nothing happens for a while.</summary><div><p>The first run builds the program and installs the driver. On a fresh Windows it took 11 seconds until the controller was there, and later runs took 4 to 8.</p></div></details>
+    <details class="fold"><summary>It still runs the old program.</summary><div><p>The file that you put into the folder is older than your last run, and .NET then takes what it built before. Open the file, save it once and run it again.</p></div></details>
+    <details class="fold"><summary>C# reports an error with a number.</summary><div><p>The number names the kind of mistake, and the line stands before it: <code><span class="w">C01-lock.cs(7,24)</span></code> is line 7, letter 24. The code lab uses the same numbers and explains each one in a sentence.</p></div></details>
+    <details class="fold"><summary>The controller stays after a crash.</summary><div><p>The next program that you start from the folder removes it.</p></div></details>
+  </div>
+</section>
+
+<section class="get pe" aria-labelledby="pe-h">
+  <div class="wrap">
+    <h2 class="t-1" id="pe-h">No PC like this around?</h2>
+    <p class="t-lede">Nothing is lost. Every lesson runs whole in a browser, on a Chromebook, a Mac or a tablet too.</p>
+    <p class="actions"><a class="btn btn-ember" href="/education/lessons/open-the-lock/">Open the Lock</a><a class="btn btn-steel" href="/education/">All code lessons</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="zoom" id="zoomBox" aria-label="Picture">
+  <button type="button" class="zoom-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="data:," alt="" id="zoomImg">
+  <p id="zoomCap"></p>
+</dialog>
+
+</body>
+</html>

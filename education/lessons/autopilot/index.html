@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autopilot | PadForge Education</title>
+<meta name="description" content="A program steers a small car along a road, and the car swings. Find out why, and build a better one. A free project for grades 11-12, college: plan, slides, student packet and answer key.">
+<link rel="canonical" href="https://hidmaestro.org/education/lessons/autopilot/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/lessons/autopilot/">
+<meta property="og:title" content="Autopilot">
+<meta property="og:description" content="A program steers a small car along a road, and the car swings. Find out why, and build a better one. A free project for grades 11-12, college: plan, slides, student packet and answer key.">
+<meta property="og:image" content="https://hidmaestro.org/education/lessons/autopilot/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small dark car with its lamps on follows a winding road through the dark. A glowing orange line on the road behind it shows the way it came.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/lesson.css">
+<script src="/education/lesson.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Autopilot",
+ "description": "A program steers a small car along a road, and the car swings. Find out why, and build a better one.",
+ "url": "https://hidmaestro.org/education/lessons/autopilot/",
+ "image": "https://hidmaestro.org/education/lessons/autopilot/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Project",
+ "educationalLevel": "Grades 11-12, college",
+ "about": [
+  "Engineering",
+  "Computer science",
+  "Physics"
+ ],
+ "timeRequired": "PT450M",
+ "license": [
+  "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "https://opensource.org/license/mit"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://hidmaestro.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A small dark car with its lamps on follows a winding road through the dark. A glowing orange line on the road behind it shows the way it came." fetchpriority="high" style="object-position: 50% 44%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Autopilot</h1>
+    <div class="ls-go">
+      <p class="t-lede">A program steers a small car along a road, and the car swings. Find out why, and build a better one.</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/code/#do=road">Open the lab</a>
+        <a class="btn btn-steel" href="C14-autopilot.zip" download>Get everything<span class="ls-size">1.8 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>11-12, college</dd></div>
+    <div><dt>Subject</dt><dd>Engineering, Computer science, Physics</dd></div>
+    <div><dt>Time</dt><dd>10 periods of 45 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer or tablet with a browser for each team of three or four. Nobody needs a game controller.</li><li>The project packet, one for each team, and its last page for each student</li><li>A shared document or another place where teams keep their links</li></ul></dd></div>
+    <div class="ls-need"><dt>One team needs</dt><dd><ul><li>One computer or tablet with a browser. A second one saves time from <span class="nb">Day 6</span> on.</li><li>One project packet</li><li>A place where all members find the links, such as a shared document</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>A page tells a program how far a small car is off the middle of its road, and the program steers. The one that teams start with swings from side to side and leaves the road. Teams find out why, repair it with two more lines, and then build versions of their own for a job, a racer, a line painter or a scout. They change one thing at a time, keep every run, try their best version on a road that nobody has seen, and draw a line for each version. The plan, the tests and the reasons are scored. Speed is not.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="C14-autopilot-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Project plan</strong><span>Day by day</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-project-plan.docx" download aria-label="Project plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="C14-autopilot-project-plan.pdf" download aria-label="Project plan, PDF, 0.5 MB">PDF<span>0.5 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>One for each team</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-project-packet.docx" download aria-label="Project packet, Word, 92 KB">Word<span>92 KB</span></a><a href="C14-autopilot-project-packet.pdf" download aria-label="Project packet, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-answer-keys.docx" download aria-label="Answer keys, Word, 85 KB">Word<span>85 KB</span></a><a href="C14-autopilot-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C14-autopilot-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Project packet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-project-packet.docx" download aria-label="Project packet, Word, 92 KB">Word<span>92 KB</span></a><a href="C14-autopilot-project-packet.pdf" download aria-label="Project packet, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-answer-keys.docx" download aria-label="Answer keys, Word, 85 KB">Word<span>85 KB</span></a><a href="C14-autopilot-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="C14-autopilot-home.zip" download aria-label="Everything for home, ZIP, 0.8 MB">ZIP<span>0.8 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.jpg" data-slide aria-label="Open slide 1: Autopilot"><img src="media/slide-01.webp" width="560" height="315" alt="Autopilot A small dark car with its lamps on follows a winding road through the dark. A glowing orange line on the road behind it shows the way it came. A program steers a small car along a road, and the car swings. Find out why, and build a better one." loading="lazy"></a></li>
+    <li><a href="slides/02.jpg" data-slide aria-label="Open slide 2: It steers to the middle. Does it stay on the road?"><img src="media/slide-02.webp" width="560" height="315" alt="It steers to the middle. Does it stay on the road? 20 times a second the program hears how far off the middle the car is." loading="lazy"></a></li>
+    <li><a href="slides/03.jpg" data-slide aria-label="Open slide 3: Let it drive"><img src="media/slide-03.webp" width="560" height="315" alt="Let it drive Open the lab and press Run. Watch the car for 23 seconds. Read the sentence above the road. Press Map and Lines. What does the line show? QR code that opens hidmaestro.org/education/labs/code/#do=road. hidmaestro.org/education. /labs/code/#do=road." loading="lazy"></a></li>
+    <li><a href="slides/04.jpg" data-slide aria-label="Open slide 4: How to read a line"><img src="media/slide-04.webp" width="560" height="315" alt="How to read a line The way of the first program along 40 meters of road. 1 is the right edge, 0 the middle, −1 the left edge. The car starts at 0.40, swings from side to side, wider and wider, and leaves the road at 21.4 meters on the left and at 38.5 meters on the right. The road is drawn straight. The line says how far off the middle the car was." loading="lazy"></a></li>
+    <li><a href="slides/05.jpg" data-slide aria-label="Open slide 5: Four moments of one swing"><img src="media/slide-05.webp" width="560" height="315" alt="Four moments of one swing A straight piece of road, seen from above, 3 meters long. The car drives from left to right. A: at the start it is 0.40 right of the middle and points straight ahead. B: after 0.8 meters it is 0.16 right of the middle and points to the left. C: after 1.2 meters it has just crossed the middle, is 0.02 left of it and still points to the left. D: after 2.4 meters it is 0.39 left of the middle and points straight ahead. At C the car is in the middle. Where does it point, and what does the stick do?" loading="lazy"></a></li>
+    <li><a href="slides/06.jpg" data-slide aria-label="Open slide 6: Two messages say where it is going"><img src="media/slide-06.webp" width="560" height="315" alt="Two messages say where it is going The offset at six messages, one every 0.05 seconds: 0.28, 0.26, 0.24, 0.22, 0.19, 0.16. The last two are 0.19 and 0.16, a change of −0.03. A dashed line goes on in the same direction and reaches the middle about six messages later. One offset says where the car is. Two offsets say where it is going." loading="lazy"></a></li>
+    <li><a href="slides/07.jpg" data-slide aria-label="Open slide 7: Three new pieces"><img src="media/slide-07.webp" width="560" height="315" alt="Three new pieces var pad = new Pad();. double gain = 0.5, damp = 8, last = 0;. pad.Shaken += (strong, weak) =&gt;. {.     double off = strong * 2 - 1;.     double change = off - last;.     last = off;.     pad.Stick(-gain * off - damp * change, 0);.     pad.Triggers(0, 0.4);. };. Find the change, remember the offset, and steer against both." loading="lazy"></a></li>
+    <li><a href="slides/08.jpg" data-slide aria-label="Open slide 8: Two questions, two parts"><img src="media/slide-08.webp" width="560" height="315" alt="Two questions, two parts Where is it? offset × gain. brings the car back. its name: proportional. Where is it going? change × damp. stops the swing in time. its name: derivative." loading="lazy"></a></li>
+    <li><a href="slides/09.jpg" data-slide aria-label="Open slide 9: Version 3 on the hard road"><img src="media/slide-09.webp" width="560" height="315" alt="Version 3 on the hard road R2, Speed, Time, Off the middle, Off road. 0.4, 2.0 m/s, 22.0 s, 0.16, 0×. 0.5, 2.5 m/s, 19.0 s, 0.31, 2×. 0.6, 3.0 m/s, 19.7 s, 0.43, 7×. 0.8, 4.0 m/s, 21.4 s, 0.63, 11×." loading="lazy"></a></li>
+    <li><a href="slides/10.jpg" data-slide aria-label="Open slide 10: A fair test earns the points"><img src="media/slide-10.webp" width="560" height="315" alt="A fair test earns the points One change from version to version. The same word, so the same three roads. Write what you expect before you run it. Write down every run, the bad ones too." loading="lazy"></a></li>
+    <li><a href="slides/11.jpg" data-slide aria-label="Open slide 11: What did the change do?"><img src="media/slide-11.webp" width="560" height="315" alt="What did the change do? Two programs on the same road, one line above the other. Above, steered by the offset alone: 23.1 seconds, 0.48 off the middle on average, 2 times off the road. The line swings wider and wider. Below, steered against the change as well: 21.2 seconds, 0.03 off the middle on average, 0 times off the road. The line lies close to the middle. Say it with a place or a number, and with a reason." loading="lazy"></a></li>
+    <li><a href="slides/12.jpg" data-slide aria-label="Open slide 12: Before you go"><img src="media/slide-12.webp" width="560" height="315" alt="Before you go Your car is the fastest on your road. A friend asks: Would you send it down a new road?" loading="lazy"></a></li>
+    <li><a href="slides/13.jpg" data-slide aria-label="Open slide 13: Credits"><img src="media/slide-13.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0 for the text and pictures, MIT for the code samples.. hidmaestro.org/education. Windows is a trademark of Microsoft. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: Cars that keep their lane use “cameras, radar or other sensors to ‘see’ the road”, and the driver has to be ready to take over: Insurance Institute for Highway Safety, January 20, 2022. The part that answers the change steers for a prediction of the error: Åström and Murray, Feedback Systems, chapter 10. Overshoot and settling time: chapter 5. The road, the car and its grip are made up for this project. Every time and every distance on these pages comes from runs in the lab. The runs on a Windows 11 laptop are from December 30, 2026, with HIDMaestro 2.4.5." loading="lazy"></a></li>
+  </ol>
+</section>
+
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Project plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li><a href="#p-day-1-a-program-that-wobbles">Day 1: A program that wobbles<span>45 min</span></a></li>
+      <li><a href="#p-day-2-one-number">Day 2: One number<span>45 min</span></a></li>
+      <li><a href="#p-day-3-at-the-middle-it-is-too-late">Day 3: At the middle it is too late<span>45 min</span></a></li>
+      <li><a href="#p-day-4-where-is-it-going">Day 4: Where is it going?<span>45 min</span></a></li>
+      <li><a href="#p-day-5-how-fast-is-too-fast">Day 5: How fast is too fast?<span>45 min</span></a></li>
+      <li><a href="#p-day-6-a-road-of-your-own">Day 6: A road of your own<span>45 min</span></a></li>
+      <li><a href="#p-day-7-your-versions">Day 7: Your versions<span>45 min</span></a></li>
+      <li><a href="#p-day-8-a-road-that-nobody-has-seen">Day 8: A road that nobody has seen<span>45 min</span></a></li>
+      <li><a href="#p-day-9-lines-and-reasons">Day 9: Lines and reasons<span>45 min</span></a></li>
+      <li><a href="#p-day-10-show-and-decide">Day 10: Show and decide<span>45 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-college-version">College version</a></li>
+      <li class="sub"><a href="#p-on-a-windows-pc">On a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Explain from a graph why a program that knows only the offset swings, and steer against the change of the offset as well.</li><li>Plan versions that change one thing at a time, and test them in a fair way.</li><li>Show in a table and in lines what each change did, and say why.</li><li>Choose a version for a job and defend it with numbers, also from a road it has never seen.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the lab and press Run. The car swings and leaves the road twice. It is meant to.</li><li>Build <span class="nb">version 2</span> yourself, as in <span class="nb">task 4.</span> It takes five minutes and shows you the whole idea. The answer key has the program, and a table of mistakes.</li><li>Print the packet, and its last page once for each student. That page has the rubric.</li><li>Make teams of three or four.</li><li>Choose a secret word for <span class="nb">Day 8</span> and tell nobody. “thunder” is a good one, and the key has its numbers.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>offset</dt><dd>How far the car is off the middle. 1 is the right edge, −1 is the left edge.</dd></div><div><dt>gain</dt><dd>The number that the program multiplies the offset by. It says how strongly it steers back.</dd></div><div><dt>change</dt><dd>The offset now minus the offset one message before. It says where the car is going.</dd></div><div><dt>damp</dt><dd>The number that the program multiplies the change by.</dd></div><div><dt>proportional</dt><dd>The part of the steering that answers the offset.</dd></div><div><dt>derivative</dt><dd>The part of the steering that answers the change of the offset.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>A small car drives along a road on a page. <span class="nb">20 times</span> a second the page tells a program two numbers through the two motors of a controller: how far the car is off the middle, and how fast it goes. The program answers with the left stick, which steers, and with R2, which drives. The program that teams start with has one idea. The farther the car is off the middle, the more it steers back.</p><p>That sounds right, and the car swings off the road. When it comes back to the middle, the offset is 0, so the stick is at 0 too. But the car still points across the road, and it goes where it points. The program steers back only after the car has crossed the middle. That is too late.</p><figure><div class="scroll broad"><img src="media/both.svg" width="600" height="272" alt="Two programs on the same road, one line above the other. Above, steered by the offset alone: 23.1 seconds, 0.48 off the middle on average, 2 times off the road. The line swings wider and wider. Below, steered against the change as well: 21.2 seconds, 0.03 off the middle on average, 0 times off the road. The line lies close to the middle." loading="lazy"></div><figcaption>The same road twice. Above steers the program that teams start with, below the one they have after <span class="nb">Day 4.</span></figcaption></figure><p>Two more lines repair it. The program remembers the last offset. The difference between the new one and the last one says where the car is going, so the program can steer back before the middle. Engineers call the two parts proportional and derivative. Teams hear these names on <span class="nb">Day 4,</span> after they have seen why one part is not enough.</p><p>From <span class="nb">Day 5</span> on, each team has a job: be fast, stay close to the middle, or stay on every road. It builds its own versions, one change at a time. The plan, the tests and the reasons are scored. A slow car can have all <span class="nb">40 points.</span> The changes in the packet are one to three lines long, so nobody types much.</p><p>This is a toy. A real car has to find the road by itself, with cameras and other sensors, and people’s lives depend on it.</p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">You teach</th><th scope="col">Use</th></tr></thead><tbody><tr><td><span class="nb">Grades 11</span> <span class="nb">and 12</span></td><td>Ten days of <span class="nb">45 minutes</span> and all ten tasks. The first step of each day has the five minutes in it that seats, packets and links take.</td></tr><tr><td>First college year</td><td>Six meetings of <span class="nb">50 minutes</span> in two weeks, and work in between. “College version” below has the plan and adds three things.</td></tr></tbody></table></div>
+    </section>
+    <section id="p-day-1-a-program-that-wobbles" aria-labelledby="p-day-1-a-program-that-wobbles-h">
+      <h3 id="p-day-1-a-program-that-wobbles-h">Day 1: A program that wobbles <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has seen the car leave the road twice, and <span class="nb">task 1</span> is done.</p><h3><span>Guess</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 2.</span> A car stands a little to the right of the middle. <span class="nb">20 times</span> a second the program hears how far off it is, and each time it steers back toward the middle.</p><div class="say loud"><b>Ask</b><p>Will the car stay on the road for <span class="nb">40 meters?</span> Raise your hand for yes. Now for no.</p></div><div class="say"><b>Expect</b><p>Probably yes, because the program always steers the right way. Write both counts on the board.</p></div><h3><span>Run it</span> <span class="min">12 minutes</span></h3><p>Show <span class="nb">slide 3.</span> Teams open the lab and press Run. The drive takes <span class="nb">23 seconds.</span> Then the page says: “It took <span class="nb">23.1 s</span> and left the road twice. On average it was 0.48 off the middle.” All teams have the same numbers, because the lab drives the same program on the same road in the same way every time.</p><p>After the drive the page shows the way of the car as a line. Show <span class="nb">slide 4</span> and read it together. The button Map goes back to the road, and Lines to the line.</p><div class="say loud"><b>Ask</b><p>Where did the car leave the road?</p></div><div class="say"><b>Expect</b><p>At <span class="nb">21.4 m</span> on the left and at <span class="nb">38.5 m</span> on the right. There the line goes past the edge.</p></div><div class="say"><b>Look for</b><p>Teams that take the line for the road. The road is the band, and it is drawn straight, bends and all. The line says where in the band the car was.</p></div><h3><span>From the lesson before</span> <span class="min">10 minutes</span></h3><p>This is what the project needs from the lesson “Too Little, Too Much”. A class that hasn’t had it can start here.</p><p>In the list at the top left, teams choose “Hit the target”. They run it with three gains. The gain is in <span class="nb">line 2.</span></p><div class="scroll"><table style="--n:2"><thead><tr><th scope="col">Gain</th><th scope="col">The page says</th></tr></thead><tbody><tr><td>0.3</td><td>It got there in <span class="nb">0.36 s</span> without passing the target.</td></tr><tr><td>1</td><td>It got there in <span class="nb">0.06 s</span> without passing the target.</td></tr><tr><td>1.5</td><td>It went 49% too far, came back and settled after <span class="nb">0.24 s.</span></td></tr></tbody></table></div><div class="say loud"><b>Say</b><p>Measure, compare, correct, and start over. The gain says how strong each correction is. With too much of it, the stick goes too far.</p></div><p>Then they go back to “Autopilot” in the same list.</p><div class="say loud"><b>Ask</b><p>A gain of 0.5 gets to the target without passing it. The car has the same gain and swings off the road. What is different?</p></div><div class="say"><b>Expect</b><p>“The road has bends.” “The car is heavy.” “It is slow to turn.” Write the guesses on the board, and keep them until <span class="nb">Day 3.</span></p></div><h3><span>What the car says</span> <span class="min">12 minutes</span></h3><p>Read <span class="nb">lines 6</span> to 8 of the program aloud. They are marked on <span class="nb">page 1</span> of the packet. <span class="nb">Line 6</span> makes the offset out of strong. <span class="nb">Line 7</span> steers against it. <span class="nb">Line 8</span> drives. Teams do <span class="nb">task 1,</span> and use Step to check its first row. After a few presses the page says: “The program hears strong 0.70 and weak 0.00. The car is 0.40 right of the middle.”</p><div class="say loud"><b>Ask</b><p>The car is on the right. Which way does the stick have to go?</p></div><div class="say"><b>Expect</b><p>To the left, and left is a minus. The minus in <span class="nb">line 7</span> does that.</p></div><p>A class that had “Too Little, Too Much” will notice this minus. There the error was target minus place. Here the car tells its place, so the program has to steer the other way.</p><h3><span>Before you go</span> <span class="min">4 minutes</span></h3><p>The program has 12 lines, and it left the easiest of three roads twice.</p><div class="say loud"><b>Ask</b><p>On <span class="nb">Day 10</span> your program has to stay on all three. How many lines longer will it be?</p></div><div class="say"><b>Expect</b><p>Perhaps 20 or more. Leave the guesses on the board until <span class="nb">Day 10.</span></p></div>
+    </section>
+    <section id="p-day-2-one-number" aria-labelledby="p-day-2-one-number-h">
+      <h3 id="p-day-2-one-number-h">Day 2: One number <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has eight runs with other gains in <span class="nb">task 2</span> and knows that no gain saves the car.</p><h3><span>Links and a bet</span> <span class="min">8 minutes</span></h3><p>Teams open the lab again. <span class="nb">Slide 3</span> has its address.</p><div class="say loud"><b>Ask</b><p>The gain is 0.5. What would help, a larger one or a smaller one?</p></div><p>Each team writes its bet in <span class="nb">task 2</span> before anybody runs anything.</p><h3><span>Eight runs</span> <span class="min">20 minutes</span></h3><p>Teams run the gains 0.3, 1 and 2 and one of their own, on Easy and on Middle. The buttons for the road are under Road. A run takes 20 to <span class="nb">40 seconds.</span></p><p>Give every member a job, and pass the jobs on each day: one types, one writes the numbers, one says what the line shows, and one asks “What is the one change?”</p><div class="say"><b>Look for</b><p>Teams that change the gain and R2 together. They can’t tell which of the two did it.</p></div><h3><span>What the lines say</span> <span class="min">10 minutes</span></h3><p>Collect the gains that each team tried on its own.</p><div class="say loud"><b>Ask</b><p>Whose car stayed on the Middle road?</p></div><div class="say"><b>Expect</b><p>Nobody’s. On Easy some gains stay on the road. On Middle none does, from 0.1 up <span class="nb">to 3.</span></p></div><div class="say loud"><b>Ask</b><p>What does a larger gain do to the line?</p></div><div class="say"><b>Expect</b><p>The swings get shorter, and there are more of them. On Easy the line crosses the middle <span class="nb">8 times</span> with a gain of 0.3 and <span class="nb">29 times</span> with a gain of 2. A small gain steers so little that a bend carries the car off.</p></div><h3><span>Before you go</span> <span class="min">5 minutes</span></h3><p>Each student finishes one sentence: “The gain can’t repair the swing, because …” Teams read them to each other. Nobody has to be right yet.</p>
+    </section>
+    <section id="p-day-3-at-the-middle-it-is-too-late" aria-labelledby="p-day-3-at-the-middle-it-is-too-late-h">
+      <h3 id="p-day-3-at-the-middle-it-is-too-late-h">Day 3: At the middle it is too late <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team can explain the swing with four moments, and <span class="nb">task 3</span> is done.</p><h3><span>Drive by hand</span> <span class="min">14 minutes</span></h3><p>Nobody presses Run. Teams drag the left stick of the controller on the page, and the car starts. It drives by itself, as fast as with the start program. The arrow keys work too, after one click on the stick. Everybody drives once. A drive takes 20 to <span class="nb">30 seconds,</span> and Start again puts the car back for the next driver.</p><div class="say loud"><b>Ask</b><p>When do you steer back, at the middle or before it?</p></div><div class="say"><b>Expect</b><p>Before it. Who waits for the middle swings like the program.</p></div><div class="say"><b>Look for</b><p>Drivers who can’t say what they do. A partner watches the stick and not the road.</p></div><h3><span>Four moments</span> <span class="min">15 minutes</span></h3><p>Show <span class="nb">slide 5.</span> It is the start of the first run, seen from above. Teams do <span class="nb">task 3.</span></p><div class="say loud"><b>Ask</b><p>At C the car is back in the middle. Where does it point?</p></div><div class="say"><b>Expect</b><p>To the left, more than at any other moment.</p></div><div class="say loud"><b>Ask</b><p>And what does the stick do there?</p></div><div class="say"><b>Expect</b><p>Almost nothing, because the offset is <span class="nb">almost 0.</span></p></div><h3><span>Say it in one sentence</span> <span class="min">9 minutes</span></h3><p>Each team writes its sentence at the end of <span class="nb">task 3.</span> Two teams read theirs. Go back to the guesses from <span class="nb">Day 1.</span></p><div class="say loud"><b>Say</b><p>In “Hit the target” the stick moved the dot itself. Here the stick only turns the wheels, and the car keeps going where it points.</p></div><h3><span>What would it have to know?</span> <span class="min">5 minutes</span></h3><div class="say loud"><b>Ask</b><p>What would the program have to know to steer back earlier?</p></div><div class="say"><b>Expect</b><p>“Where the car is going.” “Its angle.” Nobody tells it the angle. Ask what two offsets, one after the other, would say.</p></div>
+    </section>
+    <section id="p-day-4-where-is-it-going" aria-labelledby="p-day-4-where-is-it-going-h">
+      <h3 id="p-day-4-where-is-it-going-h">Day 4: Where is it going? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has <span class="nb">versions 2</span> and 3, and both stay on all three roads. You sign <span class="nb">tasks 1</span> <span class="nb">to 4.</span></p><h3><span>Two messages</span> <span class="min">13 minutes</span></h3><p>Show <span class="nb">slide 6.</span> The offset was 0.19 and is 0.16 now. Teams fill in the first table of <span class="nb">task 4.</span> It has the four moments of <span class="nb">Day 3</span> with one more number, the offset one message before.</p><div class="say loud"><b>Say</b><p>The change is the offset now minus the offset before. A minus says that the car is on its way to the left.</p></div><div class="say loud"><b>Ask</b><p>At which moment do the two rules steer to different sides?</p></div><div class="say"><b>Expect</b><p>At B. The car is still on the right, so the old rule steers left. The new rule already steers right.</p></div><h3><span>Three new pieces</span> <span class="min">13 minutes</span></h3><p>Show <span class="nb">slide 7.</span> Teams write the new <span class="nb">line 2.</span> Then they put the cursor at the end of <span class="nb">line 6,</span> press Insert, and choose “The change since the last message”. That gives <span class="nb">lines 7</span> and 8. The last piece is the end of <span class="nb">line 9.</span> The gain stays at 0.5, so this is one change. They run <span class="nb">version 2</span> on all three roads.</p><div class="say"><b>Look for</b><p>The old numbers, <span class="nb">23.1 s</span> and 0.48. Then the change is always 0, or <span class="nb">line 9</span> doesn’t use it. The answer key of <span class="nb">task 4</span> says what each mistake looks like.</p></div><h3><span>A larger gain</span> <span class="min">8 minutes</span></h3><div class="say loud"><b>Ask</b><p><span class="nb">Version 3</span> has a gain of 1.5. On <span class="nb">Day 2</span> a gain of 2 left the easy road <span class="nb">13 times.</span> What do you expect now?</p></div><div class="say"><b>Expect</b><p>Perhaps worse. The car stays closer to the middle on all three roads. The change stops the swing, so the program can use a stronger correction.</p></div><p>The lab itself keeps nothing. Teams press Copy link and put the address of <span class="nb">version 3</span> into their shared document.</p><h3><span>The names</span> <span class="min">5 minutes</span></h3><p>Show <span class="nb">slide 8.</span> The part that answers the offset is called proportional. The part that answers the change is called derivative. Engineers write PD control for the two together.</p><div class="say loud"><b>Say</b><p>You found out what each part is for before you had a name for it.</p></div><h3><span>Before you go</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p>What would a program do that answers only the change, with a gain <span class="nb">of 0?</span></p></div><div class="say"><b>Expect</b><p>It drives along beside the middle and has no reason to go back. Teams can try it: at the start the car stays at about 0.4, and in the bends it drifts.</p></div>
+    </section>
+    <section id="p-day-5-how-fast-is-too-fast" aria-labelledby="p-day-5-how-fast-is-too-fast-h">
+      <h3 id="p-day-5-how-fast-is-too-fast-h">Day 5: How fast is too fast? <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a job, and its goals stand in order in <span class="nb">task 5.</span></p><h3><span>Links and a bet</span> <span class="min">7 minutes</span></h3><p>Teams open the link of <span class="nb">version 3.</span> The speed follows R2. Until now it was 0.4.</p><div class="say loud"><b>Ask</b><p><span class="nb">Version 3</span> drives on Hard. Which R2 takes the least time, 0.4, 0.5, 0.6 or 0.8?</p></div><div class="say"><b>Expect</b><p>Probably 0.8. Write the counts on the board.</p></div><h3><span>Four runs</span> <span class="min">11 minutes</span></h3><p>Teams run <span class="nb">version 3</span> on Hard with each of the four and fill in the first table of <span class="nb">task 5.</span> One number in <span class="nb">line 10</span> changes. Then show <span class="nb">slide 9.</span></p><div class="say loud"><b>Ask</b><p>Why does the most R2 take almost as long as the least?</p></div><div class="say"><b>Expect</b><p>The car leaves the road <span class="nb">11 times.</span> For 7 of its <span class="nb">21 seconds</span> it is on the grass, and there it gets as slow as <span class="nb">1.1 m/s.</span></p></div><h3><span>Grip</span> <span class="min">8 minutes</span></h3><p>Tires hold only so much. On this page they can push the car sideways with up to <span class="nb">4 m/s².</span> A car that takes a bend with the radius r needs v² / r. The tightest bend of this road has a radius of <span class="nb">1.2 m,</span> so the car holds up to</p><p class="formula"><img class="eq" src="media/formula-1-dark.svg" width="181" height="35" alt="v equals the square root of 4 times 1.2 is about 2.2"></p><p>in meters per second. R2 at 0.4 gives <span class="nb">2.0 m/s,</span> and that is slow enough. R2 at 0.5 gives <span class="nb">2.5 m/s,</span> and the car slides to the outside, however well the program steers.</p><div class="say loud"><b>Say</b><p>Better steering doesn’t give the tires more grip. A slower car needs less of it.</p></div><h3><span>Three jobs</span> <span class="min">8 minutes</span></h3><p>Read the three jobs of <span class="nb">task 5</span> aloud. Each team picks one. Two teams may pick the same. Nobody races against another team. A version is good when it does its job.</p><h3><span>Goals in order</span> <span class="min">9 minutes</span></h3><p>Teams give the four goals a place from 1 to 4 and write a number that they would be content with.</p><div class="say loud"><b>Ask</b><p>What does your first goal cost you?</p></div><div class="say"><b>Expect</b><p>A shorter time brings the car closer to the edge. A car that is tuned for one road may fail on the next.</p></div>
+    </section>
+    <section id="p-day-6-a-road-of-your-own" aria-labelledby="p-day-6-a-road-of-your-own-h">
+      <h3 id="p-day-6-a-road-of-your-own-h">Day 6: A road of your own <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has a road of its own, a plan for three more versions, and the runs of <span class="nb">versions 3</span> and 4. You sign <span class="nb">tasks 5</span> <span class="nb">and 6.</span></p><h3><span>Same word, same road</span> <span class="min">12 minutes</span></h3><p>Each team chooses a word. One member opens the link of <span class="nb">version 3,</span> types the word on the page beside “Your word”, and presses Enter.</p><p>A word makes three roads, one for Easy, one for Middle and one for Hard. The same word makes the same roads on every computer. So two versions can be compared only on the same word. Copy link now gives an address that holds the program, the road and the word. Everybody who opens it sees the same car on the same road.</p><div class="say loud"><b>Ask</b><p>Does it help to run the same version on the same road twice?</p></div><div class="say"><b>Expect</b><p>No. In the lab the numbers are the same every time. Another road is a new test.</p></div><div class="say"><b>Look for</b><p>A road that looks as before. The word stands in the field, and nobody pressed Enter.</p></div><h3><span>The plan</span> <span class="min">14 minutes</span></h3><p>Show <span class="nb">slide 10.</span> The job has three smaller problems in it: the steering, the speed and the start. For each version teams pick one of them. They write the change, the reason and what they expect into <span class="nb">task 6.</span> <span class="nb">Version 3</span> is the practice line, because everybody knows it from <span class="nb">Day 4.</span> Ideas stand under the table.</p><div class="say loud"><b>Say</b><p>“It gets better” is not an expectation. Which number changes, and which way?</p></div><h3><span>Ask each other</span> <span class="min">5 minutes</span></h3><p>Two teams read each other their plans. For each version the listeners ask: “What is the one change? How will you know that it helped?”</p><h3><span><span class="nb">Version 4</span></span> <span class="min">12 minutes</span></h3><p>Teams run <span class="nb">versions 3</span> and 4 on all three roads of their word and write the runs into <span class="nb">task 7.</span> Go around and sign <span class="nb">tasks 5</span> and 6. A plan may change later. The new reason then goes into the plan.</p>
+    </section>
+    <section id="p-day-7-your-versions" aria-labelledby="p-day-7-your-versions-h">
+      <h3 id="p-day-7-your-versions-h">Day 7: Your versions <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has at least six versions, each with its runs, its link and a result.</p><h3><span>One change</span> <span class="min">6 minutes</span></h3><p>While the links open:</p><div class="say loud"><b>Ask</b><p>You change two things, and the car gets better. Which one was it?</p></div><div class="say"><b>Expect</b><p>Nobody can tell. One of them may even have made it worse.</p></div><h3><span>Build and test</span> <span class="min">30 minutes</span></h3><p>A version takes about five minutes: three runs of 15 to <span class="nb">25 seconds,</span> nine numbers, one link. The lab starts its own count at 1 for each word and after each start of the page, so teams use their own version numbers.</p><div class="say"><b>Look for</b><p>Bad runs that are missing in the table. A bad run is a result too.</p></div><div class="say"><b>Look for</b><p>Teams that have no next idea. Ask where on the line the car is worst, and what it did there.</p></div><div class="say"><b>Look for</b><p>Teams that hunt for the last tenth of a second. <span class="nb">Version 3</span> takes between 21.8 and <span class="nb">22.1 s</span> on Hard when only the word changes. A smaller difference says nothing about the next road.</p></div><h3><span>Keep it or not</span> <span class="min">7 minutes</span></h3><p>Teams fill in the last two columns of <span class="nb">task 6</span> and choose their best version for the job.</p>
+    </section>
+    <section id="p-day-8-a-road-that-nobody-has-seen" aria-labelledby="p-day-8-a-road-that-nobody-has-seen-h">
+      <h3 id="p-day-8-a-road-that-nobody-has-seen-h">Day 8: A road that nobody has seen <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has tried its best version on a new road and repaired one thing. You sign <span class="nb">tasks 7</span> <span class="nb">and 8.</span></p><h3><span>Choose first</span> <span class="min">6 minutes</span></h3><p>Nobody knows the new word yet. Each team writes down its best version and what it expects in <span class="nb">task 8,</span> and opens the link of that version.</p><h3><span>The new word</span> <span class="min">12 minutes</span></h3><p>Write your secret word on the board. Teams type it in the place of their own word, press Enter, and run all three roads.</p><div class="say"><b>Expect</b><p>Some cars that never left their own road leave this one. <span class="nb">Version 3</span> with R2 at 0.5 stayed on the hard road of 20 words out of 64. With R2 at 0.4 it stayed on <span class="nb">all 64.</span></p></div><h3><span>What went wrong?</span> <span class="min">8 minutes</span></h3><div class="say loud"><b>Ask</b><p>It is the same program. Why does it fail here?</p></div><div class="say"><b>Expect</b><p>This road has other bends. The program was changed until it fit one road.</p></div><div class="say loud"><b>Say</b><p>A test on the road you practiced on says little about the next road.</p></div><h3><span>One repair</span> <span class="min">17 minutes</span></h3><p>Each team builds one more version with one change. It runs on both words. Otherwise nobody knows what the repair costs at home. Go around and sign <span class="nb">tasks 7</span> <span class="nb">and 8.</span></p>
+    </section>
+    <section id="p-day-9-lines-and-reasons" aria-labelledby="p-day-9-lines-and-reasons-h">
+      <h3 id="p-day-9-lines-and-reasons-h">Day 9: Lines and reasons <span class="min">45 minutes</span></h3>
+      <p>At the end of this day <span class="nb">task 9</span> is done: four lines, and under each what changed and why.</p><h3><span>One line together</span> <span class="min">8 minutes</span></h3><p>Show <span class="nb">slide 11.</span> The class writes one sentence for each of the two lines.</p><div class="say loud"><b>Say</b><p>A good sentence has three things in it: a place or a number, what the car did there, and a reason.</p></div><div class="say"><b>Expect</b><p>“At <span class="nb">21.4 m</span> the car leaves the road on the left, because it still pointed left when it crossed the middle.”</p></div><h3><span>Four lines</span> <span class="min">15 minutes</span></h3><p>Teams open the link of their first version, run it on Hard, and then change it into the next one, up to four. The page shows the four lines under each other until it is loaded again. Teams draw each line into <span class="nb">task 9.</span> A screenshot, printed and pasted in, does as well.</p><h3><span>Four reasons</span> <span class="min">14 minutes</span></h3><p>Under each line the team writes what changed, what the line shows, and why.</p><div class="say"><b>Look for</b><p><span class="nb">“Version 5</span> is worse.” Ask where on the road, and what the car did there.</p></div><h3><span>Another team reads</span> <span class="min">6 minutes</span></h3><p>Two teams trade packets. Each scores the lines of the other one with the rubric, in pencil, and names one thing that is missing.</p>
+    </section>
+    <section id="p-day-10-show-and-decide" aria-labelledby="p-day-10-show-and-decide-h">
+      <h3 id="p-day-10-show-and-decide-h">Day 10: Show and decide <span class="min">45 minutes</span></h3>
+      <p>At the end of this day each team has shown its work, and each student has written <span class="nb">task 10</span> alone.</p><h3><span>Get ready</span> <span class="min">5 minutes</span></h3><p>Teams plan three minutes: the job, one change and what it did, what the new road showed, and what their version still does badly.</p><h3><span>Show it</span> <span class="min">24 minutes</span></h3><p>Three minutes for each team and one question from the class. With six teams this takes <span class="nb">24 minutes.</span> The car drives on the screen while the team talks.</p><div class="say loud"><b>Ask</b><p>Which run changed your mind?</p></div><div class="say"><b>Look for</b><p>Teams that show only their best run. Ask for the version that failed and what they learned from it.</p></div><h3><span>Write it down</span> <span class="min">10 minutes</span></h3><p>Show <span class="nb">slide 12.</span> Each student writes <span class="nb">task 10</span> alone. Collect the packets and score them with the rubric.</p><h3><span>Back to the guess</span> <span class="min">4 minutes</span></h3><div class="say loud"><b>Ask</b><p>On <span class="nb">Day 1</span> you guessed how many lines longer your program would be. Count them.</p></div><div class="say"><b>Expect</b><p>Two for the change, and one to three more for a start or a speed of its own.</p></div><div class="say loud"><b>Say</b><p>Two lines were enough, because they tell the program something that it didn’t know.</p></div><div class="say loud"><b>Ask</b><p>What does our program get as a number that a real car has to find out?</p></div><div class="say"><b>Expect</b><p>Where the middle of the road is. Cars with lane centering look for it with cameras and other sensors, and the person at the wheel has to watch all the time and be ready to take over (IIHS 2022).</p></div>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Five days still make a project. <span class="nb">Days 1</span> to 4 stay as they are. On the fifth day teams run the first table of <span class="nb">task 5,</span> build one version of their own, try it on your secret word, and write <span class="nb">task 10</span> with it. Score <span class="nb">lines 1,</span> 3 and 5 of the rubric, <span class="nb">24 points.</span> With eight days, end after <span class="nb">Day 8.</span> <span class="nb">Tasks 9</span> and 10 are homework then, and there are no talks.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The gain is too weak, so it swings.” A stronger gain swings more often. Send them back to the lines of <span class="nb">Day 2.</span></li><li>“The bends push the car off.” The first swing comes before the first bend. Ask what the car does on the first <span class="nb">3 meters,</span> which are straight.</li><li>“The change is the angle of the car.” It is the difference of two offsets. It grows with the angle and with the speed.</li><li>“More R2 is faster.” On Easy it is. On Hard R2 at 0.5 takes <span class="nb">19.0 s</span> and R2 at 0.8 takes <span class="nb">21.4 s,</span> because the grass costs more than the speed gains.</li><li>“Ours is better, look at the time.” On which word? Two times compare only on the same road.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English get five words on the wall with a small drawing of the road: offset, change, gain, middle, edge. They say a sentence to a partner before they write it. Sentence starters: “When the car crosses the middle, it points ___.” “We changed ___, because ___.” “At ___ meters the line shows ___.” In many countries people write 0,5. C# wants a point there.</p><p>Students with an IEP or a 504 plan can start <span class="nb">Day 4</span> from a program with one empty line. This <a href="https://hidmaestro.org/education/labs/code/#do=road&amp;p=1TY7BSsQwFEX3gf7DZVZpbUsVB4SS2QzuXIgKrp-T1zS0k5Q0Ogvx3yXpCG7vO_e8-0UBC2koOL7gmbQs-0Jo__kxMwxZB4Wu3dfQdF6g8FBjpjWmtC9EIRbS7etIEzvcKMg1Bu9MjQvTVEIdCvFdCAC4Gv0wQGGjUOEODW6zJzFXsR-GfguyPNrTJJs8pcr9ZttS4TSSM1yjK__xb8Eaw2GVXY2uvU-nn_zh6N3qZ27fg438ZB3L3aOLHMBOr4gjYwneBDq3u1T6w1-YdKZT-As">link</a> opens it. <span class="nb">Line 2</span> and <span class="nb">line 9</span> are ready, and <code>double change = off - last;</code> is missing in <span class="nb">line 7:</span></p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 7"><code><span>var pad = new Pad();
+</span><span>double gain = 0.5, damp = 8, last = 0;
+</span><span>
+</span><span>pad.Shaken += (strong, weak) =&gt;
+</span><span>{
+</span><span>    double off = strong * 2 - 1;
+</span><mark>
+</mark><span>    last = off;
+</span><span>    pad.Stick(-gain * off - damp * change, 0);
+</span><span>    pad.Triggers(0, 0.4);
+</span><span>};
+</span><span>
+</span><span>Console.WriteLine("Enter ends the program.");
+</span><span>Console.ReadLine();
+</span></code></pre><p>They can paste pictures in place of the drawings in <span class="nb">task 9,</span> say their reasons and have a partner write them, and hand in <span class="nb">tasks 3,</span> 6, 9 and 10 in place of all ten. The other tasks are done together with the team.</p><p>The lab works with the keyboard alone and with one hand. In the program, Escape and then Tab goes on to the next button. Who can’t drive by hand on <span class="nb">Day 3</span> watches the stick of a partner. After each run a sentence and a table say what happened, and a screen reader reads both, so nobody has to see the road. The Light button at the top gives dark type on a light ground.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>The first two are changes to <span class="nb">version 3,</span> which takes <span class="nb">22.0 s</span> on the hard road of the class. The third is a question.</p><ul><li>A table of speeds. The car is fast when the stick is near the middle and slow when it is turned far. What belongs into the table? With these four speeds the car takes <span class="nb">18.5 s</span> and stays on the road. The table goes under <span class="nb">line 2:</span></li></ul><pre class="code" tabindex="0" role="region" aria-label="Code"><code><span>double[] speed = { 0.7, 0.4, 0.4, 0.3 };
+</span></code></pre><p>These four lines take the place of the two that move the stick and R2:</p><pre class="code num" tabindex="0" role="region" aria-label="Code"><code><span>    double turn = -gain * off - damp * change;
+</span><span>    pad.Stick(turn, 0);
+</span><span>    int row = Math.Min(3, (int)(4 * Math.Abs(turn)));
+</span><span>    pad.Triggers(0, speed[row]);
+</span></code></pre><ul><li>A program that finds its own damp while it drives. Start with <code>damp = 0</code> and put one line above <span class="nb">line 8.</span> Each time the car crosses the middle quickly, the damp grows by 1:</li></ul><pre class="code" tabindex="0" role="region" aria-label="Code"><code><span>    if (off * last &lt; 0 &amp;&amp; Math.Abs(change) &gt; 0.02) damp++;
+</span></code></pre><p>It ends with a damp of 3 on Easy, 6 on Middle and 14 on Hard. Why does the hard road need more? It has more bends, and each one starts a new swing.</p><ul><li>In the last bend of the easy road <span class="nb">version 3</span> stays on the outside until the bend ends, by up to 0.08. Why? The stick has to stay turned in a bend, and the program turns it only when there is an offset. Twice the gain needs half the offset. With a gain of 3 it is 0.04 at most.</li></ul>
+    </section>
+    <section id="p-college-version" aria-labelledby="p-college-version-h">
+      <h3 id="p-college-version-h">College version</h3>
+      <p>Two weeks with three meetings of <span class="nb">50 minutes</span> each are enough.</p><div class="scroll"><table style="--n:3"><thead><tr><th scope="col">Meeting</th><th scope="col">In class</th><th scope="col">Until the next one</th></tr></thead><tbody><tr><td>1</td><td><span class="nb">Day 1</span></td><td><span class="nb">task 2</span></td></tr><tr><td>2</td><td><span class="nb">Day 3,</span> and the first table of <span class="nb">task 4</span></td><td><span class="nb">versions 2</span> and 3, the rest of <span class="nb">task 4</span></td></tr><tr><td>3</td><td>the step response and the rule below, and the four runs of <span class="nb">Day 5</span></td><td><span class="nb">tasks 5</span> <span class="nb">and 6</span></td></tr><tr><td>4</td><td><span class="nb">Day 6</span></td><td>more versions, <span class="nb">task 7</span></td></tr><tr><td>5</td><td><span class="nb">Day 8</span></td><td><span class="nb">task 9</span></td></tr><tr><td>6</td><td><span class="nb">Day 10</span></td><td>the report</td></tr></tbody></table></div><p><strong>A step response.</strong> The first <span class="nb">3 meters</span> of every road are straight, so the start is a step from 0.40 to 0. Put this line under <span class="nb">line 8:</span></p><pre class="code" tabindex="0" role="region" aria-label="Code"><code><span>    Console.WriteLine($"{pad.Time:F2} {off:F2}");
+</span></code></pre><p>It prints the time and the offset of every message. Students plot the first <span class="nb">2.6 seconds</span> and read two numbers. The overshoot is how far the car goes past the middle, in percent of the step. The settling time is when the offset stays within <span class="nb">5 percent</span> of the step, which is 0.02 here.</p><div class="scroll wide" tabindex="0" role="region" aria-label="Table"><table style="--n:4"><thead><tr><th scope="col"></th><th scope="col">Farthest left</th><th scope="col">Overshoot</th><th scope="col">Settling time</th></tr></thead><tbody><tr><td><span class="nb">Version 2,</span> gain 0.5</td><td>−0.01</td><td>2.5%</td><td><span class="nb">2.00 s</span></td></tr><tr><td><span class="nb">Version 3,</span> gain 1.5</td><td>−0.12</td><td>30%</td><td><span class="nb">2.20 s</span></td></tr></tbody></table></div><p><span class="nb">Version 2</span> looks better here, and in the bends of Hard it is worse, with 0.29 off the middle against 0.16. One test never shows it all. Which damp gives <span class="nb">version 3</span> the small overshoot of <span class="nb">version 2?</span> It is 16, and the car settles after <span class="nb">1.45 s.</span></p><p><strong>The rule in one line.</strong> The program measures <span class="nb">20 times</span> a second, so T is <span class="nb">0.05 s.</span> With the offset e, the gain K and the damp D, message n gets the answer</p><p class="formula"><img class="eq" src="media/formula-2-dark.svg" width="250" height="26" alt="u sub n equals negative K e sub n minus D (e sub n minus e sub n minus 1)"></p><p>Take K out, and the bracket is the offset that the car will have after D · T / K seconds if it goes on like this. For <span class="nb">version 3</span> that is 8 · 0.05 / <span class="nb">1.5 = 0.27 s.</span> The program steers for the place where the car will be. What if the page sent only 10 messages a second? Each change would be about twice as large, so a damp of 4 does the same. We ran it that way, and the numbers of <span class="nb">version 3</span> came out again.</p><p><strong>A report of two pages.</strong> The task and its limits, the rule in one line, the table of runs, one graph for each version, both step responses, and what the program can’t do.</p>
+    </section>
+    <section id="p-on-a-windows-pc" aria-labelledby="p-on-a-windows-pc-h">
+      <h3 id="p-on-a-windows-pc-h">On a Windows PC</h3>
+      <p>The same text runs on a PC with HIDMaestro. There the program makes a controller that Windows and games see as a DualShock 4. The lab in the browser shakes it, and its stick steers the car with nobody near it.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>dotnet run C14-road.cs</b>
+</span><span>Your controller is ready.
+</span><span>Enter ends the program.
+</span></code></pre><p>On a Windows 11 laptop the start program took 23.5, 24.6 and <span class="nb">24.5 seconds</span> in three runs on Easy and left the road 3 to <span class="nb">5 times.</span> In the lab it is <span class="nb">23.1 seconds</span> and twice, every time. <span class="nb">Version 3</span> took <span class="nb">21.2 seconds</span> in both of its runs, with 0.03 off the middle, just as in the lab. Late answers can explain that. We let one answer in 20 come a message late on the lab’s road. The start program then took 23.7 to <span class="nb">24.5 seconds,</span> and <span class="nb">version 3</span> still took 21.2. So run each version three times on a PC, and write down all three.</p><p>This needs the starter folder, the .NET SDK and an administrator’s yes. The <a href="https://hidmaestro.org/education/setup/">setup page</a> has the steps, for you and for your IT department.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 16-19, 300 minutes, about 170 of them on a screen. Counts as Engineering or computer science.</p>
+    <p class="ls-gets"><a href="C14-autopilot-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C14-autopilot-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>Your child repairs a program that steers a small car and makes it better in steps. Plan five sittings of an hour over two weeks. The lesson “Too Little, Too Much” helps, but it isn’t needed.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer or tablet with a browser. No game controller.</li><li>The project packet, printed once, for your child, and the answer key for you.</li><li>A document where your child keeps the links. The lab keeps nothing.</li></ul>
+    </section>
+    <section id="h-sitting-1-it-wobbles" aria-labelledby="h-sitting-1-it-wobbles-h">
+      <h3 id="h-sitting-1-it-wobbles-h">Sitting 1: It wobbles <span class="min">60 minutes</span></h3>
+      <p>Where the packet speaks of a team, your child is all of it, and you are the other team. Open the lab together and don’t press Run yet.</p><div class="say loud"><b>Ask</b><p>The program always steers back to the middle. Will the car stay on the road?</p></div><div class="say"><b>Expect</b><p>Probably yes. It leaves the road twice.</p></div><div class="say loud"><b>Ask</b><p>At the end your program has to stay on three roads, and this is the easiest one. How many lines longer will it be?</p></div><div class="say"><b>Expect</b><p>Perhaps 20 or more. Write the guess down. It comes back in <span class="nb">sitting 5.</span></p></div><p>Your child does <span class="nb">tasks 1</span> and 2. <span class="nb">Task 2</span> has eight short runs. No gain keeps the car on the road called Middle, so nobody can win the bet.</p>
+    </section>
+    <section id="h-sitting-2-why-and-the-repair" aria-labelledby="h-sitting-2-why-and-the-repair-h">
+      <h3 id="h-sitting-2-why-and-the-repair-h">Sitting 2: Why, and the repair <span class="min">60 minutes</span></h3>
+      <p>Drive by hand first, both of you. Drag the left stick on the page, and the car starts. Ask when your child steers back. It is before the middle, and the program does it after the middle. Then your child does <span class="nb">task 3.</span></p><div class="say loud"><b>Ask</b><p>The car is in the middle, and the stick is almost at 0. Why does the car go on to the left?</p></div><div class="say"><b>Expect</b><p>It points to the left there, and it goes where it points. That is the whole idea of the project.</p></div><p>In <span class="nb">task 4</span> the program gets two more lines. With them it should take <span class="nb">21.3 s</span> on Easy and stay on the road. If the numbers are others, the key has a table that says which line to look at.</p>
+    </section>
+    <section id="h-sitting-3-a-job-and-a-plan" aria-labelledby="h-sitting-3-a-job-and-a-plan-h">
+      <h3 id="h-sitting-3-a-job-and-a-plan-h">Sitting 3: A job and a plan <span class="min">60 minutes</span></h3>
+      <p>Your child bets on one of four speeds in <span class="nb">task 5</span> and runs all four. R2 at 0.5 takes the least time, and the car leaves the road twice. More speed than that costs time, because the grass is slow. Then your child picks a job and plans <span class="nb">versions 4</span> to 6 in <span class="nb">task 6.</span> You ask about each one: “What is the one change? How will you know that it helped?”</p>
+    </section>
+    <section id="h-sitting-4-versions-and-a-new-road" aria-labelledby="h-sitting-4-versions-and-a-new-road-h">
+      <h3 id="h-sitting-4-versions-and-a-new-road-h">Sitting 4: Versions and a new road <span class="min">60 minutes</span></h3>
+      <p>Your child chooses a word for its own roads, runs the versions and fills in <span class="nb">task 7.</span> Then you think of a new word, and you say it only when the best version is written down in <span class="nb">task 8.</span> The car may leave the new road. That is what the test is for. One repair follows, and it runs on both words.</p><p>Your child can stop here and write <span class="nb">task 10.</span> Without <span class="nb">task 9</span> it is still a finished piece of work.</p>
+    </section>
+    <section id="h-sitting-5-lines-and-a-decision" aria-labelledby="h-sitting-5-lines-and-a-decision-h">
+      <h3 id="h-sitting-5-lines-and-a-decision-h">Sitting 5: Lines and a decision <span class="min">60 minutes</span></h3>
+      <p>Your child draws four lines in <span class="nb">task 9</span> with a reason under each, writes <span class="nb">task 10,</span> and shows the work to somebody in three minutes. Then go back to the guess of sitting 1. Two more lines were enough to stay on all three roads. Score the packet together with the rubric. The key has a finished example with 34 of <span class="nb">40 points</span> and the reasons.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 14 or 15: Sittings 1 and 2, then the four speeds of sitting 3. Skip the tables of <span class="nb">task 4</span> and build <span class="nb">version 2</span> from the key.</li><li>First college year: Add the step response from “College version” in the project plan.</li><li>Two children: Each has a job of their own. They choose the new word for each other.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Your child explained why a control program swings, repaired it with a second term, planned and tested at least six versions one change at a time, and defended a choice with data from a road that was new to it. Keep the packet, the links and a picture of the four lines.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Next Generation Science Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>Standards for Technological and Engineering Literacy</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>AP® Computer Science Principles</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>ABET CAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>ABET EAC student outcomes</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>CS2023 (ACM, IEEE-CS, AAAI)</span></label>
+      <label><input type="radio" name="fw" id="fw9"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw10"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw11"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw12"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw13"><span>IT Skill Standards 2020 and Beyond</span></label>
+      <label><input type="radio" name="fw" id="fw14"><span>National Career Clusters Framework</span></label>
+      <label><input type="radio" name="fw" id="fw15"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]),.ls-tables:has(#fw9:checked) [data-fw]:not([data-fw="9"]),.ls-tables:has(#fw10:checked) [data-fw]:not([data-fw="10"]),.ls-tables:has(#fw11:checked) [data-fw]:not([data-fw="11"]),.ls-tables:has(#fw12:checked) [data-fw]:not([data-fw="12"]),.ls-tables:has(#fw13:checked) [data-fw]:not([data-fw="13"]),.ls-tables:has(#fw14:checked) [data-fw]:not([data-fw="14"]),.ls-tables:has(#fw15:checked) [data-fw]:not([data-fw="15"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Next Generation Science Standards*</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-2-engineering-design"><span class="nb">HS-ETS1-2</span></a></td><td role="cell">Split a hard real problem into smaller ones that engineering can solve, and design the answer</td><td role="cell">Part</td><td role="cell">Teams split the job into steering, speed and start and work on one of them in each version (task 6), for a car on a simulated road.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-3-engineering-design"><span class="nb">HS-ETS1-3</span></a></td><td role="cell">Judge a solution to a hard real problem by ranked goals and trade-offs, such as cost, safety, reliability, looks and effects on society</td><td role="cell">Part</td><td role="cell">Teams rank four goals in task 5 and judge their versions by them in tasks 7 to 10, without cost, looks or effects on society.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/pe/hs-ets1-4-engineering-design"><span class="nb">HS-ETS1-4</span></a></td><td role="cell">Try out answers to a hard real problem, with its many goals and limits, in a computer simulation</td><td role="cell">Part</td><td role="cell">Teams try each version of their autopilot in a simulation and compare time, distance from the middle and times off the road (task 7), for one car and few goals.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nextgenscience.org/sites/default/files/resource/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=10">SEP Using Mathematics and Computational Thinking <span class="nb">(9-12)</span></a></td><td role="cell">Describe and solve a science or engineering problem with algebra and functions</td><td role="cell">Full</td><td role="cell">Teams write the stick as a function of the offset and its change, calculate it for four moments in task 4, and tune its two numbers on the road.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=28"><span class="nb">3B-AP-11</span></a></td><td role="cell">Judge algorithms by whether they are right, how much work they take and how clear they are</td><td role="cell">Part</td><td role="cell">Teams compare versions by time, distance from the middle and times off the road in task 7. Clarity is one of the four goals they rank in task 5, and nobody measures it.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=29"><span class="nb">3B-AP-21</span></a></td><td role="cell">Write tests that show whether a program does what its plan asks for</td><td role="cell">Part</td><td role="cell">Teams write what a version has to do, then test it on three roads and on a new one (tasks 5 to 8). The roads are given to them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=29"><span class="nb">3B-AP-22</span></a></td><td role="cell">Add something new to a program and say what else the change can do</td><td role="cell">Part</td><td role="cell">Teams add a part that answers the change of the offset, and write what each later change gained and what it cost on other roads (tasks 4, 6 and 8), for one small program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=44"><span class="nb">HS-ALG-PS-03</span></a></td><td role="cell">Judge algorithms by how correct, how fast and how readable they are, with tests or measurements</td><td role="cell">Part</td><td role="cell">Teams judge their versions by time, distance from the middle and times off the road in task 7. Clarity is a goal that they rank in task 5 and don’t measure.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=67"><span class="nb">HS-PRO-TR-20</span></a></td><td role="cell">Improve technology with test results and comments from users</td><td role="cell">Part</td><td role="cell">Teams improve an autopilot with the numbers of its runs, and another team reads the plan and the reasons and asks. Nobody uses the car as a customer would.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=142"><span class="nb">S1-GMD-DD-04</span></a></td><td role="cell">Improve the rules that steer a character or another part of a game</td><td role="cell">Full</td><td role="cell">Teams change the rule that steers a car: they add the change of the offset in task 4, plan more changes in task 6 and measure in task 7 what each one does.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=151"><span class="nb">S2-PHY-IO-02</span></a></td><td role="cell">Design a loop that senses, compares and corrects until it does what it should</td><td role="cell">Part</td><td role="cell">Teams build a loop that keeps a simulated car on a road and choose in task 5 what matters more, speed or distance from the middle. A page stands in for the sensor.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=157"><span class="nb">S2-SWD-DD-03</span></a></td><td role="cell">Build a project in rounds and write down what changed in each one and why</td><td role="cell">Full</td><td role="cell">Teams build an autopilot in at least six versions and write into task 6 what changed in each one, why, what they expected and what happened.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.4.c</a></td><td role="cell">Build a trial version, test it and improve it in rounds</td><td role="cell">Full</td><td role="cell">Teams build an autopilot, test it on three roads and change it, version by version (tasks 6 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.d</a></td><td role="cell">Think in steps to build and test a solution that runs by itself</td><td role="cell">Full</td><td role="cell">Teams build a program that steers and drives a car with nobody at the stick, and test it on three roads (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.7.c</a></td><td role="cell">Do a fair share in a team where people have different roles</td><td role="cell">Part</td><td role="cell">The members of a team have four jobs, from typing to asking for the one change, and pass them on each day. The packet doesn’t show who did what.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">Standards for Technological and Engineering Literacy</h3>
+      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-2V</span></a></td><td role="cell">Study what keeps a system steady, above all its feedback loop</td><td role="cell">Part</td><td role="cell">Teams find out from four moments of one swing why the car swings, and repair the feedback loop (tasks 3 and 4). The other parts of the car are not studied.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7BB</span></a></td><td role="cell">Choose and build the solution that fits a design best</td><td role="cell">Full</td><td role="cell">Teams build versions for the goals of their job, choose the best one in task 8, repair it, and defend the choice with numbers in task 10.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-7X</span></a></td><td role="cell">Write down what was traded for what on the way to a design</td><td role="cell">Part</td><td role="cell">Teams write what their first goal costs another one in task 5 and what a version gives up in task 10, for time, distance from the middle and new roads.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://assets-002.noviams.com/novi-file-uploads/iteea/standards/18193-00018_iteea_stel_2020_final_security-d1e2c729.pdf"><span class="nb">STEL-8Q</span></a></td><td role="cell">Use data to decide about a product or system</td><td role="cell">Part</td><td role="cell">Teams use the runs of their versions and four lines to decide what to change and which version should do the job (tasks 7, 9 and 10), with a small set of data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">AP® Computer Science Principles</h3>
+<p class="fine">Effective Fall 2023, in force for 2026-27</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">AAP-2.M</span></a></td><td role="cell">Invent algorithms, and combine and change those that exist</td><td role="cell">Full</td><td role="cell">Teams combine the old steering rule with the change of the offset in task 4, and then change the rules for steering, speed or start in versions of their own in task 6.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-course-and-exam-description.pdf">CSP <span class="nb">CRD-2.E</span></a></td><td role="cell">Go through planning, building and testing to make a program</td><td role="cell">Full</td><td role="cell">Teams set goals, plan versions, build them one change at a time, test each one and decide what to change next (tasks 5 to 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g7">ABET CAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2026-2027/">CAC Criterion 3 (2)</a></td><td role="cell">Build and judge a computing solution against its requirements</td><td role="cell">Part</td><td role="cell">Teams design, build and judge a program by the goals of their job (tasks 5 to 10), for one small task.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g8">ABET EAC student outcomes</h3>
+<p class="fine">2026-2027</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (2)</a></td><td role="cell">Design something that meets stated needs and weighs its wider effects</td><td role="cell">Part</td><td role="cell">Teams design a program for a job with rules and ranked goals (task 5) and improve it by measured runs. Safety, society and cost are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (5)</a></td><td role="cell">Work well in a team that plans and meets its goals</td><td role="cell">Part</td><td role="cell">Teams set goals in task 5, plan their versions in task 6 and work toward the goals for two weeks, as practice on a small scale.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/">EAC Criterion 3 (6)</a></td><td role="cell">Run experiments, read the data and draw conclusions</td><td role="cell">Part</td><td role="cell">Teams write what they expect, run their versions, read the numbers and draw a conclusion (tasks 6 to 10), on roads that are given to them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g9">CS2023 (ACM, IEEE-CS, AAAI)</h3>
+<p class="fine">2023, body of knowledge</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"><span class="nb">AI-Robotics</span> outcome 3</a></td><td role="cell">Program a robot for a simple task, by plan or by reaction</td><td role="cell">Part</td><td role="cell">Teams program a car that reads its offset and its speed and keeps itself on a road by reacting to them (tasks 4 to 7). The car is a simulated one.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g10">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.12</span></a></td><td role="cell">Solve a problem with an algorithm made of known parts and parts of one’s own</td><td role="cell">Full</td><td role="cell">Teams take the steering rule they get, add a part that answers the change of the offset in task 4, and then plan rules of their own for steering, speed or start in task 6.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.15</span></a></td><td role="cell">Build a program step by step that reacts to events</td><td role="cell">Full</td><td role="cell">Teams build a program version by version that steers a car each time the page sends a message (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12.AP.20</span></a></td><td role="cell">Test a program in rounds and make it faster, more reliable and easier for everybody to use</td><td role="cell">Part</td><td role="cell">Teams refine a steering program by time, distance from the middle and times off the road (tasks 6 to 8), which is speed and reliability. Access is left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">9-12S.AP.23</span></a></td><td role="cell">Add a function to a program that exists and say what else changes because of it</td><td role="cell">Part</td><td role="cell">Teams add a part that answers the change of the offset, and write what each later change gained and what it cost on other roads (tasks 4, 6 and 8), for one small program.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g11">Florida: Computer Science</h3>
+<p class="fine">Florida&#39;s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119873">SC.912.CC.1.4</a></td><td role="cell">Make a digital product as a team and improve it in rounds</td><td role="cell">Part</td><td role="cell">Teams build an autopilot together, read what its runs show and change it, version by version (tasks 6 to 9), without a written look back at how they worked.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119952">SC.912.PE.3.4</a></td><td role="cell">Judge algorithms by speed, by right results and by how clear they are</td><td role="cell">Part</td><td role="cell">Teams compare versions by time, distance from the middle and times off the road in task 7. Clarity is one of the four goals they rank in task 5, and nobody measures it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g12">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.8</span></a></td><td role="cell">Write a program in which loops and conditions serve a purpose</td><td role="cell">Part</td><td role="cell">Teams build a program that keeps a car on a road. A condition comes in when a version gets a start of its own, and messages from the page take the place of loops.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">9-12.CT.9</span></a></td><td role="cell">Test a program with many cases, the likely mistakes of users among them</td><td role="cell">Part</td><td role="cell">Teams test each version on three roads and the best one on a road nobody has seen, and repair what fails (tasks 7 and 8). Likely mistakes of users are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="11">
+      <h3 id="g13">New York: P-12 Science</h3>
+<p class="fine">2016, in force in 2026-27</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/p-12-science-learning-standards.pdf"><span class="nb">HS-ETS1-4</span></a></td><td role="cell">Try out solutions to a hard problem in a simulation and compare what they do</td><td role="cell">Part</td><td role="cell">Teams try each version of their autopilot in a simulation and compare time, distance from the middle and times off the road (task 7), for one car and few goals.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g14">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g14">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=42">§127.171(d)(21)(O)</a></td><td role="cell">Understand how an algorithm makes decisions</td><td role="cell">Full</td><td role="cell">Teams calculate what a program decides at four moments of a drive, and explain why the first rule comes too late and the second one doesn’t (tasks 3 and 4).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=51">§127.403(d)(5)(C)</a></td><td role="cell">Solve an engineering problem with a program that has sequences, functions, loops, conditions and events</td><td role="cell">Part</td><td role="cell">Teams build a text-based program that keeps a car on a road with a sequence for each event, and with a condition if they plan one. It has no loop and no function of its own.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(8)(I)</a></td><td role="cell">Build a first version, test it against what was asked and improve it</td><td role="cell">Full</td><td role="cell">Teams write rules and goals with numbers in task 5, build versions of an autopilot, test them against these goals and refine them (tasks 6 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=69">§127.696(d)(10)(C)</a></td><td role="cell">Give raw sensor numbers clear names and functions in a program</td><td role="cell">Part</td><td role="cell">Teams turn the strengths of two motors into an offset and a speed in task 1 and steer by variables such as off and change. A page stands in for the sensor.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=20">§127.396(d)(5)(C)</a></td><td role="cell">Build control loops that feed a measurement back</td><td role="cell">Full</td><td role="cell">Teams build a program that hears 20 times a second how far a car is off the middle and steers against it (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=21">§127.396(d)(7)(G)</a></td><td role="cell">Write algorithms that use sensor values to correct what a machine does</td><td role="cell">Part</td><td role="cell">Teams write the rule that turns the offset and its change into a turn of the stick (task 4), with values that a page sends in place of a sensor.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=21">§127.396(d)(9)(C)</a></td><td role="cell">Test by a fixed plan and repeat the work to make a product better</td><td role="cell">Full</td><td role="cell">Teams test every version on the same three roads, write down each run in task 7, and plan the next version with the results in task 6.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=27">§127.397(d)(13)(B)</a></td><td role="cell">Write the program that runs a control system</td><td role="cell">Full</td><td role="cell">Teams start from a short control program that fails, add the parts that it lacks, and set the speed by rules of their own (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127i.pdf#page=65">§127.406(d)(11)(C)</a></td><td role="cell">Put the results of tests into tables and graphs and analyze them</td><td role="cell">Full</td><td role="cell">Teams put the runs of all versions into a table in task 7, and write under four lines in task 9 what changed and why.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g15">California: C-ID, courses that transfer</h3>
+<p class="fine">final course descriptors, as the C-ID site lists them in December 2026</p>      <table role="table" aria-labelledby="g15">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/415">ENGR 110 objective 6</a></td><td role="cell">Work through a problem the way engineers design</td><td role="cell">Part</td><td role="cell">Teams go from goals to a plan, to runs and to a repair (tasks 5 to 8), for a problem that is given to them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/415">ENGR 110 objective 7</a></td><td role="cell">Show that you can work in an engineering team</td><td role="cell">Part</td><td role="cell">Teams share the work on one autopilot for two weeks and show it together on the last day, as practice on a small scale.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://data-c-idsystem.org/descriptors/final/show/420">ENGR 220 objective 3</a></td><td role="cell">Use numerical methods and simulation on engineering problems</td><td role="cell">Part</td><td role="cell">Teams tune two numbers of a program in a simulation. In the college version they read overshoot and settling time from printed values, in C# in place of MATLAB.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="9">
+      <h3 id="g16">California: career and technical education</h3>
+<p class="fine">2013, in force in 2026-27</p>      <table role="table" aria-labelledby="g16">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/enginearchit.pdf">EA B6.7</a></td><td role="cell">Test a prototype and redesign it with the results</td><td role="cell">Part</td><td role="cell">Teams change their program after the runs of the version before it and give a reason each time (task 6). The prototype is a program and no built thing.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/enginearchit.pdf">EA B8.3</a></td><td role="cell">Test a simulated system, collect data, find what depends on what and show it</td><td role="cell">Full</td><td role="cell">Teams test their program on a simulated road, find out in task 5 how the time depends on R2, collect all runs in task 7 and show four lines in task 9.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/enginearchit.pdf">EA B8.4</a></td><td role="cell">Write a program that controls something</td><td role="cell">Full</td><td role="cell">Teams program the steering and the speed of a simulated car so that it follows a road by itself (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/ci/ct/sf/documents/infocomtech.pdf">ICT D7.0</a></td><td role="cell">Write the code of a game or simulation, with conditions, timing and scores</td><td role="cell">Part</td><td role="cell">Teams program a simulated car with code that runs on each message, and with a condition when a version gets a start of its own. Scores and memory are left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g17">Florida: career and technical education</h3>
+      <table role="table" aria-labelledby="g17">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61369">CTE-IT.912.8208330.2.5</a></td><td role="cell">Judge a program by what its tests show</td><td role="cell">Full</td><td role="cell">Teams compare the runs of each version with what they expected, and decide whether they keep it (tasks 6 and 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61387">CTE-IT.912.8208330.4.4</a></td><td role="cell">Write programs for games and simulations in a language such as C#</td><td role="cell">Full</td><td role="cell">Teams build versions of a C# program that steers a car along a road in a simulation (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61381">CTE-IT.912.8208330.4.10</a></td><td role="cell">Write code as one member of a team</td><td role="cell">Full</td><td role="cell">Teams plan, write and test one program together over two weeks (tasks 5 to 9), and the one who types changes each day.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61382">CTE-IT.912.8208330.4.11</a></td><td role="cell">Write programs that react when something happens</td><td role="cell">Full</td><td role="cell">Teams build versions of a program that acts each time the page sends a message: it finds the offset and its change and moves the stick (tasks 4 to 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61510">CTE-IT.912.8208400.10.6</a></td><td role="cell">Write down what the tests of a project measured</td><td role="cell">Full</td><td role="cell">Teams write down time, distance from the middle and times off the road for every run of every version (task 7).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/97153">CTE-TECED.912.8600520.8.7</a></td><td role="cell">Plan and build a control system for a given task and its limits</td><td role="cell">Full</td><td role="cell">Teams plan and build a program that controls a car for a job with rules and goals (tasks 5 to 8).</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/100300">CTE-TECED.912.9410120.6.8</a></td><td role="cell">Write code that corrects a machine from what its sensors say</td><td role="cell">Part</td><td role="cell">Teams build a program that steers a car against its offset and the change of it (task 4), with values that a page sends in place of a sensor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="10">
+      <h3 id="g18">Florida: college career programs</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g18">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://flrules.org/gateway/readRefFile.asp?refId=19541&amp;filename=Information%20Technology%202026-27-clean.pdf">AS 1511020101, 10.03</a></td><td role="cell">Find what could be better in a program</td><td role="cell">Part</td><td role="cell">Teams find the weak spot of a version in its line and its numbers and plan the next change (tasks 6, 9 and 10), for one small program.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://flrules.org/gateway/readRefFile.asp?refId=19541&amp;filename=Information%20Technology%202026-27-clean.pdf">AS 1550041100, 12.01</a></td><td role="cell">Change the rules by which a game character reacts</td><td role="cell">Part</td><td role="cell">Teams change, version by version, how a car answers its offset and its speed (tasks 4 and 6), for a single car.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/58270">CTE-IT.3031.DIG0075.4.11</a></td><td role="cell">Write programs that react when something happens</td><td role="cell">Full</td><td role="cell">Teams build versions of a program that acts each time the page sends a message: it finds the offset and its change and moves the stick (tasks 4 to 7).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="13">
+      <h3 id="g19">IT Skill Standards 2020 and Beyond</h3>
+<p class="fine">Software Development job cluster, updated in 2023</p>      <table role="table" aria-labelledby="g19">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://atecentral.net/downloads/37385/Cluster%20packet%20-%20Software%20Development.pdf">Task <span class="nb">T-30</span></a></td><td role="cell">Improve a program that exists already</td><td role="cell">Part</td><td role="cell">Teams get a short program that swings, repair it in task 4 and make it better version by version in task 6. New hardware is left out.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="14">
+      <h3 id="g20">National Career Clusters Framework</h3>
+<p class="fine">modernized framework, October 2024</p>      <table role="table" aria-labelledby="g20">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/10/Career-Ready-Practices.pdf">Career Ready Practice: Think critically</a></td><td role="cell">Understand a problem, plan a way to solve it and learn from each try</td><td role="cell">Part</td><td role="cell">Teams find out why a car leaves the road, plan a repair and learn from each run (tasks 3 to 8), with a problem that is given to them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://careertech.org/wp-content/uploads/2024/11/Guidebook_-National-Career-Clusters-Framework-1.pdf">Advanced Manufacturing: Robotics</a></td><td role="cell">Field of work: programming robots and keeping them running</td><td role="cell">Part</td><td role="cell">Teams program a simulated car that keeps itself on a road, without hardware or a production line.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g21">Texas: Academic Course Guide Manual</h3>
+<p class="fine">Lower-Division Academic Course Guide Manual, Spring 2021, the newest edition the state links to in December 2026</p>      <table role="table" aria-labelledby="g21">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">COSC 1336 outcome 6</a></td><td role="cell">Plan, write, test and document a program that does what was asked</td><td role="cell">Part</td><td role="cell">Teams plan, change and test a program, and write down each version with its reason and its runs (tasks 6 and 7). Notes inside the code are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">ENGR 2304 outcome 5</a></td><td role="cell">Write programs that solve engineering problems and simulate them</td><td role="cell">Part</td><td role="cell">Teams build a program that steers a simulated car and tune it with measured runs, in C#. The simulation itself is given to them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://reportcenter.highered.texas.gov/training-materials/lower-division-academic-course-guide-spring-21/">ENGR 2304 outcome 6</a></td><td role="cell">Show engineering data and what follows from it in graphs</td><td role="cell">Full</td><td role="cell">Teams show the way of their car in four graphs in task 9 and write under each what changed and why.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="12">
+      <h3 id="g22">Texas: innovative courses</h3>
+<p class="fine">Approved since 2023-24, on the state&#39;s list for 2026-27</p>      <table role="table" aria-labelledby="g22">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/curriculum-and-instruction/learning-support-and-programs/innovative-courses/intro-to-c-programming-applications.pdf#page=3">N1302812(c)(5)(E)</a></td><td role="cell">Plan and write programs that run and do what they should</td><td role="cell">Full</td><td role="cell">Teams plan versions of a C# program in task 6, build them in the lab and show with their runs that the program does its job (tasks 7 and 8).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="15">
+      <h3 id="g23">Virginia: career and technical education</h3>
+      <table role="table" aria-labelledby="g23">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this project meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/digital-technology/19180/">6640 Task 49</a></td><td role="cell">Compare several ways to solve a task and pick one</td><td role="cell">Part</td><td role="cell">Teams compare the versions of a program by the goals of their job and choose one of them (tasks 8 and 10). The versions are steps of one solution.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/arts-entertainment-and-design/game-design-and-development/">8400 Task 76</a></td><td role="cell">Use a script to make things in a game act</td><td role="cell">Part</td><td role="cell">Teams use and change a script that steers a simulated car along a road, which is an action with a goal and without a score.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale. The text and pictures are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under <a href="https://opensource.org/license/mit">MIT</a>. Give credit as “PadForge Education, hidmaestro.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>Cars that keep their lane use “cameras, radar or other sensors to ‘see’ the road”, and the driver has to be ready to take over: <a href="https://www.iihs.org/news/detail/iihs-creates-safeguard-ratings-for-partial-automation">Insurance Institute for Highway Safety, January 20, 2022</a>.</li><li>The part that answers the change steers for a prediction of the error: <a href="http://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf">Åström and Murray, Feedback Systems, <span class="nb">chapter 10</span></a>. Overshoot and settling time: <a href="http://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-linsys_28Sep12.pdf"><span class="nb">chapter 5</span></a>.</li><li>The road, the car and its grip are made up for this project. Every time and every distance on these pages comes from runs in the lab. The runs on a Windows 11 laptop are from December 30, 2026, with HIDMaestro 2.4.5.</li></ul>
+    <div class="ls-notes"><p>*Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.</p><p>AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>International Technology and Engineering Educators Association. (2020). Standards for technological and engineering literacy: The role of technology and engineering in STEM education. www.iteea.org/STEL.aspx</p><p>ABET did not review these lessons.</p><p>Windows is a trademark of Microsoft.</p><p>DualShock is a trademark of Sony Interactive Entertainment.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* The looks of the stage "talk". Every class starts with talk-. */
+
+.do-talk > .word { min-height: 61px; padding-block: 8px; text-wrap: balance; }                  /* two lines, so that the button stays where it is */
+.talk { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; container: talk / inline-size; }
+
+/* The game: its screen, which is dark in both looks, two strengths and the button. */
+.talk-game { flex: none; display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line-soft); }
+.talk-field { position: relative; overflow: hidden; border-radius: 14px; background: #0a0e15; box-shadow: inset 0 0 0 1px #2a3546; color: #a9b4c4; }
+.talk-field small { position: absolute; left: 11px; top: 7px; font-size: 12.5px; line-height: 1.2; }
+.talk-hit { position: absolute; left: 0; top: 22px; width: 100%; height: calc(100% - 28px); }
+.talk-hit path { fill: rgba(255, 107, 44, .1); stroke: #8693a6; stroke-width: 1.6; stroke-linejoin: round; }
+.on > .talk-hit path { fill: #ff6b2c; stroke: #ff6b2c; }
+.talk-sign { position: absolute; inset: 21px 0 5px; display: grid; place-content: center; justify-items: center; font-size: 12.5px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.talk-sign b { color: #eef2f7; font-size: 14px; font-weight: 600; }
+.talk-sign .glyph { color: #ff8a57; }
+.talk-field:has(.talk-sign > *) > .talk-hit { visibility: hidden; }
+.lit.talk-field { background: #ff6b2c; }
+.lit.talk-field :is(small, b, span, .glyph) { color: #160a03; }
+.talk-knobs { display: grid; align-content: space-between; gap: 4px; min-width: 0; }
+.talk-knobs .slider.slim { --name: 3.5em; min-height: 31px; }
+.talk-go { min-height: 36px; font-size: 17px; }
+.talk-go:focus-visible { outline-offset: 1px; }
+
+/* The list. The boxes stand in columns under their numbers. */
+.talk-lines { --wire: 28px repeat(3, 19px) 32px 38px; --sign: 25px; --at: 13px; position: relative; flex: 1; min-height: 0; margin: 0 1px 1px; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; }
+.talk-xinput { --wire: 28px repeat(2, 19px) 38px 32px 19px; }
+.talk-lines:focus-visible { outline-offset: -3px; }
+.talk-list { list-style: none; padding: 4px 0 8px; }
+.talk-list:empty::before { content: "What happens stands here, from top to bottom."; display: block; padding: 8px 11px; color: var(--text-3); font-size: 14px; }
+.talk-row { display: grid; grid-template-columns: 42px auto minmax(0, 1fr); gap: 0 9px; padding: 0 2px 0 11px; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.talk-row b, .talk-row i { font-style: normal; font-weight: 600; }
+.talk-time { align-self: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.talk-wire { position: relative; display: grid; grid-template-columns: var(--wire); gap: 0 3px; align-items: center; }
+
+.talk-head { position: sticky; top: 0; z-index: 2; padding-block: 5px 4px; background: linear-gradient(var(--line-soft), var(--line-soft)) 11px 100% / calc(100% - 11px) 1px no-repeat var(--field); }
+.talk-head b { align-self: start; white-space: nowrap; color: var(--text-1); }
+.talk-head > .talk-code { padding: 0 0 0 9px; }
+.talk-head > .talk-wire { grid-auto-rows: 1.35em; }
+.talk-head > .talk-wire > * { justify-self: center; line-height: 1.35; }
+.talk-head > .talk-wire > b { grid-area: 1 / 1 / 2 / 4; justify-self: start; }
+.talk-head > .talk-wire > span { grid-row: 2; font: 500 11.5px var(--mono); }
+.talk-head > .talk-wire > b + span + span + span { justify-self: start; width: 23px; text-align: center; }
+.talk-head > .talk-wire > [style] { font: 600 12px var(--font); color: var(--ember-text); }
+
+/* A message. The two bytes for the motors are filled if the program got them, and have a rim if the page worked them out. */
+.talk-list > * > .talk-wire > :is(b, i) { padding: 2px 0; border-radius: 6px; background: var(--raised); color: var(--text-1); font: 600 13px/1.4 var(--mono); text-align: center; }
+.talk-list > * > .talk-wire > b { width: 23px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); }
+.talk-list .talk-wire > :empty { background: none; box-shadow: inset 0 0 0 1px var(--line); }         /* the program does not have it yet */
+.talk-list .talk-wire > :empty::before { content: "\a0"; }
+.talk-list > .talk-shake > .talk-wire > .talk-motor { background: var(--ember); color: var(--ember-ink); font-weight: 700; }
+:root[data-look="light"] .talk-motor { --ember: var(--ember-lift); }        /* dark enough for small white digits */
+.talk-list > .talk-stop > .talk-wire > .talk-motor { background: none; box-shadow: inset 0 0 0 1.5px var(--ember); }
+.talk-list > :not([data-who="code"]) > .talk-wire > .talk-motor { background: none; box-shadow: inset 0 0 0 1.5px var(--cold); color: var(--cold-text); }
+.talk-plain { grid-column: 1 / -1; color: var(--cold-text); }
+.talk-list > [data-who] > .talk-wire::after { content: ""; position: absolute; right: -9px; top: 50%; margin-top: -5px; border: 5px solid transparent; border-right-width: 0; border-left: 6px solid var(--text-3); }
+
+/* An answer runs the other way. --at leaves room for a time with four digits. */
+.talk-back > .talk-wire { min-height: 30px; }
+.talk-back > .talk-code { padding-block: 6px; }
+.talk-back .glyph { margin-left: var(--at); padding: 3px; width: var(--sign); height: var(--sign); border-radius: 50%; background: var(--ember); color: var(--ember-ink); }
+.talk-back > .talk-wire::before { content: ""; position: absolute; left: calc(var(--at) + var(--sign) + 12px); right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--ember); }
+.talk-list > .talk-back > .talk-wire::after { content: ""; position: absolute; left: calc(var(--at) + var(--sign) + 4px); right: auto; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left-width: 0; border-right: 8px solid var(--ember); }
+.talk-back > .talk-time { color: var(--ember-text); font-weight: 600; }
+
+/* The program. Its main part is a line that goes on, with dashes while it waits. A handler's run stands on it as a band, as in the editor. */
+.talk-code { position: relative; isolation: isolate; display: flex; align-items: baseline; gap: 4px; padding: 4px 2px 4px 9px; }       /* so tight that a message takes one line at 1366 px, beside two scroll bars */
+.talk-code > b { flex: none; min-width: 27px; font: 600 12.5px/1.4 var(--mono); }
+.talk-code > b:empty { display: none; }
+.talk-code > span { min-width: 0; }
+.talk-code > .talk-out { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 11.5px/1.5 var(--mono); color: var(--text-1); }
+.talk-stop > .talk-code > .talk-out { color: var(--text-2); }
+.talk-out i { font-weight: 600; letter-spacing: -2.6px; color: var(--ember-text); }
+.talk-out span { white-space: pre; }
+.talk-list .talk-code::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--text-3); }
+:is(.talk-wait, .talk-wait ~ :not(.talk-main)) > .talk-code::before { border-left-style: dashed; }
+.talk-end > .talk-code::before { bottom: 50%; }
+.talk-end ~ * > .talk-code::before, .talk-list > [data-who="screen"] > .talk-code::before { display: none; }
+.talk-ran > .talk-code::after { content: ""; position: absolute; inset: 1px 0 1px 4px; z-index: -1; border-left: 3px solid var(--ember); border-radius: 0 8px 8px 0; background: var(--ember-wash); }
+.talk-ran > .talk-code > b { color: var(--ember-text); }
+
+.talk-ring { fill: none; stroke: var(--ember); opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .talk-list > :is(.talk-shake, .talk-stop) > .talk-wire { clip-path: inset(-2px -14px -2px 0); }          /* a byte comes out of the edge, not over the time */
+    .talk-list > :is(.talk-shake, .talk-stop) > .talk-wire > * { animation: talk-go .16s calc(var(--i, 0) * 16ms) ease-out backwards; }
+    .talk-list > [data-who] > .talk-code { animation: talk-in .12s var(--lag) backwards; }
+    .talk-list > .talk-back > .talk-code, .talk-back > .talk-wire { animation: talk-in .05s var(--lag) backwards; }
+    .talk-back .glyph { animation: talk-back .24s var(--lag) ease-in backwards; }
+    .talk-back > .talk-time { animation: talk-in .05s calc(var(--lag) + .2s) backwards; }
+}
+@keyframes talk-go { from { transform: translateX(-66px); opacity: 0; } }
+@keyframes talk-back { from { transform: translateX(150px); } }
+@keyframes talk-in { from { opacity: 0; } }
+
+/* A wide stage: a large screen, or the page beside a program on the PC. */
+@container talk (min-width: 590px) {
+    .talk-game { grid-template-columns: 178px minmax(0, 1fr); gap: 18px; padding: 11px 18px 12px; }
+    .talk-field small { left: 13px; top: 9px; font-size: 14.5px; }
+    .talk-hit { top: 26px; height: calc(100% - 32px); }
+    .talk-sign { inset: 26px 0 6px; font-size: 15px; }
+    .talk-sign b { font-size: 17px; }
+    .talk-sign .glyph { width: 56px; height: 56px; }
+    .talk-knobs .slider.slim { min-height: 38px; }
+    .talk-knobs .slider.slim > label { font-size: 16.5px; }
+    .talk-go { min-height: 48px; font-size: 21px; }
+    .talk-lines { --wire: 37px repeat(3, 28px) 46px 54px; --sign: 32px; }
+    .talk-lines.talk-xinput { --wire: 37px repeat(2, 28px) 54px 46px 28px; }
+    .talk-list:empty::before { padding: 12px 18px; font-size: 16px; }
+    .talk-row { grid-template-columns: 58px auto minmax(0, 1fr); gap: 0 15px; padding-left: 18px; font-size: 15.5px; }
+    .talk-head { padding-block: 8px 7px; background-position: 18px 100%, 0 0; background-size: calc(100% - 18px) 1px, auto; }
+    .talk-head > .talk-code { padding-left: 13px; }
+    .talk-head > .talk-wire > span { font-size: 14px; }
+    .talk-head > .talk-wire > [style] { font-size: 15px; }
+    .talk-head > .talk-wire > b + span + span + span { width: 31px; }
+    .talk-list > * > .talk-wire > :is(b, i) { padding: 3px 0; border-radius: 8px; font-size: 16.5px; }
+    .talk-list > * > .talk-wire > b { width: 31px; }
+    .talk-list > [data-who]:not(.talk-back) > .talk-wire::after { right: -12px; }
+    .talk-back > .talk-wire { min-height: 38px; }
+    .talk-back > .talk-code { padding-block: 8px; }
+    .talk-code { gap: 10px; padding: 6px 8px 6px 14px; }
+    .talk-code > b { min-width: 36px; font-size: 15px; }
+    .talk-code > .talk-out { font-size: 15px; }
+    .talk-out i { letter-spacing: -1.4px; }
+}
+/* A phone, or a window of 1280 px. */
+@container talk (max-width: 435px) {
+    .talk-game { grid-template-columns: 98px minmax(0, 1fr); gap: 10px; padding: 8px 10px; }
+    .talk-knobs .slider.slim { --name: 3.1em; gap: 2px 8px; }
+    .talk-go { min-height: 44px; }
+    .talk-lines { --wire: 26px repeat(3, 17px) 30px 36px; }
+    .talk-lines.talk-xinput { --wire: 26px repeat(2, 17px) 36px 30px 17px; }
+    .talk-row { grid-template-columns: 41px auto minmax(0, 1fr); padding-left: 9px; }
+    .talk-code > .talk-out { -webkit-line-clamp: 5; }
+    .talk-head > .talk-wire > span { font-size: 11px; }
+}
+/* The smallest phones: a message goes without its time, and an answer has its time on the wire. */
+@container talk (max-width: 348px) {
+    .talk-lines { --at: 60px; }
+    .talk-row { grid-template-columns: auto minmax(0, 1fr); }
+    .talk-code > b { min-width: 22px; }
+    .talk-time, .talk-wire { grid-area: 1 / 1; }
+    :is(.talk-head, .talk-shake, .talk-stop) > .talk-time { display: none; }
+}
+
+/* The list needs the height more than the controller does. */
+@media (min-width: 960px) and (max-width: 1699px) { .code .do-talk ~ .hand { grid-template-columns: minmax(0, 190px) minmax(252px, 1fr); } }
+@media (min-width: 780px) and (max-width: 1179px) { .code .stage.do-talk { height: clamp(380px, 100dvh - var(--bar) - 3 * var(--gap) - 143px, 560px); } }
+@media (max-width: 779px) { .code .stage.do-talk { height: 500px; } }

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keep the Beat | PadForge Education</title>
+<meta name="description" content="A loop plays a drum 40 times. Does it stay on time? A free lesson for grades 6-9: plan, slides, student sheet and answer key.">
+<link rel="canonical" href="https://hidmaestro.org/education/lessons/keep-the-beat/">
+<meta name="theme-color" content="#0a0e15">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HIDMaestro">
+<meta property="og:url" content="https://hidmaestro.org/education/lessons/keep-the-beat/">
+<meta property="og:title" content="Keep the Beat">
+<meta property="og:description" content="A loop plays a drum 40 times. Does it stay on time? A free lesson for grades 6-9: plan, slides, student sheet and answer key.">
+<meta property="og:image" content="https://hidmaestro.org/education/lessons/keep-the-beat/media/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A drum machine of dark steel with four rows of eight square keys. The keys that play in one bar glow orange.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" imagesizes="(max-width: 760px) 150vw, 100vw">
+<link rel="stylesheet" href="/assets/shell.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/education/lesson.css">
+<script src="/education/lesson.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Keep the Beat",
+ "description": "A loop plays a drum 40 times. Does it stay on time?",
+ "url": "https://hidmaestro.org/education/lessons/keep-the-beat/",
+ "image": "https://hidmaestro.org/education/lessons/keep-the-beat/media/card.jpg",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "learningResourceType": "Lesson plan",
+ "educationalLevel": "Grades 6-9",
+ "about": [
+  "Computer science",
+  "Math",
+  "Music"
+ ],
+ "timeRequired": "PT50M",
+ "license": [
+  "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "https://opensource.org/license/mit"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "PadForge Education",
+  "url": "https://hidmaestro.org/education/"
+ }
+}
+</script>
+</head>
+<body class="ls">
+
+<a class="sh-skip" href="#main">Skip to the content</a>
+
+<header class="sh">
+  <div class="sh-in">
+    <a class="sh-mark" href="/" aria-label="HIDMaestro home"><img src="/assets/icon-64.png" width="28" height="28" alt="">HIDMaestro</a>
+    <nav class="sh-links" aria-label="Site">
+      <a href="/education/" aria-current="true">Education</a>
+      <a href="/docs/">Documentation</a>
+      <a href="/specs.html">Specifications</a>
+      <a href="/performance.html">Performance</a>
+      <a href="/press/">Press</a>
+      <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+    </nav>
+    <a class="sh-get" href="https://github.com/hifihedgehog/HIDMaestro/releases/latest">Download</a>
+    <details class="sh-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+      <nav aria-label="Menu">
+        <a href="/education/" aria-current="true">Education</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/specs.html">Specifications</a>
+        <a href="/performance.html">Performance</a>
+        <a href="/press/">Press</a>
+        <a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="ls-top" aria-labelledby="ls-h">
+  <div class="ls-art">
+    <picture>
+      <source type="image/avif" srcset="media/hero-900.avif 900w, media/hero-1400.avif 1400w, media/hero-2200.avif 2200w" sizes="(max-width: 760px) 150vw, 100vw">
+      <img src="media/hero.jpg" width="1400" height="788" alt="A drum machine of dark steel with four rows of eight square keys. The keys that play in one bar glow orange." fetchpriority="high" style="object-position: 50% 50%">
+    </picture>
+  </div>
+  <div class="wrap ls-head">
+    <p class="ls-crumb"><a href="/education/">PadForge Education</a></p>
+    <h1 class="t-hero" id="ls-h">Keep the Beat</h1>
+    <div class="ls-go">
+      <p class="t-lede">A loop plays a drum <span class="nb">40 times.</span> Does it stay on time?</p>
+      <p class="actions">
+        <a class="btn btn-ember" href="/education/labs/code/#do=beat">Open the lab</a>
+        <a class="btn btn-steel" href="C02-keep-the-beat.zip" download>Get everything<span class="ls-size">1.7 MB</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance">
+  <dl class="ls-facts">
+    <div><dt>Grades</dt><dd>6-9</dd></div>
+    <div><dt>Subject</dt><dd>Computer science, Math, Music</dd></div>
+    <div><dt>Time</dt><dd>50 minutes</dd></div>
+    <div class="ls-need"><dt>You need</dt><dd><ul><li>One computer, tablet or phone with a browser for every two students</li><li>The student sheet, one for each student</li><li>One device with speakers that the whole class can hear</li><li>Headphones for the last part, if you have them</li></ul></dd></div>
+  </dl>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="do-h">
+  <h2 class="ls-h2" id="do-h">What students do</h2>
+  <div class="ls-do">
+    <p>Students run a program that plays a drum <span class="nb">40 times,</span> and they measure how late each beat comes. They find out why small delays add up and repair the loop with one line. Then they turn a tempo into milliseconds, read a drum pattern that is written as text, and give the loop a drum of their own.</p>
+  </div>
+</section>
+
+<section class="wrap ls-row" aria-labelledby="files-h" id="files">
+  <h2 class="ls-h2" id="files-h">Downloads</h2>
+  <div>
+<h3 class="ls-for">For a class</h3>    <ul class="ls-files">
+    <li><p><strong>Slides</strong><span>With notes for each slide</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-slides.pptx" download aria-label="Slides, PowerPoint, 0.3 MB">PowerPoint<span>0.3 MB</span></a><a href="C02-keep-the-beat-slides.pdf" download aria-label="Slides, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Lesson plan</strong><span>What to do and what to say, minute by minute</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-lesson-plan.docx" download aria-label="Lesson plan, Word, 0.1 MB">Word<span>0.1 MB</span></a><a href="C02-keep-the-beat-lesson-plan.pdf" download aria-label="Lesson plan, PDF, 0.4 MB">PDF<span>0.4 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>One for each student</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-student-sheet.docx" download aria-label="Student sheet, Word, 44 KB">Word<span>44 KB</span></a><a href="C02-keep-the-beat-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Forms A and B</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="C02-keep-the-beat-quiz.pdf" download aria-label="Quiz, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For teachers and parents</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="C02-keep-the-beat-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+  </ul>
+
+  <h3 class="ls-for">For home</h3>
+    <ul class="ls-files">
+    <li><p><strong>Home guide</strong><span>Two pages for a parent, step by step</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C02-keep-the-beat-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p></li>
+    <li><p><strong>Student sheet</strong><span>For your child</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-student-sheet.docx" download aria-label="Student sheet, Word, 44 KB">Word<span>44 KB</span></a><a href="C02-keep-the-beat-student-sheet.pdf" download aria-label="Student sheet, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Answer keys</strong><span>For you</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-answer-keys.docx" download aria-label="Answer keys, Word, 43 KB">Word<span>43 KB</span></a><a href="C02-keep-the-beat-answer-keys.pdf" download aria-label="Answer keys, PDF, 0.3 MB">PDF<span>0.3 MB</span></a></p></li>
+    <li><p><strong>Quiz</strong><span>Form A first. Form B is for a second try or for the next child</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-quiz.docx" download aria-label="Quiz, Word, 40 KB">Word<span>40 KB</span></a><a href="C02-keep-the-beat-quiz.pdf" download aria-label="Quiz, PDF, 0.2 MB">PDF<span>0.2 MB</span></a></p></li>
+    <li><p><strong>Everything for home</strong><span>All of these files in one</span></p>
+      <p class="ls-gets"><a href="C02-keep-the-beat-home.zip" download aria-label="Everything for home, ZIP, 0.7 MB">ZIP<span>0.7 MB</span></a></p></li>
+  </ul>
+
+  </div>
+</section>
+
+<section class="ls-slides" aria-labelledby="slides-h">
+  <div class="wrap"><h2 class="ls-h2" id="slides-h">Slides</h2></div>
+  <ol class="ls-strip" tabindex="0" aria-labelledby="slides-h">
+    <li><a href="slides/01.jpg" data-slide aria-label="Open slide 1: Keep the Beat"><img src="media/slide-01.webp" width="560" height="315" alt="Keep the Beat A drum machine of dark steel with four rows of eight square keys. The keys that play in one bar glow orange. A loop plays a drum 40 times. Does it stay on time?" loading="lazy"></a></li>
+    <li><a href="slides/02.jpg" data-slide aria-label="Open slide 2: Can a program keep the beat?"><img src="media/slide-02.webp" width="560" height="315" alt="Can a program keep the beat? Clap with me: two claps in every second." loading="lazy"></a></li>
+    <li><a href="slides/03.jpg" data-slide aria-label="Open slide 3: A loop plays the drum 40 times"><img src="media/slide-03.webp" width="560" height="315" alt="A loop plays the drum 40 times var pad = new Pad();. for (int i = 0; i &lt; 40; i++). {.     pad.Press(Button.Cross);.     pad.Wait(100);.     pad.Release(Button.Cross);.     pad.Wait(400);. }. Lines 5 to 8 play one beat. How many beats a minute will that be?" loading="lazy"></a></li>
+    <li><a href="slides/04.jpg" data-slide aria-label="Open slide 4: Do the two drums stay together?"><img src="media/slide-04.webp" width="560" height="315" alt="Do the two drums stay together? Cross, the bass drum, is our loop. Circle, the hi-hat, clicks every half second. Play the two drums. Four buttons of a controller and their drums. Triangle at the top is the bell, Circle at the right is the hi-hat, Square at the left is the snare, Cross at the bottom is the bass drum." loading="lazy"></a></li>
+    <li><a href="slides/05.jpg" data-slide aria-label="Open slide 5: Your turn: how late is the loop?"><img src="media/slide-05.webp" width="560" height="315" alt="Your turn: how late is the loop? Open the lab and turn Sound off. Press Run. Watch the dots. Then read Tempo and Late by. Change 40 to 10 in lines 3 and 11 and run it. Then 20 and 30. Fill in task 1. One of you reads, the other one writes. QR code that opens hidmaestro.org/education/labs/code/#do=beat. hidmaestro.org/education. /labs/code/#do=beat." loading="lazy"></a></li>
+    <li><a href="slides/06.jpg" data-slide aria-label="Open slide 6: The line that counts"><img src="media/slide-06.webp" width="560" height="315" alt="The line that counts The line for (int i = 0; i &lt; 40; i++) with its three parts. int i = 0: i starts at 0. i &lt; 40: go on while i is below 40. i++: add 1 after each round. Under it a table. In the rounds for beats 1, 2, 3, 4 and 5, i is 0, 1, 2, 3 and 4, and for beat 40 it is 39. The loop runs its four lines 40 times. The last i is 39." loading="lazy"></a></li>
+    <li><a href="slides/07.jpg" data-slide aria-label="Open slide 7: A wait ends on a tick"><img src="media/slide-07.webp" width="560" height="315" alt="A wait ends on a tick Two close looks at a line of time with a tick of the clock every 15.6 milliseconds. The first wait is wanted until 100 milliseconds and ends on the next tick, at 109.4, so it is 9.4 milliseconds late. The second wait begins there and lasts 400 more. The next beat was wanted at 500 and comes on the tick at 515.6, so it is 15.6 milliseconds late. The clock ticks every 15.6 ms. We ask for 500 and get 515.6." loading="lazy"></a></li>
+    <li><a href="slides/08.jpg" data-slide aria-label="Open slide 8: Wait for a time on the clock"><img src="media/slide-08.webp" width="560" height="315" alt="Wait for a time on the clock var pad = new Pad();. for (int i = 0; i &lt; 40; i++). {.     pad.Press(Button.Cross);.     pad.Wait(100);.     pad.Release(Button.Cross);.     pad.WaitUntil((i + 1) * 500);. }. Each beat gets a time of its own: 500, 1,000, 1,500 and so on." loading="lazy"></a></li>
+    <li><a href="slides/09.jpg" data-slide aria-label="Open slide 9: The same 40 beats, before and after"><img src="media/slide-09.webp" width="560" height="315" alt="The same 40 beats, before and after How late each of 40 beats is, in seconds. With Wait(400) the dots rise in a straight line from 0 at beat 1 to 0.61 at beat 40. With WaitUntil the squares stay on one level just above 0. The delays add up to 0.61 s. With the clock, they don’t." loading="lazy"></a></li>
+    <li><a href="slides/10.jpg" data-slide aria-label="Open slide 10: The repaired loop plays beat 10 late, just once. When does beat 11 come?"><img src="media/slide-10.webp" width="560" height="315" alt="The repaired loop plays beat 10 late, just once. When does beat 11 come? As late as beat 10. Even later than beat 10. At its own time. Too early, to catch up." loading="lazy"></a></li>
+    <li><a href="slides/11.jpg" data-slide aria-label="Open slide 11: The repaired loop plays beat 10 late, just once. When does beat 11 come?"><img src="media/slide-11.webp" width="560" height="315" alt="The repaired loop plays beat 10 late, just once. When does beat 11 come? As late as beat 10. Even later than beat 10. At its own time  ✓. Too early, to catch up. Line 8 waits for the time of beat 11. It doesn’t matter when beat 10 came." loading="lazy"></a></li>
+    <li><a href="slides/12.jpg" data-slide aria-label="Open slide 12: Words for today"><img src="media/slide-12.webp" width="560" height="315" alt="Words for today loop. Lines of a program that run again and again. beat. One step of the steady count in music. tempo. How many beats come in a minute. millisecond. A thousandth of a second. A minute has 60,000 of them." loading="lazy"></a></li>
+    <li><a href="slides/13.jpg" data-slide aria-label="Open slide 13: A second drum in three lines"><img src="media/slide-13.webp" width="560" height="315" alt="A second drum in three lines var pad = new Pad();. string snare = &#34;.x.x.xxx&#34;;. for (int i = 0; i &lt; 40; i++). {.     pad.Press(Button.Cross);.     if (snare[i % 8] == &#39;x&#39;) pad.Press(Button.Square);.     pad.Wait(100);.     pad.Release(Button.Cross);.     pad.Release(Button.Square);.     pad.WaitUntil((i + 1) * 500);. }. An x plays the snare, and a period is a rest." loading="lazy"></a></li>
+    <li><a href="slides/14.jpg" data-slide aria-label="Open slide 14: The pattern starts over after eight beats"><img src="media/slide-14.webp" width="560" height="315" alt="The pattern starts over after eight beats Sixteen beats of the snare pattern. i runs from 0 to 15, and i % 8 runs from 0 to 7 twice. The character with that number is a period for 0, 2 and 4 and an x for 1, 3, 5, 6 and 7. The snare plays wherever it is an x. i % 8 is what is left when you divide i by 8. It goes from 0 to 7." loading="lazy"></a></li>
+    <li><a href="slides/15.jpg" data-slide aria-label="Open slide 15: Before you go"><img src="media/slide-15.webp" width="560" height="315" alt="Before you go A loop waits 100 and 500 milliseconds. Does it play 100 beats a minute, more or fewer? Why?" loading="lazy"></a></li>
+    <li><a href="slides/16.jpg" data-slide aria-label="Open slide 16: Credits"><img src="media/slide-16.webp" width="560" height="315" alt="Credits PadForge Education. Free to use, share and change with credit, not for sale: CC BY-NC-SA 4.0 for the text and pictures, MIT for the code samples.. hidmaestro.org/education. Windows is a trademark of Microsoft. PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials. Sources: A wait is adjusted to the ticks of the system clock: Microsoft, Thread.Sleep. The clock of Windows ticks every 15.6 milliseconds by default: Microsoft, Idle Energy Efficiency Assessment. 116.7 and 119.9 beats a minute on a PC: our own runs, December 29, 2026." loading="lazy"></a></li>
+  </ol>
+</section>
+
+<section class="wrap ls-row ls-practice" aria-labelledby="practice-h" id="practice" data-bank="C02" hidden>
+  <h2 class="ls-h2" id="practice-h">Practice</h2>
+  <div>
+    <p>Questions with new numbers each time. Nothing is saved or sent.</p>
+    <div><button class="btn btn-ember" type="button">Start</button></div>
+    <p role="status"></p>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan" aria-labelledby="plan-h">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="plan-h">Lesson plan</h2>
+    <nav aria-label="Parts of the plan"><ol>
+      <li class="sub"><a href="#students-will">Students will</a></li>
+      <li class="sub"><a href="#before-class">Before class</a></li>
+      <li class="sub"><a href="#words">Words</a></li>
+      <li class="sub"><a href="#p-the-idea-in-one-minute">The idea in one minute</a></li>
+      <li class="sub"><a href="#p-sound-in-the-room">Sound in the room</a></li>
+      <li><a href="#p-engage">Engage<span>6 min</span></a></li>
+      <li><a href="#p-explore">Explore<span>11 min</span></a></li>
+      <li><a href="#p-explain">Explain<span>12 min</span></a></li>
+      <li><a href="#p-elaborate">Elaborate<span>14 min</span></a></li>
+      <li><a href="#p-evaluate">Evaluate<span>5 min</span></a></li>
+      <li class="sub"><a href="#p-short-on-time">Short on time</a></li>
+      <li class="sub"><a href="#p-what-students-often-get-wrong">What students often get wrong</a></li>
+      <li class="sub"><a href="#p-support">Support</a></li>
+      <li class="sub"><a href="#p-stretch">Stretch</a></li>
+      <li class="sub"><a href="#p-on-a-windows-pc">On a Windows PC</a></li>
+    </ol></nav>
+  </div>
+  <div class="ls-text">
+    <section id="students-will" aria-labelledby="students-will-h">
+      <h3 id="students-will-h">Students will</h3>
+      <ul><li>Turn a tempo in beats a minute into milliseconds for one beat, and back.</li><li>Write a loop in C# that repeats a drum pattern.</li><li>Explain from measurements why small delays add up, and repair the loop with a clock.</li></ul>
+    </section>
+    <section id="before-class" aria-labelledby="before-class-h">
+      <h3 id="before-class-h">Before class</h3>
+      <ol><li>Open the <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;p=1fY9NDsIgEEb3c4pZUps0bdKuqht7gcafuCYtxokEDGBdmN5dqKmpxMhmgPne8Bi4wRvvcYNKPLDlPUtqCNvDxQh_aiR11yTbO25caMFZG2SkHJJn8tqXNZahpmkCT0C__LysNcJatr07p1XWGG2th-fmiZNjRZ4vrnZCCm7FX6KciBFg0NTjZMbmN7-0ikgrBN6x5byjciQZ4Qqrj8pvfTKdFFFiMqpiLv7GkhxhhBc">two drums</a> on the device with speakers and press Run. Set the volume so that the last row hears both.</li><li>Open the lab on a student device and run the program once. It plays for <span class="nb">20 seconds.</span></li><li>Print the sheet. It is one page, front and back.</li></ol>
+    </section>
+    <section id="words" aria-labelledby="words-h">
+      <h3 id="words-h">Words</h3>
+      <dl class="words"><div><dt>loop</dt><dd>Lines of a program that run again and again.</dd></div><div><dt>beat</dt><dd>One step of the steady count in music.</dd></div><div><dt>tempo</dt><dd>How many beats come in a minute.</dd></div><div><dt>millisecond</dt><dd>A thousandth of a second. A minute has 60,000 of them.</dd></div></dl>
+    </section>
+    <section id="p-the-idea-in-one-minute" aria-labelledby="p-the-idea-in-one-minute-h">
+      <h3 id="p-the-idea-in-one-minute-h">The idea in one minute</h3>
+      <p>Four buttons of a game controller are four drums: Cross is the bass drum, Circle the hi-hat, Square the snare, and Triangle a bell. A program presses them. Four of its lines play one beat, and a loop runs these <span class="nb">lines 40 times.</span></p><pre class="code num" tabindex="0" role="region" aria-label="Code, marked: line 3, 8"><code><span>var pad = new Pad();
+</span><span>
+</span><mark>for (int i = 0; i &lt; 40; i++)
+</mark><span>{
+</span><span>    pad.Press(Button.Cross);
+</span><span>    pad.Wait(100);
+</span><span>    pad.Release(Button.Cross);
+</span><mark>    pad.Wait(400);
+</mark><span>}
+</span></code></pre><p>100 and <span class="nb">400 milliseconds</span> are half a second. On paper, this loop plays 120 beats a minute. In the lab it plays 116.4, and beat 40 comes <span class="nb">0.61 seconds</span> late.</p><p>The reason is the clock of the computer. It ticks every <span class="nb">15.6 milliseconds</span> (15.625, rounded), and a wait ends on a tick. The program asks for <span class="nb">500 milliseconds</span> and gets 515.6. Nobody hears that in one beat. But each beat starts when the one before it has ended, so the delays add up.</p><p>One line repairs the loop. <code>pad.WaitUntil((i + 1) * 500);</code> waits for a time on the clock. A beat may still come a few milliseconds late, but the next one has a time of its own.</p><figure><div class="scroll broad"><img src="media/late.svg" width="600" height="239" alt="How late each of 40 beats is, in seconds. With Wait(400) the dots rise in a straight line from 0 at beat 1 to 0.61 at beat 40. With WaitUntil the squares stay on one level just above 0." loading="lazy"></div><figcaption>How late each beat is, before the repair and after it.</figcaption></figure>
+    </section>
+    <section id="p-sound-in-the-room" aria-labelledby="p-sound-in-the-room-h">
+      <h3 id="p-sound-in-the-room-h">Sound in the room</h3>
+      <p>Fifteen drum machines at once are loud. So your device plays for everybody, and the others stay silent until the last part.</p><ul><li>Students turn Sound off before they press Run. The switch is under Goal. The dots, the graph and the numbers show all that they measure. The lab starts silent when its address ends in <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;sound=0">&amp;sound=0</a>.</li><li>For the patterns at the end, pairs with headphones turn Sound on. Without headphones, half of the pairs play while the others write, and then they swap. Set the volume on the device.</li><li>Copy link at the top of the lab puts a pair’s program into an address. Open it on your device, and the whole class hears it.</li></ul>
+    </section>
+    <section id="p-engage" aria-labelledby="p-engage-h">
+      <h3 id="p-engage-h">Engage <span class="min">6 minutes</span></h3>
+      <p>Show <span class="nb">slide 2</span> and clap for about ten seconds.</p><div class="say loud"><b>Say</b><p>Clap with me, two claps in every second. How many claps are that in a minute?</p></div><div class="say"><b>Expect</b><p>2 × 60 = 120. That is a tempo of 120 beats a minute.</p></div><p>Show <span class="nb">slide 3</span> and read the program aloud.</p><div class="say loud"><b>Ask</b><p>One beat takes four lines. How many lines would 40 beats take without a loop?</p></div><div class="say"><b>Expect</b><p>4 × 40 = 160. The loop does it in seven, and for 400 beats one number changes.</p></div><div class="say loud"><b>Ask</b><p>How many beats a minute does this loop play?</p></div><div class="say"><b>Expect</b><p>100 + 400 = <span class="nb">500 milliseconds,</span> so 120 beats a minute. Write this prediction on the board.</p></div><p>Show <span class="nb">slide 4.</span> The bass drum is this loop. The hi-hat clicks every half second, and it never drifts.</p><div class="say loud"><b>Ask</b><p>Do the two drums stay together for 40 beats? Hands up for yes.</p></div><p>Open the <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;p=1fY9NDsIgEEb3c4pZUps0bdKuqht7gcafuCYtxokEDGBdmN5dqKmpxMhmgPne8Bi4wRvvcYNKPLDlPUtqCNvDxQh_aiR11yTbO25caMFZG2SkHJJn8tqXNZahpmkCT0C__LysNcJatr07p1XWGG2th-fmiZNjRZ4vrnZCCm7FX6KciBFg0NTjZMbmN7-0ikgrBN6x5byjciQZ4Qqrj8pvfTKdFFFiMqpiLv7GkhxhhBc">two drums</a>, press Run, and let them play to the end. After a few beats they fall apart, around beat 18 they take turns, and around beat 34 they meet again. By then the loop is one whole beat behind.</p><div class="say loud"><b>Say</b><p>Something is wrong with our loop. Find out how much.</p></div>
+    </section>
+    <section id="p-explore" aria-labelledby="p-explore-h">
+      <h3 id="p-explore-h">Explore <span class="min">11 minutes</span></h3>
+      <p>Show <span class="nb">slide 5.</span> Two students share one device with the sound off. One reads the numbers, the other one writes, and they swap after two runs. They run the loop with 40, 10, 20 and 30 beats and fill in <span class="nb">task 1.</span> On the stage, the dots are the beats, and the lines show where a perfect beat would be.</p><div class="say"><b>Look for</b><p>A program that prints 465.5 beats a minute. <span class="nb">Line 3</span> says 10, and <span class="nb">line 11</span> still says 40. Ask: “How many beats does <span class="nb">line 11</span> count with?”</p></div><p>Collect the numbers on the board. The lab copies the clock of a Windows PC, so all devices agree.</p><div class="say loud"><b>Ask</b><p>The tempo is 116.4 in every run. Why does Late by grow?</p></div><div class="say"><b>Expect</b><p>Each beat adds the same delay, about <span class="nb">16 milliseconds.</span> Ten beats add about <span class="nb">0.16 seconds.</span></p></div>
+    </section>
+    <section id="p-explain" aria-labelledby="p-explain-h">
+      <h3 id="p-explain-h">Explain <span class="min">12 minutes</span></h3>
+      <p>Show <span class="nb">slide 6</span> and take <span class="nb">line 3</span> apart. Students have changed one of its numbers already.</p><div class="say loud"><b>Ask</b><p>What is <code>i</code> in the last round?</p></div><div class="say"><b>Expect</b><p>39. From 0 to 39 there are 40 numbers. Beat 1 has <code>i</code> = 0, so the number of a beat is <code>i</code> <span class="nb">+ 1.</span></p></div><p>Show <span class="nb">slide 7,</span> a close look at the two waits of one beat.</p><div class="say loud"><b>Say</b><p>The clock of a computer ticks every <span class="nb">15.6 milliseconds,</span> and a wait ends on a tick. We ask for 100 and get 109.4. We ask for 400 more, and the beat ends at 515.6 instead of 500.</p></div><div class="say loud"><b>Ask</b><p>A song of three minutes has 360 beats at this tempo. How late is its end?</p></div><div class="say"><b>Expect</b><p>360 × 15.6 = <span class="nb">5,616 milliseconds,</span> more than five seconds. Yet nobody hears one delay.</p></div><p>Show <span class="nb">slide 8.</span> <span class="nb">Line 8</span> is new.</p><div class="say loud"><b>Say</b><p>Think of two bus drivers. The first one waits ten minutes at every stop. After a traffic jam, this bus is late for the rest of the day. The second one has a schedule and leaves at 8:10, 8:20 and 8:30. After a jam, this bus waits a little less and leaves on time.</p></div><div class="say loud"><b>Ask</b><p>Which driver is our loop, and what does <span class="nb">line 8</span> change?</p></div><div class="say"><b>Expect</b><p>The loop is the first driver. <span class="nb">Line 8</span> gives it a schedule: 500, 1,000, 1,500 and so on.</p></div><p>Pairs press Reset, change <span class="nb">line 8,</span> run the loop, and do <span class="nb">task 2.</span> Insert has the line too, under Wait for a time on the clock. The lab shows 119.9 beats a minute, and Late by stays at 0.01. Compare the two loops with <span class="nb">slide 9,</span> and close with <span class="nb">slides 10</span> <span class="nb">and 11.</span></p>
+    </section>
+    <section id="p-elaborate" aria-labelledby="p-elaborate-h">
+      <h3 id="p-elaborate-h">Elaborate <span class="min">14 minutes</span></h3>
+      <p>Show <span class="nb">slide 12,</span> the words, and leave it up for <span class="nb">task 3.</span></p><div class="say loud"><b>Ask</b><p>The first column says 120 and 500. How do you get from one to the other with 60,000?</p></div><div class="say"><b>Expect</b><p>60,000 ÷ 120 = 500, and 60,000 ÷ 500 = 120. The same step works both ways.</p></div><p>Then pairs set Goal to 90, write the new <span class="nb">line 8,</span> and run it. The stage shows 90.0, and the program prints 89.9.</p><div class="say"><b>Look for</b><p>Goal is still at 120. Then the lab measures against 120, and Late by grows to more than six seconds.</p></div><p>Show <span class="nb">slide 13,</span> the loop with a second drum. The pattern of the snare is text, eight characters long. <span class="nb">Slide 14</span> shows how <code>i % 8</code> walks through the text and starts over. Students do <span class="nb">task 4</span> on paper.</p><p>Pairs add the three marked lines to their program and run it. For <span class="nb">task 5</span> they write three more for the bell, with a pattern of their own. Now they turn the sound on, with headphones or half of the class at a time. Let two pairs play theirs for everybody.</p>
+    </section>
+    <section id="p-evaluate" aria-labelledby="p-evaluate-h">
+      <h3 id="p-evaluate-h">Evaluate <span class="min">5 minutes</span></h3>
+      <p>Show <span class="nb">slide 15.</span> Students do <span class="nb">task 6</span> alone and hand in the sheet.</p><p>The loop of <span class="nb">task 6</span> plays fewer than 100 beats a minute, because each wait ends on a tick, a little after its time. The lab shows 96.0. For another day, there is a ten-minute quiz in two forms.</p>
+    </section>
+    <section id="p-short-on-time" aria-labelledby="p-short-on-time-h">
+      <h3 id="p-short-on-time-h">Short on time</h3>
+      <p>Leave out the run at 90 beats. If you are still short, stop after the snare. <span class="nb">Task 5</span> works at home, too.</p>
+    </section>
+    <section id="p-what-students-often-get-wrong" aria-labelledby="p-what-students-often-get-wrong-h">
+      <h3 id="p-what-students-often-get-wrong-h">What students often get wrong</h3>
+      <ul><li>“The computer is too slow.” Then the delay would change. Here each beat adds the same 15.6.</li><li>“Then wait 390 instead of 400.” That plays 120.0. Ask for 90 beats next. Stretch has the answer.</li><li>They write <code>i * 500</code> in <span class="nb">line 8.</span> Beat 2 starts the moment beat 1 ends, and the lab says that two beats came as one. Ask: “When does beat 2 come, and what is <code>i</code> before it?”</li><li>A pattern has seven characters. The program stops at beat 8, and the lab says <code>Index was outside the bounds of the array.</code> Count the characters together. <code>i % 8</code> goes up to 7, so the pattern needs eight.</li><li>They write <code>"x"</code> for <code>'x'</code>. The lab says <code>Operator '==' cannot be applied to operands of type 'char' and 'string'</code>. One character takes single quotes, and text takes double quotes.</li></ul>
+    </section>
+    <section id="p-support" aria-labelledby="p-support-h">
+      <h3 id="p-support-h">Support</h3>
+      <p>Students who learn English clap the words first: one beat, half a second. They tell a partner their answer before they write it. Give them two sentence starters: “Each beat adds ___ milliseconds, so after ten beats the loop is ___ late.” and “The clock helps because ___.”</p><p>Students with an IEP or a 504 plan can start <span class="nb">task 5</span> from the <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;p=1bY3BCsIwEETv-YqhIE0slBYUhNqL_kBRxIN4CDTKQkk1STUg_rtJ8SDY3cPAvp2ZhzS4yRY1tHqikS0XFbPOkL7CamlUIEnu43qfVIxdegNO2oECKaogayyiZplgL4YwIS9vjLKWbwbnep1vTW9tyI2QLuBj8Ikww-qMukbqU_Hv2t-H8Pa1RXqU5HhZFD-nneqUtGqqaAJPJh60o45zQoZSYI7lWPBmHw">finished program</a> and change only its pattern. Two runs of <span class="nb">task 1</span> are enough, and they can say their answers. Before the drums start, warn students who are sensitive to noise. A student who can’t hear the drums sees two rows of dots drift apart, and one who can’t see the dots hears it. A screen reader reads Tempo and Late by. The lab works with the keyboard alone.</p>
+    </section>
+    <section id="p-stretch" aria-labelledby="p-stretch-h">
+      <h3 id="p-stretch-h">Stretch</h3>
+      <p>Repair the loop without the clock. Which wait instead of 400 gives 120 beats a minute? Every whole number from 375 to 390 does. Now find one for 90. There is none. In this loop a beat is a whole number of ticks: 42 ticks play 91.4 beats a minute, and 43 ticks play 89.3. With the clock, some beats take 42 ticks and some 43, so the loop stays <span class="nb">at 90.</span></p><p>Or write for the whole band. <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;p=1hY7RasIwFIbv8xQ_gpisEKpDGNTebC8gDtmFeJFp3AIldTlxFobvvhOrroOCgXAg3_nI920C9maLEt4eMTdbqQpBMTj_gXdDBCaDRmud7uCGyJtgE2pB00GfJqK1LoeR2NUB0vkIxyQveMzwOOGZZUr8CBaQKEW75wWHIZ6K9nUHmTpWCa1Rlhg1I5WS9TxYIvl8iLH2-iXUROrPOQfek16_DrzVsbj97kcubKqrk-ibcVGO87zztLCVNWT72nrwv4o-ve_HpY-uktIhw1jhAZNpCjiJXw">This program</a> plays three drums with two steps in every beat. Change its three patterns and listen. Its 32 steps are 16 beats.</p>
+    </section>
+    <section id="p-on-a-windows-pc" aria-labelledby="p-on-a-windows-pc-h">
+      <h3 id="p-on-a-windows-pc-h">On a Windows PC</h3>
+      <p>The same program runs on a PC with HIDMaestro. Windows sees a DualShock 4, and the lab listens to it. On a Windows 11 laptop it played 116.7 beats a minute, and 119.9 after the repair.</p><pre class="code term" tabindex="0" role="region" aria-label="A terminal"><code><span><span class="you">&gt; </span><b>dotnet run C02-beat.cs</b>
+</span><span>Your controller is ready.
+</span><span>116.7 beats a minute
+</span></code></pre><p>An administrator has to allow this. The <a href="https://hidmaestro.org/education/setup/">setup page</a> has the steps, for you and for your IT department.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-plan ls-home" aria-labelledby="home-h" id="home">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="home-h">At home</h2>
+    <p class="fine">For ages 11-14, 45 minutes, about 20 of them on a screen. Counts as Computer science and math.</p>
+    <p class="ls-gets"><a href="C02-keep-the-beat-home-guide.docx" download aria-label="Home guide, Word, 40 KB">Word<span>40 KB</span></a><a href="C02-keep-the-beat-home-guide.pdf" download aria-label="Home guide, PDF, 0.1 MB">PDF<span>0.1 MB</span></a></p>
+  </div>
+  <div class="ls-text">
+    <div class="ls-intro"><p>A program plays a drum <span class="nb">40 times</span> and falls behind. Your child finds out why, repairs it with one line, and gives it a second drum. You clap, listen and ask.</p></div>
+    <section id="h-what-you-need" aria-labelledby="h-what-you-need-h">
+      <h3 id="h-what-you-need-h">What you need</h3>
+      <ul><li>One computer, tablet or phone with sound, and a clock that shows seconds.</li><li>The student sheet, a pencil, and the answer key for you.</li><li>The program runs in the browser, so there is nothing to install.</li></ul>
+    </section>
+    <section id="h-clap" aria-labelledby="h-clap-h">
+      <h3 id="h-clap-h">Clap <span class="min">5 minutes</span></h3>
+      <p>Look at the clock together and clap twice in every second, for ten seconds.</p><div class="say loud"><b>Ask</b><p>How many claps are that in a minute?</p></div><div class="say"><b>Expect</b><p>2 × 60 = 120. That is a tempo of 120 beats a minute, and one beat takes half a second, or <span class="nb">500 milliseconds.</span></p></div>
+    </section>
+    <section id="h-listen-and-measure" aria-labelledby="h-listen-and-measure-h">
+      <h3 id="h-listen-and-measure-h">Listen and measure <span class="min">15 minutes</span></h3>
+      <ol><li>Open the <a href="https://hidmaestro.org/education/labs/code/#do=beat&amp;p=1fY9NDsIgEEb3c4pZUps0bdKuqht7gcafuCYtxokEDGBdmN5dqKmpxMhmgPne8Bi4wRvvcYNKPLDlPUtqCNvDxQh_aiR11yTbO25caMFZG2SkHJJn8tqXNZahpmkCT0C__LysNcJatr07p1XWGG2th-fmiZNjRZ4vrnZCCm7FX6KciBFg0NTjZMbmN7-0ikgrBN6x5byjciQZ4Qqrj8pvfTKdFFFiMqpiLv7GkhxhhBc">two drums</a>. If you have this on paper, click these words at hidmaestro.org/education/lessons/keep-the-beat. The bass drum is a loop that waits half a second for each beat. The other drum clicks every half second. Guess first: do they stay together? Then press Run.</li><li>Open the lab. Your child reads the program aloud. <span class="nb">Lines 5</span> to 8 play one beat: press, wait <span class="nb">100 milliseconds,</span> let go, wait 400.</li><li>Do <span class="nb">task 1.</span> Your child changes the numbers, and you write down what the lab shows.</li></ol><div class="say loud"><b>Ask</b><p>The tempo is 116.4 every time. Why does the loop get later and later?</p></div><div class="say"><b>Expect</b><p>Each beat adds about <span class="nb">16 milliseconds.</span> The clock of a computer ticks every <span class="nb">15.6 milliseconds,</span> and a wait ends on a tick, a little too late.</p></div><p>This is a good place to stop for the day.</p>
+    </section>
+    <section id="h-repair-it" aria-labelledby="h-repair-it-h">
+      <h3 id="h-repair-it-h">Repair it <span class="min">10 minutes</span></h3>
+      <div class="say loud"><b>Say</b><p>One bus waits ten minutes at every stop. After a traffic jam it is late all day. Another bus has a schedule. After a jam it waits a little less and leaves on time.</p></div><p>Do <span class="nb">task 2.</span> The new <span class="nb">line 8</span> gives the loop a schedule. Then do <span class="nb">task 3.</span> Is the first step hard? Ask: “How do you get from 120 to 500 with 60,000?” Your child divides 60,000 by 120.</p>
+    </section>
+    <section id="h-a-second-drum" aria-labelledby="h-a-second-drum-h">
+      <h3 id="h-a-second-drum-h">A second drum <span class="min">10 minutes</span></h3>
+      <ol><li>Do <span class="nb">task 4</span> on paper. 13 % 8 is 5, because 13 is 8 and 5 more.</li><li>Your child types the three marked lines of <span class="nb">task 4</span> into the program and runs it.</li><li>Do <span class="nb">task 5.</span> Your child writes a pattern for the bell. Clap the beat while it plays.</li></ol>
+    </section>
+    <section id="h-check" aria-labelledby="h-check-h">
+      <h3 id="h-check-h">Check <span class="min">5 minutes</span></h3>
+      <p>Your child does <span class="nb">task 6</span> alone and explains the answer to you. The loop plays fewer than 100 beats a minute, because each wait ends a little late.</p>
+    </section>
+    <section id="h-younger-or-older" aria-labelledby="h-younger-or-older-h">
+      <h3 id="h-younger-or-older-h">Younger or older</h3>
+      <ul><li>Age 8 to 10: Leave out <span class="nb">tasks 3</span> and 5. Let your child change the pattern of the snare and clap along.</li><li>Age 15 and up: Repair the loop without the clock. Which wait instead of 400 gives 120 beats a minute? Every whole number from 375 to 390 does. For 90 beats there is none, because a beat of this loop is always a whole number of ticks.</li><li>Two children: One claps the beat, and the other one taps the pattern of the snare on the table.</li></ul>
+    </section>
+    <section id="h-for-your-records" aria-labelledby="h-for-your-records-h">
+      <h3 id="h-for-your-records-h">For your records</h3>
+      <p>Turned a tempo into milliseconds, measured how small delays add up, repaired a loop in C#, and wrote a drum pattern as text. Keep the student sheet. The Save button in the lab keeps the program as a file.</p>
+    </section>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-std" aria-labelledby="std-h" id="standards">
+  <div class="ls-side">
+    <h2 class="ls-h2" id="std-h">Standards</h2>
+    <p class="fine">The wording is ours and short. Each code leads to the official page. “Full” means that students do all of what the standard asks for. “Part” means that the last column says which part.</p>
+  </div>
+  <div class="ls-tables">
+    <fieldset class="ls-pick">
+      <legend class="vh">Show</legend>
+      <label><input type="radio" name="fw" id="fw0" checked><span>All</span></label>
+      <label><input type="radio" name="fw" id="fw1"><span>Common Core State Standards</span></label>
+      <label><input type="radio" name="fw" id="fw2"><span>CSTA computer science standards</span></label>
+      <label><input type="radio" name="fw" id="fw3"><span>ISTE Standards for Students</span></label>
+      <label><input type="radio" name="fw" id="fw4"><span>California</span></label>
+      <label><input type="radio" name="fw" id="fw5"><span>Florida</span></label>
+      <label><input type="radio" name="fw" id="fw6"><span>New York</span></label>
+      <label><input type="radio" name="fw" id="fw7"><span>Texas</span></label>
+      <label><input type="radio" name="fw" id="fw8"><span>Virginia</span></label>
+    </fieldset>
+    <style>.ls-tables:has(#fw1:checked) [data-fw]:not([data-fw="1"]),.ls-tables:has(#fw2:checked) [data-fw]:not([data-fw="2"]),.ls-tables:has(#fw3:checked) [data-fw]:not([data-fw="3"]),.ls-tables:has(#fw4:checked) [data-fw]:not([data-fw="4"]),.ls-tables:has(#fw5:checked) [data-fw]:not([data-fw="5"]),.ls-tables:has(#fw6:checked) [data-fw]:not([data-fw="6"]),.ls-tables:has(#fw7:checked) [data-fw]:not([data-fw="7"]),.ls-tables:has(#fw8:checked) [data-fw]:not([data-fw="8"]){display:none}</style>
+    <div data-fw="1">
+      <h3 id="g1">Common Core State Standards, mathematics</h3>
+      <table role="table" aria-labelledby="g1">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=6">MP2</a></td><td role="cell">Move between a real situation and its numbers or symbols without losing the meaning</td><td role="cell">Part</td><td role="cell">Students go from a tempo to the numbers in a loop, and from the numbers in the lab back to a drum that comes a little later with every beat.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=42">6.RP.A.3b</a></td><td role="cell">Work with the amount for one unit, such as a price for one apple or a distance for one hour</td><td role="cell">Part</td><td role="cell">Students use a tempo as a unit rate, 120 beats in a minute, to find how long one beat lasts, and they solve no problems with prices.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=42">6.RP.A.3d</a></td><td role="cell">Change one unit of measure into another by ratios, and keep the units right when numbers are multiplied or divided</td><td role="cell">Full</td><td role="cell">Students turn 120 beats a minute into 500 milliseconds a beat by way of the 60,000 milliseconds in a minute, and turn 400 milliseconds a beat back into 150 beats a minute.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=48">7.RP.A.2c</a></td><td role="cell">Write an equation for two amounts that keep the same ratio</td><td role="cell">Full</td><td role="cell">Students write the equation t = 500 × n for the time at which beat n ends, and the line of code with this equation keeps the loop on the beat.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=70"><span class="nb">F-LE.A.1b</span></a></td><td role="cell">Spot when one quantity changes by the same amount for every equal step of another</td><td role="cell">Full</td><td role="cell">Students in grade 9 find in four runs that every ten beats add the same 0.15 to 0.16 seconds to the delay, so the lateness grows in a straight line.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=60"><span class="nb">N-Q.A.1</span></a></td><td role="cell">Let the units steer a multistep problem, and choose sensible units, scales and origins for formulas and graphs</td><td role="cell">Part</td><td role="cell">Students in grade 9 let the units lead from beats in a minute to milliseconds in a beat and back, and they scale no graph.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g2">CSTA computer science standards, 2017</h3>
+      <table role="table" aria-labelledby="g2">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=16"><span class="nb">2-AP-11</span></a></td><td role="cell">Give variables clear names, keep numbers and text in them, and calculate with them</td><td role="cell">Part</td><td role="cell">Students name a variable for a drum of their own, keep a pattern in it as text and calculate with the whole number i, while the other names of the program are given.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=16"><span class="nb">2-AP-12</span></a></td><td role="cell">Write programs in which loops and conditions work inside each other</td><td role="cell">Part</td><td role="cell">Students build a drum program in steps, a steady loop first and then a condition for each of two more drums, without nested loops or compound conditions.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/wp-content/uploads/2025/03/2017-csta-k12-computer-science-standards-al.pdf#page=17"><span class="nb">2-AP-17</span></a></td><td role="cell">Try a program with many different inputs, step by step, and improve it</td><td role="cell">Part</td><td role="cell">Students test a loop with 10, 20, 30 and 40 beats, repair it with a clock and test it again at 120 and 90 beats a minute, and they do not choose the test cases themselves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="2">
+      <h3 id="g3">CSTA computer science standards, 2026</h3>
+      <table role="table" aria-labelledby="g3">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=42"><span class="nb">MS-ALG-PS-03</span></a></td><td role="cell">Check that a set of steps gives the right result for an input</td><td role="cell">Full</td><td role="cell">Students work out that 120 beats a minute means 500 milliseconds a beat, run the loop and find by measuring that it plays too slowly.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=63"><span class="nb">MS-PRO-RD-17</span></a></td><td role="cell">Say what the loops, the choices, the variables and the procedures do in a piece of code</td><td role="cell">Part</td><td role="cell">Students work out what i is in each round, which character of a pattern counts and whether the if lets the snare play, and procedures are left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=66"><span class="nb">MS-PRO-TR-19</span></a></td><td role="cell">Test a piece of technology step by step, improve it and record what changed</td><td role="cell">Part</td><td role="cell">Students measure how late the beats come, replace a wait with a clock and write down the numbers before and after, for one repair that the sheet gives them.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://csteachers.org/2026-csta-pk-12-computer-science-standards/#page=60"><span class="nb">MS-PRO-VD-16</span></a></td><td role="cell">Keep text, whole numbers and other kinds of data in variables and work with them</td><td role="cell">Part</td><td role="cell">Students keep a drum pattern as text, count the rounds with a whole number and use both in an if, without a running total or another value that they change themselves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="3">
+      <h3 id="g4">ISTE Standards for Students</h3>
+      <table role="table" aria-labelledby="g4">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://iste.org/standards/students">1.5.d</a></td><td role="cell">Think in steps to build and test a solution that runs by itself</td><td role="cell">Full</td><td role="cell">Students repair a loop with a clock, measure that it now keeps its tempo and extend it until it plays three drums by itself.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="4">
+      <h3 id="g5">California: computer science</h3>
+<p class="fine">2018, in force in 2026-27</p>      <table role="table" aria-labelledby="g5">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.AP.11</span></a></td><td role="cell">Give variables clear names, store data in them and work with it</td><td role="cell">Part</td><td role="cell">Students name a text variable for a drum of their own, such as bell, and check one character of it in each round, without changing what it holds.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.AP.12</span></a></td><td role="cell">Write programs in which loops and conditions work together</td><td role="cell">Part</td><td role="cell">Students put a condition for each of two drums inside a loop and write one pattern themselves, with simple conditions and no compound ones.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cde.ca.gov/be/st/SS/documents/csstandards.pdf"><span class="nb">6-8.AP.17</span></a></td><td role="cell">Test a program in an organized way with several cases and repair what fails</td><td role="cell">Part</td><td role="cell">Students test a loop with 10, 20, 30 and 40 beats, repair it with a clock and test it again at 120 and 90 beats a minute, and they do not choose the test cases themselves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g6">Florida: B.E.S.T. Mathematics</h3>
+<p class="fine">Florida&#39;s B.E.S.T. Standards for Mathematics, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g6">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15439">MA.6.AR.3.2</a></td><td role="cell">Find a rate from two quantities with different units, and what comes to one unit</td><td role="cell">Full</td><td role="cell">Students turn 120 beats a minute into 500 milliseconds for one beat, and a quiz question has them turn a count, such as 68 beats in 40 seconds, into beats a minute.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/15471">MA.7.AR.4.5</a></td><td role="cell">Solve everyday problems in which two quantities grow in proportion</td><td role="cell">Full</td><td role="cell">Students find how late a song of 360 beats ends when each beat takes 15.6 milliseconds too long, and write the time of beat n as 500 × n.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g7">Florida: Computer Science</h3>
+<p class="fine">Florida&#39;s State Academic Standards for Computer Science, 2026 rule text, in effect since August 3, 2026</p>      <table role="table" aria-labelledby="g7">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119685">SC.6.PE.1.2</a></td><td role="cell">Write a program that works with text</td><td role="cell">Full</td><td role="cell">Students write a drum pattern as text, eight characters long, and their program reads one character of it in each round.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119692">SC.6.PE.1.9</a></td><td role="cell">Use a loop where a program has a job for it</td><td role="cell">Full</td><td role="cell">Students use a for loop to play a drum 40 times, change its count to 10, 20 and 30 and repair it so that it keeps a steady tempo.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119693">SC.6.PE.1.10</a></td><td role="cell">Let a program decide with an if</td><td role="cell">Full</td><td role="cell">Students write an if statement that plays a drum only where its pattern has an x.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119764">SC.7.PE.1.10</a></td><td role="cell">Write code with parts that repeat and parts that do not</td><td role="cell">Part</td><td role="cell">Students write lines that run once before a loop and lines that run in each of its 40 rounds, without the Fibonacci sequence that the state’s clarification asks for.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewStandard/Preview/119831">SC.8.PE.1.10</a></td><td role="cell">Write a piece of code that repeats</td><td role="cell">Full</td><td role="cell">Students extend a for loop so that it plays a drum pattern of eight characters five times, and a practice question has them write the for line of such a loop.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g8">New York: Computer Science and Digital Fluency</h3>
+<p class="fine">December 2020, full implementation since September 2024</p>      <table role="table" aria-labelledby="g8">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">4-6.CT.8</span></a></td><td role="cell">Write programs with loops and conditions to solve a problem or make something</td><td role="cell">Full</td><td role="cell">Students add conditions to a loop so that it plays a drum pattern of their own on a controller.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">7-8.CT.7</span></a></td><td role="cell">Keep track of a changing value with a variable</td><td role="cell">Full</td><td role="cell">Students remix a drum loop in which the variable i always holds the number of the round, and use it to find the time of the beat and the character of the pattern.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/computer-science-digital-fluency-standards-k-12.pdf"><span class="nb">7-8.CT.8</span></a></td><td role="cell">Combine loops and conditions so that they do a job together</td><td role="cell">Full</td><td role="cell">Students put a condition for each of two drums inside a loop so that each drum plays on its own beats, and write one of the patterns themselves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="6">
+      <h3 id="g9">New York: Next Generation Mathematics</h3>
+<p class="fine">2017, updated June 2019, in force in 2026-27</p>      <table role="table" aria-labelledby="g9">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">NY-6.RP.3</span></a></td><td role="cell">Solve problems with ratios, unit rates and percents</td><td role="cell">Part</td><td role="cell">Students turn 120 beats a minute into 500 milliseconds a beat and back, which uses unit rates and units of time and no percents or ratio tables.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.nysed.gov/sites/default/files/programs/standards-instruction/nys-next-generation-mathematics-p-12-standards.pdf"><span class="nb">AI-N.Q.1</span></a></td><td role="cell">Let the units guide the work in a problem with several steps</td><td role="cell">Part</td><td role="cell">Students use the units of 60,000 milliseconds a minute and 120 beats a minute to see which number to divide by, and choose no scale for a graph.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="7">
+      <h3 id="g10">Texas: TEKS</h3>
+      <table role="table" aria-labelledby="g10">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=3">§111.26(b)(4)(B)</a></td><td role="cell">Reason about ratios and rates to predict and compare in real problems</td><td role="cell">Full</td><td role="cell">Students work out the length of a beat from the tempo, compare the 116.4 beats a minute they measure with the 120 they wanted and explain the difference.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=3">§111.26(b)(4)(H)</a></td><td role="cell">Convert between units of one system with proportions and unit rates</td><td role="cell">Part</td><td role="cell">Students turn one minute into 60,000 milliseconds and use the rate of 120 beats a minute to get 500 milliseconds for a beat, without writing a proportion.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=15">§111.29(c)(6)(A)</a></td><td role="cell">Reason about ratios and rates to predict and compare in real problems</td><td role="cell">Full</td><td role="cell">Students work out the length of a beat from the tempo, compare the 116.4 beats a minute they measure with the 120 they wanted and explain the difference.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=15">§111.29(c)(6)(B)</a></td><td role="cell">Work out unit rates from other rates in math and in real problems</td><td role="cell">Full</td><td role="cell">Students turn 120 beats a minute into 500 milliseconds for one beat, and a quiz question has them turn a count, such as 68 beats in 40 seconds, into beats a minute.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=2">§126.17(c)(1)(F)</a></td><td role="cell">Say what a loop is good for in an algorithm</td><td role="cell">Part</td><td role="cell">Students work out that 40 beats would take 160 lines without a loop and that 400 beats change one number in it, in a short talk about one loop.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=2">§126.17(c)(2)(A)</a></td><td role="cell">Set up variables for a program and give them names that say what they hold</td><td role="cell">Full</td><td role="cell">Students define a text variable for the snare and one for a drum of their own, and give it a name that says what the text holds.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=2">§126.17(c)(2)(B)</a></td><td role="cell">Follow a design process to write programs in blocks and in text with sequences, loops, conditions and events</td><td role="cell">Part</td><td role="cell">Students write a text-based program in which a sequence, a loop and conditions play a drum pattern, without events and without blocks.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=3">§126.17(c)(6)</a></td><td role="cell">Work on data with digital tools, talk about the trends and draw conclusions</td><td role="cell">Part</td><td role="cell">Students see in the lab’s graph that each beat comes a little later than the one before and conclude that small delays add up, while the lab turns the times into the graph.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf#page=7">§111.27(b)(4)(B)</a></td><td role="cell">Work out unit rates from other rates in math and in real problems</td><td role="cell">Full</td><td role="cell">Students turn 120 beats a minute into 500 milliseconds for one beat, and a quiz question has them turn a count, such as 68 beats in 40 seconds, into beats a minute.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=5">§126.18(c)(1)(F)</a></td><td role="cell">Say what a loop is good for in an algorithm</td><td role="cell">Part</td><td role="cell">Students work out that 40 beats would take 160 lines without a loop and that 400 beats change one number in it, in a short talk about one loop.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=6">§126.18(c)(6)</a></td><td role="cell">Work on data with digital tools, analyze the trends and use them for conclusions and predictions</td><td role="cell">Part</td><td role="cell">Students find in four runs that every ten beats add the same delay, conclude that small delays add up and predict how late a song of 360 beats ends, while the lab collects the data.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(1)(E)</a></td><td role="cell">Write algorithms for one task, compare them and make them better</td><td role="cell">Full</td><td role="cell">Students play the same beat with a loop that waits and with a loop that follows a clock, compare 116.4 with 119.9 beats a minute and explain why the second one is better.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(1)(F)</a></td><td role="cell">Say what a loop is good for in an algorithm</td><td role="cell">Part</td><td role="cell">Students work out that 40 beats would take 160 lines without a loop and that 400 beats change one number in it, in a short talk about one loop.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(2)(A)</a></td><td role="cell">Make named variables of several data types and calculate with them</td><td role="cell">Part</td><td role="cell">Students make text variables, such as bell, and calculate with the whole number i in (i + 1) * 500 and i % 8, while the decimal number tempo is already in the program.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126b.pdf#page=8">§126.19(c)(2)(C)</a></td><td role="cell">Change a program that was written before and make it better</td><td role="cell">Full</td><td role="cell">Students change a loop that plays 116.4 beats a minute instead of 120 so that it follows a clock and plays 119.9.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(C)</a></td><td role="cell">Write a program that makes decisions with conditions</td><td role="cell">Full</td><td role="cell">Students extend a loop with lines that press the button of a drum only when its pattern has an x in this round.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127e.pdf#page=41">§127.171(d)(21)(G)</a></td><td role="cell">Understand what events, timing and the loop that redraws the picture do in a game</td><td role="cell">Part</td><td role="cell">Students find out why a loop with fixed waits falls behind the beat and repair it with a clock, which covers timing, without game events or animation.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=6">§127.672(d)(4)(G)</a></td><td role="cell">Write calculations with all the arithmetic operators, whole-number division and remainder among them</td><td role="cell">Part</td><td role="cell">Students add and multiply for the time of each beat and take the remainder i % 8 for the character of a pattern, while a division is already in the program and subtraction is left out.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=9">§127.673(d)(4)(S)</a></td><td role="cell">Write algorithms and programs with loops for practical problems</td><td role="cell">Full</td><td role="cell">Students repair a loop that falls behind and extend it until it plays a drum pattern of eight characters five times and stays with the clock.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=51">§127.687(d)(4)(B)</a></td><td role="cell">Use variables of several data types in programs</td><td role="cell">Full</td><td role="cell">Students extend a drum program that counts its rounds with an int, holds the pattern of each drum in a string and works out its tempo as a double.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=52">§127.687(d)(6)(C)</a></td><td role="cell">Write a program that makes decisions with conditions</td><td role="cell">Full</td><td role="cell">Students extend a loop with lines that press the button of a drum only when its pattern has an x in this round.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch127m.pdf#page=52">§127.687(d)(6)(G)</a></td><td role="cell">Understand what events, timing and the loop that redraws the picture do in a game</td><td role="cell">Part</td><td role="cell">Students find out why a loop with fixed waits falls behind the beat and repair it with a clock, which covers timing, without game events or animation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g11">Virginia: Standards of Learning, Mathematics</h3>
+<p class="fine">2023, fully in force since 2024-25</p>      <table role="table" aria-labelledby="g11">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/mathematics/standards-of-learning/2023-mathematics-sol">7.CE.2</a></td><td role="cell">Solve problems with proportional relationships</td><td role="cell">Part</td><td role="cell">Students turn 120 beats a minute into 500 milliseconds a beat and back with the 60,000 milliseconds of a minute, which is unit conversion and no ratio table or percent.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="5">
+      <h3 id="g12">Florida: career and technical education</h3>
+<p class="fine">Information Technology frameworks 2026-27, in force since June 17, 2026</p>      <table role="table" aria-labelledby="g12">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61383">CTE-IT.912.8208330.4.12</a></td><td role="cell">Write programs whose steps follow a clock</td><td role="cell">Full</td><td role="cell">Students repair a loop so that it starts each beat at its own time on a clock, every 500 milliseconds, after the loop that only waited fell behind.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/61405">CTE-IT.912.8208330.8.3</a></td><td role="cell">Write programs with loops</td><td role="cell">Full</td><td role="cell">Students repair a for loop that plays 40 beats and extend it with two more drums, whose patterns of eight characters come five times.</td></tr>
+          <tr role="row"><td role="cell"><a href="https://www.cpalms.org/PreviewCustomStandard/Preview/64902">CTE-IT.912.9007210.10.5</a></td><td role="cell">Write a program that repeats steps</td><td role="cell">Full</td><td role="cell">Students develop a program in three steps: a for loop that plays 40 beats, the same loop on the clock, and the loop with two more drums.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-fw="8">
+      <h3 id="g13">Virginia: career and technical education</h3>
+<p class="fine">2025 framework, current in December 2026</p>      <table role="table" aria-labelledby="g13">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Code</th><th role="columnheader" scope="col">What it asks for</th><th role="columnheader" scope="col">Fit</th><th role="columnheader" scope="col">How this lesson meets it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell"><a href="https://www.cteresource.org/career-clusters/management-and-entrepreneurship/computer-solutions-4/">6610 Task 53</a></td><td role="cell">Get to know what coding is and try a small piece of it</td><td role="cell">Part</td><td role="cell">Students change and extend a loop in C# that plays drums, a small coding activity, and do not compare programming languages.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ls-row ls-end" aria-labelledby="end-h">
+  <h2 class="ls-h2" id="end-h">Credits</h2>
+  <div>
+    <p>Free to use, share and change with credit, not for sale. The text and pictures are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under <a href="https://opensource.org/license/mit">MIT</a>. Give credit as “PadForge Education, hidmaestro.org/education”.</p>
+    <p>No account, no name, no cookies, no ads and no analytics. Lab readings stay in the browser. Our web host, GitHub, logs IP addresses for security.</p>
+    <h3>Sources</h3>
+    <ul><li>A wait is adjusted to the ticks of the system clock: <a href="https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread.sleep">Microsoft, Thread.Sleep</a>.</li><li>The clock of Windows ticks every <span class="nb">15.6 milliseconds</span> by default: <a href="https://learn.microsoft.com/en-us/windows-hardware/test/assessments/results-for-the-idle-energy-efficiency-assessment">Microsoft, Idle Energy Efficiency Assessment</a>.</li><li>116.7 and 119.9 beats a minute on a PC: our own runs, December 29, 2026.</li></ul>
+    <div class="ls-notes"><p>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</p><p>The CSTA standards are by the Computer Science Teachers Association, CC BY-NC-SA 4.0. The short wording here is ours.</p><p>Windows is a trademark of Microsoft.</p><p>DualShock is a trademark of Sony Interactive Entertainment.</p><p>PadForge™ is a trademark of hifihedgehog. Other product names belong to their owners. None of these companies or groups makes or endorses these materials.</p></div>
+  </div>
+</section>
+</article>
+
+</main>
+<footer class="sf">
+  <div class="sf-in">
+    <div class="sf-cols">
+      <div class="sf-brand"><img src="/assets/icon-64.png" width="32" height="32" alt=""><p>Virtual controllers.<br>Real identity.</p></div>
+      <div><h2>Product</h2><ul><li><a href="/specs.html">Specifications</a></li><li><a href="/performance.html">Performance</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/releases">Releases</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="/education/">Education</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/start/quickstart/">Quickstart</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/hifihedgehog/HIDMaestro">GitHub</a></li><li><a href="https://github.com/hifihedgehog/HIDMaestro/issues">Issues</a></li><li><a href="https://discord.gg/qawTZHVhNH">Discord</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="/press/">Press</a></li><li><a href="https://padforge.org/">PadForge</a></li><li><a href="https://padforge.org/education/">All lessons</a></li></ul></div>
+    </div>
+    <div class="sf-fine">
+      <p>HIDMaestro has the <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/LICENSE">MIT license</a>. It is the engine inside <a href="https://padforge.org/">PadForge</a>.</p>
+      <p>The 3D controllers in the pictures are models by <a href="https://www.cgtrader.com/designers/hado">hado</a> and <a href="https://www.cgtrader.com/designers/3doverstock">3doverstock</a>, through CGTrader.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="lv" id="viewer" aria-label="Slides">
+  <div class="lv-bar"><p id="lvAt" aria-live="polite"></p><button type="button" class="lv-b" data-go="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <img id="lvImg" src="data:," alt="">
+  <div class="lv-go"><button type="button" class="lv-b" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="lv-b" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* The page of one lesson. Loaded after shell.css and site.css, which hold the
+   colors, the type and the buttons. Everything works without a script. */
+
+.ls main { margin-top: calc(-1 * var(--sh-h)); }
+.ls a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ── The opening picture ──────────────────────────────────────────────
+   The render fades into the page, and the title stands where it is gone. */
+.ls-top { position: relative; }
+.ls-art { position: relative; height: clamp(300px, 50vw, 74svh); overflow: hidden; }
+.ls-art img { width: 100%; height: 100%; object-fit: cover; }
+.ls-art::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 62%;
+    background: linear-gradient(rgba(10, 14, 21, 0), rgba(10, 14, 21, 0.72) 62%, var(--ground) 96%);
+}
+.ls-head { position: relative; margin-top: clamp(-190px, -11vw, -56px); }
+.ls-crumb { margin-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--text-sub); }
+.ls-crumb a { display: inline-block; padding: 4px 0; text-decoration: none; }
+.ls-crumb a:hover { text-decoration: underline; }
+.ls-head .t-hero { max-width: 15em; font-size: clamp(2.5rem, 6vw, 6.5rem); }
+.ls-go { display: grid; grid-template-columns: minmax(0, 34rem) auto; gap: 24px 48px; justify-content: space-between; align-items: end; margin-top: 24px; }
+.ls-size { font-weight: 400; color: var(--text-2); }
+.btn-ember .ls-size { color: inherit; }
+
+/* ── At a glance ──────────────────────────────────────────────────── */
+.ls-facts { display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1.4fr); gap: 28px clamp(28px, 4.4vw, 72px); margin-top: clamp(40px, 5vw, 72px); padding-top: 26px; border-top: 1px solid var(--line-soft); }
+.ls-facts dt { margin-bottom: 4px; font-size: 14px; color: var(--text-2); }
+.ls-facts dd { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.012em; color: var(--text-1); }
+.ls-need dd { font-size: 17px; line-height: 1.45; font-weight: 400; letter-spacing: 0; color: var(--text-sub); }
+.ls-need { grid-column: 4; }
+.ls-need ul { margin: 0; padding: 0; list-style: none; }
+.ls-need li + li { margin-top: 4px; }
+
+/* ── A section: its name at the left, what it holds at the right ──── */
+.ls-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 24px clamp(28px, 4.4vw, 72px); margin-top: clamp(72px, 9vw, 136px); }
+.ls-h2 { font: 600 clamp(1.75rem, 2.7vw, 2.75rem)/1.08 var(--font-display); letter-spacing: -0.028em; color: var(--text-1); text-wrap: balance; }
+.ls-do p, .ls-do li { font-size: clamp(1.25rem, 1.75vw, 1.625rem); line-height: 1.42; letter-spacing: -0.012em; color: var(--text-sub); max-width: 34em; }
+.ls-do ul { margin: 0; padding-left: 1.1em; }
+.ls-do li + li { margin-top: 0.5em; }
+.ls-do li::marker { color: var(--text-3); }
+
+/* ── Downloads ────────────────────────────────────────────────────── */
+.ls-files { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-soft); }
+.ls-files li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.ls-files strong { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-1); }
+.ls-files p > span { color: var(--text-2); font-size: 16px; }
+.ls-gets { display: flex; gap: 10px; }
+.ls-gets a { display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; font-weight: 600; color: var(--text-1); text-decoration: none; transition: background-color 0.2s; }
+.ls-gets a:hover { background: var(--lift); }
+.ls-gets span { font-size: 14px; font-weight: 400; color: var(--text-2); }
+
+/* Two lists, one for a class and one for a family. */
+.ls-for { margin: 0 0 12px; font-size: 21px; font-weight: 600; letter-spacing: -0.014em; color: var(--text-1); }
+.ls-files + .ls-for { margin-top: 44px; }
+.ls-home .fine { margin: 14px 0 18px; max-width: 26rem; color: var(--text-2); }
+.ls-text > .ls-intro + section { margin-top: 40px; }
+.ls-home .ls-intro p { font-size: clamp(1.125rem, 1.35vw, 1.3125rem); }
+
+/* ── Slides ───────────────────────────────────────────────────────── */
+.ls-slides { margin-top: clamp(72px, 9vw, 136px); }
+.ls-strip { display: flex; gap: 14px; margin: 24px 0 0; padding: 6px max(var(--gutter), (100% - 1440px) / 2) 18px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--gutter), (100% - 1440px) / 2); scrollbar-color: var(--line) transparent; }
+.ls-strip li { flex: none; scroll-snap-align: start; }
+.ls-strip a { display: block; border-radius: 10px; }
+.ls-strip img { width: clamp(236px, 25vw, 400px); border-radius: 10px; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.2s; }
+.ls-strip a:hover img { box-shadow: 0 0 0 2px var(--text-2); }
+
+.lv { width: min(96vw, 160svh, 1920px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: var(--text-1); overflow: visible; }
+.lv::backdrop { background: rgba(5, 7, 11, 0.94); }
+.lv img { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--card); }
+.lv-bar, .lv-go { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.lv-go { justify-content: center; gap: 12px; }
+.lv-bar p { font-size: 15px; color: var(--text-sub); }
+.lv-b { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.lv-b:hover { background: var(--lift); }
+.lv-b:disabled { opacity: 0.35; cursor: default; }
+.lv-b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Practice ─────────────────────────────────────────────────────── */
+.ls-practice[hidden] { display: none; }
+.ls-practice > div > p { font-size: clamp(1.125rem, 1.35vw, 1.3125rem); line-height: 1.5; color: var(--text-sub); }
+.ls-practice .btn { margin-top: 20px; border: 0; cursor: pointer; }
+.ls-practice .btn[aria-disabled="true"] { opacity: .6; }
+.ls-practice .as-practice {
+    --as-ink: var(--text-1); --as-soft: var(--text-2); --as-line: var(--text-3); --as-ground: var(--ground); --as-raised: var(--raised);
+    --as-focus: var(--focus); --as-accent: var(--ember);
+    max-width: 46rem; margin-top: 28px; font-family: var(--font);
+}
+
+/* ── The plan ─────────────────────────────────────────────────────── */
+.ls-side nav { position: sticky; top: 72px; margin-top: 22px; max-height: calc(100svh - 90px); overflow-y: auto; }
+.ls-side ol { margin: 0; padding: 0; list-style: none; }
+.ls-side nav a { display: flex; justify-content: space-between; gap: 12px; max-width: 21rem; padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; line-height: 1.35; color: var(--text-2); text-decoration: none; }
+.ls-side nav a:hover { color: var(--text-1); }
+.ls-side nav span { flex: none; font-size: 14px; }
+.ls-text { max-width: 46rem; }
+.ls-text > section + section { margin-top: 52px; }
+.ls-text h3, .ls-end h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 12px; font-size: clamp(1.375rem, 1.7vw, 1.625rem); }
+.ls-text h3:not([id]) { margin-top: 28px; font-size: 19px; letter-spacing: -0.012em; }
+.ls-text h4 { margin: 24px 0 8px; font-size: 17px; font-weight: 600; color: var(--text-1); }
+.min { font: 400 15px/1.4 var(--font); letter-spacing: 0; color: var(--text-2); }
+.ls-text p, .ls-text li, .ls-end p, .ls-end li { line-height: 1.6; }
+.ls-text > section > * + *, .ls-end > div > * + * { margin-top: 14px; }
+.ls-text h3 + *, .ls-end h3 + * { margin-top: 0; }
+.ls-text ul, .ls-text ol, .ls-end ul { margin-bottom: 0; padding-left: 1.4em; }
+.ls-text li + li { margin-top: 7px; }
+.ls-text li > ul, .ls-text li > ol { margin: 7px 0 0; }
+.ls-text li::marker { color: var(--text-2); }
+.ls-text strong, .ls-text b { font-weight: 600; color: var(--text-1); }
+/* A number and its unit, or a letter and its name, stay on one line. */
+.nb { white-space: nowrap; }
+.ls-text .abc { list-style: upper-alpha; }
+.ls-text code { font-size: 0.93em; }
+.ls-text a, .ls-end a { color: var(--text-1); }
+
+.words div { padding: 12px 0; border-bottom: 1px solid var(--line-soft); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2px 20px; }
+.words div:first-child { border-top: 1px solid var(--line-soft); }
+.words dt { font-weight: 600; color: var(--text-1); }
+
+/* What the teacher says or asks has the ember line, what to watch for a quiet one. */
+.say { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 2px 14px; padding: 4px 0 4px 18px; border-left: 2px solid var(--line); }
+.say.loud { border-left-color: var(--ember); }
+.say b { line-height: 1.6; }
+.say + .say { margin-top: 0 !important; padding-top: 10px; }
+
+/* A table wider than its place shows a soft edge on the side where it goes on. */
+.scroll { overflow-x: auto; --edge: rgb(169 180 196 / .30);
+  background: linear-gradient(to right, var(--ground) 45%, transparent) left / 44px 100% no-repeat local, linear-gradient(to left, var(--ground) 45%, transparent) right / 44px 100% no-repeat local,
+    linear-gradient(to right, var(--edge), transparent) left / 16px 100% no-repeat scroll, linear-gradient(to left, var(--edge), transparent) right / 16px 100% no-repeat scroll; }
+.scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .wide table { min-width: calc(var(--n) * 8.4rem) !important; }
+  .broad img { width: auto; min-width: 540px; }
+}
+.ls-text table { width: auto; min-width: min(100%, 24rem); border-collapse: collapse; font-size: 16px; }
+.ls-text th, .ls-text td { padding: 9px 22px 9px 0; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; line-height: 1.45; }
+.ls-text th { font-weight: 600; font-size: 15px; color: var(--text-2); border-bottom-color: var(--line); }
+.ls-text .r { text-align: right; font-variant-numeric: tabular-nums; }
+.ls-text .c { text-align: center; }
+
+.ls-text figcaption { margin-top: 10px; font-size: 15px; color: var(--text-2); }
+.formula img { height: auto; }
+.tex { display: inline-block; height: auto; }
+
+/* Code. The numbers are drawn and not part of the text, so a copy is clean.
+   A marked line has a bar at its left. */
+.code { margin: 0; padding: 14px 0; overflow-x: auto; border-radius: 10px; background: var(--card); font: 14.5px/1.6 Consolas, ui-monospace, Menlo, monospace; color: var(--text-sub); counter-reset: l; }
+.code code { display: block; width: max-content; min-width: 100%; font: inherit; font-size: inherit; }
+.code span, .code mark { display: block; padding: 0 18px; border-left: 4px solid transparent; }
+.code .you { display: inline; padding: 0; border: 0; color: var(--text-2); }
+.code mark { border-left-color: var(--ember); background: var(--raised); color: var(--text-1); font-weight: 600; }
+.num code > *::before { counter-increment: l; content: counter(l); display: inline-block; width: 1.6em; margin-right: 1.2em; text-align: right; font-weight: 400; color: var(--text-3); }
+
+.ls-text .bytes { display: flex; flex-wrap: wrap; gap: 14px 18px; padding: 0; list-style: none; }
+.ls-text .bytes li { margin: 0; text-align: center; max-width: 12rem; }
+.by { display: flex; justify-content: center; gap: 4px; padding-bottom: 7px; position: relative; }
+.by span { min-width: 2.6em; padding: 6px 0; border-radius: 6px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font: 16px/1.5 Consolas, ui-monospace, Menlo, monospace; color: var(--text-1); }
+.bl { display: block; padding-top: 8px; font-size: 14px; line-height: 1.35; color: var(--text-sub); position: relative; }
+.bl::before { content: ""; position: absolute; inset: 0 2px auto; height: 5px; border: 1.5px solid var(--text-3); border-top: 0; }
+
+.ls-text .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 36px; margin-top: 28px; }
+.ways > div { min-width: 0; }
+.ways > div > * + * { margin-top: 10px; }
+.ls-text .ways h3 { margin-top: 0; }
+
+/* ── Standards ────────────────────────────────────────────────────── */
+.ls-std .fine { margin-top: 14px; max-width: 26rem; color: var(--text-2); }
+.ls-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.ls-pick label { position: relative; }
+.ls-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ls-pick span { display: block; padding: 10px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; line-height: 1.35; color: var(--text-2); }
+.ls-pick input:hover + span { color: var(--text-1); }
+.ls-pick input:checked + span { background: var(--segment); box-shadow: inset 0 0 0 1px var(--text-3); color: var(--text-1); font-weight: 600; }
+.ls-pick input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ls-tables > [data-fw] { margin-bottom: 44px; }
+.ls-tables h3 { font-size: 21px; }
+.ls-tables h3 + .fine { margin-top: 4px; }
+.ls-tables table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 16px; line-height: 1.45; table-layout: fixed; }
+.ls-tables th, .ls-tables td { padding: 11px 20px 11px 0; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+.ls-tables th { font-size: 14px; font-weight: 600; color: var(--text-2); border-bottom-color: var(--line); }
+.ls-tables th:first-child { width: 9.5rem; }
+.ls-tables th:nth-child(3) { width: 4.2rem; }
+.ls-tables td:first-child { font-weight: 600; color: var(--text-1); overflow-wrap: anywhere; }
+
+/* ── Credits ──────────────────────────────────────────────────────── */
+.ls-end { margin-bottom: clamp(72px, 9vw, 136px); }
+.ls-end > div { max-width: 46rem; }
+.ls-end h3 { margin-top: 30px !important; }
+.ls-notes { margin-top: 30px !important; }
+main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
+.ls-notes p { font-size: 14px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
+.ls-notes p + p { margin-top: 8px; }
+
+@media (max-width: 1000px) {
+    .ls-row { grid-template-columns: minmax(0, 1fr); }
+    .ls-side nav { position: static; max-height: none; }
+    .ls-side nav ol { columns: 2; column-gap: 32px; }
+    .ls-side nav li { break-inside: avoid; }
+    .ls-side nav a { max-width: none; }
+    .ls-facts { grid-template-columns: repeat(3, auto); justify-content: start; }
+    .ls-need { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+    .ls-go { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+    .ls-art { height: 74vw; min-height: 280px; }
+    .ls-head { margin-top: -52px; }
+    .ls-facts dd { font-size: 18px; }
+    .ls-need dd { font-size: 17px; }
+    .ls-side nav ol { columns: 1; }
+    .ls-side nav .sub { display: none; }
+    .ls-side nav a { padding: 11px 0; font-size: 16px; }
+    .words div, .say { grid-template-columns: minmax(0, 1fr); }
+    .ls-text .ways { grid-template-columns: minmax(0, 1fr); }
+    .ls-files li { align-items: flex-start; flex-direction: column; }
+    /* A row of a table becomes a short block: the code and its fit, then the words. */
+    .ls-tables table, .ls-tables tbody { display: block; }
+    .ls-tables thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ls-tables tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+    .ls-tables td { padding: 0; border: 0; }
+    .ls-tables td:nth-child(3) { grid-area: 1 / 2; color: var(--text-2); }
+    .ls-tables td:nth-child(2), .ls-tables td:nth-child(4) { grid-column: 1 / -1; }
+    .ls-tables td:nth-child(4) { color: var(--text-2); }
+}
+@media (max-width: 420px) {
+    .ls-head .actions .btn { flex: 1 1 100%; }
+}
+@media (forced-colors: active) {
+    .ls-pick input:checked + span { outline: 2px solid; }
+}
+@media print {
+    .ls-slides, .ls-practice, .ls-side nav, .ls-pick, .sf, .actions, .ls-files { display: none; }
+    body, .ls { background: #fff; color: #000; }
+}

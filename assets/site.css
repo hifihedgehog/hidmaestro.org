@@ -36,12 +36,15 @@ body {
 }
 h1, h2, h3, h4, p, figure, blockquote, dl, dd, dt, ol, ul, pre, fieldset { margin: 0; padding: 0; border: 0; }
 ol, ul { list-style: none; }
+/* The text of a lesson keeps the marks and numbers of its lists. */
+.ls-do ul, .ls-text ul, .ls-end ul, .as-score { list-style: disc; }
+.ls-text ol { list-style: decimal; }
 p, li, dd { text-wrap: pretty; }
 img, video, canvas, svg { display: block; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-code, pre { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, ui-monospace, Menlo, monospace; }
+code, pre { font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, Menlo, monospace; font-variant-ligatures: none; }  /* != and << as they are typed */
 code { font-size: 0.92em; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 ::selection { background: rgba(255, 107, 44, 0.35); color: #fff; }

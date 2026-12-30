@@ -1,0 +1,38 @@
+/* Numbers and words. */
+
+/* A number for the eye: a real minus sign, always the same count of decimals. */
+export function fmt(v, digits = 2) {
+    let s = Math.abs(+v).toFixed(digits);
+    return (+v < 0 && +s !== 0 ? "\u2212" : "") + s;
+}
+
+/* A number for the ear: "minus 0.80". */
+export const spoken = (v, digits = 2) => fmt(v, digits).replace("\u2212", "minus ");
+
+let box, wait = 0, next = "";
+/* Tells a screen reader. Calls that come close together are joined to the last one, so a moving stick does not talk without end. */
+export function say(text, soon = false) {
+    if (!box) { box = document.createElement("div"); box.className = "vh"; box.setAttribute("role", "status"); document.body.append(box); }
+    next = text; clearTimeout(wait);
+    wait = setTimeout(() => { box.textContent = box.textContent === next ? next + "\u00a0" : next; }, soon ? 60 : 450);
+}
+
+/* What a person typed as a number: 0.6, .6, 0,6, 3/5, a hyphen or a real minus sign. */
+export function readNumber(s) {
+    const t = String(s).trim().replace(/[\u2212\u2013]/g, "-").replace(",", ".");
+    const f = t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+    if (f) return +f[2] ? f[1] / f[2] : NaN;
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN;
+}
+
+/* Reads a text aloud with a voice of the device itself. Voices that send the text to another company are left out. */
+export const canRead = () => "speechSynthesis" in window && speechSynthesis.getVoices().some(v => v.localService && /^en/i.test(v.lang));
+export function readAloud(text) {
+    const v = speechSynthesis.getVoices().filter(q => q.localService && /^en/i.test(q.lang)), u = new SpeechSynthesisUtterance(text.replaceAll("\u2212", "minus "));
+    u.voice = v.find(q => /^en[-_]US/i.test(q.lang)) || v[0]; if (!u.voice) return; u.rate = 0.92; speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* Numbers from somewhere else: a terminal, a spreadsheet, a file. Every line with numbers gives a row, words are left out.
+   A comma stands between two columns, as in a file that a spreadsheet saves. With { thousands: true } the one in 15,312 belongs to its number. */
+const grouped = l => l.replace(/(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,])/g, s => s.replaceAll(",", ""));
+export const numbersIn = (text, { thousands = false } = {}) => String(text).split(/\r?\n/).map(l => ((thousands ? grouped(l) : l).replace(/[\u2212\u2013]/g, "-").match(/(?<![\w.])-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?(?![\w])/gi) || []).map(Number)).filter(r => r.length);

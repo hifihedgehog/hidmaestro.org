@@ -1,0 +1,30 @@
+/* The looks of the stage "loop". Every class starts with loop-. */
+
+.do-loop .word { min-height: 63px; }
+.loop-track { position: relative; flex: none; height: 96px; }
+.loop-track canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loop-lines { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 7px 6px 5px 8px; border-top: 1px solid var(--line-soft); }
+.stage .loop-lines .chart { flex: 1; height: auto; min-height: 0; }
+.loop-head { display: flex; align-items: center; gap: 6px; padding: 0 6px 0 4px; }
+.loop-head b { flex: 1; font-size: 13.5px; font-weight: 600; }
+
+/* Two settings, each in one line. A legend that floats takes part in the grid. */
+.do-loop ~ .hand .panel { display: grid; gap: 5px; padding: 8px 12px; }
+.do-loop ~ .hand .choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.do-loop ~ .hand .choice legend { float: left; margin: 0; line-height: 1.2; }
+.do-loop ~ .hand .stats { grid-auto-columns: auto; }
+
+.loop-left { padding-block: 10px 8px; }
+.loop-left h2 { font-size: 16px; }
+.loop-left table { margin-top: 4px; line-height: 1.3; }
+.loop-left th, .loop-left td { padding: 2px 6px; color: var(--text-2); vertical-align: top; }
+.loop-left th:first-child { padding-left: 0; text-align: left; font-weight: 500; }
+.loop-left th small { display: block; font-size: 12.5px; font-weight: 500; }
+.loop-left tr:last-child > * { border-bottom: 0; }
+.loop-left .now { color: var(--text-1); font-weight: 650; }
+
+@media (min-width: 960px) and (max-width: 1699px) { .code .do-loop ~ .hand { grid-template-columns: minmax(0, 190px) minmax(258px, 1fr); } .do-loop ~ .hand .choice-row span { padding: 4px 8px; } }
+@media (min-width: 1180px) { .pc .loop-track { height: 132px; } }
+@media (min-width: 1700px) { .do-loop .word { min-height: 73px; } .stage .loop-track { height: 146px; } .loop-head b { font-size: 15px; } }
+/* On a phone the controller stands right under the stage, so that a person can play and look. */
+@media (max-width: 779px) { .do-loop .word { min-height: 0; } .loop-track { height: 88px; } body:not(.pc) .bench.code:has(.do-loop) { grid-template-areas: "stage" "hand" "desk" "notes"; } body:not(.pc) .code .do-loop ~ .hand .padbox { order: -1; } }

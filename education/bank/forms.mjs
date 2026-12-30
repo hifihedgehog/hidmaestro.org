@@ -208,11 +208,12 @@ export async function form(what, id, code, letter) {
 /** The other answers that count, for a person who scores by hand: { list, rule }. Answers that differ
  *  only in their spaces, commas, parentheses or order, or in 0x or an article, are told as a rule. */
 function also(q) {
-  const words = s => String(s).replace(/`/g, "").toLowerCase().replace(/\b(the|on|at|and)\b|\b0x|[,+-]/g, " ").split(/\s+/).filter(Boolean).map(w => w.replace(/^0+(?=.)/, "")), core = s => words(s).sort().join(" "), joined = s => String(s).toLowerCase().replace(/[\s,]|\band\b/g, "");
+  const an = /^an? (?!(?:and|or|[a-z])\b)/i, words = s => String(s).replace(/`/g, "").replace(an, "").toLowerCase().replace(/\b(the|on|at|and)\b|\b0x|[,+-]/g, " ").split(/\s+/).filter(Boolean).map(w => w.replace(/^0+(?=.)/, "")), core = s => words(s).sort().join(" "), joined = s => String(s).toLowerCase().replace(/[\s,]|\band\b/g, "");
   const list = [], rules = [], rule = s => { if (!rules.includes(s)) rules.push(s); };
   const plainly = (a, s) => {
     if (/^\s*0x/i.test(s) && !/^\W*0x/i.test(a)) rule("0x in front is fine.");
     if (/^(on |at )?the /.test(s)) rule("\u201cThe\u201d in front is fine.");
+    if (an.test(s) && !an.test(a)) rule("\u201cA\u201d in front is fine.");
     if (words(s).join(" ") !== words(a).join(" ")) rule("Another order is fine.");
     else if (/,|\band\b/.test(s) && !/,|\band\b/.test(a)) rule("Commas are fine.");
   };
@@ -242,7 +243,7 @@ function also(q) {
 export const data = f => ({ ...f, parts: f.parts.map(p => ({ ...p, questions: p.questions.map(q => ({
   ...q, answer: answer(q), also: also(q), lines: q.kind === "words" ? writing(q) : undefined, unit: unitText(q.unit),
   filled: q.kind === "table" ? filled(q) : undefined,
-  slips: q.kind === "text" ? q.slips.map(([v, s]) => [ticks({ code: v }).replace(/\n/g, ", "), s]) : q.kind === "number" ? q.slips.map(([v, s, u]) => [show({ number: v, round: q.round ?? Math.min(4, (String(+v.toFixed(4)).split(".")[1] ?? "").length), plain: q.plain }) + unitText(u ?? q.unit), s]) : q.slips?.map((s, i) => s && [LETTERS[i], s]).filter(Boolean),
+  slips: q.kind === "text" ? q.slips.map(([v, s]) => [ticks({ code: v }).replace(/\n/g, ", "), s]) : q.kind === "number" ? q.slips.map(([v, s, u]) => { const said = show({ number: v, round: q.round ?? Math.min(4, (String(+v.toFixed(4)).split(".")[1] ?? "").length), plain: q.plain }); return [said + unitText(u ?? q.unit, said), s]; }) : q.slips?.map((s, i) => s && [LETTERS[i], s]).filter(Boolean),
   // Said in the key only where it is more than the rounding itself.
   within: q.kind === "number" && slack(q) > .6 * 10 ** -(q.round ?? 3) ? slack(q) : undefined })) })) });
 

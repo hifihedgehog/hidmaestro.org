@@ -52,6 +52,7 @@ export const loop = {
         const track = el("div", "loop-track", ctx.stage), paint = sharpCanvas(track, drawTrack); track.setAttribute("role", "img");
         const box = el("div", "loop-lines", ctx.stage), head = el("div", "loop-head", box); el("b", "", head, "Place over time");
         for (const [text, what] of [["Move the target", "post"], ["Push it", "push"]]) button(head, text, () => { jump = what; woke = performance.now(); if (!by || by === "screen" || ctx.mode === "pause") leap(); }, "small");
+        onLook(Object.assign(() => { due = true; }, { now: () => draw() }));       // one layer has the color of the ground, so for paper all of them are made again before the chart is drawn
         const chart = new Chart(el("div", "", box), { x: { min: 0, max: 1, step: 0.2 }, y: { min: 0, max: 1, step: 1 } });
         const time = stat(ctx.stats, "Settled in", { unit: "s" }), past = stat(ctx.stats, "Overshoot", { digits: 0, unit: "%" }), used = stat(ctx.stats, "Corrections", { digits: 0 });
         const changed = () => { const { mode } = ctx; queue = []; if (mode === "run" || mode === "slow") return ctx.run(); if (mode === "pause") ctx.stop(); if (!runs.length) ask(); };
@@ -189,7 +190,7 @@ export const loop = {
                 row.forEach(([v, ...notes], j) => { const c = el(i ? "td" : "th", cols[j].r === runs[0] ? "now" : "", t, v); for (const q of notes) if (q) el("small", "", c, q); });
             });
         }
-        onLook(() => { due = true; }); ask();
+        ask();
 
         return {
             start(who) {

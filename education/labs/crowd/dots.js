@@ -15,6 +15,9 @@ const { min, max, floor, ceil, round, hypot, abs } = Math, FONT = '"Segoe UI Var
 const ease = k => k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2, part = (t, from, to) => max(0, min(1, (t - from) / (to - from)));
 const known = list => [...list.filter(d => d.known), ...list.filter(d => !d.known)];
 
+/* On paper the dots keep the proportions that they have on the screen. */
+addEventListener("beforeprint", () => { const d = document.querySelector(".dots"); if (d) d.style.setProperty("--own", `${d.offsetWidth} / ${d.offsetHeight}`); });
+
 export class Crowd {
     #plan = null; #laid = ""; #since = -1e9; #back = null; #front = null; #held = null; #marks = new Map(); #were = new Map();
 
@@ -120,7 +123,7 @@ export class Crowd {
     }
 
     #draw(g, w, h) {
-        if (!this.#plan) return; const now = performance.now(), size = w + " " + h; if (this.#laid !== size) { if (this.size !== size) this.#since = -1e9; this.size = this.#laid = size; this.#lay(g, w, h); this.#place(); }
+        if (!this.#plan) return; const now = performance.now(), size = w + " " + h; if (this.#laid !== size || this.pen !== g) { if (this.size !== size) this.#since = -1e9; this.size = this.#laid = size; this.pen = g; this.#lay(g, w, h); this.#place(); }      // paper gets a new canvas, and the names are drawn with the one they were laid out on
         const c = colors(), t = now - this.#since, { from, at, to, out } = this, [on, hollow, gone, lost] = Array.from({ length: 4 }, () => new Path2D());
         this.devices.forEach((d, i) => {
             const j = 3 * i, k = ease(part(t, LATE * to[j] / w, LATE * to[j] / w + TIME)); for (let q = j; q < j + 3; q++) at[q] = from[q] + (to[q] - from[q]) * k;

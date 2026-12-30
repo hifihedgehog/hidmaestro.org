@@ -25,8 +25,16 @@ function el(tag, attrs = {}, ...kids) {
 }
 const button = (label, onclick, attrs = {}) => el("button", { type: "button", class: "as-button", onclick, ...attrs }, label);
 const picture = (g, look) => el("div", { class: "as-figure", html: g.look(look) });
+/** A part that is wider than its place can be reached with Tab and read with the arrow keys. */
+function reach(box) {
+  new ResizeObserver(() => {
+    const wide = box.scrollWidth > box.clientWidth + 1;
+    for (const [k, v] of [["tabindex", "0"], ["role", "region"], ["aria-label", "Table"]]) wide ? box.setAttribute(k, v) : box.removeAttribute(k);
+  }).observe(box);
+  return box;
+}
 function grid(rows, name, cell = c => el("td", { html: html(c) })) {
-  return el("div", { class: "as-scroll" }, el("table", { class: name }, el("thead", {}, el("tr", {}, rows[0].map(c => el("th", { scope: "col", html: html(c) })))), el("tbody", {}, rows.slice(1).map((r, i) => el("tr", {}, r.map((c, j) => cell(c, i + 1, j)))))));
+  return reach(el("div", { class: "as-scroll" }, el("table", { class: name }, el("thead", {}, el("tr", {}, rows[0].map(c => el("th", { scope: "col", html: html(c) })))), el("tbody", {}, rows.slice(1).map((r, i) => el("tr", {}, r.map((c, j) => cell(c, i + 1, j))))))));
 }
 
 /** The program of a question. The numbers are drawn, so that a copy is clean. */
@@ -151,10 +159,11 @@ function card(q, look, moves) {
 
 /** A plane that takes points by mouse, touch and keyboard. */
 function plotter(q, look) {
-  const F = q.draw.frame, snap = q.set.snap, d = String(snap).split(".")[1]?.length ?? 0, show = d ? Math.max(d, 2) : 0, names = q.set.points.map(p => p.name), set = {};
+  const F = q.draw.frame, snaps = [q.set.snap].flat(), step = i => snaps[i] ?? snaps[0], show = i => { const d = String(step(i)).split(".")[1]?.length ?? 0; return d ? Math.max(d, 2) : 0; }, names = q.set.points.map(p => p.name), set = {};
   let now = names[0], cur = [0, 0].map((v, i) => Math.min(Math.max(v, [F.x, F.y][i][0]), [F.x, F.y][i][1]));
   const X = v => F.left + (v - F.x[0]) / (F.x[1] - F.x[0]) * (F.right - F.left), Y = v => F.bottom - (v - F.y[0]) / (F.y[1] - F.y[0]) * (F.bottom - F.top);
-  const fit = (v, [lo, hi]) => +Math.min(hi, Math.max(lo, Math.round(v / snap) * snap)).toFixed(6), pair = p => `(${text(p[0], show)}, ${text(p[1], show)})`;
+  const fit = (v, i) => { const [lo, hi] = i ? F.y : F.x; return +Math.min(hi, Math.max(lo, Math.round(v / step(i)) * step(i))).toFixed(6); }, pair = p => `(${text(p[0], show(0))}, ${text(p[1], show(1))})`;
+  const letter = (n, x, y) => `<text x="${x + 28 > F.w ? x - 11 : x + 11}" y="${y < 27 ? y + 24 : y - 9}"${x + 28 > F.w ? ' text-anchor="end"' : ""}>${esc(n)}</text>`;
   const live = el("p", { class: "as-where", role: "status" }), group = newId(), help = newId();
   const field = el("div", { class: "as-plane", tabindex: "0", role: "application", "aria-label": "Coordinate plane", "aria-describedby": help, html: q.draw.look(look) });
   const svg = field.querySelector("svg"), layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -162,7 +171,7 @@ function plotter(q, look) {
   const radios = names.map(n => el("input", { type: "radio", name: group, value: n, id: newId(), checked: n === now, onchange: () => { now = n; draw(); } })), spots = names.map(() => el("span", { class: "as-spot" }, "not set"));
   function draw() {
     const x = X(cur[0]), y = Y(cur[1]);
-    layer.innerHTML = `<g class="as-cross"><path d="M${x - 13} ${y}H${x + 13}M${x} ${y - 13}V${y + 13}"/></g>` + names.filter(n => set[n]).map(n => `<g class="as-point"><circle cx="${X(set[n][0])}" cy="${Y(set[n][1])}" r="7"/><text x="${X(set[n][0]) + 11}" y="${Y(set[n][1]) - 9}">${esc(n)}</text></g>`).join("");
+    layer.innerHTML = `<g class="as-cross"><path d="M${x - 13} ${y}H${x + 13}M${x} ${y - 13}V${y + 13}"/></g>` + names.filter(n => set[n]).map(n => `<g class="as-point"><circle cx="${X(set[n][0])}" cy="${Y(set[n][1])}" r="7"/>${letter(n, X(set[n][0]), Y(set[n][1]))}</g>`).join("");
     names.forEach((n, i) => { spots[i].textContent = set[n] ? pair(set[n]) : "not set"; radios[i].checked = n === now; });
   }
   function put() {
@@ -172,11 +181,11 @@ function plotter(q, look) {
   }
   field.addEventListener("click", e => {
     const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * F.w, py = (e.clientY - b.top) / b.height * F.h;
-    cur = [fit(F.x[0] + (px - F.left) / (F.right - F.left) * (F.x[1] - F.x[0]), F.x), fit(F.y[0] + (F.bottom - py) / (F.bottom - F.top) * (F.y[1] - F.y[0]), F.y)]; put();
+    cur = [fit(F.x[0] + (px - F.left) / (F.right - F.left) * (F.x[1] - F.x[0]), 0), fit(F.y[0] + (F.bottom - py) / (F.bottom - F.top) * (F.y[1] - F.y[0]), 1)]; put();
   });
   field.addEventListener("keydown", e => {
     const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-    if (m) { cur = [fit(cur[0] + m[0] * snap, F.x), fit(cur[1] + m[1] * snap, F.y)]; live.textContent = pair(cur); draw(); } else if (e.key === "Enter" || e.key === " ") put(); else return;
+    if (m) { cur = [fit(cur[0] + m[0] * step(0), 0), fit(cur[1] + m[1] * step(1), 1)]; live.textContent = pair(cur); draw(); } else if (e.key === "Enter" || e.key === " ") put(); else return;
     e.preventDefault();
   });
   draw();

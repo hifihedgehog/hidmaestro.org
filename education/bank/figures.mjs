@@ -29,6 +29,8 @@ export const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 const minus = s => String(s).replace(/(^|[^\w)\]])-(?=[\d.])/g, "$1\u2212");
 export const decimals = step => { for (let d = 0; d < 7; d++) if (Math.abs(step * 10 ** d - Math.round(step * 10 ** d)) < 1e-6) return d; return 7; };
 const num = (v, step) => { const d = step === undefined ? decimals(v) : decimals(step); return minus((Math.abs(v) < 10 ** -d / 2 ? 0 : v).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ",")); };
+/** The numbers of an axis. Years have no comma. */
+const axis = (v, step, name) => /^(the )?years?$/i.test(String(name ?? "").trim()) ? num(v, step).replace(/,/g, "") : num(v, step);
 const ticks = (lo, hi, step) => { const o = []; for (let k = Math.ceil(lo / step - 1e-6); k * step <= hi + step * 1e-6; k++) o.push(+(k * step).toFixed(9)); return o; };
 function nice(lo, hi, want = 6) {
   const raw = (hi - lo) / want, p = 10 ** Math.floor(Math.log10(raw));
@@ -131,7 +133,7 @@ function figure(alt, draw, { dark = false } = {}, extra = {}) {
 
 const list = (a, and = "and") => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + ` ${and} ` + a.at(-1);
 const point = p => Array.isArray(p) ? { x: p[0], y: p[1], name: p[2] } : p;
-const at = (x, y) => `(${num(+x.toFixed(4))}, ${num(+y.toFixed(4))})`;
+const at = (x, y, xname, yname) => `(${axis(+x.toFixed(4), undefined, xname)}, ${axis(+y.toFixed(4), undefined, yname)})`;
 
 // ── Axes ─────────────────────────────────────────────────────────────
 
@@ -164,8 +166,8 @@ class Axes extends Pen {
   }
   edge(xt, yt, xname, yname, xs, ys, xgrid = false) {
     const [l, t, r, b] = this.box;
-    for (const v of yt) { this.line(l, this.Y(v), r, this.Y(v), "faint", 1.2, null, false); this.text(l - 9, this.Y(v), num(v, ys), { anchor: "end", c: "soft", halo: false }); }
-    for (const v of xt) { if (xgrid) this.line(this.X(v), t, this.X(v), b, "faint", 1.2, null, false); this.line(this.X(v), b, this.X(v), b + 5, "rule", 1.8, null, false); this.text(this.X(v), b + 18, num(v, xs), { c: "soft", halo: false }); }
+    for (const v of yt) { this.line(l, this.Y(v), r, this.Y(v), "faint", 1.2, null, false); this.text(l - 9, this.Y(v), axis(v, ys, yname), { anchor: "end", c: "soft", halo: false }); }
+    for (const v of xt) { if (xgrid) this.line(this.X(v), t, this.X(v), b, "faint", 1.2, null, false); this.line(this.X(v), b, this.X(v), b + 5, "rule", 1.8, null, false); this.text(this.X(v), b + 18, axis(v, xs, xname), { c: "soft", halo: false }); }
     this.line(l, b, r, b, "rule", 1.8, null, false); this.line(l, t, l, b, "rule", 1.8, null, false);
     this.text((l + r) / 2, b + 42, xname, { halo: false, italic: xname.length === 1 });
     this.text(Math.max(4, l - 34), t - 20, yname, { anchor: "start", halo: false, italic: yname.length === 1 });
@@ -320,15 +322,17 @@ export function boxes({ groups, name = "Reading", x, xstep, size = 460, values =
 }
 
 /** edges: [from, to, width]. data: readings, or counts: the heights themselves.
- *  A reading on an edge belongs to the bar at its right. */
-export function histogram({ data, counts, edges, name = "Reading", yname = "How many", size = [460, 300], values = false, alt, dark }) {
+ *  A reading on an edge belongs to the bar at its right. whole: each bar is one whole
+ *  number, or one step of a scale, and its number stands under the middle of the bar. */
+export function histogram({ data, counts, edges, name = "Reading", yname = "How many", size = [460, 300], values = false, whole = false, alt, dark }) {
   const [lo, hi, wide] = edges, n = Math.round((hi - lo) / wide), high = counts ?? Array(n).fill(0);
   if (!counts) for (const v of data) { const i = Math.floor((v - lo) / wide + 1e-9); if (i >= 0 && (i < n || v === hi)) high[Math.min(i, n - 1)]++; }
   const ys = Math.max(1, nice(0, Math.max(1, ...high), 4)), top = Math.ceil(Math.max(1, ...high) / ys) * ys;
-  alt ??= `A histogram of ${name}. ` + high.map((v, i) => `From ${num(+(lo + i * wide).toFixed(9))} to ${num(+(lo + (i + 1) * wide).toFixed(9))}: ${v}.`).join(" ");
+  alt ??= `A histogram of ${name}. ` + high.map((v, i) => whole ? `${num(+(lo + i * wide).toFixed(9))}: ${v}.` : `From ${num(+(lo + i * wide).toFixed(9))} to ${num(+(lo + (i + 1) * wide).toFixed(9))}: ${v}.`).join(" ");
   return figure(alt, () => {
     const f = new Axes(...size, [lo, hi], [0, top], [22 + textWidth(num(top)), 40, 18, 56]), b = f.box[3], every = Math.max(1, Math.ceil(n / 8));
-    f.edge(Array.from({ length: Math.floor(n / every) + 1 }, (_, i) => +(lo + i * every * wide).toFixed(9)), ticks(0, top, ys), name, yname, wide, 1);
+    f.edge(whole ? [] : Array.from({ length: Math.floor(n / every) + 1 }, (_, i) => +(lo + i * every * wide).toFixed(9)), ticks(0, top, ys), name, yname, wide, 1);
+    if (whole) for (let i = 0; i < n; i += every) f.text(f.X(lo + (i + .5) * wide), b + 18, num(+(lo + i * wide).toFixed(9), wide), { c: "soft", halo: false });
     high.forEach((v, i) => { if (!v) return; const x0 = f.X(lo + i * wide), x1 = f.X(lo + (i + 1) * wide); f.rect(x0 + 1, f.Y(v), x1 - x0 - 2, b - f.Y(v), null, 0, "bar"); if (values) f.text((x0 + x1) / 2, f.Y(v) - 12, v, { bold: true }); });
     f.line(f.box[0], b, f.box[2], b, "rule", 1.8);
     return f;
@@ -338,7 +342,7 @@ export function histogram({ data, counts, edges, name = "Reading", yname = "How 
 /** points [x, y], line: [slope, intercept] is drawn from edge to edge. */
 export function scatter({ points, line, x, y, xstep, ystep, xname = "x", yname = "y", size = [460, 330], alt, dark }) {
   const xs = xstep ?? nice(...x, 6), ys = ystep ?? nice(...y, 5), ps = points.map(point);
-  alt ??= `A scatter plot of ${yname} over ${xname} with ${ps.length} points: ${list(ps.map(p => at(p.x, p.y)))}.` + (line ? ` A straight line goes from ${[x[0], x[1]].map(v => at(v, +(line[0] * v + line[1]).toFixed(2))).join(" to ")}.` : "");
+  alt ??= `A scatter plot of ${yname} over ${xname} with ${ps.length} points: ${list(ps.map(p => at(p.x, p.y, xname, yname)))}.` + (line ? ` A straight line goes from ${[x[0], x[1]].map(v => at(v, +(line[0] * v + line[1]).toFixed(2), xname, yname)).join(" to ")}.` : "");
   return figure(alt, () => {
     const f = new Axes(...size, x, y, [16 + Math.max(...ticks(...y, ys).map(v => textWidth(num(v, ys)))), 40, 18, 56]);
     f.edge(ticks(...x, xs), ticks(...y, ys), xname, yname, xs, ys, true);

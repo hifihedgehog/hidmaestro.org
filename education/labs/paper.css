@@ -1,0 +1,100 @@
+/* The four labs of hidmaestro.org on paper.
+
+   A sheet is as narrow as a phone, so the rules for phones hold there as well. They fix heights and let long parts scroll, and paper
+   can't scroll. Here every part gets the room that it needs, buttons that do nothing on paper are gone, and a drawing keeps the
+   proportions that it has on the screen. The light look and the rules for all labs are in lib/lab.css. */
+
+@media print {
+    /* Marks, bars and switches are grounds, and a browser leaves grounds out unless the page asks for them. */
+    .bench { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .readings-bar { display: none; }
+    .word { min-height: 0 !important; }
+
+    /* The text under a lab in two columns, so that it takes one page and not three. What the keys do is of no use on paper. */
+    .about { display: block; columns: 2; column-gap: 9mm; padding: 1mm 6px 2.5mm; font-size: 13.5px; line-height: 1.4; }
+    .about section { margin-bottom: 4mm; }
+    .about p { break-inside: avoid; orphans: 3; widows: 3; }
+    .about section:first-child { column-span: all; break-inside: avoid; }
+    .about section:last-child:has(kbd) { display: none; }
+    .about h2 { margin-bottom: 1mm; font-size: 16px; }
+    .about p + p { margin-top: 1.5mm; }
+    .about[class] section .lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1mm 6mm; margin: 0; }
+    .about .lessons li + li { margin: 0; }
+    .about .lessons a { padding: 0; }
+    .about .lessons span { font-size: 12.5px; line-height: 1.35; }
+    .foot { padding: 3mm 6px 0; font-size: 12px; break-inside: avoid; }
+
+    /* ---- the code lab: the whole program and what it printed, then the stage with its numbers beside it ---- */
+
+    .bench.code { display: block; }
+    .bench.code .desk { height: auto; min-height: 0; max-height: none; margin-bottom: 5mm; overflow: visible; box-shadow: none; }
+    .bench.code :is(.desk-head button, .desk-run, .strip, .lines, .ed-pop, .ed-band, .ed-wave, .ask, .padbox) { display: none; }
+    .desk-head { padding: 0 0 6px; }
+    .pick { flex: none; }
+    .pick select { width: auto; min-height: 0; padding: 0; background: none; }
+    .bench.code .desk-file { display: block; text-align: right; }
+    .bench.code .ed { min-height: 0; max-height: none; overflow: visible; font-size: 12px; --lh: 18px; }
+    .ed-gutter { position: static; }
+    .ed-gutter, .ed-paint, .ed textarea { padding-block: 8px; }
+    .fault { max-height: none; overflow: visible; break-inside: avoid; }
+    .fault button { min-height: 0; margin-right: 8px; padding: 0; background: none; font-size: inherit; color: inherit; }
+    .bench.code .out { height: auto; min-height: 0; border-top: 0; }
+    .bench.code :is(.term, .vars) { overflow: visible; font-size: 12px; }
+    .bench.code:has(.do-switch) .term { columns: 3; }                      /* a line for each step, and each line is short */
+
+    .bench.code .stage[class] { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; margin: 0 0 6mm; break-inside: avoid; }
+    .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) { display: inline-flex; width: 420px; max-height: 150mm; aspect-ratio: var(--shape, .9); vertical-align: top; }
+    .bench.code .hand { display: block; }
+    .bench.code .hand .stats { margin-bottom: 4mm; }
+    .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) ~ .hand { display: inline-block; width: calc(100% - 420px - 5mm); margin-left: 3mm; vertical-align: top; }
+    .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) ~ .hand .stats { grid-auto-flow: row; }
+    /* Without the program on the sheet, the drawing gets its room, and the numbers stand under it. */
+    .pc .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) { display: flex; width: auto; max-height: 122mm; }
+    .pc .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) ~ .hand { display: block; width: auto; margin-left: 0; }
+    .pc .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) ~ .hand .stats { grid-auto-flow: column; }
+    .bench.code :is(.loop-head button, .road-buttons, .road-word button, .road-word:has(input:placeholder-shown), .road-table:has(table[hidden], input:placeholder-shown) .quiet, .road-table:has(table[hidden]):has(input:placeholder-shown), .switch-wide, .switch-form button, .talk-go, .data-record, .data-paste) { display: none; }
+
+    /* What the program printed as a chart, the messages and the tape stand there in full. */
+    .bench.code :is(.data, .data-rows, .talk, .talk-lines, .tape) { display: block; overflow: visible; }
+    .data-rows li { content-visibility: visible; break-inside: avoid; }
+
+    /* ---- the crowd ---- */
+
+    .bench.crowd .stage { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; break-inside: avoid; }
+    .bench.crowd .dots { flex: none; height: auto; max-height: 160mm; aspect-ratio: var(--own, 1.45); }      /* a phone's is tall, and the tasks belong on the same sheet */
+    .bench.crowd .same { display: block; height: auto; margin-bottom: 5mm; overflow: visible; break-inside: avoid; }
+    .bench.crowd .code { max-height: none; overflow: visible; }
+    .bench.crowd :is(.same-bar, .record) { display: none; }
+
+    /* ---- the label ---- */
+
+    .bench.label :is(.hand, .notes, .label-side) { display: contents; }
+    .bench.label .stage { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; }
+    .bench.label .label-side > * { margin-bottom: 4mm; break-inside: avoid; }
+    .bench.label .label-part { grid-template-columns: 18px minmax(0, 1fr) auto; min-height: 36px; padding-right: 8px; }
+    .bench.label .label-view { display: block; }
+    /* A sheet is wide enough for a row of the label in one line, as on a large screen. */
+    .bench.label .label-rows { height: auto; min-height: 0; overflow: visible; grid-template-columns: 9px max-content minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 12px; --line-h: 19px; }
+    .bench.label .label-row { padding-block: 0; }
+    .bench.label .label-row > :is(i, .label-hex) { grid-row: auto; margin-block: 0; }
+    .bench.label .label-row > .label-name { padding-left: calc(var(--deep) * 13px); }
+    .bench.label .label-row > .label-says { grid-column: auto; padding-left: 0; }
+    .bench.label .label-byte { width: 24px; height: 17px; margin: 1px 1px 0 0; font-size: 1em; }
+    .bench.label :is(.label-row, .label-strip, .label-see, .label-steps, .pack-byte, .pack-line) { break-inside: avoid; }
+    .bench.label .label-strip { max-height: none; overflow: visible; }
+    .bench.label .label-same pre { overflow: visible; }
+    .bench.label :is(.label-add, .label-act, .label-tools, .label-part button, .label-same .row, .label-log-head button, .label-paste, .pack-round .row button, .pack-round:has(input:placeholder-shown) :is(.row, .quiet)) { display: none; }
+
+    /* ---- the timer ---- */
+
+    .stage:has(.pile) { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; }
+    /* --high is the room for the pile, or for both together. It leaves the tasks room on the same sheet. The width gives way, because the axes stand at shares of it. */
+    .bench .stage .scene .pile[class] { flex: none; width: min(100% - 18px, var(--high, 143mm) * var(--all, 1.1)); height: auto; margin-inline: auto; aspect-ratio: var(--own, 1.1); break-inside: avoid; }
+    .bench .stage .scene.two .pile { --high: 190mm; }
+    .bench .stage:has(.game:not([hidden])) .pile { --high: 122mm; }
+    .stage .pile .axes { inset: 0 var(--over, 0) 0 var(--under, 0) !important; }
+    .pile-name { font-size: 13px; }
+    .stage:has(.pile) :is(.word button, .game-head button, .pile-tip) { display: none; }
+}
+/* Across a sheet, where a drawing of the full width would be higher than the page. */
+@media print and (min-width: 850px) { .bench.crowd .stage, .stage:has(.pile) { width: 165mm; } .bench.crowd .dots { max-height: 145mm; } .bench .stage .scene.two .pile { --high: 145mm; } }

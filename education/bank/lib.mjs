@@ -16,9 +16,9 @@ export function text(v, d = Number.isInteger(v) ? 0 : 2) {
 }
 /** Rounds half away from zero, the way it is taught, and is not fooled by 1.005 in binary. */
 export const round = (v, d = 0) => { const k = 10 ** d, a = Math.abs(v) * k; return Math.sign(v) * Math.floor(a + .5 + 1e-9 + 1e-14 * a) / k || 0; };
-/** Reads what a student types: 0.6, .6, 0,6, 3/5, 1 1/2, −0.6, 1,000, 60 %. NaN when it is no number. */
+/** Reads what a student types: 0.6, .6, 0,6, 3/5, 1 1/2, −0.6, 1,000, 60 %, $272. NaN when it is no number. */
 export function parse(s) {
-  let t = String(s ?? "").trim().replace(/[\u2212\u2013\u2010\u2011]/g, "-").replace(/\u00a0/g, " ").replace(/^\+/, "").replace(/%$/, "").trim();
+  let t = String(s ?? "").trim().replace(/[\u2212\u2013\u2010\u2011]/g, "-").replace(/\u00a0/g, " ").replace(/^\+/, "").replace(/^(-?)\s*\$\s*/, "$1").replace(/%$/, "").trim();
   const g = t.match(/^(-?)(?:(\d+)\s+)?(\d+)\s*[/\u2044]\s*(\d+)$/);
   if (g) return +g[4] ? (g[1] ? -1 : 1) * (+(g[2] ?? 0) + +g[3] / +g[4]) : NaN;
   if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, "");
@@ -75,7 +75,7 @@ export function random(seed, digits) {
    *  one another, fall out, and the rest is drawn at random. Numbers: d decimals, unit behind. */
   r.options = (right, wrongs, { d, unit = "", count = 4 } = {}) => {
     if (/^[\p{L}]/u.test(unit)) unit = " " + unit;
-    const say = v => typeof v === "number" ? r.n(v, d) + unit : isCode(v) ? v : String(v), seen = new Set([likeness(say(right))]), left = [];
+    const say = v => typeof v === "number" ? r.n(v, d) + single(unit, r.n(v, d)) : isCode(v) ? v : String(v), seen = new Set([likeness(say(right))]), left = [];
     for (const [v, slip] of wrongs) { const s = say(v), k = likeness(s); if (!seen.has(k)) { seen.add(k); left.push([s, slip, v]); } }
     if (left.length < count - 1) throw new Error(`only ${left.length} wrong choices are left for ${plain(say(right))}`);
     // Numbers stand in order of size, so how many smaller ones are drawn decides the
@@ -111,7 +111,11 @@ function tree(src) {
     if (s[0] !== "\\") return { k: "op", t: s === "-" ? MINUS : s === "*" ? "×" : s };
     const n = s.slice(1);
     if (n === "frac") return { k: "frac", a: group(), b: group() };
-    if (n === "sqrt") return { k: "sqrt", a: group() };
+    if (n === "sqrt") {
+      if (t[i] !== "[") return { k: "sqrt", a: group() };
+      i++; const r = row("]"); if (t[i++] !== "]") throw new Error(`a ] is missing in $${src}$`);
+      return { k: "root", a: group(), r };
+    }
     if (n === "bar" || n === "overline") return { k: "bar", a: group() };
     if (n === "text" || n === "mathrm") { const from = src.indexOf("{", nth(src, "\\" + n, t.slice(0, i - 1).filter(q => q === s).length)); const to = src.indexOf("}", from); while (t[i++] !== "}") if (i > t.length) throw new Error(`a } is missing in $${src}$`); return { k: "text", t: src.slice(from + 1, to) }; }
     if (n === "left" || n === "right") { const a = atom(); return a.k === "op" ? { ...a, big: true } : a; }
@@ -152,6 +156,7 @@ function mathml(n) {
     case "space": return `<mspace width="0.3em"/>`;
     case "frac": return `<mfrac>${mathml(n.a)}${mathml(n.b)}</mfrac>`;
     case "sqrt": return `<msqrt>${mathml(n.a)}</msqrt>`;
+    case "root": return `<mroot>${mathml(n.a)}${mathml(n.r)}</mroot>`;
     case "bar": return `<mover>${mathml(n.a)}<mo>\u00af</mo></mover>`;
     case "sup": return n.sub ? `<msubsup>${mathml(n.b)}${mathml(n.sub)}${mathml(n.e)}</msubsup>` : `<msup>${mathml(n.b)}${mathml(n.e)}</msup>`;
     case "sub": return `<msub>${mathml(n.b)}${mathml(n.e)}</msub>`;
@@ -166,6 +171,7 @@ function plainNode(n) {
     case "text": return n.t + (n.f ? " " : "");
     case "space": return " ";
     case "frac": return `${wrap(n.a)}/${wrap(n.b)}`;
+    case "root": { const e = plainNode(n.r); return `${[...e].every(c => HIGH[c]) ? [...e].map(c => HIGH[c]).join("") : e}${plainNode({ k: "sqrt", a: n.a })}`; }
     case "sqrt": return `√${n.a.k === "row" ? `(${plainNode(n.a)})` : plainNode(n.a)}`;
     case "bar": return `${plainNode(n.a)}\u0304`;
     case "sup": { const e = plainNode(n.e); return wrap(n.b) + (n.sub ? plainNode({ k: "sub", b: { k: "text", t: "" }, e: n.sub }) : "") + (e === "°" ? e : [...e].every(c => HIGH[c]) ? [...e].map(c => HIGH[c]).join("") : `^${e.length > 1 ? `(${e})` : e}`); }
@@ -290,11 +296,13 @@ export function answer(q) {
   if (q.kind === "one") return lettered(q, q.right);
   if (q.kind === "several") return q.rights.map(i => lettered(q, i)).join("\n");
   if (q.kind === "text") return ticks({ code: q.text });
-  if (q.kind === "number") return `${show(q)}${unit(q.unit)}`;
+  if (q.kind === "number") return `${show(q)}${unit(q.unit, show(q))}`;
   if (q.kind === "table") return q.blanks.map(blankText).join(", ");
   return q.kind === "words" ? q.words : "";
 }
-export const unit = u => !u ? "" : /^[%°]/.test(u) ? u : " " + u;
+/** Behind a plain 1 a unit stands in the singular: 1 report, 1 press, 1 degree per second. */
+const single = (u, said) => said === "1" ? u.replace(/^(\s*)(press|pass)es\b/, "$1$2").replace(/^(\s*)(degree|dollar|(?:milli)?second|byte|bit|beat|year|volt|turn|time|step|report|reading|ohm|milliampere|ball|look|letter|minute|hour|day|week|button|pattern|point|meter|gram|wire|frame|sample|try|value)s\b/, "$1$2") : u;
+export const unit = (u, said) => !u ? "" : /^[%°]/.test(u) ? u : " " + single(u, said);
 
 const same = (a, b) => { const c = s => String(s).toLowerCase().replace(/[\s\u00a0]+/g, "").replace(/\u2212/g, "-"); return c(a) === c(b); };
 /** What somebody typed, made comparable. A phone puts curly quotes and long dashes where a program has none. */
@@ -322,7 +330,7 @@ export function judge(q, given) {
     return { empty: !g.trim(), right: says(q, given), slip: slip ?? (q.exact && typed(given) === typed(q.text) ? "The letters are right. Look at the capital letters and the spaces." : b.length < 2 ? undefined : off < 0 ? "Your answer has too many lines." : off >= a.length ? "Lines are missing at the end." : `Line ${off + 1} is the first one that is different.`) };
   }
   if (q.kind === "table") { const cells = q.blanks.map((b, i) => fits(b, given[i])); return { right: cells.every(Boolean), cells, empty: given.every(s => !String(s ?? "").trim()) }; }
-  if (q.kind === "draw" && q.set?.points) { const near = (q.set.snap ?? .1) / 2 + 1e-9, cells = q.set.points.map(p => { const g = given[p.name]; return !!g && Math.abs(g[0] - p.at[0]) <= near && Math.abs(g[1] - p.at[1]) <= near; }); return { right: cells.every(Boolean), cells, empty: !Object.keys(given).length }; }
+  if (q.kind === "draw" && q.set?.points) { const s = [q.set.snap ?? .1].flat(), near = i => (s[i] ?? s[0]) / 2 + 1e-9, cells = q.set.points.map(p => { const g = given[p.name]; return !!g && Math.abs(g[0] - p.at[0]) <= near(0) && Math.abs(g[1] - p.at[1]) <= near(1); }); return { right: cells.every(Boolean), cells, empty: !Object.keys(given).length }; }
   if (q.kind === "draw" && q.set?.bits !== undefined) return { right: given === q.set.bits };
   return { right: null };
 }

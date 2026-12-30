@@ -21,6 +21,42 @@ if (practice) {
   });
 }
 
+// A table that is wider than its place can be reached with Tab and read with the arrow keys.
+for (const box of document.querySelectorAll('.scroll:not([tabindex], .broad)')) {
+  new ResizeObserver(() => {
+    const wide = box.scrollWidth > box.clientWidth + 1;
+    for (const [k, v] of [['tabindex', '0'], ['role', 'region'], ['aria-label', 'Table']]) wide ? box.setAttribute(k, v) : box.removeAttribute(k);
+  }).observe(box);
+}
+
+// "Get everything" is packed here from the files of the list, so that they lie on the
+// server once. Without this script its link leads to the list.
+for (const a of document.querySelectorAll('a[data-zip]')) {
+  a.closest('li')?.removeAttribute('hidden');
+  const label = a.firstChild, word = label.data, say = document.createElement('span');
+  say.className = 'vh';
+  say.setAttribute('role', 'status');
+  a.after(say);
+  a.addEventListener('click', async e => {
+    e.preventDefault();
+    if (a.ariaBusy === 'true') return;
+    a.ariaBusy = 'true';
+    label.data = 'Packing\u2026';
+    say.textContent = 'Packing the files.';
+    try {
+      const { pack } = await import('/education/zip.js'), folder = a.dataset.zip.replace(/\.zip$/, '');
+      await pack(a.dataset.zip, a.dataset.files.split(' ').map(f => [`${folder}/${f}`, f]));
+      say.textContent = 'The download has started.';
+      say.className = 'vh';
+    } catch {
+      say.textContent = 'The files didn\u2019t load. Check the connection and press again.';
+      say.className = 'ls-say';
+    }
+    label.data = word;
+    a.ariaBusy = 'false';
+  });
+}
+
 // Opens a slide large, with the next and the last one a key away. Without this
 // script each small picture is a link to the large one.
 const box = document.getElementById('viewer'), links = [...document.querySelectorAll('a[data-slide]')];

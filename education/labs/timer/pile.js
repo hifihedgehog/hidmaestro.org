@@ -11,6 +11,9 @@ const FONT = '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Ro
 /* How wide the strips beside the axis are that hold the tries beyond it. The left one has to hold its words, too. */
 const strip = w => w > 560 ? 48 : 36, left = w => w > 560 ? 84 : 58;
 
+/* Paper has another width. Each pile keeps its proportions there, and its axes keep their place under the dots. Two piles stay equally wide, so that their axes can be compared. */
+addEventListener("beforeprint", () => { for (const p of document.querySelectorAll(".pile")) { const a = p.querySelector(".axes"), w = p.offsetWidth, put = (k, v) => p.style.setProperty(k, v); put("--own", w / p.offsetHeight); put("--all", w / [...p.parentNode.querySelectorAll(".pile")].reduce((sum, q) => sum + q.offsetHeight, 0)); put("--under", `${a.offsetLeft / w * 100}%`); put("--over", `${(w - a.offsetLeft - a.offsetWidth) / w * 100}%`); } });
+
 export class Pile {
     #dots = []; #lines = new Map(); #w = 0; #size = ""; #shape = ""; #settles = false; #axis = ""; #before = 0;
 
@@ -61,7 +64,7 @@ export class Pile {
             const few = out ? c.length <= 12 : c.length <= m && c.length * least <= B, size = few ? Math.max(d, least) : d, row = out && few ? 1 : Math.min(m, c.length), mid = k === "under" ? left(this.#w) / 2 : k === "over" ? b.right + 16 + side / 2 : b.l + (k + 0.5) * B;
             c.forEach((i, s) => { const tx = mid + (s % row - (row - 1) / 2) * size, ty = b.low - 1 - (Math.floor(s / row) + 0.5) * size, old = this.#dots[i], to = { tx, ty, r: size * 0.46 }; this.#dots[i] = old && !still ? Object.assign(old, to) : { x: tx, y: old || still ? ty : b.t, born: old || still ? 0 : now, ...to }; });
         }
-        if (snap) this.#lines.clear(); if (this.picked !== null) this.pick(this.columns.has(this.picked) ? this.picked : null); this.ask();
+        if (snap) this.#lines.clear(); if (this.picked !== null) this.pick(this.columns.has(this.picked) ? this.picked : null); if (!this.paced) this.aria(); this.ask();
     }
     /* All tries fall anew. */
     clear() { this.#dots = []; this.list = []; this.pick(null); }

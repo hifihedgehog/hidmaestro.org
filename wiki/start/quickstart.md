@@ -220,6 +220,7 @@ It returns 0 when every API sees them.
 | Drive a wheel's force feedback | [Force feedback](../sdk/force-feedback.md) |
 | Know how the driver works | [Architecture overview](../reference/architecture-overview.md) |
 | Find out why a controller is missing | [Troubleshooting](../troubleshooting.md) |
+| Learn C# from its first line, or teach it | [The lessons](https://hidmaestro.org/education/) |
 
 ---
 

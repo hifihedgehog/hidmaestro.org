@@ -31,5 +31,8 @@ Yes. Both open it through libusb after BindWinUsb(), and no Zadig is needed. The
 ## Can I use a language other than C#?
 Yes, if it reaches a .NET 10 assembly. JoystickGremlinEx drives the SDK from Python, and hidmaestro-rs from Rust.
 
+## * Can I learn C# with it, or teach it?
+Yes. [Twelve lessons and two projects](/education/) go from the first line of a program to first college courses. They are free and run in the browser, without an account. On a Windows PC the same programs run on HIDMaestro, and Windows lists the controller.
+
 ## * How do I remove it?
 Run HIDMaestroUninstall.exe from the ZIP. With --preview it lists what would go and changes nothing. While another program that uses HIDMaestro runs, it stops and names that program.

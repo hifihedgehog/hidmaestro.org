@@ -43,6 +43,9 @@ HIDMaestro has no window of its own. To play with a virtual controller without
 writing a program, install [PadForge](https://padforge.org/), which is built on
 HIDMaestro.
 
+New to C#, or teaching it? The [lessons](https://hidmaestro.org/education/) begin
+with a program of three lines and run in the browser.
+
 <div class="pf-index" markdown>
 
 ## Before you ship

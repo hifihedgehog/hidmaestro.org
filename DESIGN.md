@@ -32,6 +32,7 @@ devices, each of them one light in a seating chart.
 | `performance.html` | Every path of every release, faster or slower | `tools/build_perf.py` |
 | `press/` | Texts, pictures and a fact sheet to take away | `tools/build_press.py` |
 | `docs/` | How to do it | `python -m mkdocs build --strict`, from `wiki/` |
+| `education/` | C# lessons for schools and families, with four labs | Outside this repository, with the builder of padforge.org's lessons. `education/labs/` is written by hand |
 | `404.html` | Every address without a page | `tools/build_specs.py` |
 
 New detail goes to the specifications or the documentation. It earns a place
@@ -62,6 +63,7 @@ it.
 | `wiki/` | The documentation | `python -m mkdocs build --strict` |
 | `wiki/` | The GitHub wiki, which lists these pages | `tools/build_wiki.py <wiki checkout>` |
 | One PNG for each picture | Every picture file in `assets/` | `tools/build_media.py --src <masters>` |
+| The pages that name their own address | `sitemap.xml` | `tools/build_sitemap.py` |
 
 The header and the footer are written in `index.html`. The tools copy them
 into the other pages, and the documentation has them in `wiki/overrides`.

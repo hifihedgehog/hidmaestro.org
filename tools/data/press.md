@@ -72,6 +72,7 @@ The devices are renderings. The names, the numbers and the seats in the chart ar
 ## Behind it
 | On GitHub | Since April 2026 | [github.com/hifihedgehog/HIDMaestro](https://github.com/hifihedgehog/HIDMaestro) |
 | Used by | {projects} public projects | PadForge, foundation-sunshine, Vibepollo, Sunshine Control Panel, Kitsune Input, HHL Gamepad WLAN and JoystickGremlinEx are among them. [The whole list](/specs.html#adopters) |
+| Teaches | C# in twelve lessons and two projects | Free, for grades 6 to 12 and first college courses, with four labs in the browser. [The lessons](/education/) |
 | Tested with | {scenarios} scenarios | 2.4.5 passed all 116 on a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D. On a Microsoft Surface Pro with a Snapdragon X2 Plus it passed 112 and skipped 4 |
 | Timed | 20 paths, release by release | 17 of them take less time in 2.4.5 than in 1.12.0. The other three take 1%, 3% and 9% more. [Performance](/performance.html) |
 

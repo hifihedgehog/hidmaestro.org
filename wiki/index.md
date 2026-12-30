@@ -57,6 +57,9 @@ title: Home
 
 </div>
 
+New to C#, or teaching it? The [lessons](https://hidmaestro.org/education/) begin
+with a program of three lines and run in the browser.
+
 ## All of the documentation
 
 <div class="pf-cards" markdown>

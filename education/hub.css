@@ -228,10 +228,45 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 @media print {
     body { background: #fff; color: #000; }
     .gs h1, .gs h2, .gs h3, .gs strong, .gs code, .gs a, .gs p, .gs span, .gs small { color: #000 !important; }
-    .gh { min-height: 0; }
-    .gh-art, .gh-run, .gw-art, .gl-art, .gr-row, .ge { display: none; }
+    /* The menu and the pictures beside the words are gone, and the room they took goes with them. */
+    .gs main { margin-top: 0; }
+    .gs h1 span, .gs h2 span { display: inline !important; }
+    .gs h2.t-1 { font-size: 34px; }
+    .gh { display: block; min-height: 0; padding: 0; }
+    .gh-in { display: grid; gap: 4mm; width: auto; padding: 0; }
+    .gh-in > * { width: auto; max-width: 150mm; margin: 0 !important; }
+    .gh .t-hero { font-size: 54px; }
+    .gh-code li { min-height: 34px; }
+    .gu, .gp, .gw, .gl, .gr, .gk, .gq { padding-top: 12mm; }
+    .gw { margin-top: 0; padding-bottom: 0; }
     .gh-code, .gw { background: none; }
-    .gu-unit, .gc, .gp, .gp .tile, .gk { break-inside: avoid; }
+    .gs h2.t-1 + * { margin-top: 4.5mm; }
+    .gu-top { gap: 0 12mm; margin-bottom: 5mm; }
+    .gu-unit { gap: 4mm 8mm; padding: 5mm 0 6mm; }
+    .gl-part label { padding: 3mm 0 2mm; }
+    .gl-part label span { font-size: 20px; }
+    .gl-more { padding-bottom: 3mm; }
+    .gw-copy p + p, .gr .fine { margin-top: 3mm; }
+    .gk-list { margin-top: 5mm; }
+    .gk-list a { padding: 2.2mm 0; font-size: 17px; }
+    .fold > summary { padding: 3mm 0 2mm; }
+    .fold > div { padding-bottom: 4mm; }
+    .fold > div p + p { margin-top: 2mm; }
+    .gs .sf { margin-top: 0; padding: 0; border-top: 0; }
+    .gs .sf-fine p { margin-bottom: 1.2mm; }
+    /* The papers stand in one row. Nothing scrolls on paper. */
+    .gr-row { grid-auto-columns: minmax(0, 1fr); gap: 5mm; margin: 5mm 0 0; padding: 0; overflow: visible; }
+    .gr-row a { font-size: 12px; }
+    .gr-row strong { font-size: 14px; }
+    .gr-row picture { margin-bottom: 2.5mm; }
+    .gr-row img { border: 1px solid var(--line); }
+    /* In a grid a heading can stand at the foot of a sheet, without its text. */
+    .gp, .gw-in, .gw-copy, .gl, .gl-in, .gr-top, .gk, .gk-copy, .gq { display: block; }
+    .gu-top, .gs h2, .gs h3 { break-after: avoid; }
+    .gu-unit, .gc, .gp, .gp .tile, .gw, .gl-part, .gr, .gk, .fold { break-inside: avoid; }
     .gp-pair { grid-template-columns: 1fr 1fr; }
+    .gp .tile-art img { aspect-ratio: 2 / 1; }
     .js .gl-part .gl-more { display: grid !important; }
+    /* What only a screen can do. */
+    .gh-art, .gh-run, .gu-say .more svg, .gw-art, .gw .more, .gl-art, .gl .more, .gk .more, .ge, .gl-part::before { display: none !important; }
 }

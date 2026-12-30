@@ -235,6 +235,29 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
     .ls-pick input:checked + span { outline: 2px solid; }
 }
 @media print {
-    .ls-slides, .ls-practice, .ls-side nav, .ls-pick, .sf, .actions, .ls-files { display: none; }
     body, .ls { background: #fff; color: #000; }
+    .ls main, .ls-head { margin-top: 0; }                  /* the menu above them is gone */
+    /* One column. In a grid a heading can stand at the foot of a sheet, without its text. */
+    .ls-row { display: block; margin-top: 11mm; }
+    .ls-side, .ls-row > .ls-h2 { margin-bottom: 4mm; }
+    .ls-text > section + section { margin-top: 9mm; }
+    .ls-side, .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3, .ls-tables .fine { break-after: avoid; }
+    .ls-side, .fine, .say, .words div, .ls-text li, .ls-text tr, .ls-tables tr, .code, figure { break-inside: avoid; }
+    .say { grid-template-columns: 5rem minmax(0, 1fr); }
+    .words div { grid-template-columns: 11rem minmax(0, 1fr); }
+    /* The standards fill most of the sheets, so they stand closer together. */
+    .ls-tables > [data-fw] { margin-bottom: 8mm; }
+    .ls-tables table { font-size: 14px; }
+    .ls-tables tr { padding: 2.2mm 0; }
+    /* Nothing scrolls on paper. A long line of a program wraps, and a wide table fits the sheet. */
+    .scroll, .code { overflow: visible; background: none; }
+    .code { border: 1px solid var(--line); }
+    .code code { width: auto; white-space: pre-wrap; }
+    .wide table, .broad img { min-width: 0 !important; }
+    /* Figures and formulas are drawn for the dark page. Here light and dark change places, and the hues stay.
+       Two figures show true colors and stay as they are. */
+    .ls-text figure img:not([src$="/circles.svg"], [src$="/places.svg"]), .eq, .tex { filter: invert(1) hue-rotate(180deg); }
+    /* The dark picture, the buttons and the files are for the screen. */
+    .ls-art, .ls-slides, .ls-practice, .ls-side nav, .ls-pick, .sf, .actions, .ls-files, .ls-gets { display: none; }
+    .ls-row:has(.ls-files) { display: none; }
 }

@@ -17,6 +17,7 @@ export const lessons = {
   E14: { title: "Reading the Wire", grades: [9, 13], band: "9-12", quiz: true },
   E15: { title: "Thumbs and Targets", grades: [12, 13], band: "college", quiz: true },
   E16: { title: "Smooth but Slow", grades: [13, 13], band: "college", quiz: true },
+  E17: { title: "None Out of Seventeen", grades: [9, 12], band: "9-12", quiz: true },
   B01: { title: "The Card Decides", grades: [6, 8], band: "6-8", quiz: true },
   B02: { title: "A Button Made of Foil", grades: [6, 8], band: "6-8", quiz: true },
   B03: { title: "Eight Buttons, One Tune", grades: [6, 8], band: "6-8", quiz: true },
@@ -66,7 +67,7 @@ export const lessons = {
 /** Every quiz. room is the space for its questions in millimeters of paper: one sheet, front and back. */
 export const quiz = { points: 10, minutes: 10, questions: [6, 8], room: 385 };
 
-/** The units of the strands Explore (U1 to U8), Build (U9 to U11), Code (CU) and Look Back (HU). points: what each lesson gives to the exam. times: every point counts that
+/** The units of the strands Explore (U1 to U8 and U12), Build (U9 to U11), Code (CU) and Look Back (HU). points: what each lesson gives to the exam. times: every point counts that
  *  often, so that a short exam for young students still has 40 points. minutes: 0 means no exam. */
 export const units = [
   { id: "U1", title: "Things That Shake", course: "K-2 science", band: "K-2", lessons: ["E01"], minutes: 0, project: "P1 A Sound You Can See" },
@@ -78,8 +79,9 @@ export const units = [
   { id: "U7", title: "Bits on the Wire", course: "High school computer science", band: "9-12", lessons: ["E07", "E13", "E14"], minutes: 50, points: { E07: 14, E13: 17, E14: 19 }, project: "P7 Write the Manual" },
   { id: "U8", title: "Measure a Person, Clean a Signal", course: "First college courses and AP Statistics", band: "college", lessons: ["E12", "E15", "E16"], minutes: 75, points: { E12: 18, E15: 20, E16: 20 }, project: "P8 A Study of Your Own" },
   { id: "U9", title: "Copper, Foil and Code", course: "Grades 6-8 technology and computer science", band: "6-8", lessons: ["B01", "B02", "B03"], minutes: 45, points: { B01: 15, B02: 15, B03: 15 }, project: "B13 The Controller They Asked For" },
-  { id: "U10", title: "Signals and Addresses", course: "High school computer science and engineering", band: "9-12", lessons: ["B04", "B05", "B06", "B07"], minutes: 50, points: { B04: 12, B05: 12, B06: 12, B07: 12 }, project: "B14 Arcade Night" },
+  { id: "U10", title: "Signals and Addresses", course: "High school computer science and engineering", band: "9-12", lessons: ["B04", "B05", "B06", "B07"], minutes: 50, points: { B04: 11, B05: 11, B06: 11, B07: 11 }, project: "B14 Arcade Night" },
   { id: "U11", title: "What a Computer Believes", course: "First college courses", band: "college", lessons: ["B08", "B09", "B10", "B11", "B12"], minutes: 75, points: { B08: 12, B09: 12, B10: 12, B11: 12, B12: 12 }, project: "B14 Arcade Night" },
+  { id: "U12", title: "Claims and Chance", course: "Statistics and AP Statistics", band: "9-12", lessons: ["E15", "E17"], minutes: 50, points: { E15: 20, E17: 24 }, project: "P8 A Study of Your Own" },
   { id: "CU1", title: "First Programs", course: "Grades 8-12 computer science", band: "9-12", lessons: ["C01", "C02", "C10"], minutes: 45, points: { C01: 15, C02: 15, C10: 15 }, project: "C13 A Controller of Your Own" },
   { id: "CU2", title: "Motion in Code", course: "Algebra 2, precalculus and physics", band: "9-12", lessons: ["C03", "C04", "C08"], minutes: 50, points: { C03: 16, C04: 17, C08: 17 }, project: "C14 Autopilot" },
   { id: "CU3", title: "Data and Devices", course: "High school computer science", band: "9-12", lessons: ["C05", "C06", "C07"], minutes: 50, points: { C05: 16, C06: 17, C07: 17 }, project: "C13 A Controller of Your Own" },

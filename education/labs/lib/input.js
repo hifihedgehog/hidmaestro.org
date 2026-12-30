@@ -70,6 +70,9 @@ export class Controls {
         addEventListener("gamepaddisconnected", () => this.#list());
         const step = now => { this.#run = requestAnimationFrame(step); this.poll(now); };
         this.#run = requestAnimationFrame(step);
+        // A slow PC draws eight pictures a second, and a quick press falls between two of them. So the buttons have a clock of their own.
+        let seen = ""; const down = () => pads().map(p => p.buttons.map(b => +b.pressed).join("") + hat(p)).join();
+        setInterval(() => { const now = down(); if (now !== seen) { seen = now; this.poll(); } }, 8);
     }
 
     on(what, fn) { (this.#hear[what] ||= new Set()).add(fn); return () => this.#hear[what].delete(fn); }

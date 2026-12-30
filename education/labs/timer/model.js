@@ -14,8 +14,12 @@ export function measures(list) {
     return { ...m, p95: percentile(s, 95), p99: percentile(s, 99), low: near[0], high: near.at(-1), far: s.length - near.length };
 }
 
-/* Which tries are left out: the five largest, or the one that came at the beginning. */
-export const left = (list, what) => new Set(what === "first" ? [0] : what === "5" ? list.map((v, i) => i).sort((a, b) => list[b] - list[a] || b - a).slice(0, 5) : []);
+/* Which tries are left out: the five largest, the one that came at the beginning, or 2 percent at each end. The last one is the rule of a
+   test lab, Gamepadla, for the buttons of controllers. Of 500 tries it takes the quickest ten and the slowest ten. */
+export function left(list, what) {
+    const slow = list.map((v, i) => i).sort((a, b) => list[b] - list[a] || b - a), k = Math.round(0.02 * list.length);
+    return new Set(what === "first" ? [0] : what === "5" ? slow.slice(0, 5) : what === "ends" && k ? [...slow.slice(0, k), ...slow.slice(-k)] : []);
+}
 
 /* The next round number above or below: 1, 2 or 5 with zeros. */
 const tidy = v => +v.toPrecision(9), ten = v => 10 ** Math.floor(Math.log10(v) + 1e-9);

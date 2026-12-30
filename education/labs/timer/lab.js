@@ -44,7 +44,7 @@ const NAME = { browser: "This browser", pc: "Our PC, December 29, 2026", own: "Y
 const MARKS = [["median", "median", "Median"], ["mean", "mean", "Mean"], ["p95", "95th percentile", "95th percentile"]], data = { browser: { wait: null }, pc: PC, own: { wait: null, call: null } };
 
 const one = (v, list, other) => list.includes(v) ? v : other;
-let doing = one(setup.do, ["wait", "call", "compare"], "wait"), set = one(setup.set, ["browser", "pc", "own"], setup.pc === "1" ? "own" : "browser"), pair = one(setup.pair, ["wait", "both", "own"], "wait"), out = one(setup.out, ["5", "first"], ""), view = one(setup.view, ["close", "all"], ""), width = +setup.bin || 0;
+let doing = one(setup.do, ["wait", "call", "compare"], "wait"), set = one(setup.set, ["browser", "pc", "own"], setup.pc === "1" ? "own" : "browser"), pair = one(setup.pair, ["wait", "both", "own"], "wait"), out = one(setup.out, ["5", "first", "ends"], ""), view = one(setup.view, ["close", "all"], ""), width = +setup.bin || 0;
 let lanes = [], range = null, dots = null, run = null, last = "", box = null, did = {}, said = null, seen = new Set(), pasted = "", placed = setup.run === "1"; const on = new Set(MARKS.map(m => m[0]).filter(m => (setup.show ?? "").includes({ median: "m", mean: "a", p95: "p" }[m]))), guess = { wait: KIND.wait.most / 2, call: KIND.call.most / 2 };
 
 /* ---- the parts of the page. They stay, and only what is in them changes, so that the keyboard never loses its place ---- */
@@ -58,7 +58,7 @@ bare(choice(el("div", "", hand), "What to do", [["wait", "The wait"], ["call", "
 const from = el("div", "panel from", hand), whose = el("div", "", from), how = el("p", "quiet", from), askBox = el("div", "", from), go = button(from, "", press, "ember");
 const stats = el("div", "stats", hand); let sums = [];
 const look = el("div", "panel look", hand), marks = chips(look, "Lines", MARKS.map(m => [m[0], m[2]]), on, (id, yes) => { yes ? on.add(id) : on.delete(id); last = yes ? id : "done"; box = null; refresh(); });
-const leaveRow = titled(look, "Leave out"), leave = bare(choice(leaveRow, "Leave out", [["", "Nothing"], ["5", "Slowest 5"], ["first", "The first"]], out, v => { out = v; box = null; last = v ? "out" : "done"; refresh(); }));
+const leaveRow = titled(look, "Leave out"); leaveRow.classList.add("four"); const leave = bare(choice(leaveRow, "Leave out", [["", "Nothing"], ["5", "Slowest 5"], ["first", "The first"], ["ends", "2% at each end"]], out, v => { out = v; box = null; last = v ? "out" : "done"; refresh(); }));
 const axis = bare(choice(titled(look, "The axis"), "The axis", [["", "From 0"], ["close", "Close up"], ["all", "Show all"]], view, v => { view = v; width = 0; last = "view"; refresh(); })), widthBox = el("div", "", look);
 const pictures = toggle(look, "One second of a game", setup.game === "1", v => { v ? play(1) : hush(); refresh(); });
 const todo = el("div", "", notes), table = el("div", "panel numbers", notes); let check = () => {}, widthKey = "", widthOf = null;
@@ -202,7 +202,7 @@ function tell(ready) {
     else if (last === "median") s = `Put the ${m.n} ${many} in order. The middle is at ${t(m.median)}.`;
     else if (last === "mean") s = `All ${m.n} ${many} together took ${big(m.mean * m.n)} ${k.unit}. Shared equally, that is ${t(m.mean)} for each.`;
     else if (last === "p95") s = `In order, number ${rank(m.n, 95)} of ${m.n} took ${t(m.p95)}. 95 of 100 took no longer.`;
-    else if (last === "out") s = out === "5" ? `The slowest 5 are left out, from ${t(Math.min(...[...q.gone].map(i => q.list[i])))} up. The table shows what that changes.` : `${k.noun[0]} 1 took ${t(q.list[0])} and is left out. The table shows what that changes.`;
+    else if (last === "out") s = `${out === "5" ? `The slowest 5 are left out, from ${t(Math.min(...[...q.gone].map(i => q.list[i])))} up.` : out === "first" ? `${k.noun[0]} 1 took ${t(q.list[0])} and is left out.` : q.gone.size ? `The quickest ${q.gone.size / 2} and the slowest ${q.gone.size / 2} are left out, 2 percent at each end.` : `2 percent of ${n} ${many} is less than one, so none is left out.`}${q.gone.size ? " The table shows what that changes." : ""}`;
     else if (last === "box") s = box.pick ? `The box says ${t(all[box.pick])}. ${q.list.filter(v => v > all[box.pick]).length} of ${n} ${many} took longer.` : "One number goes on the box. Which one?";
     else if (last === "game") { const mean = 60 * q.list.filter(v => v > FRAME).length / n; s = mean ? `${lateText()}. ${show60.n > 1 ? `That makes ${show60.sum} in ${show60.n} seconds. ` : ""}On average it is ${show(mean, 1)} a second.` : `No picture comes late. Even the slowest rest took only ${t(all.max)}.`; }
     else if (last === "view" && view === "close") s = `Half of the ${many} took ${half(t, m)}. ${m.far > 1 ? `${m.far} ${many} are outliers. They lie` : m.far ? `One ${k.noun[0].toLowerCase()} is an outlier. It lies` : `No ${k.noun[0].toLowerCase()} lies`} more than 1.5 interquartile ranges away.`;
@@ -218,7 +218,7 @@ function numbers(ready) {
     table.hidden = look.hidden; table.classList.toggle("old", !ready); table.classList.toggle("long", view === "close"); if (!ready) return; const two = lanes.length > 1, q = lanes[0], digits = KIND[q.what].digits, had = document.activeElement?.dataset?.id; table.replaceChildren();
     const head = el("div", "readings-head", table); el("h2", "", head, two ? "Side by side" : `In ${q.what === "wait" ? "milliseconds" : "microseconds"}`); const bar = el("div", "readings-bar", head), copy = button(bar, "Copy", () => sheet().copy().then(() => { copy.textContent = "Copied"; }), "small"), file = button(bar, "Save as CSV", () => sheet().save(), "small"); copy.dataset.id = "copy"; file.dataset.id = "file"; copy.setAttribute("aria-label", "Copy all tries"); file.setAttribute("aria-label", "Save all tries as CSV"); if (had) $(`[data-id="${had}"]`, bar)?.focus();
     const t = el("table", "table", table), h = el("tr", "", el("thead", "", t)), b = el("tbody", "", t), th = (r, s, scope) => { el("th", "", r, s).scope = scope; }, column = q => q.set === "browser" ? "Browser" : q.set === "own" ? "Yours" : pair === "both" ? { wait: "The wait", call: "The call" }[q.what] : "Our PC"; th(h, "", "col");
-    for (const c of two ? lanes.map(column) : q.gone.size ? [`All ${q.list.length}`, out === "5" ? "Without 5" : "Without 1", "Change"] : [`All ${q.list.length}`]) th(h, c, "col");
+    for (const c of two ? lanes.map(column) : q.gone.size ? [`All ${q.list.length}`, `Without ${q.gone.size}`, "Change"] : [`All ${q.list.length}`]) th(h, c, "col");
     for (const [id, name, isOn] of [...MARKS.map(([id, , name]) => [id, name, on.has(id)]), ["max", "Slowest", true], ...(view === "close" ? [["q1", "First quartile", true], ["q3", "Third quartile", true]] : [])]) {
         const r = el("tr", "", b), cell = s => el("td", "", r, isOn ? s : "\u2013"), a = q.whole && round(q.whole[id], digits); th(r, name, "row");
         if (two) for (const l of lanes) cell(l.now ? pair === "both" ? l.text(l.now[id]) : show(l.now[id] / l.scale, digits) : "\u2013");
@@ -245,7 +245,7 @@ const STEPS = {
         { text: "Press the orange button. Where do most of the 500 calls land?", hint: "Every dot is one call.", done: s => s.n >= 10 },
         { text: "Switch on median and mean, then press Close up. Where is the mean?", hint: "The box over the dots holds half of all calls.", done: s => s.m && s.a && s.view === "close" },
         { text: "Press Show all and point at the slowest call. Which one was it?", hint: "The arrow keys do it, too.", done: s => s.slowest },
-        { text: "Leave out the first call. Which numbers move? Why was it so slow?", hint: "What does a program do only once?", done: s => s.out === "first" && s.m && s.a },
+        { text: "Leave out the first call, then 2% at each end. What does the mean do?", hint: "The second one is the rule of a test lab.", done: s => s.out === "ends" && s.m && s.a },
     ],
     compare: [
         { text: "Ask this browser. Its tries land above those of our PC.", hint: "Both were asked for 1 ms, 500 times.", done: s => s.browser },

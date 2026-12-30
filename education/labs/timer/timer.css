@@ -33,6 +33,7 @@
 .look .chips span { padding: 0 6px; gap: 6px; }
 .line { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 14px; color: var(--text-sub); }
 .line .choice-row span { padding-inline: 4px; }
+.line.four .choice-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(min-content, 1.25fr); }
 .look .slider.slim { --name: 6.4em; }
 .stats .stat { padding-inline: 11px 6px; }
 .stat-value { font-size: 24px; }
@@ -70,6 +71,9 @@
     .pile-name { font-size: 13.5px; right: 12px; }
     .cells { grid-template-columns: repeat(30, minmax(0, 1fr)); height: auto; row-gap: 5px; }
 }
+@media (min-width: 480px) and (max-width: 779px) { .line.four .choice-row { display: flex; } }
 /* On a small phone the name of the source has a line of its own. */
 @media (max-width: 379px) { .pile { margin-top: 21px; } .pile-name { top: -19px; } }
+/* In the low window of a small laptop, the last switch stays in sight. */
+@media (min-width: 1180px) and (max-height: 700px) { .look { gap: 5px; } .line .choice-row span { padding-block: 4px; } .from button.again { min-height: 34px; } }
 @media (min-width: 1700px) { .stat-value { font-size: 28px; } .pile-name { font-size: 18px; } .line { grid-template-columns: 80px minmax(0, 1fr); } }

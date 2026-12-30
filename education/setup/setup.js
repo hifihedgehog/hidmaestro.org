@@ -59,8 +59,8 @@ function hello(k, time) {
     if (five.length === 5 && paced) { const buttons = heard.map(p => p.k); heard = []; begin(controls.source, "Xbox controller", buttons); }
 }
 
-/* The library reads the controller with each picture that the browser draws. A press lasts 0.08 seconds, and a slow PC draws
-   more seldom than that, so this page reads it on a timer as well. */
+/* The library reads the sticks and triggers with each picture that the browser draws. A slow PC draws eight a second, so
+   this page reads everything on a timer as well. */
 controls.every(4, () => {});
 
 controls.on("press", (k, time) => {

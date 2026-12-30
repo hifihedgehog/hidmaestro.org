@@ -141,13 +141,14 @@ const nth = (s, what, n) => { let at = -1; for (let k = 0; k <= n; k++) at = s.i
 // A minus after nothing, an operator or an opening bracket is a sign and stands close.
 const isSign = (c, i) => c[i].t === MINUS && (i === 0 || c[i - 1].k === "op" && !/[)\]°%]/.test(c[i - 1].t));
 
+const GAP = `<mspace width="0.25em"/>`;
 function mathml(n) {
   switch (n.k) {
     case "row": return `<mrow>${n.c.map((q, i) => q.k === "op" && isSign(n.c, i) ? `<mo form="prefix">${MINUS}</mo>` : mathml(q)).join("")}</mrow>`;
     case "num": return `<mn>${n.t}</mn>`;
     case "id": return `<mi>${n.t}</mi>`;
     case "op": return `<mo${!n.big && /[()[\]|]/.test(n.t) ? ' stretchy="false"' : ""}>${esc(n.t)}</mo>`;
-    case "text": return n.f ? `<mi>${n.t}</mi><mspace width="0.17em"/>` : `<mtext>${esc(n.t).replace(/^ | $/g, "\u00a0")}</mtext>`;
+    case "text": return n.f ? `<mi>${n.t}</mi><mspace width="0.17em"/>` : `<mrow>${/^ /.test(n.t) ? GAP : ""}<mtext>${esc(n.t.trim())}</mtext>${/ $/.test(n.t) ? GAP : ""}</mrow>`;
     case "space": return `<mspace width="0.3em"/>`;
     case "frac": return `<mfrac>${mathml(n.a)}${mathml(n.b)}</mfrac>`;
     case "sqrt": return `<msqrt>${mathml(n.a)}</msqrt>`;
@@ -199,8 +200,9 @@ function pieces(s) {
   return out;
 }
 // A pair of numbers, the two halves of a byte, and a number with its unit stay on one line. prose.py has the same units.
-const UNITS = /(\d|\u03c0|\u221a\d+) (?=(?:percent|times|mm|cm|km|m|centimeters?|meters?|kilometers?|inch(?:es)?|in\.|feet|foot|ft|ms|\u00b5s|s|milliseconds?|seconds?|minutes?|min|hours?|Hz|kHz|MHz|GHz|hertz|degrees?|points?|bits?|bytes?|KB|MB|GB|kB|V|mV|A|mA|W|g|kg|grams?|letters?|digits?|pixels?|px)\b)/g;
-const close = s => s.replace(/(\(\u2212?\d[\d.]*,) (?=\u2212?\d)/g, "$1&nbsp;").replace(/\b([01]{4}) (?=[01]{4}\b)/g, "$1&nbsp;").replace(UNITS, "$1&nbsp;");
+const UNITS = /[^\s<>]*[\d\u03c0] (?:percent|times|mm|cm|km|m|centimeters?|meters?|kilometers?|inch(?:es)?|in\.|feet|foot|ft|ms|\u00b5s|s|milliseconds?|seconds?|minutes?|min|hours?|Hz|kHz|MHz|GHz|hertz|degrees?|points?|bits?|bytes?|KB|MB|GB|kB|V|mV|A|mA|W|g|kg|grams?|letters?|digits?|pixels?|px)\b/g;
+const kept = m => `<span class="as-keep">${m}</span>`;
+const close = s => s.replace(/\(\u2212?\d[\d.]*, \u2212?\d[^\s<]*/g, kept).replace(/\b[01]{4} [01]{4}\b/g, kept).replace(UNITS, kept);
 /** For a page: MathML, which a screen reader reads as math. */
 export const html = s => {
   if (isCode(s)) return codeLines(s, true);

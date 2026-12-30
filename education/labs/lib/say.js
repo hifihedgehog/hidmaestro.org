@@ -14,7 +14,10 @@ let box, wait = 0, next = "";
 export function say(text, soon = false) {
     if (!box) { box = document.createElement("div"); box.className = "vh"; box.setAttribute("role", "status"); document.body.append(box); }
     next = text; clearTimeout(wait);
-    wait = setTimeout(() => { box.textContent = box.textContent === next ? next + "\u00a0" : next; }, soon ? 60 : 450);
+    wait = setTimeout(() => {
+        if (box.textContent !== next) { box.textContent = next; return; }
+        box.textContent = ""; wait = setTimeout(() => { box.textContent = next; }, 60);      // the same words again are read again
+    }, soon ? 60 : 450);
 }
 
 /* What a person typed as a number: 0.6, .6, 0,6, 3/5, a hyphen or a real minus sign. */

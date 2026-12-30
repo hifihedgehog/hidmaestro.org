@@ -30,9 +30,9 @@ function show() {
 }
 
 /* The program's controller is a DualShock 4 that has just arrived. In Windows Sandbox it is an Xbox controller. A person
-   may have one of those beside the PC, so that one has to begin with the program's first five buttons, in their order.
-   The program's controller keeps the lead, whatever else is plugged in. */
-let mine = null, kind = "DualShock 4", known = new Set(), first = [], last = 0, other = 0;
+   may have one of those beside the PC, so that one has to press five of the program's buttons first, in the program's
+   order and at its pace. The program's controller keeps the lead, whatever else is plugged in. */
+let mine = null, kind = "DualShock 4", known = new Set(), heard = [], other = 0;
 function begin(source, what, buttons) {
     mine = source.id; kind = what; got = fresh(buttons); done = false; asked = 0; next.hidden = true; box.dataset.state = "run"; dress(what === "DualShock 4" ? "ds4" : "xbox"); show();
     tell("There it is. Now the buttons."); controls.choose(mine);
@@ -50,13 +50,18 @@ function look(source) {
 }
 controls.on("source", look);
 
-/* The first buttons of an Xbox controller: the program presses one every 0.16 seconds. */
+/* The buttons of an Xbox controller, until five of them are the program's. The program presses one every 0.16 seconds. A
+   slow PC may miss a press. Then the next one comes later by as much as the missing one took. */
 function hello(k, time) {
-    if (time - last > 600) first = [];
-    last = time; first.push(k);
-    if (first[first.length - 1] !== NAMES[first.length - 1]) first = k === NAMES[0] ? [k] : [];
-    if (first.length === 5) { const buttons = first; first = []; begin(controls.source, "Xbox controller", buttons); }
+    if (heard.length && time - heard.at(-1).time > 600) heard = [];
+    heard.push({ k, i: NAMES.indexOf(k), time });
+    const five = heard.slice(-5), paced = five.every((p, n) => { const q = five[n - 1], steps = q && p.i - q.i, ms = q && p.time - q.time; return !q || steps > 0 && ms > steps * 90 && ms < steps * 330; });
+    if (five.length === 5 && paced) { const buttons = heard.map(p => p.k); heard = []; begin(controls.source, "Xbox controller", buttons); }
 }
+
+/* The library reads the controller with each picture that the browser draws. A press lasts 0.08 seconds, and a slow PC draws
+   more seldom than that, so this page reads it on a timer as well. */
+controls.every(4, () => {});
 
 controls.on("press", (k, time) => {
     if (!mine && controls.source.kind === "real" && XBOX.test(controls.source.raw)) { hello(k, time); return; }

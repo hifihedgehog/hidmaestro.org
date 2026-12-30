@@ -11,7 +11,8 @@
 <meta property="og:url" content="https://hidmaestro.org/education/labs/timer/">
 <meta property="og:image" content="https://hidmaestro.org/education/img/social.jpg">
 <meta name="theme-color" content="#0a0e15">
-<link rel="icon" type="image/png" href="/assets/icon-64.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="stylesheet" href="../lib/lab.css">
 <link rel="stylesheet" href="../hm.css">
 <link rel="stylesheet" href="timer.css">
@@ -26,10 +27,10 @@
 <section class="hand" id="hand" aria-label="Whose numbers, and how you look at them"></section>
 <section class="notes" id="notes" aria-label="Steps and numbers"></section>
 </main>
-<div class="about"><section><h2>Lessons with this lab</h2><ul class="lessons"><li><a href="/education/lessons/how-long-is-a-millisecond/">How Long Is a Millisecond?<span>C09, AP Statistics and first college courses</span></a></li></ul></section><section><h2>What you are looking at</h2>
+<div class="about"><section><h2>Lessons with this lab</h2><ul class="lessons"><li><a href="/education/lessons/how-long-is-a-millisecond/">How Long Is a Millisecond?<span>C09, Grades 11 to 12 and college, statistics and computer science</span></a></li></ul></section><section><h2>What you are looking at</h2>
 <p>A program looks at the clock, waits, and looks again. The difference is one try. Each of the 500 tries is a dot, and it falls into the column for its time. A tall column means that many tries took about that long.</p>
-<p>The axis ends at the 99th percentile. The few tries beyond it stand at the right, after a break. "Show all" stretches the axis until it reaches the slowest one.</p>
-<p>"Close up" draws a box plot over the dots. Its box goes from the first quartile to the third, so half of all tries lie in it. A quartile here is the median of the lower or the upper half. The whiskers end at the last tries that lie no more than 1.5 interquartile ranges from the box. All others are outliers and stand beside the axis.</p></section><section><h2>Three numbers for 500 tries</h2>
+<p>The axis ends at the 99th percentile. The few tries beyond it stand at the right, after a break. “Show all” stretches the axis until it reaches the slowest one.</p>
+<p>“Close up” draws a box plot over the dots. Its box goes from the first quartile to the third, so half of all tries lie in it. A quartile here is the median of the lower or the upper half. The whiskers end at the last tries that lie no more than 1.5 interquartile ranges from the box. All others are outliers and stand beside the axis.</p></section><section><h2>Three numbers for 500 tries</h2>
 <p>The median is the middle try. When the count is even, it lies halfway between the two in the middle.</p>
 <p>The mean shares the whole time equally among all tries. It is also the point where the pile would balance, and a small triangle marks it.</p>
 <p>The 95th percentile is the time that 95 of 100 tries did not exceed. This lab uses the nearest rank: it puts the tries in order and takes number 475 of 500. A spreadsheet may take a value between two tries, so its answer can differ a little.</p></section><section><h2>Why 1 ms takes longer in a browser</h2>
@@ -41,7 +42,7 @@
 <p>Our PC is a Lenovo Legion Pro 7 16AFR10H with Windows 11. On December 29, 2026, two C# programs ran on it, with 500 tries each. One measures Thread.Sleep(1). The other one measures <span class="nb">pad.Stick(x, 0)</span>, the line that moves the stick of a controller made with HIDMaestro. You see every number that they printed, in the same order.</p>
 <p>The second time is what the program spends in that line. It does not say when a game sees the new position.</p></section><section><h2>Your own numbers</h2>
 <p>C09-timer.cs and C09-call.cs run on a Windows PC with HIDMaestro. Press Save, put the file into the starter folder, and start it from there. Copy what it prints, and paste it here.</p>
-<p>"See the program" opens the same text in the code lab. Its clock is not the clock of a PC. There every try takes the same time, so it can't show you a spread.</p></section><section><h2>One second of a game</h2>
+<p>“See the program” opens the same text in the code lab. Its clock is not the clock of a PC. There every try takes the same time, so it can’t show you a spread.</p></section><section><h2>One second of a game</h2>
 <p>For each of 60 pictures the lab picks one of the 500 tries at random. A picture comes late when this rest alone takes longer than the 16.67 ms that the picture has. A real game has to draw as well, so it would be late more often. Two devices get different seconds, so a class can put its seconds together.</p></section><section><h2>Keys</h2>
 <p>Tab goes from part to part. In the picture, the arrow keys move your guess. Once the tries have fallen, the arrow keys go from column to column, <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends, and <kbd>Esc</kbd> lets go.</p></section></div>
 <footer class="foot"><p>No account, no name, no cookies, no ads and no analytics. What you write and measure stays in this page. Our web host, GitHub, logs IP addresses for security.</p><p>Text and pictures are free to use, copy and change in class under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the code samples under the MIT license. Controller models by hado and 3doverstock. Names of controllers belong to their makers.</p></footer>

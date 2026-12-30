@@ -2,3 +2,8 @@
 .bar .home .on-light, :root[data-look="light"] .bar .home .on-dark { display: none; }
 :root[data-look="light"] .bar .home .on-light { display: block; }
 .nb { white-space: nowrap; }
+/* A long list of lessons takes the whole width under the bench. */
+.about .many { grid-column: 1 / -1; }
+.about .many .lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 6px; }
+.about .many li { display: grid; }
+.about .many li + li { margin-top: 0; }

@@ -21,8 +21,8 @@
   --pf-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ---- Light scheme ---- */
-[data-md-color-scheme="default"] {
+/* ---- Light scheme: also the one of a printed page, whatever the screen shows ---- */
+[data-md-color-scheme] {
   color-scheme: light;
   --pf-page: #ffffff;
   --pf-pane: #f3f4f7;
@@ -111,8 +111,8 @@
   --md-code-hl-variable-color: var(--pf-text-1);
 }
 
-/* ---- Dark scheme ---- */
-[data-md-color-scheme="slate"] {
+/* ---- Dark scheme: for the screen. On paper its pale letters would vanish. ---- */
+@media screen { [data-md-color-scheme="slate"] {
   color-scheme: dark;
   --pf-page: #0a0e15;
   --pf-pane: #0a0e16;
@@ -199,7 +199,7 @@
   --md-code-hl-comment-color: var(--pf-text-3);
   --md-code-hl-generic-color: var(--pf-text-2);
   --md-code-hl-variable-color: var(--pf-text-sub);
-}
+} }
 
 /* ---- The page ---- */
 
@@ -736,8 +736,10 @@ html { font-size: 125%; }
 
 .md-typeset code { font-size: 0.86em; border-radius: 5px; padding: 0.1em 0.35em; }
 /* Light letters on a dark ground look heavier than they are. */
-[data-md-color-scheme="slate"] .md-typeset code { font-weight: 340; }
-[data-md-color-scheme="slate"] .md-typeset :is(strong, h1, h2, h3, h4, h5, h6, th) code { font-weight: 600; }
+@media screen {
+  [data-md-color-scheme="slate"] .md-typeset code { font-weight: 340; }
+  [data-md-color-scheme="slate"] .md-typeset :is(strong, h1, h2, h3, h4, h5, h6, th) code { font-weight: 600; }
+}
 /* Joints where a long name may break. A wide page needs them for the longest
    names of a table only. In a table a name never breaks elsewhere. */
 @media screen and (min-width: 45em) { .md-typeset :is(code:not(.pf-long, .pf-tree *, .pf-facts *), h1, h2, h3, h4, h5, h6) wbr { display: none; } }
@@ -1084,8 +1086,29 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
   .md-typeset summary::after, .md-typeset .headerlink::before, .md-typeset .pf-flow__steps > li::after { background-color: CanvasText !important; }
 }
 
+/* ---- On paper ---- */
+
+/* What only works on a screen goes. A heading keeps with its text, and a
+   program, a row of a table, a card or a picture stays on one sheet. Nothing
+   scrolls: a long line of a program wraps, and a wide table fits the sheet. */
+@page { margin: 14mm 13mm; }
 @media print {
-  .pf-next, .pf-foot, .pf-table-frame { display: block; }
-  .pf-next { display: none; }
-  .md-typeset .pf-cards li, .md-typeset .pf-figure, .md-typeset .pf-table tr { break-inside: avoid; }
+  html { font-size: 17px; }
+  .md-grid { width: auto; }
+  .md-main { overflow: visible; }
+  .md-content__inner, .md-content__inner > * { max-width: none; }
+  .md-content > .md-content__inner:first-child, .md-content__inner { padding-top: 0; }
+  .md-code__nav, .md-typeset :is(.pf-contents, .pf-next, .pf-hero__picture, .md-button) { display: none; }
+  .md-typeset :is(h1, h2, h3, h4, h5, h6, hr) { break-after: avoid; }
+  .md-typeset :is(pre, .pf-table tr, .pf-tree, .pf-flow, .admonition, .pf-cards li, .pf-figure, .pf-facts, li) { break-inside: avoid; }
+  .pf-more { -webkit-mask-image: none; mask-image: none; }
+  .md-typeset pre, .md-typeset .pf-table-frame { overflow: visible; }
+  .md-typeset .pf-table-frame { max-width: none; }
+  .md-typeset .pf-table { min-width: 0; }
+  .md-typeset :not(pre) > code { overflow-wrap: anywhere; }
+  .md-typeset details::details-content { content-visibility: visible; block-size: auto; }
+  .md-typeset .pf-cards > :is(ul, ol) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md-typeset .pf-figure img { width: auto; max-height: 72mm; }
+  [data-md-color-scheme] .md-typeset .pf-hero { display: block; min-height: 0; margin: 0; padding: 0; background: none; color: inherit; }
+  [data-md-color-scheme] .md-typeset .pf-hero :is(h1, .pf-lede) { max-width: none; color: var(--pf-text-1); }
 }

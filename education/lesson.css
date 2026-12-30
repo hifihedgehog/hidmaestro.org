@@ -255,8 +255,9 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
     .code code { width: auto; white-space: pre-wrap; }
     .wide table, .broad img { min-width: 0 !important; }
     /* Figures and formulas are drawn for the dark page. Here light and dark change places, and the hues stay.
-       Two figures show true colors and stay as they are. */
-    .ls-text figure img:not([src$="/circles.svg"], [src$="/places.svg"]), .eq, .tex { filter: invert(1) hue-rotate(180deg); }
+       A figure with a picture in it, or with true colors, keeps them on its dark ground (kit/web.py names it "own"). */
+    .ls-text figure:not(.own) img, .eq, .tex { filter: invert(1) hue-rotate(180deg); }
+    .own img { box-sizing: content-box; max-width: calc(100% - 8mm); padding: 4mm; background: #0a0e15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     /* The dark picture, the buttons and the files are for the screen. */
     .ls-art, .ls-slides, .ls-practice, .ls-side nav, .ls-pick, .sf, .actions, .ls-files, .ls-gets { display: none; }
     .ls-row:has(.ls-files) { display: none; }

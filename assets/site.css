@@ -869,20 +869,24 @@ dialog { color: var(--text-sub); }
     .steps { width: 100%; margin-top: 6mm !important; padding: 0 !important; }
     .steps li { position: relative !important; box-shadow: none !important; }
     .steps p { position: static !important; opacity: 1 !important; }
-    .code-art { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; transform: none !important; }
+    .code-art { position: relative !important; left: 0 !important; top: 0 !important; width: 90% !important; margin: 4mm auto 0; transform: none !important; break-inside: avoid; }
     details::details-content { content-visibility: visible; block-size: auto; }
     .fold > summary::before, .fold > summary::after { display: none; }
+    .sf { padding: 3mm 0 0; border-top: 0; }
+    .sf-fine { margin-top: 0; }
     .cmp-scroll { overflow: visible; }
     .cmp { width: 100% !important; font-size: 8pt; }
     .cmp thead .us { width: 23% !important; }
     .cmp tr > :first-child { position: static; width: 15% !important; }
     .cmp th, .cmp td { padding-right: 8px; }
     .chart .lit { stroke: #4b5768; }
+    .ruler-bar { height: 9mm; background: #e6eaef; }
+    .ruler-in { background: var(--ember); box-shadow: none; }
     .hall-maestro { filter: invert(1); }
     .tile .tile-art { position: static !important; margin: 0 !important; }
     .tile .tile-copy { padding-bottom: 6mm; background: none; }
     .tile { min-height: 0 !important; }
-    .tile, .tile-art, .ship-lead picture, .rig, .code-art, .reads-still { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .tile, .get-pair article, figure, tr, h1, h2, h3 { break-inside: avoid; }
+    .tile, .tile-art, .ship-lead picture, .rig, .code-art, .reads-still, .ruler-bar, .ruler-in { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tile, .ship-lead, .fold, .get-pair article, figure, tr, h1, h2, h3 { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
 }

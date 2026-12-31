@@ -14,8 +14,10 @@
     /* A button in the frame leaves its place empty, so that the drawing under it stays where it is. */
     .stage :is(.word, .loop-head, .game-head) button { visibility: hidden; }
     .stage .pile-tip { display: none; }
+    /* Firefox leaves a conic gradient out on paper. The same small squares as a picture, in the green of the light look. */
+    .label .t6 { --fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M3.5 0H7v3.5H0V7h3.5z' fill='%23008a17'/%3E%3C/svg%3E") 0 0 / 7px 7px, var(--cut); }
     /* A list has as many rows as it needs, on as many sheets as it needs. */
-    .bench.code .stage:is(.do-lock, .do-data, .do-talk, .do-free), .bench.label .stage { width: auto; height: auto; zoom: 1; }
+    .bench.code .stage:is(.do-lock, .do-data, .do-talk, .do-free), .bench.label .stage { width: auto; height: auto; min-height: 0; max-height: none; zoom: 1; }
     .bench.code .stage:is(.do-data, .do-free), .bench.label .stage { break-inside: auto; }
     .bench .stage:is(.do-lock, .do-data, .do-talk, .do-free) .word, .bench.label .word { min-height: 0; }
 
@@ -73,7 +75,10 @@
     .bench.label :is(.hand, .notes, .label-side) { display: contents; }
     .bench.label .label-side > * { margin-bottom: 4mm; break-inside: avoid; }
     .bench.label .label-part { grid-template-columns: 18px minmax(0, 1fr) auto; min-height: 36px; padding-right: 8px; }
-    .bench.label .label-view { display: block; }
+    .bench.label :is(.stage, .label-view, .pack) { display: block; }       /* Firefox moves a row of flex items to the next sheet as a whole */
+    .bench.label .pack { padding-block: 10px 0; }                          /* and a whole box, when only the room below its last line doesn't fit */
+    .bench.label .pack > * + * { margin-top: 14px; }
+    .bench.label .pack > :last-child { margin-bottom: 14px; }
     /* A sheet is wide enough for a row of the label in one line, as on a large screen. */
     .bench.label .label-rows { height: auto; min-height: 0; overflow: visible; --mark: 9px; --words: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 12px; --line-h: 19px; }
     .bench.label .label-row { padding-block: 0; }
@@ -84,6 +89,15 @@
     .bench.label :is(.label-row, .label-strip, .label-see, .label-steps, .pack-byte, .pack-line) { break-inside: avoid; }
     .bench.label .label-strip { max-height: none; overflow: visible; }
     .bench.label .label-same pre { overflow: visible; }
+    /* Firefox rounds a frame that is an inner shadow to whole points and loses some of its lines. An outline stays whole. */
+    @supports (-moz-appearance: none) {
+        :is(.same, .pair-table, .bolt, .label-pad:not(.none), .label-seg.empty > div, .label-run.empty span) { box-shadow: none; outline: 1px solid var(--line); outline-offset: -1px; }
+        :is(.label-bar button, .label-lamp:not(.live), .pack-cell.empty:not(.on)) { box-shadow: none; outline: 1.5px solid var(--line); outline-offset: -1.5px; }
+        :is(.label-stick, .label-move) button, .pack-cell.on, .pack-dot.now { box-shadow: none; outline: 2px solid var(--line); outline-offset: -2px; }
+        :is(.label-stick, .label-move).live button, .pack-dot.now { outline-color: var(--ember); }
+        .pack-cell.on { outline-color: var(--text-1); }
+        .label-seg.gone > div { box-shadow: none; outline: 1.5px solid var(--bad); outline-offset: -1.5px; }
+    }
     .bench.label :is(.label-add, .label-act, .label-tools, .label-part button, .label-same .row, .label-log-head button, .label-paste, .pack-round .row button, .pack-round:has(input:placeholder-shown) :is(.row, .quiet)) { display: none; }
 }
 /* On its side, a sheet holds the drawing alone. */

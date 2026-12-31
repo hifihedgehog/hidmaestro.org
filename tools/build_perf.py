@@ -281,8 +281,10 @@ def page():
     parts = [SECTION % (slug(g), slug(g), slug(g), esc(g), "pf-rows", "\n      ".join(path(m) for m in METRICS if m["group"] == g)) for g in groups()]
     how, runs = method()
     how = SECTION % ("method", "method", "method", "How it is measured", "sp-rows", how)
+    # The list stands below the rows and not in their grid: Firefox puts a row of a grid on one sheet of paper, and this one is longer than a sheet.
+    how = how.replace('<div class="sp-rows">', '<div><div class="sp-rows">')
     how = how.replace("\n      </div>\n    </div>\n  </section>",
-                      '\n      <details class="fold pf-runs"><summary>Every session</summary><div><ol>\n%s\n        </ol></div></details>\n      </div>\n    </div>\n  </section>' % runs)
+                      '\n      </div>\n      <details class="fold pf-runs"><summary>Every session</summary><div><ol>\n%s\n        </ol></div></details></div>\n    </div>\n  </section>' % runs)
     count = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}.get(len(REL), str(len(REL)))
     lede = ("%s releases, measured two at a time, each pair in one session on one PC. These %d paths are in every comparison since %s. Lower is faster."
             % (count, len(METRICS), FIRST))

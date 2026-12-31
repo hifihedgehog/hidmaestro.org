@@ -31,8 +31,10 @@ S = sections(read(DATA, "press.md"))
 
 
 def rich(text):
-    """inline() plus `code` and version numbers and units that never break."""
+    """inline() plus `code` and version numbers and units that never break.
+    An address may break after a slash."""
     out = re.sub(r"`([^`]+)`", r"<code>\1</code>", inline(text))
+    out = re.sub(r"(?<=>)[\w-]+(?:\.[\w-]+)+(?:/[\w.-]+)+(?=</a>)", lambda m: m.group(0).replace("/", "/<wbr>"), out)
     return re.sub(r"\b(Windows|\.NET|Ryzen 9|Legion Pro|Snapdragon X2|Switch|DualShock|Version) (\d\w*|Plus)\b", lambda m: '<span class="pr-nb">%s %s</span>' % m.groups(), out)
 
 

@@ -1103,24 +1103,31 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
   .md-typeset :is(pre, .pf-table tr, .pf-tree, .pf-flow, .admonition, .pf-cards li, .pf-figure, .pf-facts, li) { break-inside: avoid; }
   .pf-more { -webkit-mask-image: none; mask-image: none; }
   .md-typeset pre, .md-typeset .pf-table-frame { overflow: visible; }
-  .md-typeset .pf-table-frame { max-width: none; }
+  /* Firefox moves a whole table to the next sheet when nothing but the padding below its last row is too much for this one. */
+  .md-typeset .pf-table-frame { max-width: none; margin-bottom: calc(1.5em + 0.55rem); }
+  .md-typeset .pf-table tbody tr:last-child > * { padding-bottom: 0; border-bottom: 0; }
   .md-typeset .pf-table { min-width: 0; }
   .md-typeset details::details-content { content-visibility: visible; block-size: auto; }
   .md-typeset .pf-cards > :is(ul, ol) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md-typeset .pf-index > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .md-typeset .pf-figure img { width: auto; max-height: 72mm; }
   [data-md-color-scheme] .md-typeset .pf-hero { display: block; min-height: 0; margin: 0; padding: 0; background: none; color: inherit; }
   [data-md-color-scheme] .md-typeset .pf-hero :is(h1, .pf-lede) { max-width: none; color: var(--pf-text-1); }
   /* Safari and Firefox do not obey break-after. There a heading keeps room below itself for the first piece of what follows,
      and that piece moves up into the room. A program's height shows in the number of its colored words. */
   @supports (-moz-appearance: none) or (font: -apple-system-body) {
-    .md-typeset :is(h2, h3, h4) { --keep: 130px; break-inside: avoid; }
+    .md-typeset :is(h2, h3, h4) { --keep: 100px; break-inside: avoid; }
     .md-typeset :is(h2, h3, h4)::after { content: ""; display: block; height: var(--keep); margin-bottom: calc(-1 * var(--keep)); }
-    .md-typeset :is(h2, h3, h4):has(+ :is(h3, h4)) { --keep: 200px; }
-    .md-typeset :is(h2, h3, h4):has(+ :is(.pf-flow, .pf-cards)) { --keep: 260px; }
-    .md-typeset :is(h2, h3, h4):has(+ :is(ul, ol)), .md-typeset h2:has(+ h3 + .highlight) { --keep: 320px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight) { --keep: 130px; }
+    .md-typeset :is(h2, h3, h4):has(+ .pf-table-frame) { --keep: 180px; }
+    .md-typeset :is(h2, h3, h4):has(+ :is(h3, h4, .pf-cards)) { --keep: 200px; }
+    .md-typeset :is(h2, h3, h4):has(+ .pf-flow) { --keep: 260px; }
     .md-typeset :is(h2, h3, h4):has(+ .pf-tree) { --keep: 640px; }
     .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(40)) { --keep: 200px; }
     .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(90)) { --keep: 360px; }
     .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(150)) { --keep: 520px; }
+    .md-typeset :is(h2, h3, h4) + :is(ul, ol) > li:first-child { break-inside: auto; }
+    /* A table's heading keeps room for its first row in the same way. */
+    .md-typeset .pf-table-frame::before { content: ""; display: block; height: 130px; margin-bottom: -130px; break-inside: avoid; }
   }
 }

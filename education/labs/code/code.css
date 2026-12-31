@@ -9,7 +9,10 @@
 .pick { position: relative; min-width: 0; }
 .pick select { appearance: none; -webkit-appearance: none; min-height: 36px; padding: 0 34px 0 14px; border: 0; border-radius: 999px; background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238693a6' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--text-1); font-size: 16px; font-weight: 600; cursor: pointer; }
 .pick select option { background: var(--card); color: var(--text-1); }
-.desk-file { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13.5px var(--mono); color: var(--text-3); }
+/* The file's name shows whole or not at all: where it does not fit beside the empty first item, it wraps below the one line in sight. */
+.desk-file { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; height: 1.5em; overflow: hidden; white-space: nowrap; font: 500 13.5px/1.5 var(--mono); color: var(--text-3); }
+.desk-file::before { content: ""; width: 1px; height: 1.5em; }
+@media (min-width: 780px) and (max-width: 1240px) { .desk-head { gap: 6px; padding-inline: 8px 10px; } .pick select { padding: 0 29px 0 12px; background-position: right 11px center; } }
 
 .ed { position: relative; flex: 1 1 auto; min-height: 150px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; overflow: auto; scrollbar-width: thin; background: var(--field); border-block: 1px solid var(--line-soft); font: 500 14px/var(--lh) var(--mono); }
 .ed:focus-within { border-color: var(--ember); }

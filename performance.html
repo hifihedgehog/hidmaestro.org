@@ -254,11 +254,12 @@
   <section class="sp" id="method" aria-labelledby="method-h">
     <div class="wrap sp-in">
       <h2 class="sp-h" id="method-h">How it is measured</h2>
-      <div class="sp-rows">
+      <div><div class="sp-rows">
       <article class="sp-row"><h3>One session for each pair</h3><p>Two releases run in turn on one PC, with diagnostic logging off. Through 2.1.0 and from 2.4.4 on that was a Lenovo Legion Pro 7 with a Ryzen 9 9955HX3D, from 2.3.0 to 2.4.2 a desktop PC with a Ryzen 9 9950X3D. 2.0.3, 2.2.0 and 2.4.3 have no comparison of their own.</p></article>
       <article class="sp-row"><h3>How a line is made</h3><p>Each line starts at 100% in 1.12.0 and multiplies the steps after it. A step is the ratio of two medians from one session. The same release has measured up to 31% apart from one session to the next on a call to <code>SubmitState</code>, and up to 86% on a USB/IP path of a few milliseconds, so times from two sessions are never set against each other.</p></article>
       <article class="sp-row"><h3>What counts as faster</h3><p>Since 2.1.0 the release notes say whether a path got faster, slower or stayed level. Since 2.3.0 it takes six rounds that all moved the same way. A level step is drawn flat, and the table keeps what was measured.</p></article>
       <article class="sp-row"><h3>The <span data-fact="latency">82 µs</span> on the home page</h3><p>That is another test: 10,000 presses, one right after the other, each until <code>XInputGetState</code> shows it. In a comparison a few milliseconds pass between two presses, and the times are longer. <a href="https://github.com/hifihedgehog/HIDMaestro/blob/master/docs/testing/latency.md">The latency test</a> has its method and every run.</p></article>
+      </div>
       <details class="fold pf-runs"><summary>Every session</summary><div><ol>
           <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.0">1.12.0 to 2.0.0</a>. 30 runs per build, the two builds one after the other for each path.</li>
           <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.0.1">2.0.0 to 2.0.1</a>. 30 runs per build in each of two passes, with the order of the builds flipped between passes, three passes for start, create and Dispose, and six for the per-call rows.</li>
@@ -270,8 +271,7 @@
           <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.2">2.4.1 to 2.4.2</a>. Six rounds alternating the two builds in one session on a desktop PC with an AMD Ryzen 9 9950X3D, each round installing each build&#x27;s own driver once for the device paths. The session read one charted path slower at p50: process start to the first DualShock 4 controller, 470.8 to 472.3 ms. Dispose on the DualSense over USB/IP reads level: its round medians ran from 3.0 to 11.7 ms on 2.4.1 and from 6.9 to 10.4 ms on 2.4.2.</li>
           <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.4">2.4.3 to 2.4.4</a>. Six rounds alternating the two builds in one session on a Lenovo Legion Pro 7 with an AMD Ryzen 9 9955HX3D, each round installing each build&#x27;s own driver once for the device paths. 2.4.3 was not measured against 2.4.2, so this step continues from the 2.4.2 point. The session read five charted paths faster at p50: process start to the first controller, and CreateController and Dispose on the DualShock 4 and the Xbox 360. It read one slower: Dispose on the DualSense over USB/IP, 7.3 to 73.9 ms. That test removes each controller as soon as it is created, and 2.4.4 then waits 60 ms before it plugs the device out. SubmitState to a game’s ReadFile on the DualShock 3 reads level: its round medians ran from 55 to 86 µs on 2.4.3 and from 66 to 347 µs on 2.4.4.</li>
           <li><a href="https://github.com/hifihedgehog/HIDMaestro/releases/tag/v2.4.5">2.4.4 to 2.4.5</a>. Six rounds alternating the two builds in one session on a Lenovo Legion Pro 7 with an AMD Ryzen 9 9955HX3D in ordinary use for part of the time, each round installing each build&#x27;s own driver once for the device paths. Of the 36 paths in the release notes the session read two faster and one slower at p50, in all six rounds. Slower: SubmitState to a game’s ReadFile on the DualShock 3 (67.5 to 84.2 µs). Faster: CreateController on the DualShock 4 (164.5 to 145.1 ms) and SubmitState on the Switch 2 Pro (321.8 to 251.7 ns).</li>
-        </ol></div></details>
-      </div>
+        </ol></div></details></div>
     </div>
   </section>
 

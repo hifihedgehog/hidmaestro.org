@@ -221,6 +221,7 @@
 .ls-end > div { max-width: 46rem; }
 .ls-end h3 { margin-top: 30px !important; }
 .ls-notes { margin-top: 30px !important; }
+main { overflow-wrap: break-word; }      /* a long name in code breaks before it leaves a phone's screen */
 main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
 .ls-notes p { font-size: 14px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
 .ls-notes p + p { margin-top: 8px; }
@@ -274,6 +275,9 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
 @media (max-width: 420px) {
     .ls-head .actions .btn { flex: 1 1 100%; }
 }
+@media (max-width: 360px) {
+    .ls-facts { column-gap: 16px; }
+}
 @media (forced-colors: active) {
     .ls-pick input:checked + span { outline: 2px solid; }
 }
@@ -284,12 +288,18 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
     .ls-row { display: block; margin-top: 11mm; }
     .ls-text > section + section { margin-top: 9mm; }
     .ls-side, .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3, .ls-tables .fine { break-after: avoid; }
-    /* Not every browser obeys that line. So a heading also keeps room below itself, and what follows moves up into it: where
-       a sheet has no place for both, the heading goes to the next one. The first row of a table can be high. */
-    .ls-side, .ls-row > .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3 { --keep: 76px; --below: 12px; break-inside: avoid; padding-bottom: var(--keep); margin-bottom: calc(var(--below) - var(--keep)); }
-    .ls-side, .ls-row > .ls-h2 { --keep: 112px; --below: 4mm; }
-    .ls-text h4 { --below: 8px; }
-    .ls-tables h3 { --keep: 200px; --below: 0px; }
+    .ls-side, .ls-row > .ls-h2 { margin-bottom: 4mm; }
+    /* Safari and Firefox do nothing with break-after. There a heading keeps an empty box below its words, and what follows
+       stands in the box: where a sheet has no place for both, the heading goes to the next one. It has to be a plain block
+       for that, so the minutes float. */
+    @supports (-moz-appearance: none) or (font: -apple-system-body) {
+        .ls-side, .ls-row > .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3 { --keep: 92px; break-inside: avoid; }
+        .ls-side { --keep: 145px; }
+        .ls-tables h3 { --keep: 160px; }
+        .ls-text h3, .ls-end h3 { display: block; }
+        .ls-text h3 .min, .ls-end h3 .min { float: right; line-height: 2rem; }
+        :is(.ls-side, .ls-row > .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3)::after { content: ""; display: block; height: var(--keep); margin-bottom: calc(-1 * var(--keep)); }
+    }
     .ls-side, .fine, .say, .words div, .ls-text li, .ls-text tr, .ls-tables tr, .code, figure { break-inside: avoid; }
     .say { grid-template-columns: 5rem minmax(0, 1fr); }
     .words div { grid-template-columns: 11rem minmax(0, 1fr); }

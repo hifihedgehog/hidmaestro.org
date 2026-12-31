@@ -29,7 +29,7 @@ html:has(.specs) { scroll-padding-top: 96px; }
 .glance tr > :first-child { width: 28%; }
 .glance tbody th { color: var(--text-3); }
 .glance tbody td { color: var(--text-1); text-wrap: pretty; }
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {               /* a sheet of A4 is 717 px wide between a browser's margins */
     .glance, .glance thead, .glance tbody { display: block; }
     .glance tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; padding: 11px 0; border-top: 1px solid var(--line-soft); }
     .glance thead tr { border-top: 0; }
@@ -115,7 +115,7 @@ html:not(.js) .sp-find { visibility: hidden; }
     .sp-in { grid-template-columns: minmax(0, 1fr); }
     .sp-in > .sp-h { position: static; }
 }
-@media (max-width: 720px) { .sp-rows { grid-template-columns: minmax(0, 1fr); } }
+@media screen and (max-width: 720px) { .sp-rows { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── The comparison ───────────────────────────────────────────────── */
 

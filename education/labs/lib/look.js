@@ -63,21 +63,34 @@ export function screenIs(query) {
 
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* An iPhone zooms in when someone taps a field with letters under 16 px, and the page then hangs over the edge of the screen. This holds the size while the field opens. Two fingers still zoom. */
+if (/iPhone|iPod/.test(globalThis.navigator?.userAgent)) {
+    const meta = document.querySelector("meta[name=viewport]"), plain = meta?.content; let end = 0;
+    const hold = e => { if (!meta || !e.target.closest?.("input, select, textarea")) return; meta.content = `${plain}, maximum-scale=1`; clearTimeout(end); end = setTimeout(() => { meta.content = plain; }, 1000); };
+    for (const kind of ["touchstart", "touchend", "focusin"]) addEventListener(kind, hold, { capture: true, passive: true });
+}
+
+/* Paper shows more than a screen, 300 dots to an inch. Edge and Chrome print the lines of a drawing, other browsers its dots. */
+function finer(c, w, h) {
+    const s = getComputedStyle(document.documentElement), z = c.closest(".stage") ? Math.max(s.getPropertyValue("--paper-tall"), s.getPropertyValue("--paper-flat")) || 1 : 1;
+    return Math.max(devicePixelRatio || 1, Math.min(3.2 * z, Math.sqrt(8e6 / (w * h))));
+}
+
 /* A canvas that is sharp on every screen and draws again when its size or the look changes. */
 export function sharpCanvas(root, draw) {
     let c = document.createElement("canvas"), g = c.getContext("2d");
     c.setAttribute("aria-hidden", "true"); root.append(c);
     let w = 0, h = 0, due = 0;
     const paint = fresh => {
-        due = 0; if (!w || !h || printing && fresh !== true) return; const k = devicePixelRatio || 1;
-        if (fresh === true) { const n = c.cloneNode(); c.replaceWith(n); c = n; g = c.getContext("2d"); }      // on paper a canvas that was cleared, in whatever way, also wipes what lies below it
+        due = 0; if (!w || !h || printing && fresh !== true) return; const k = fresh === true ? finer(c, w, h) : devicePixelRatio || 1, W = Math.round(w * k), H = Math.round(h * k);
+        if (fresh === true) { const n = c.cloneNode(); n.width = W; n.height = H; c.replaceWith(n); c = n; g = c.getContext("2d"); }      // on paper a canvas that was cleared, in whatever way, also wipes what lies below it
+        else if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
         g.setTransform(k, 0, 0, k, 0, 0); if (fresh !== true) g.clearRect(0, 0, w, h); draw(g, w, h);
     };
     const ask = () => { due ||= requestAnimationFrame(paint); };
     new ResizeObserver(() => {
         if (printing) return;       // a canvas that changes its size now would be empty on paper
-        const b = root.getBoundingClientRect(), k = devicePixelRatio || 1;
-        w = b.width; h = b.height; c.width = Math.round(w * k); c.height = Math.round(h * k); paint();
+        const b = root.getBoundingClientRect(); w = b.width; h = b.height; paint();
     }).observe(root);
     ask.now = () => paint(true);            // for paper, where no next frame comes
     onLook(ask);

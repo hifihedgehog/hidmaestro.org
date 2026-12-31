@@ -162,6 +162,10 @@ html:not(.js) .pc-pad { display: none; }
     .pi-lists section { break-inside: auto; margin-bottom: 15px; }
     .ps h2, .ps h3 { break-after: avoid; }
     .pi-lists h3 { margin-bottom: 6px; font-size: 13.5pt; }
+    .pq { display: block; }                              /* in a grid the heading can stand alone at the foot of a sheet */
+    .pq > h2 { margin-bottom: 6mm; }
+    /* Firefox and Safari don't obey break-after. So a heading also keeps room below itself, and what follows moves up into it. */
+    @supports (-moz-appearance: none) or (font: -apple-system-body) { .pi-lists h3::after { content: ""; display: block; height: 100px; margin-bottom: -100px; } }
     .pi-lists dl > div { padding: 5px 0; }
     .pi-paper { display: block; margin-bottom: 14px; font-size: 10pt; }
     .pt-table td, .pt-own p, .pu-steps p, .pb-text p { font-size: 10.5pt; line-height: 1.42; }

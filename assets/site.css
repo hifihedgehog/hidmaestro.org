@@ -357,7 +357,7 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     html:not(.move) .reads { padding-top: calc(var(--pic) + 84px); min-height: 0; }
 }
 @media screen and (max-width: 679px), screen and (max-width: 900px) and (max-height: 519px) {
-    .reads-list > div { grid-template-columns: minmax(0, 1fr) auto; padding: clamp(5px, 0.95 * var(--svh), 10px) 0; }
+    .reads-list > div { grid-template-columns: auto minmax(0, 1fr); padding: clamp(5px, 0.95 * var(--svh), 10px) 0; }
     .reads-list dt { grid-column: 1; font-size: 13.5px; padding: 0; }
     .reads-list dd { display: contents; }
     .reads-list b { grid-column: 1 / -1; grid-row: 2; font-size: 1.0625rem; line-height: 1.28; }
@@ -404,6 +404,10 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .actions[data-hold] .btn { padding: 0 16px; font-size: 15px; }
     .actions[data-hold] .btn-hold { position: absolute; right: 0; bottom: 0; width: 40px; min-height: 40px; padding: 0; }
     .move .actions[data-hold] + .fine { padding-right: 48px; min-height: 40px; }
+}
+@media (max-width: 340px) {
+    .actions[data-hold] { flex-wrap: wrap; }
+    .actions[data-hold] .btn { padding: 0 11px; font-size: 14px; }
 }
 
 /* ── A low window ─────────────────────────────────────────────────────
@@ -685,6 +689,7 @@ html:not(.js) .find { display: none; }
 .ship-names li:not(:last-child)::after { content: ","; }
 .ship-names li:last-child::after { content: "."; }
 .ship-names a { white-space: nowrap; color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+@media (max-width: 340px) { .ship-names a { white-space: normal; } }
 .ship-names a:hover, .ship-names a:focus-visible { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .ship-say { min-height: 1.5em; margin-top: 18px; color: var(--text-2); }
 .ship-say b { font-weight: 600; color: var(--text-1); }
@@ -744,7 +749,7 @@ html:not(.js) .find { display: none; }
 .cmp thead .us { width: 23%; }
 .cmp .us { color: var(--text-1); font-weight: 600; }
 /* On a phone a row is a block of its own, with each tool's name at its cell. */
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {               /* a sheet of A4 is 717 px wide between a browser's margins */
     .cmp, .cmp tbody { display: block; }
     .cmp thead { display: none; }
     .cmp tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; padding: 16px 0 18px; border-top: 1px solid var(--line-soft); font-size: 15.5px; }
@@ -863,7 +868,7 @@ dialog { color: var(--text-sub); }
     .film, .code-track { --copy: 0 !important; --whole: 0 !important; --shift: 0 !important; --say: 1 !important; --rows: 1 !important; --s1: 1 !important; --s2: 1 !important; --s3: 1 !important; --s4: 1 !important; --drawn: 1 !important; --solid: 1 !important; --down: 1 !important; }
     .hall-floor, .ruler { --tune: 1 !important; --grow: 1 !important; }
     .snow, .snow-lies, .btn-hold, .picks, .find, .found, .hall-tip, .sf-cols, dialog, .rig canvas, .code-art canvas { display: none !important; }
-    .christmas [data-snow] h1, .xmas-line { color: inherit; }
+    .christmas :is([data-snow] h1, .xmas-line) { color: inherit; }
     .film, .film-stage, .hero, .reads, .reads-copy, .code-track, .code-stage { position: static !important; display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
     .rig { position: static !important; width: 100%; transform: none; }
     .rig picture, .rig img { position: static; }
@@ -894,11 +899,27 @@ dialog { color: var(--text-sub); }
     .hall-maestro { filter: invert(1); }
     .tile .tile-art { position: static !important; margin: 0 !important; }
     :is(.tile, .ship-lead) .tile-copy { padding-bottom: 6mm; background: none; }
-    .tile { min-height: 0 !important; }
+    /* The tiles stand two in a row, words above the picture. */
+    .tiles { gap: 4mm; margin-top: 7mm; }
+    .tiles > .tile { display: flex; grid-column: span 6; justify-content: space-between; min-height: 0; border-radius: 16px; }
+    .tiles .tile-copy { padding: 5mm 5mm 4mm; font-size: 14.5px; }
+    .tiles .tile-copy h3 { margin-bottom: 6px; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; }
+    .tiles .tile-copy .more { margin-top: 8px; }
+    .tiles .tile-art { order: 1; }
+    .tiles .tile-art img { height: auto; }
     .tile, .tile-art, .ship-lead picture, .rig, .code-art, .reads-still, .ruler-bar, .ruler-in { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .btn-ember { box-shadow: inset 0 0 0 1px var(--line); }        /* a browser prints no colored ground */
+    /* Firefox rounds a frame that is an inner shadow to whole points and loses some of its lines. An outline stays whole. */
+    @supports (-moz-appearance: none) {
+        .btn, .get-pair article, .tile::after, .ship-lead::after { box-shadow: none; outline: 1px solid var(--line); outline-offset: -1px; }
+        .tile::after, .ship-lead::after { outline-color: var(--line-soft); }
+    }
     .tile, .ship-lead, .fold, .get-pair article, figure, tr, h1, h2, h3 { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
     /* Not every browser obeys break-after. So a section's heading also keeps room below itself, and what follows moves up into it. */
     :is(.sp-h, h2.t-1)::after { content: ""; display: block; height: var(--keep, 160px); margin-bottom: calc(-1 * var(--keep, 160px)); }
     .ship > .t-1 { --keep: 640px; }                     /* the first project, with its picture */
+    .faq { display: block; padding-top: 14mm; }         /* in a grid the heading can stand alone at the foot of a sheet */
+    .faq > h2 { margin-bottom: 6mm; }
+    .invite { margin-block: 0; padding-block: 12mm 6mm; }
 }

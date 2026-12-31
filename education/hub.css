@@ -68,8 +68,14 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 }
 @media (max-width: 480px) {
     .gh-code ol { font-size: 15.5px; }
+    .gh-code select { font-size: 16px; }              /* under 16 px an iPhone zooms in when it is tapped */
     .gh-code li::before { width: 38px; padding-right: 14px; }
     .gh-run { padding: 10px 16px 16px 20px; }
+}
+@media (max-width: 340px) {
+    .gh-code ol { font-size: 14px; }
+    .gh-code li { padding-right: 10px; }
+    .gh-code li::before { width: 30px; padding-right: 10px; }
 }
 /* A phone on its side: the words left, the controller right. */
 @media (max-height: 519px) and (min-width: 600px) and (max-width: 900px) {
@@ -245,6 +251,11 @@ html:not(.js) .gl-part label span { color: var(--text-1); }
     .gu, .gp, .gw, .gl, .gr, .gk, .gq { padding-top: 12mm; }
     .gw { margin-top: 0; padding-bottom: 0; }
     .gh-code, .gw { background: none; }
+    /* Firefox rounds a frame that is an inner shadow to whole points and loses some of its lines. An outline stays whole. */
+    @supports (-moz-appearance: none) {
+        .gh-code, .gh-code select, .gc picture::after { box-shadow: none; outline: 1px solid var(--line); outline-offset: -1px; }
+        .gh-code { outline-color: var(--line-soft); }
+    }
     .gs h2.t-1 + * { margin-top: 4.5mm; }
     .gu-top { gap: 0 12mm; margin-bottom: 5mm; }
     .gu-unit { gap: 4mm 8mm; padding: 5mm 0 6mm; }

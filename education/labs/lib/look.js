@@ -21,7 +21,7 @@ export function setLook(name) {
 
 /* Paper gets the light look, also when the screen is dark. */
 let before = null, printing = false;
-addEventListener("beforeprint", () => {
+globalThis.addEventListener?.("beforeprint", () => {
     printing = true;
     const stage = document.querySelector(".stage")?.getBoundingClientRect();
     if (stage?.height) document.documentElement.style.setProperty("--shape", `${Math.round(stage.width)} / ${Math.round(stage.height)}`);
@@ -29,7 +29,7 @@ addEventListener("beforeprint", () => {
     document.documentElement.dataset.look = "light"; now = null;
     for (const fn of heard) (fn.now ?? fn)();
 });
-addEventListener("afterprint", () => {
+globalThis.addEventListener?.("afterprint", () => {
     printing = false;
     if (before === null) delete document.documentElement.dataset.look; else document.documentElement.dataset.look = before;
     now = null;

@@ -301,7 +301,7 @@ export function answer(q) {
   return q.kind === "words" ? q.words : "";
 }
 /** Behind a plain 1 a unit stands in the singular: 1 report, 1 press, 1 degree per second. */
-const single = (u, said) => said === "1" ? u.replace(/^(\s*)(press|pass)es\b/, "$1$2").replace(/^(\s*)(degree|dollar|(?:milli)?second|byte|bit|beat|year|volt|turn|time|step|report|reading|ohm|milliampere|ball|look|letter|minute|hour|day|week|button|pattern|point|meter|gram|wire|frame|sample|try|value)s\b/, "$1$2") : u;
+const single = (u, said) => said === "1" ? u.replace(/^(\s*)(press|pass)es\b/, "$1$2").replace(/^(\s*)(degree|dollar|(?:milli)?second|byte|bit|beat|year|volt|turn|time|step|report|reading|ohm|milliampere|ball|look|letter|minute|hour|day|week|button|pattern|point|meter|gram|wire|frame|sample|try|value|unit)s\b/, "$1$2") : u;
 export const unit = (u, said) => !u ? "" : /^[%°]/.test(u) ? u : " " + single(u, said);
 
 const same = (a, b) => { const c = s => String(s).toLowerCase().replace(/[\s\u00a0]+/g, "").replace(/\u2212/g, "-"); return c(a) === c(b); };

@@ -36,6 +36,7 @@ export function readAloud(text) {
 }
 
 /* Numbers from somewhere else: a terminal, a spreadsheet, a file. Every line with numbers gives a row, words are left out.
-   A comma stands between two columns, as in a file that a spreadsheet saves. With { thousands: true } the one in 15,312 belongs to its number. */
-const grouped = l => l.replace(/(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,])/g, s => s.replaceAll(",", ""));
-export const numbersIn = (text, { thousands = false } = {}) => String(text).split(/\r?\n/).map(l => ((thousands ? grouped(l) : l).replace(/[\u2212\u2013]/g, "-").match(/(?<![\w.])-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?(?![\w])/gi) || []).map(Number)).filter(r => r.length);
+   A comma stands between two columns, as in a file that a spreadsheet saves. With { thousands: true } the one in 15,312 belongs to its number.
+   No pattern here looks behind itself: Safari before 16.4 rejects a whole file that has one, and no lab would start there. */
+const grouped = l => l.replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g, (_, a, n) => a + n.replaceAll(",", ""));
+export const numbersIn = (text, { thousands = false } = {}) => String(text).split(/\r?\n/).map(l => [...(thousands ? grouped(l) : l).replace(/[\u2212\u2013]/g, "-").matchAll(/(?:^|[^\w.])(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)(?!\w)/gi)].map(m => Number(m[1]))).filter(r => r.length);

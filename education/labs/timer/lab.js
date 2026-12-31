@@ -138,7 +138,7 @@ function fall(seconds) {
 function turn() {
     if (!run) return; const now = performance.now(), t = now - run.from; if (now - run.drawn < 12) return void requestAnimationFrame(turn); run.drawn = now;
     for (const q of run.lanes) if (run.live) q.list = [...run.list]; else { let n = q.list.length; while (n < q.all.length && q.at[n] <= t) n++; if (n > q.list.length) q.list = q.all.slice(0, n); }
-    if (run.lanes.some(q => q.list.length < (run.live ? TRIES : q.all.length))) { requestAnimationFrame(turn); if (now - run.told > 100) { run.told = now; lines(); arrange(); figures(); tell(false); } else for (const q of run.lanes) { q.pile.list = q.list; q.pile.lay(range, dots); } return; }
+    if (run.lanes.some(q => q.list.length < (run.live ? TRIES : q.all.length))) { requestAnimationFrame(turn); if (now - run.told > 100) { run.told = now; lines(); arrange(); figures(); tell(false); } else if (dots) for (const q of run.lanes) { q.pile.list = q.list; q.pile.lay(range, dots); } return; }
     if (run.live) data.browser.wait = run.lanes[0].all = run.lanes[0].list; else for (const q of run.lanes) if (q.set === "pc") seen.add(q.what); run = null; last = "done"; refresh();
 }
 function halt() { run = null; }

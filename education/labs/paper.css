@@ -15,7 +15,7 @@
     .about section { margin-bottom: 4mm; }
     .about p { break-inside: avoid; orphans: 3; widows: 3; }
     .about section:first-child { column-span: all; break-inside: avoid; }
-    .about section:last-child:has(kbd) { display: none; }
+    .about .by-key { display: none; }
     .about h2 { margin-bottom: 1mm; font-size: 16px; }
     .about p + p { margin-top: 1.5mm; }
     .about[class] section .lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1mm 6mm; margin: 0; }
@@ -40,7 +40,7 @@
     .fault button { min-height: 0; margin-right: 8px; padding: 0; background: none; font-size: inherit; color: inherit; }
     .bench.code .out { height: auto; min-height: 0; border-top: 0; }
     .bench.code :is(.term, .vars) { overflow: visible; font-size: 12px; }
-    .bench.code:has(.do-switch) .term { columns: 3; }                      /* a line for each step, and each line is short */
+    body[data-do="switch"] .bench.code .term { columns: 3; }               /* a line for each step, and each line is short */
 
     .bench.code .stage[class] { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; margin: 0 0 6mm; break-inside: avoid; }
     .bench.code .stage:is(.do-beat, .do-draw, .do-swing, .do-loop, .do-switch, .do-road) { display: inline-flex; width: 420px; max-height: 150mm; aspect-ratio: var(--shape, .9); vertical-align: top; }
@@ -74,7 +74,7 @@
     .bench.label .label-part { grid-template-columns: 18px minmax(0, 1fr) auto; min-height: 36px; padding-right: 8px; }
     .bench.label .label-view { display: block; }
     /* A sheet is wide enough for a row of the label in one line, as on a large screen. */
-    .bench.label .label-rows { height: auto; min-height: 0; overflow: visible; grid-template-columns: 9px max-content minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 12px; --line-h: 19px; }
+    .bench.label .label-rows { height: auto; min-height: 0; overflow: visible; --mark: 9px; --words: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 12px; --line-h: 19px; }
     .bench.label .label-row { padding-block: 0; }
     .bench.label .label-row > :is(i, .label-hex) { grid-row: auto; margin-block: 0; }
     .bench.label .label-row > .label-name { padding-left: calc(var(--deep) * 13px); }
@@ -87,14 +87,14 @@
 
     /* ---- the timer ---- */
 
-    .stage:has(.pile) { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; }
+    .bench.timer .stage { height: auto; min-height: 0; max-height: none; aspect-ratio: auto; }
     /* --high is the room for the pile, or for both together. It leaves the tasks room on the same sheet. The width gives way, because the axes stand at shares of it. */
     .bench .stage .scene .pile[class] { flex: none; width: min(100% - 18px, var(--high, 143mm) * var(--all, 1.1)); height: auto; margin-inline: auto; aspect-ratio: var(--own, 1.1); break-inside: avoid; }
     .bench .stage .scene.two .pile { --high: 190mm; }
     .bench .stage:has(.game:not([hidden])) .pile { --high: 122mm; }
     .stage .pile .axes { inset: 0 var(--over, 0) 0 var(--under, 0) !important; }
     .pile-name { font-size: 13px; }
-    .stage:has(.pile) :is(.word button, .game-head button, .pile-tip) { display: none; }
+    .bench.timer :is(.word button, .game-head button, .pile-tip) { display: none; }
 }
 /* Across a sheet, where a drawing of the full width would be higher than the page. */
-@media print and (min-width: 850px) { .bench.crowd .stage, .stage:has(.pile) { width: 165mm; } .bench.crowd .dots { max-height: 145mm; } .bench .stage .scene.two .pile { --high: 145mm; } }
+@media print and (min-width: 850px) { .bench.crowd .stage, .bench.timer .stage { width: 165mm; } .bench.crowd .dots { max-height: 145mm; } .bench .stage .scene.two .pile { --high: 145mm; } }

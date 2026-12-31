@@ -187,7 +187,7 @@ const quotes = s => /["']/.test(s) ? s.replace(/(^|[\s([{\u201c\u2018/])"/g, "$1
 const after = s => quotes(s.replace(/^"/, "\u201d").replace(/^'/, "\u2019"));
 function maths(s, first) {
   if (!s.includes("$")) return [first ? quotes(s) : after(s)];
-  const p = s.split(/(?<!\\)\$/);
+  const p = s.replace(/\\\$/g, "\0").split("$").map(q => q.replace(/\0/g, "\\$"));          // \$ is a dollar sign. A look-behind would keep Safari before 16.4 from reading this file
   if (p.length % 2 === 0) throw new Error(`a $ is missing in "${s}"`);
   for (let i = 1; i < p.length; i += 2) if (/^\s|\s$/.test(p[i])) throw new Error(`a space stands inside the $ signs of $${p[i]}$`);
   return p.map((q, i) => i % 2 ? { math: tree(q) } : (i || !first ? after : quotes)(q.replace(/\\\$/g, "$")));

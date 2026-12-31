@@ -3,11 +3,14 @@
 .gs main { margin-top: calc(-1 * var(--sh-h)); }
 .gs h2 span { display: block; }
 html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts nothing tells the header that the page has moved */
+/* 1 percent of the window's height. Chrome before 108 and Safari before 15.4 do not know the unit that leaves out the bars of a phone. */
+.gs { --vh: 1vh; }
+@supports (height: 1svh) { .gs { --vh: 1svh; } }
 
 /* ── The program and its controller ───────────────────────────────────
    The picture is the one of the site's first page. Its middle stands right of the words. */
 
-.gh { --f: min(88vw, 178svh); position: relative; display: flex; align-items: center; min-height: max(560px, min(100svh, 1120px)); padding-top: var(--sh-h); overflow: clip; }
+.gh { --f: min(88vw, 178 * var(--vh)); position: relative; display: flex; align-items: center; min-height: max(560px, min(100 * var(--vh), 1120px)); padding-top: var(--sh-h); overflow: hidden; overflow: clip; }
 .gh-art { position: absolute; left: 70.5%; top: calc(50% + var(--sh-h) / 2); width: var(--f); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
 .gh-art picture, .gh-art img, .gh-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gh-art canvas { opacity: 0; }
@@ -17,9 +20,9 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 .gh-art .lit { inset: auto; aspect-ratio: 1; width: 20%; height: auto; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.4s ease-out; pointer-events: none; }
 .gh-art .lit.on { opacity: 1; transition-duration: 0.05s; }
 
-.gh-in { position: relative; z-index: 1; display: grid; justify-items: start; gap: clamp(12px, 2.1svh, 22px); padding-block: clamp(10px, 2svh, 40px); pointer-events: none; }
+.gh-in { position: relative; z-index: 1; display: grid; justify-items: start; gap: clamp(12px, 2.1 * var(--vh), 22px); padding-block: clamp(10px, 2 * var(--vh), 40px); pointer-events: none; }
 .gh-in > * { max-width: min(35rem, 41vw); pointer-events: auto; }
-.gh .t-hero { font-size: clamp(2.75rem, min(6vw, 12.4svh), 7.25rem); }
+.gh .t-hero { font-size: clamp(2.75rem, min(6vw, 12.4 * var(--vh)), 7.25rem); }
 .gh .t-hero span { display: block; }
 .gh .t-lede { font-size: clamp(1.0625rem, 1.36vw, 1.375rem); text-wrap: pretty; }
 
@@ -54,10 +57,10 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 .gh-open:hover { text-decoration-color: var(--ember); }
 
 @media (max-width: 900px) {
-    .gh { --f: min(150vw, 92svh); flex-direction: column; justify-content: flex-start; min-height: 0; }
+    .gh { --f: min(150vw, 92 * var(--vh)); flex-direction: column; justify-content: flex-start; min-height: 0; }
     .gh-in { display: contents; }
     .gh-in > * { position: relative; z-index: 1; max-width: none; width: min(100% - 2 * var(--gutter), 36rem); }
-    .gh .t-hero { order: 1; margin-top: clamp(18px, 4svh, 40px); font-size: clamp(2.75rem, 13vw, 5rem); }
+    .gh .t-hero { order: 1; margin-top: clamp(18px, 4 * var(--vh), 40px); font-size: clamp(2.75rem, 13vw, 5rem); }
     .gh .t-lede { order: 2; margin-top: 14px; }
     .gh-art { order: 3; position: relative; left: 0; top: 0; flex: none; width: var(--f); margin-block: calc(var(--f) * -0.085); transform: none; }
     .gh-code { order: 4; }
@@ -126,7 +129,7 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 
 /* ── The same file on a PC ────────────────────────────────────────── */
 
-.gw { margin-top: clamp(84px, 7.6vw, 140px); padding: clamp(72px, 6.6vw, 118px) 0; background: var(--band); overflow: clip; }
+.gw { margin-top: clamp(84px, 7.6vw, 140px); padding: clamp(72px, 6.6vw, 118px) 0; background: var(--band); overflow: hidden; overflow: clip; }
 .gw-in { display: grid; grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr); align-items: center; gap: 40px clamp(32px, 4vw, 68px); }
 .gw-copy { display: grid; gap: 18px; }
 .gw-copy .t-1 { font-size: clamp(2.25rem, 4.6vw, 5rem); }
@@ -156,7 +159,8 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
     .gw-list { position: static; order: 2; width: 78%; margin-inline: auto; }
 }
 
-/* ── Four labs ────────────────────────────────────────────────────── */
+/* ── Four labs ────────────────────────────────────────────────────────
+   hub.js marks the chosen one. Without scripts the four stand there as a list, all with their words. */
 
 .gl { padding-top: clamp(84px, 7.6vw, 140px); }
 .gl-in { display: grid; grid-template-columns: minmax(0, 3.7fr) minmax(0, 8.3fr); align-items: start; gap: 28px clamp(28px, 3.6vw, 60px); margin-top: clamp(28px, 3.2vw, 50px); }
@@ -166,15 +170,16 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 .gl-part input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .gl-part label span { font-family: var(--font-display); font-size: clamp(1.375rem, 2vw, 1.875rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.022em; color: var(--text-3); transition: color 0.2s; }
 .gl-part label:hover span, .gl-part input:checked + span { color: var(--text-1); }
-.gl-part:has(input:checked)::before { content: ""; position: absolute; left: 0; top: -1px; width: 44px; height: 2px; background: var(--ember); }
+.gl-part.on::before { content: ""; position: absolute; left: 0; top: -1px; width: 44px; height: 2px; background: var(--ember); }
 .gl-part input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
 .gl-more { display: grid; gap: 10px; padding-bottom: 20px; color: var(--text-2); }
-.js .gl-part:not(:has(input:checked)) .gl-more { display: none; }
+.js .gl-part:not(.on) .gl-more { display: none; }
+html:not(.js) .gl-part input { display: none; }
+html:not(.js) .gl-part label { cursor: auto; }
+html:not(.js) .gl-part label span { color: var(--text-1); }
 .gl-art { position: relative; aspect-ratio: 1366 / 768; }
 .gl-art picture { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s; }
-.gl-art picture:first-child { opacity: 1; }
-.gl-in:has(input:checked) .gl-art picture { opacity: 0; }
-.gl-in:has([value="code"]:checked) .gl-code, .gl-in:has([value="label"]:checked) .gl-label, .gl-in:has([value="timer"]:checked) .gl-timer, .gl-in:has([value="crowd"]:checked) .gl-crowd { opacity: 1 !important; }
+.gl-art picture.on { opacity: 1; }
 .gl-art img { width: 100%; height: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--edge-top), 0 24px 70px rgba(0, 0, 0, 0.5); }
 @media (max-width: 900px) {
     .gl-in { grid-template-columns: minmax(0, 1fr); }
@@ -223,7 +228,7 @@ html:not(.js) .sh.sh-clear::before { opacity: 1; }          /* without scripts n
 }
 @media (forced-colors: active) {
     .gc picture, .gp .tile, .gw-term, .gh-code, .gh-code select { border: 1px solid; }
-    .gh-code li.now, .gl-part:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+    .gh-code li.now, .gl-part.on { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 @media print {
     body { background: #fff; color: #000; }

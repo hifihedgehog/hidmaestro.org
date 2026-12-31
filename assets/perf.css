@@ -93,6 +93,10 @@
 .pc { container-type: inline-size; }
 @container (width < 400px) { .pc-x.odd { display: none; } }
 @container (width < 190px) { .pc-x.mid { display: none; } }
+/* Browsers from before 2023: a chart is 400 px wide in a window of 503. */
+@supports not (container-type: inline-size) {
+    @media (max-width: 502px) { .pc-x.odd { display: none; } }
+}
 
 @media (max-width: 720px) {
     .pc { margin-left: 46px; }

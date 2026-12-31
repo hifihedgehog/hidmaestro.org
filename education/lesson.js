@@ -4,8 +4,8 @@ if (practice) {
   const start = practice.querySelector('button'), place = start.parentElement, say = practice.querySelector('[role=status]');
   practice.hidden = false;
   start.addEventListener('click', async () => {
-    if (start.ariaDisabled === 'true') return;
-    start.ariaDisabled = 'true';
+    if (start.getAttribute('aria-disabled') === 'true') return;
+    start.setAttribute('aria-disabled', 'true');
     say.textContent = '';
     try {
       const look = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/education/bank/view.css' });
@@ -15,10 +15,22 @@ if (practice) {
       await view.practice(place, practice.dataset.bank, { dark: true });
       place.querySelector('.as-ask')?.focus();
     } catch {
-      start.ariaDisabled = 'false';
+      start.setAttribute('aria-disabled', 'false');
       say.textContent = 'The questions didn\u2019t load. Check the connection and press Start again.';
     }
   });
+}
+
+// The choice above the standards works by the style sheet alone. Where the browser doesn't know
+// :has() (Firefox before 121, Chrome before 105), this does the same.
+const lists = document.querySelector('.ls-tables'), choice = lists?.querySelector('.ls-pick');
+if (choice && !CSS.supports('selector(:has(a))')) {
+  const pick = () => {
+    const on = choice.querySelector('input:checked').id.slice(2);
+    for (const t of lists.querySelectorAll('[data-fw]')) t.hidden = on !== '0' && t.dataset.fw !== on;
+  };
+  choice.addEventListener('change', pick);
+  addEventListener('pageshow', pick);          // back on this page, the browser still has the choice
 }
 
 // A table that is wider than its place can be reached with Tab and read with the arrow keys.
@@ -39,8 +51,8 @@ for (const a of document.querySelectorAll('a[data-zip]')) {
   a.after(say);
   a.addEventListener('click', async e => {
     e.preventDefault();
-    if (a.ariaBusy === 'true') return;
-    a.ariaBusy = 'true';
+    if (a.getAttribute('aria-busy') === 'true') return;
+    a.setAttribute('aria-busy', 'true');
     label.data = 'Packing\u2026';
     say.textContent = 'Packing the files.';
     try {
@@ -53,7 +65,7 @@ for (const a of document.querySelectorAll('a[data-zip]')) {
       say.className = 'ls-say';
     }
     label.data = word;
-    a.ariaBusy = 'false';
+    a.setAttribute('aria-busy', 'false');
   });
 }
 

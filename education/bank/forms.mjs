@@ -124,7 +124,7 @@ const keys = q => (q.kind === "one" ? [plain(ticks(q.choices[q.right]))] : q.kin
 /** Does question p print an answer of question q? Gives that answer. */
 export function tells(p, q) {
   const flat = s => s.replace(/(\d),(?=\d{3}(?!\d))/g, "$1"), t = flat(printed(p));
-  return keys(q).map(flat).find(k => new RegExp(`(?<![\\w.,])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w]|[.,]\\d)`, "i").test(t));
+  return keys(q).map(flat).find(k => new RegExp(`(?:^|[^\\w.,])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w]|[.,]\\d)`, "i").test(t));
 }
 
 /** The questions of a form out of one bank, or out of several for an exam. */

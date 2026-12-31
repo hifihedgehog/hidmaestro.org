@@ -1,5 +1,7 @@
 /* The colors of the drawings, read from the page's style sheet, so that a canvas follows the dark and the light look. */
 
+import "./older.js";          // first of all, because every lab loads this file
+
 let now = null;
 const heard = new Set();
 const VARS = { ground: "--ground", field: "--field", line: "--line-soft", line2: "--line", axis: "--axis", text: "--text-1", text2: "--text-2", text3: "--text-3", ember: "--ember", emberText: "--ember-text", cold: "--cold", coldText: "--cold-text", good: "--good" };

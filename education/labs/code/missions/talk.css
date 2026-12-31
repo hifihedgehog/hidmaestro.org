@@ -13,7 +13,7 @@
 .talk-sign { position: absolute; inset: 21px 0 5px; display: grid; place-content: center; justify-items: center; font-size: 12.5px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .talk-sign b { color: #eef2f7; font-size: 14px; font-weight: 600; }
 .talk-sign .glyph { color: #ff8a57; }
-.talk-field:has(.talk-sign > *) > .talk-hit { visibility: hidden; }
+.talk-sign:not(:empty) ~ .talk-hit { visibility: hidden; }
 .lit.talk-field { background: #ff6b2c; }
 .lit.talk-field :is(small, b, span, .glyph) { color: #160a03; }
 .talk-knobs { display: grid; align-content: space-between; gap: 4px; min-width: 0; }
@@ -144,5 +144,5 @@
 
 /* The list needs the height more than the controller does. */
 @media (min-width: 960px) and (max-width: 1699px) { .code .do-talk ~ .hand { grid-template-columns: minmax(0, 190px) minmax(252px, 1fr); } }
-@media (min-width: 780px) and (max-width: 1179px) { .code .stage.do-talk { height: clamp(380px, 100dvh - var(--bar) - 3 * var(--gap) - 143px, 560px); } }
+@media (min-width: 780px) and (max-width: 1179px) { .code .stage.do-talk { height: clamp(380px, 100 * var(--vh, 1vh) - var(--bar) - 3 * var(--gap) - 143px, 560px); } }
 @media (max-width: 779px) { .code .stage.do-talk { height: 500px; } }

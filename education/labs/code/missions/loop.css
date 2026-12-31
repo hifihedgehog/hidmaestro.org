@@ -27,4 +27,4 @@
 @media (min-width: 1180px) { .pc .loop-track { height: 132px; } }
 @media (min-width: 1700px) { .do-loop .word { min-height: 73px; } .stage .loop-track { height: 146px; } .loop-head b { font-size: 15px; } }
 /* On a phone the controller stands right under the stage, so that a person can play and look. */
-@media (max-width: 779px) { .do-loop .word { min-height: 0; } .loop-track { height: 88px; } body:not(.pc) .bench.code:has(.do-loop) { grid-template-areas: "stage" "hand" "desk" "notes"; } body:not(.pc) .code .do-loop ~ .hand .padbox { order: -1; } }
+@media (max-width: 779px) { .do-loop .word { min-height: 0; } .loop-track { height: 88px; } body[data-do="loop"]:not(.pc) .bench.code { grid-template-areas: "stage" "hand" "desk" "notes"; } body:not(.pc) .code .do-loop ~ .hand .padbox { order: -1; } }

@@ -28,7 +28,7 @@ const f2 = v => { if (!Number.isFinite(v)) throw new Error("a figure got a numbe
 export const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const minus = s => String(s).replace(/(^|[^\w)\]])-(?=[\d.])/g, "$1\u2212");
 export const decimals = step => { for (let d = 0; d < 7; d++) if (Math.abs(step * 10 ** d - Math.round(step * 10 ** d)) < 1e-6) return d; return 7; };
-const num = (v, step) => { const d = step === undefined ? decimals(v) : decimals(step); return minus((Math.abs(v) < 10 ** -d / 2 ? 0 : v).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ",")); };
+const num = (v, step) => { const d = step === undefined ? decimals(v) : decimals(step); return minus((Math.abs(v) < 10 ** -d / 2 ? 0 : v).toFixed(d).replace(/\d+/, n => n.replace(/\B(?=(\d{3})+$)/g, ","))); };
 /** The numbers of an axis. Years have no comma. */
 const axis = (v, step, name) => /^(the )?years?$/i.test(String(name ?? "").trim()) ? num(v, step).replace(/,/g, "") : num(v, step);
 const ticks = (lo, hi, step) => { const o = []; for (let k = Math.ceil(lo / step - 1e-6); k * step <= hi + step * 1e-6; k++) o.push(+(k * step).toFixed(9)); return o; };

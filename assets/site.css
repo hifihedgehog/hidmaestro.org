@@ -14,6 +14,11 @@
        starts from its end state and html.move lets the scroll drive it.
    ===================================================================== */
 
+/* 1% of the lowest height the window can have: on a phone, with the address
+   bar in view. Browsers from before 2023 know only vh. */
+:root { --svh: 1vh; }
+@supports (height: 1svh) { :root { --svh: 1svh; } }
+
 *, *::before, *::after { box-sizing: border-box; }
 html {
     -webkit-text-size-adjust: 100%;
@@ -32,6 +37,7 @@ body {
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;   /* for browsers without clip */
     overflow-x: clip;
 }
 h1, h2, h3, h4, p, figure, blockquote, dl, dd, dt, ol, ul, pre, fieldset { margin: 0; padding: 0; border: 0; }
@@ -148,28 +154,28 @@ h3      { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.12; letter-s
 main { display: block; }
 .home main { margin-top: calc(-1 * var(--sh-h)); }
 
-.film { position: relative; overflow-x: clip; --way: 128svh; --copy: 0; --whole: 0; --shift: 0; --say: 1; --rows: 1; }
-.move .film { height: calc(100svh + var(--way)); }
+.film { position: relative; overflow-x: clip; --way: calc(128 * var(--svh)); --copy: 0; --whole: 0; --shift: 0; --say: 1; --rows: 1; }
+.move .film { height: calc(100 * var(--svh) + var(--way)); }
 .move .film.live { --say: 0; --rows: 0; }
 
 .film-stage {
     /* --h: the headline's size. --copy-h: the room the words take at the
        foot of the stage. --room: what is left for the picture. --side: how
        far beside the middle the controller stands in the second half. */
-    --h: clamp(2.5rem, min(6.2vw, 10.4svh), 7.25rem);
+    --h: clamp(2.5rem, min(6.2vw, 10.4 * var(--svh)), 7.25rem);
     --copy-h: calc(1.98 * var(--h) + 84px);
-    --room: max(130px, calc(max(100svh, 560px) - var(--sh-h) - var(--copy-h)));
+    --room: max(130px, calc(max(100 * var(--svh), 560px) - var(--sh-h) - var(--copy-h)));
     --mid: calc(var(--sh-h) + var(--room) / 2);
     --frame: min(calc(var(--room) / 0.51), 126vw);
     --side: min(23.5vw, 356px);
     --edge-x: max(var(--gutter), (100% - 1440px) / 2);
     position: relative;
 }
-.move .film-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; }
-.move .live .film-stage { overflow: clip; }
+.move .film-stage { position: sticky; top: 0; height: calc(100 * var(--svh)); min-height: 560px; }
+.move .live .film-stage { overflow: hidden; overflow: clip; }
 .move .past .film-stage { position: relative; }
 
-.hero { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
+.hero { position: relative; height: calc(100 * var(--svh)); min-height: 560px; overflow: hidden; overflow: clip; }
 .move .hero, .move .live .reads { position: absolute; inset: 0; height: auto; min-height: 0; overflow: visible; }
 
 /* The controller. Its three pictures lie exactly on each other. */
@@ -186,7 +192,7 @@ main { display: block; }
 }
 /* The tangent of an angle made from two lengths is their quotient. */
 @supports (scale: tan(atan2(1px, 1px))) {
-    .rig { --k: min(1, tan(atan2(min(60vw, 920px, calc((100svh - 250px) * 1.62)), var(--frame)))); }
+    .rig { --k: min(1, tan(atan2(min(60vw, 920px, calc((100 * var(--svh) - 250px) * 1.62)), var(--frame)))); }
 }
 .rig picture, .rig img, .rig canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .rig canvas { opacity: 0; }
@@ -246,18 +252,18 @@ main { display: block; }
 }
 .move .reads-copy { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 8px; }
 .live .reads-copy { top: var(--sh-h); opacity: var(--say); transform: translateY(calc((1 - var(--say)) * 34px)); }
-.reads-copy .t-1 { font-size: clamp(2rem, min(3.9vw, 7.2svh), 4.75rem); }
+.reads-copy .t-1 { font-size: clamp(2rem, min(3.9vw, 7.2 * var(--svh)), 4.75rem); }
 .reads-copy .t-1 span { display: block; }
-.reads-copy .t-lede { margin-top: clamp(10px, 1.7svh, 18px); font-size: clamp(1.0625rem, 1.25vw, 1.3125rem); max-width: 29em; }
-.reads-copy .fine { margin-top: clamp(10px, 1.7svh, 18px); max-width: 40em; }
-.reads-list { margin-top: clamp(12px, 2.5svh, 30px); transition: opacity 0.22s; }
+.reads-copy .t-lede { margin-top: clamp(10px, 1.7 * var(--svh), 18px); font-size: clamp(1.0625rem, 1.25vw, 1.3125rem); max-width: 29em; }
+.reads-copy .fine { margin-top: clamp(10px, 1.7 * var(--svh), 18px); max-width: 40em; }
+.reads-list { margin-top: clamp(12px, 2.5 * var(--svh), 30px); transition: opacity 0.22s; }
 .reads-list.off { opacity: 0.1; }
 .reads-list > div {
     --go: clamp(0, var(--rows) * 2.2 - var(--i) * 0.3, 1);
     display: grid;
     grid-template-columns: 10.6em minmax(0, 1fr);
     gap: 0 20px;
-    padding: clamp(6px, 1.15svh, 12px) 0;
+    padding: clamp(6px, 1.15 * var(--svh), 12px) 0;
     border-top: 1px solid var(--line-soft);
     opacity: var(--go);
     transform: translateY(calc((1 - var(--go)) * 16px));
@@ -271,6 +277,8 @@ main { display: block; }
 .reads-still { position: absolute; left: calc(50% - var(--side)); top: calc(50% - 34px); width: min(60vw, 920px); transform: translate(-50%, -50%); }
 .reads-still img { width: 100%; aspect-ratio: 16 / 9; }
 .live .reads-still { visibility: hidden; }
+/* On a phone the pictures run over both edges. For browsers without clip. */
+@supports not (overflow: clip) { .film:not(.live) .hero, .film:not(.live) .reads { overflow: hidden; } }
 
 .picks {
     display: flex;
@@ -299,20 +307,20 @@ main { display: block; }
 .picks label:hover span { color: var(--text-1); }
 .picks input:checked + span { background: var(--segment); color: var(--text-1); }
 .picks input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
-.reads .picks { position: absolute; left: calc(50% - var(--side)); bottom: clamp(18px, 5.4svh, 58px); width: max-content; max-width: min(41vw, 560px); transform: translateX(-50%); }
+.reads .picks { position: absolute; left: calc(50% - var(--side)); bottom: clamp(18px, 5.4 * var(--svh), 58px); width: max-content; max-width: min(41vw, 560px); transform: translateX(-50%); }
 .live .reads .picks { opacity: var(--say); }
 html:not(.js) .picks, .calm .rig-name { display: none; }
 
 /* ── The opening shot on a small window ───────────────────────────── */
 
 @media screen and (max-width: 900px) {
-    .film { --way: 150svh; }
+    .film { --way: calc(150 * var(--svh)); }
     .film-stage {
-        --h: clamp(2rem, min(9.6vw, 7svh), 4.5rem);
+        --h: clamp(2rem, min(9.6vw, 7 * var(--svh)), 4.5rem);
         --words: 250px;
         --copy-h: calc(1.98 * var(--h) + var(--words));
         --side: 0px;
-        --pic: 27svh;   /* the room of the controller above the readings */
+        --pic: calc(27 * var(--svh));   /* the room of the controller above the readings */
     }
     .film-copy { grid-template-columns: minmax(0, 1fr); gap: 16px; bottom: 28px; }
     .film-side { gap: 16px; max-width: 34rem; }
@@ -326,7 +334,7 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .reads-copy { margin-left: 0; padding-inline: var(--gutter); }
     .move .reads-copy { justify-content: flex-start; }
     .live .reads-copy { top: calc(var(--sh-h) + var(--pic) + 58px); }
-    .reads-copy .t-1 { font-size: clamp(1.75rem, min(8.2vw, 5svh), 3.5rem); }
+    .reads-copy .t-1 { font-size: clamp(1.75rem, min(8.2vw, 5 * var(--svh)), 3.5rem); }
     .reads-copy .t-lede { font-size: 1rem; }
     .reads-copy .fine { font-size: 13px; }
     .reads .picks {
@@ -349,7 +357,7 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     html:not(.move) .reads { padding-top: calc(var(--pic) + 84px); min-height: 0; }
 }
 @media screen and (max-width: 679px), screen and (max-width: 900px) and (max-height: 519px) {
-    .reads-list > div { grid-template-columns: minmax(0, 1fr) auto; padding: clamp(5px, 0.95svh, 10px) 0; }
+    .reads-list > div { grid-template-columns: minmax(0, 1fr) auto; padding: clamp(5px, 0.95 * var(--svh), 10px) 0; }
     .reads-list dt { grid-column: 1; font-size: 13.5px; padding: 0; }
     .reads-list dd { display: contents; }
     .reads-list b { grid-column: 1 / -1; grid-row: 2; font-size: 1.0625rem; line-height: 1.28; }
@@ -362,13 +370,13 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .live .reads-copy .t-lede { display: none; }
     .live .reads-copy { top: calc(var(--sh-h) + var(--pic) + 52px); }
 }
-@media screen and (max-width: 679px) and (max-height: 760px) { .film-stage { --pic: 25svh; --words: 236px; } }
+@media screen and (max-width: 679px) and (max-height: 760px) { .film-stage { --pic: calc(25 * var(--svh)); --words: 236px; } }
 @media screen and (max-width: 679px) and (max-height: 739px) {
-    .film-stage { --pic: 23svh; }
+    .film-stage { --pic: calc(23 * var(--svh)); }
     .live .reads-copy .fine { display: none; }
 }
-@media screen and (max-width: 679px) and (max-height: 619px) { .film-stage { --pic: 17svh; } }
-@media screen and (max-width: 679px) and (max-height: 549px) { .film-stage { --pic: 13svh; } }
+@media screen and (max-width: 679px) and (max-height: 619px) { .film-stage { --pic: calc(17 * var(--svh)); } }
+@media screen and (max-width: 679px) and (max-height: 549px) { .film-stage { --pic: calc(13 * var(--svh)); } }
 /* A wider window has room for a reading on one line. */
 @media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 959px) {
     .live .reads-list > div { grid-template-columns: 9.4em minmax(0, 1fr) auto; align-items: baseline; }
@@ -381,7 +389,7 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
     .live .reads-copy { top: calc(var(--sh-h) + var(--pic) + 52px); }
 }
 @media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 699px) { .live .reads-copy .fine { display: none; } }
-@media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 619px) { .film-stage { --pic: 22svh; } }
+@media screen and (min-width: 680px) and (max-width: 900px) and (max-height: 619px) { .film-stage { --pic: calc(22 * var(--svh)); } }
 
 /* The same for a wide window with little height, such as a browser on a small
    laptop. */
@@ -402,13 +410,13 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
    Lower than 520 px nothing sticks (html.low). On a phone on its side the
    words of the first picture stand at its left. */
 @media screen and (max-height: 519px) and (min-width: 600px) {
-    .film-stage { --h: clamp(1.875rem, 10.4svh, 3rem); --side: min(23.5vw, 356px); }
-    .hero { height: max(100svh, 384px); min-height: 0; }
+    .film-stage { --h: clamp(1.875rem, 10.4 * var(--svh), 3rem); --side: min(23.5vw, 356px); }
+    .hero { height: max(100 * var(--svh), 384px); min-height: 0; }
     .hero .film-copy { right: 44%; bottom: 14px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .film-side { gap: 10px; }
     .film-side .t-lede { max-width: 46vw; font-size: 1rem; line-height: 1.45; }
     .film-side .fine { font-size: 12.5px; }
-    .rig { --frame: min(64vw, 176svh); left: 76%; top: calc(50% + 18px); }
+    .rig { --frame: min(64vw, 176 * var(--svh)); left: 76%; top: calc(50% + 18px); }
     .reads-copy { margin-left: calc(50% + 20px); padding-inline: 0 var(--gutter); }
     html:not(.move) .reads { padding-top: 24px; min-height: 480px; }
     .film:not(.live) .reads-still { left: calc(50% - var(--side)); top: 42%; width: min(58vw, 900px); }
@@ -423,16 +431,16 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
 /* ── Five lines ───────────────────────────────────────────────────── */
 
 .code { padding-top: clamp(60px, 6vw, 110px); }
-.code-track { position: relative; --way: 170svh; --s1: 1; --s2: 1; --s3: 1; --s4: 1; --drawn: 1; --solid: 1; --down: 1; }
-.move .code-track { height: calc(100svh + var(--way)); }
+.code-track { position: relative; --way: calc(170 * var(--svh)); --s1: 1; --s2: 1; --s3: 1; --s4: 1; --drawn: 1; --solid: 1; --down: 1; }
+.move .code-track { height: calc(100 * var(--svh) + var(--way)); }
 .move .code-track.live { --s1: 0; --s2: 0; --s3: 0; --s4: 0; --drawn: 0; --solid: 0; --down: 0; }
-.code-stage { position: relative; min-height: 620px; display: flex; align-items: center; overflow: clip; }
-.move .code-stage { height: 100svh; }
+.code-stage { position: relative; min-height: 620px; display: flex; align-items: center; overflow: hidden; overflow: clip; }
+.move .code-stage { height: calc(100 * var(--svh)); }
 .move .live .code-stage { position: sticky; top: 0; }
 .move .code-track:not(.live) .code-stage { height: 100%; }
 .code-copy { position: relative; z-index: 1; width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; padding: 60px 0 24px; }
-.steps { width: min(100%, 35rem, 40vw); margin-top: clamp(18px, 3.6svh, 44px); }
-.steps li { --on: 1; --now: 0; position: relative; padding: clamp(9px, 1.55svh, 17px) 0 clamp(9px, 1.55svh, 17px) 24px; opacity: calc(0.3 + 0.7 * var(--on)); }
+.steps { width: min(100%, 35rem, 40vw); margin-top: clamp(18px, 3.6 * var(--svh), 44px); }
+.steps li { --on: 1; --now: 0; position: relative; padding: clamp(9px, 1.55 * var(--svh), 17px) 0 clamp(9px, 1.55 * var(--svh), 17px) 24px; opacity: calc(0.3 + 0.7 * var(--on)); }
 .steps li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line); }
 .steps li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ember); opacity: var(--now); transform: scaleY(var(--now)); transform-origin: 50% 0; }
 .steps .s1 { --on: var(--s1); --now: calc(var(--s1) - var(--s2)); }
@@ -445,9 +453,9 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
 .steps u { text-decoration: none; color: #9fd6b4; }
 .steps b { font-weight: 400; color: #ffb48f; }
 .steps p { margin-top: 5px; max-width: 31em; font-size: 16px; line-height: 1.45; color: var(--text-2); }
-.code-copy .more { margin-top: clamp(12px, 2.4svh, 26px); padding-left: 24px; }
+.code-copy .more { margin-top: clamp(12px, 2.4 * var(--svh), 26px); padding-left: 24px; }
 
-.code-art { position: absolute; left: 71%; top: 52%; width: min(78vw, 1260px, 142svh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+.code-art { position: absolute; left: 71%; top: 52%; width: min(78vw, 1260px, 142 * var(--svh)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
 .code-art picture, .code-art img, .code-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .code-light { opacity: var(--drawn); }
 .code-real { clip-path: inset(0 0 0 calc(100% * (1 - var(--solid)))); }
@@ -457,19 +465,19 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
 .code-down { opacity: var(--down); }
 
 @media screen and (max-width: 900px) and (min-height: 520px), screen and (max-width: 599px) {
-    .code-track { --way: 150svh; }
-    .code-stage { --ch: clamp(1.875rem, min(8.6vw, 5.4svh), 3.5rem); --pic: 26svh; align-items: flex-start; min-height: 580px; }
+    .code-track { --way: calc(150 * var(--svh)); }
+    .code-stage { --ch: clamp(1.875rem, min(8.6vw, 5.4 * var(--svh)), 3.5rem); --pic: calc(26 * var(--svh)); align-items: flex-start; min-height: 580px; }
     .code-copy { padding-top: calc(var(--sh-h) + 12px); padding-bottom: 0; }
     .code-art { left: 50%; top: calc(var(--sh-h) + 16px + var(--ch) + var(--pic) / 2); width: min(118vw, calc(var(--pic) * 2.15)); }
     .steps { width: min(100%, 35rem); margin-top: calc(var(--pic) + 10px); }
     .code .t-1 { font-size: var(--ch); }
     .steps p { font-size: 15px; }
-    .move .code-track:not(.live) .code-stage { height: 100svh; min-height: 640px; }
+    .move .code-track:not(.live) .code-stage { height: calc(100 * var(--svh)); min-height: 640px; }
 }
 /* On a low phone, and in a low window as narrow as a tablet, the words of the
    step that runs stand below all five lines. */
 @media screen and (max-width: 599px) and (max-height: 799px), screen and (min-width: 600px) and (max-width: 900px) and (max-height: 719px) {
-    .code-stage { --pic: 21svh; }
+    .code-stage { --pic: calc(21 * var(--svh)); }
     .move .code-stage, .move .code-track:not(.live) .code-stage { min-height: 520px; }
     .move .steps { position: relative; padding-bottom: 78px; }
     .move .steps li { position: static; box-shadow: inset 2px 0 0 rgb(255 107 44 / var(--now)), inset 2px 0 0 var(--line); }
@@ -497,7 +505,7 @@ html:not(.js) .picks, .calm .rig-name { display: none; }
 
 /* ── The seating chart ────────────────────────────────────────────── */
 
-.hall { margin-top: clamp(72px, 7vw, 130px); padding: clamp(80px, 7vw, 128px) 0 clamp(64px, 6vw, 104px); background: var(--band); overflow: clip; }
+.hall { margin-top: clamp(72px, 7vw, 130px); padding: clamp(80px, 7vw, 128px) 0 clamp(64px, 6vw, 104px); background: var(--band); overflow: hidden; overflow: clip; }
 .hall-top { display: grid; justify-items: center; text-align: center; }
 .hall-top .t-lede { margin-top: 18px; max-width: 33em; }
 .find { position: relative; width: min(100%, 600px); margin-top: 30px; }
@@ -797,7 +805,7 @@ html:not(.js) .find { display: none; }
 .shot { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
 .shot img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, 0.55); }
 dialog { color: var(--text-sub); }
-.zoom { max-width: none; max-height: none; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; }
+.zoom { max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; }
 .zoom::backdrop { background: rgba(5, 7, 11, 0.94); }
 .zoom[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 10px; padding: 14px; cursor: zoom-out; }
 .zoom img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; border-radius: 8px; }

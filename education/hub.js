@@ -1,5 +1,5 @@
-/* The program on the start page of the lessons. Run does its lines one after another, and the controller does what they say.
-   The words, the links and the first picture stand in the page without this file. */
+/* The start page of the lessons: its program and the picker of the labs. Run does the lines of the program one after another,
+   and the controller does what they say. The words, the links and the first pictures stand in the page without this file. */
 
 const $ = q => document.querySelector(q), art = $("#ghArt"), box = $("#ghCode"), say = $("#ghSay"), link = $("#ghOpen"), canvas = art.querySelector("canvas");
 const picks = [...box.querySelectorAll("select")], lines = [...box.querySelectorAll("li")], calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,5 +62,11 @@ async function changed() { try { const { pack } = await import("/education/labs/
 for (const s of picks) { fit(s); s.addEventListener("change", () => { touched = true; fit(s); changed(); }); }
 changed();
 
-/* Once by itself, for those who allow motion and still look at it. */
+/* ── The labs: the chosen one shows its words and its picture ─────── */
+
+const parts = [...document.querySelectorAll(".gl-part")], views = [...document.querySelectorAll(".gl-art picture")];
+const show = () => parts.forEach((p, i) => { const on = p.querySelector("input").checked; for (const q of [p, views[i]]) q.classList.toggle("on", on); });
+for (const p of parts) p.addEventListener("change", show); addEventListener("pageshow", show);          // a page that comes back keeps the choice of its reader
+
+/* The program once by itself, for those who allow motion and still look at it. */
 ready.then(() => wait(900)).then(() => { if (!touched && !calm.matches && scrollY < 160 && !document.hidden) run(); });

@@ -16,11 +16,12 @@ import { arrives, called, controls, counted, hex2, hexes, playReport, reads, res
 
 const clip = (v, a, b) => Math.max(a, Math.min(b, v)), low = t => t[0].toLowerCase() + t.slice(1), WHERE = { input: "to the computer", output: "to the device", feature: "a setting" };
 const FOLD = 3;                                                             // so many whole bytes of one value stand in one box
+const SHARED = CSS.supports("grid-template-columns", "subgrid");            // the rows share their columns by themselves
 
 export class Show {
     constructor({ rows, bits, see }, { tell, found, edit, title = "What the computer sees", sends }) {
         Object.assign(this, { rows, bits, see, tell, found, edit, title, sends, at: new Map(), marks: [], held: null, lit: null, idle: ["", ""] });
-        for (const q of sends ? [] : [rows, bits, see]) this.listen(q); rows.addEventListener("keydown", e => this.#rowKeys(e)); bits.addEventListener("keydown", e => this.#bitKeys(e));
+        if (!SHARED) addEventListener("resize", () => this.#room()); for (const q of sends ? [] : [rows, bits, see]) this.listen(q); rows.addEventListener("keydown", e => this.#rowKeys(e)); bits.addEventListener("keydown", e => this.#bitKeys(e));
         if (edit) { rows.addEventListener("input", e => this.#typed(e.target, false)); rows.addEventListener("focusout", e => this.#typed(e.target, true)); rows.addEventListener("mouseup", e => { if (e.target.matches(".label-byte")) e.preventDefault(); }); rows.addEventListener("click", e => { if (e.target.matches(".label-byte")) this.go(+e.target.dataset.at); }); }
     }
 
@@ -111,9 +112,12 @@ export class Show {
             else { el("b", "", h, hex2(it.bytes[0])); h.append(it.bytes.length > 1 ? " " + hexes(it.bytes.slice(1)) : ""); li.tabIndex = it.i ? -1 : 0; }
             const name = el("span", "label-name", li, it.name); if (it.what) el("i", "", name, ` (${it.what})`); el("span", "label-says", li, it.says); return this.mark(li, "row", it.i);
         });
-        rows.scrollTop = keep; reveal(rows, [...rows.querySelectorAll(".bad")].slice(0, 1));
+        if (!SHARED) this.#room(); rows.scrollTop = keep; reveal(rows, [...rows.querySelectorAll(".bad")].slice(0, 1));
         if (this.writing && this.focus !== undefined && this.typing) { const f = this.byte(this.focus); if (f) { this.quietly(() => f.focus({ preventScroll: true })); f.select(); reveal(rows, [f.closest(".label-row")]); } }
     }
+
+    /* The room for the bytes in every row: that of the widest ones. */
+    #room() { const { style } = this.rows, all = [...this.rows.querySelectorAll(".label-hex")]; style.removeProperty("--hex"); style.setProperty("--hex", `${Math.ceil(Math.max(0, ...all.map(h => h.getBoundingClientRect().width)))}px`); }
 
     byte(at) { return this.rows.querySelector(`[data-at="${at}"]`); }
 

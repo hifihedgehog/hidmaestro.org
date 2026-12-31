@@ -141,7 +141,11 @@ textarea:hover { border-color: var(--text-3); }
 
 /* ---- the bench: what a lab shows without scrolling ---- */
 
-.bench { display: grid; gap: var(--gap); padding: var(--gap); grid-template-columns: minmax(0, 1fr) 316px 308px; grid-template-areas: "stage hand notes"; height: calc(100vh - var(--bar)); height: calc(100dvh - var(--bar)); min-height: 548px; max-height: 1080px; }
+/* 1 percent of the window's height. Chrome before 108 and Safari before 15.4 do not know the unit that follows the bars of a phone or a tablet. */
+:root { --vh: 1vh; }
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
+
+.bench { display: grid; gap: var(--gap); padding: var(--gap); grid-template-columns: minmax(0, 1fr) 316px 308px; grid-template-areas: "stage hand notes"; height: calc(100 * var(--vh) - var(--bar)); min-height: 548px; max-height: 1080px; }
 .stage { grid-area: stage; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: 22px; background: var(--field); box-shadow: inset 0 0 0 1px var(--line-soft); overflow: hidden; }
 .hand { grid-area: hand; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .hand > * { flex: none; }
@@ -244,7 +248,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border-radius: 
 
 @media (max-width: 1179px) {
     .bench { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "stage hand" "notes notes"; height: auto; max-height: none; min-height: 0; }
-    .stage { height: calc(100dvh - var(--bar) - 2 * var(--gap)); min-height: 440px; max-height: 760px; }
+    .stage { height: calc(100 * var(--vh) - var(--bar) - 2 * var(--gap)); min-height: 440px; max-height: 760px; }
     .hand { max-height: 760px; }
     .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
     .readings-scroll { max-height: 340px; }
@@ -269,6 +273,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border-radius: 
 }
 @media (min-width: 1700px) { .bench { grid-template-columns: minmax(0, 1fr) 380px 370px; } .stat-value { font-size: 33px; } .tasks li { font-size: 16.5px; } }
 
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } .pad-ring { animation: none; } }
+/* No transition at all, not even a very short one: with one, a size takes effect a picture later, and a lab that measures its boxes meanwhile draws its lines in the wrong place. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; } .pad-ring { animation: none; } }
 @media (forced-colors: active) { .choice-row input:checked + span, .chips input:checked + span, .toggle input:checked + .toggle-knob, .tasks li.ok .tick { outline: 2px solid Highlight; } .pad-key.on { fill: Highlight; } button { border: 1px solid ButtonText; } }
 @media print { :root, :root[data-look] { --ground: #fff; --band: #fff; --card: #fff; --raised: #e4e7ee; --lift: #d6dae4; --segment: #fff; --field: #fff; --edge: #c9cdd6; --line: #b9bfcb; --line-soft: #dde1e8; --axis: #44536b; --text-1: #000; --text-sub: #000; --text-2: #333; --text-3: #586780; --ember: #cf4a10; --ember-ink: #fff; --ember-text: #b8430d; --ember-wash: rgba(207, 74, 16, .1); --cold: #1e6e9f; --cold-text: #1a628f; --good: #1a7a45; --good-ink: #fff; --shade: 0 0 0 1px #c9cdd6 inset; color-scheme: light; } .bar { position: static; } .bar #source, .bar #tools, .hand, .skip { display: none; } .bench { display: block; height: auto; max-height: none; } .stage { height: auto; min-height: 0; max-height: 225mm; aspect-ratio: var(--shape, 1.1); margin-bottom: 8mm; } h2, h3 { break-after: avoid; } .about .lessons a { break-inside: avoid; } .stage .plane, .stage .chart { flex: 1; height: auto; aspect-ratio: auto; } canvas { object-fit: contain; object-position: 50% 0; } .notes { display: block; } .notes > *, .hand > * { margin-bottom: 5mm; break-inside: avoid; } .notes > .readings { break-inside: auto; } .readings { min-height: 0; } .readings-scroll { max-height: none; overflow: visible; } .readings thead th { position: static; } .readings tr { break-inside: avoid; } }

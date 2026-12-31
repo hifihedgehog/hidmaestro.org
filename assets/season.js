@@ -290,7 +290,12 @@
             if (on && !frame) { before = 0; frame = requestAnimationFrame(step); }
             if (!on && frame) { cancelAnimationFrame(frame); frame = 0; }
         }
-        function begin() { measure(); draw(0.016, 0); run(); }
+        function begin() {
+            if (!c.offsetWidth) return;   /* on paper it does not show */
+            measure();
+            draw(0.016, 0);
+            run();
+        }
 
         (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(begin);
         var again = 0;

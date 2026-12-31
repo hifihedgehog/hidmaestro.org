@@ -81,7 +81,7 @@ export function pack({ stage, side, notes, act, tell, check }) {
     function telling(r) {
         told.replaceChildren(); el("h2", "", told, back ? "Your answer" : "What your bytes say"); if (!r.length) { el("p", "quiet", told, back ? "Add up the weights of the bits that are 1. Press the buttons that are down. Then press Check." : "Set the bits or type the bytes. Then press Check."); return; }
         const t = el("table", "table", told), h = el("tr", "", el("thead", "", t)); for (const w of ["", ...(back ? ["right", "yours"] : ["asked", "yours"])]) el("th", "", h, w); const b = el("tbody", "", t), show = (q, v) => v === null ? "\u2013" : q.name === "buttons" ? nr(v) : String(v);
-        for (const q of r) { if (q.name === "spare" && q.ok) continue; const row = el("tr", q.ok ? "ok" : "off", b); el("th", "", row, q.name); el("td", "", row, back && !q.ok ? "?" : show(q, q.want)); el("td", "", row, show(q, q.got)); if (q.text) { const n = el("tr", "why", b), d = el("td", "", n, q.text); d.colSpan = 3; } }
+        for (const q of r) { if (q.name === "spare" && q.ok) continue; const row = el("tr", (q.ok ? "ok" : "off") + (q.text ? " told" : ""), b); el("th", "", row, q.name); el("td", "", row, back && !q.ok ? "?" : show(q, q.want)); el("td", "", row, show(q, q.got)); if (q.text) { const n = el("tr", "why", b), d = el("td", "", n, q.text); d.colSpan = 3; } }
     }
 
     start(); return { get bytes() { return bytes; }, get want() { return want; }, get right() { return right; } };

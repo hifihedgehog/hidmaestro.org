@@ -82,6 +82,11 @@ html:not(.js) .sp-find { visibility: hidden; }
     .sp-nav { margin-inline: -11px; }
     html:has(.specs) { scroll-padding-top: 128px; }
 }
+/* Browsers from before 2024: the same room, kept by the place itself. */
+@supports not selector(:has(a)) {
+    .specs [id] { scroll-margin-top: 20px; }
+    @media (max-width: 900px) { .specs [id] { scroll-margin-top: 52px; } }
+}
 
 /* ── A section ────────────────────────────────────────────────────── */
 

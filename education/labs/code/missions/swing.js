@@ -92,7 +92,7 @@ export const swing = {
 
         /* The live pendulum is drawn as large as the stage allows, beside a longer one of the last runs true to scale, unless that is more than four times as long. */
         function paint(g, w, h) {
-            const c = colors(), L = of("length"), far = max(L, ...runs.map(r => r.sizes.length).filter(d => d <= 4 * L)), big = min(w, h) > 330, size = big ? 15 : 12.5, r = max(10, min(20, h * 0.055)), X = w / 2, Y = 15, S = min(h - Y - r * 1.9 - 3, (X - 26) / sin(1) - r - 4) / far, R = L * S;
+            const c = colors(), L = of("length"), far = max(L, ...runs.map(r => r.sizes.length).filter(d => d <= 4 * L)), big = min(w, h) > 330, size = big ? 15 : 12.5, r = max(10, min(20, h * 0.055)), X = w / 2, Y = 15, S = max(0, min(h - Y - r * 1.9 - 3, (X - 26) / sin(1) - r - 4)) / far, R = L * S;
             const to = (a, d = R) => [X + sin(a) * d, Y + cos(a) * d], ray = (a, from, till) => { g.beginPath(); g.moveTo(...to(a, from)); g.lineTo(...to(a, till)); g.stroke(); }, arc = (a, b, d) => { g.beginPath(); g.arc(X, Y, d, PI / 2 - b, PI / 2 - a); };
             const p = run?.track.pts ?? [], now = p.at(-1)?.[1] ?? 0, m = run && p.length ? measure(run) : null; g.lineCap = "round"; g.font = `500 ${size}px ${FONT}`; g.textBaseline = "middle"; g.textAlign = "center";
 
@@ -162,7 +162,7 @@ export const swing = {
                     const m = measure(r), size = percent(m), th = el("th", "", r.row = el("tr")); body.prepend(r.row); th.scope = "row"; r.field = el("input", "", th); r.field.value = name(r, m.first);
                     el("td", "", r.row, `${fmt(m.T, 3)} s`); el("td", "", r.row, size === null ? "\u2013" : `${typeof size === "number" ? fmt(size, 0) : size} %`);
                 }
-                const kind = r === run ? "now" : r === old && two ? "old" : ""; r.field.className = kind; r.field.title = r.field.ariaLabel = ({ now: "On the stage now. ", old: "The blue line. " }[kind] ?? "") + "Type another name";
+                const kind = r === run ? "now" : r === old && two ? "old" : ""; r.field.parentNode.className = kind; r.field.title = ({ now: "On the stage now. ", old: "The blue line. " }[kind] ?? "") + "Type another name"; r.field.setAttribute("aria-label", r.field.title);
             }
             while (body.children.length > runs.length) body.lastChild.remove();
         }

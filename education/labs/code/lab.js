@@ -188,7 +188,7 @@ let mission = MISSIONS[0], live = {}, pad = null, check = () => {}; const state 
 
 function go(id) {
     stop(); if (later) { clearTimeout(later); later = 0; texts[mission.id] = ed.text; } live = {}; mission = missionOf(id); pick.value = mission.id; file.textContent = mission.fileOf?.(setup) ?? mission.file; ed.text = texts[mission.id] ?? mission.program(setup);
-    for (const r of [stage, hand, notes]) r.replaceChildren(); stage.className = "stage do-" + mission.id;
+    for (const r of [stage, hand, notes]) r.replaceChildren(); stage.className = "stage do-" + mission.id; document.body.dataset.do = mission.id;
     const word = el("div", "word", stage); word.setAttribute("aria-live", "polite"); const scene = el("div", "scene", stage), padBox = el("div", "", el("div", "padbox", hand)), stats = el("div", "stats", hand), panel = el("div", "panel", hand), steps = el("div", "", notes), more = el("div", "", notes);
     pad = new Pad(padBox, controls, { look: mission.look ?? "ds4", sticks: mission.sticks ?? [], buttons: mission.buttons ?? [], spring: true, label: "The controller that the program plays" });
     const ctx = {

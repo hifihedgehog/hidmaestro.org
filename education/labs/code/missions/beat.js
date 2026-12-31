@@ -30,6 +30,7 @@ Console.WriteLine($"{tempo:F1} beats a minute");
         const tempo = stat(ctx.stats, "Tempo", { digits: 1, tone: "live" }), late = stat(ctx.stats, "Late by", { digits: 2, unit: "s" }), count = stat(ctx.stats, "Beats", { digits: 0 });
         slider(ctx.panel, "Goal", { min: 60, max: 180, step: 5, value: goal, unit: "a minute" }, v => { goal = v; keep({ bpm: v === 120 ? null : v }); redraw(); measure(); });
         toggle(ctx.panel, "Sound", sound && canSound(), v => { sound = v; keep({ sound: v ? null : "0" }); if (v) wake(); });
+        if (sound) requestAnimationFrame(() => setTimeout(wake));          // opening the sound can hold a slow PC for a second. At the first beat it would swallow the second one
         const steps = [
             { text: "Run the program and listen. How many beats a minute do you count?", done: s => s.n >= 12 },
             { text: "Look at the dots. What happens to them, beat after beat?", hint: "The lines are where a perfect beat would be.", done: s => s.late > 0.3 },

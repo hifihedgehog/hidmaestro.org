@@ -55,7 +55,7 @@
 .term { flex: 1; min-width: 0; overflow: auto; scrollbar-width: thin; padding: 9px 14px; background: var(--ground); font: 500 13.5px/1.5 var(--mono); color: var(--text-sub); }
 .term:focus-visible { outline-offset: -3px; }
 .term pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.term:has(pre:empty) .ask + *, .term pre:empty::before { content: "What the program prints stands here."; color: var(--text-3); font-family: var(--font); }
+.term pre:empty::before { content: "What the program prints stands here."; color: var(--text-3); font-family: var(--font); }
 .ask { display: flex; gap: 8px; margin-top: 4px; }
 .ask input { flex: 1; min-width: 0; min-height: 32px; padding: 0 10px; border: 1px solid var(--ember); border-radius: 9px; background: var(--field); font: inherit; color: var(--text-1); }
 .vars { flex: 0 0 36%; max-width: 230px; overflow: auto; scrollbar-width: thin; padding: 8px 14px; background: var(--ground); border-left: 1px solid var(--line-soft); font: 500 13.5px/1.55 var(--mono); }
@@ -132,7 +132,7 @@
 @media (max-width: 1179px) {
     .bench.code { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "desk stage" "desk hand" "notes notes"; }
     .pc .bench.code { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto auto; grid-template-areas: "stage hand" "notes notes"; }
-    .code .stage { height: 380px; } .desk { height: calc(100dvh - var(--bar) - 2 * var(--gap)); min-height: 520px; max-height: 760px; } .code .hand { max-height: none; align-content: start; }
+    .code .stage { height: 380px; } .desk { height: calc(100 * var(--vh, 1vh) - var(--bar) - 2 * var(--gap)); min-height: 520px; max-height: 760px; } .code .hand { max-height: none; align-content: start; }
 }
 @media (max-width: 959px) {
     .desk-run { flex-wrap: wrap; } .desk-run .state { order: 9; flex: 1 0 100%; text-align: left; } .desk-run .state:empty { display: none; }

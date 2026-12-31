@@ -89,7 +89,7 @@ export const talk = {
         /* ---- the game ---- */
 
         const box = el("div", "talk", ctx.stage), game = el("div", "talk-game", box), field = el("div", "talk-field", game); el("small", "", field, "The game");
-        field.insertAdjacentHTML("beforeend", '<svg class="talk-hit" viewBox="-50 -50 100 100" aria-hidden="true"><path/></svg>'); const hit = field.lastChild.firstChild, sign = el("div", "talk-sign", field), knobs = el("div", "talk-knobs", game);
+        const sign = el("div", "talk-sign", field); field.insertAdjacentHTML("beforeend", '<svg class="talk-hit" viewBox="-50 -50 100 100" aria-hidden="true"><path/></svg>'); const hit = field.lastChild.firstChild, knobs = el("div", "talk-knobs", game);
         for (const [name, value, set] of [["Strong", strong, v => { strong = v; }], ["Weak", weak, v => { weak = v; }]]) slider(knobs, name, { min: 0, max: 1, step: 0.05, value, slim: true }, v => { set(v); keep({ strong: strong === 0.8 ? null : strong, weak: weak === 0.4 ? null : weak }); burst(); });
         const go = button(knobs, "Shake", () => send(strong, weak), "ember talk-go"); go.title = "Space";
         /* While the program waits for Enter, Enter goes to the program, also after a click on the button. The button has Space. */

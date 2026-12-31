@@ -6,7 +6,7 @@
    hold for one Input, Output or Feature row, and that row puts values into a report. */
 
 import { DescriptorBuilder } from "../../code/hid.mjs";
-import { fmt } from "../lib/say.js";
+import { big, commas, fmt } from "../lib/say.js";
 import { stream } from "../lib/practice.js";
 
 export const hex2 = v => { const t = v.toString(16).toUpperCase(); return t.length % 2 ? "0" + t : t; }, hexes = b => [...b].map(hex2).join(" ");
@@ -108,7 +108,7 @@ export function read(label) {
 
 const BOX = ["Physical", "Application", "Logical", "Report", "Named Array", "Usage Switch", "Usage Modifier"], UNIT = { 0: "None", 0x12: "Radians", 0x14: "Degrees", 0x1001: "Seconds" };
 const NTH = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"], WAY = { input: "Sent to the computer", output: "Sent to the device", feature: "A setting of the device" };
-export const some = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`, join = t => t.length < 2 ? t.join("") : `${t.slice(0, -1).join(", ")} and ${t.at(-1)}`;
+export const some = (n, one, many = one + "s") => `${commas(n)} ${n === 1 ? one : many}`, join = t => t.length < 2 ? t.join("") : `${t.slice(0, -1).join(", ")} and ${t.at(-1)}`;
 
 /** The names of some values in a few words: "X and Y", "Buttons 1 to 8", "4 empty bits". */
 export function called(values) {
@@ -126,21 +126,21 @@ function tell({ items, fields, values }) {
     for (const it of items) if (it.tag === 0xA0 && it.box) for (const n of it.box.names) for (const i of n.by) takes.set(i, { n, box: it.box });
     for (const f of fields) for (const n of f.names) for (const i of n.by) takes.set(i, { n, f });
     for (const it of items) {
-        const u = it.value, q = [0x08, 0x18, 0x28].includes(it.tag) ? takes.get(it.i) : null, box = it.box ?? q?.box, mine = it.f ? values.filter(v => v.f === it.f) : [], real = fmt(u, 0);
+        const u = it.value, q = [0x08, 0x18, 0x28].includes(it.tag) ? takes.get(it.i) : null, box = it.box ?? q?.box, mine = it.f ? values.filter(v => v.f === it.f) : [], real = fmt(u, 0), amount = commas(real);
         it.gives = box ? values.filter(v => inside(v.f, box)) : values.filter(v => v.rows.includes(it.i)); it.what = ""; it.says = "";
         if (it.cut) { it.says = `Cut off: ${some(it.cut, "byte")} missing`; continue; } if (it.skip) { it.says = "Windows skips this row"; continue; } if (it.name === "Unknown") { it.says = "Windows knows no such row"; continue; }
         const name = it.page === undefined ? "" : usageName(q?.n.page ?? it.page, u % 65536), short = name.replace(/^Usage /, "");
         switch (it.tag) {
             case 0x04: it.what = pageName(u); it.says = u < 0xFF00 ? `Names come from “${it.what}”` : "Names of the maker’s own"; break;
-            case 0x14: it.what = real; it.says = `The smallest number is ${real}`; break;
-            case 0x24: it.what = real; it.says = `The largest number is ${real}`; break;
-            case 0x34: it.what = real; it.says = `In real units the smallest is ${real}`; break;
-            case 0x44: it.what = real; it.says = u ? `In real units the largest is ${real}` : "No real units from here on"; break;
+            case 0x14: it.what = real; it.says = `The smallest number is ${amount}`; break;
+            case 0x24: it.what = real; it.says = `The largest number is ${amount}`; break;
+            case 0x34: it.what = real; it.says = `In real units the smallest is ${amount}`; break;
+            case 0x44: it.what = real; it.says = u ? `In real units the largest is ${amount}` : "No real units from here on"; break;
             case 0x54: { const e = u % 16, p = e > 7 ? e - 16 : e; it.what = fmt(p, 0); it.says = `Real units times 10 to the ${fmt(p, 0)}`; break; }
             case 0x64: it.what = UNIT[u] ?? "0x" + hex2(u); it.says = !u ? "No unit from here on" : UNIT[u] ? `The unit is ${UNIT[u].toLowerCase()}` : "The unit, as a code"; break;
             case 0x74: it.what = String(u); it.says = `Each one has ${some(u, "bit")}`; break;
             case 0x84: it.what = String(u); it.says = `The next values go into report ${u}`; break;
-            case 0x94: it.what = String(u); it.says = u === 1 ? "There is 1 of them" : u ? `There are ${u} of them` : "There are none of them"; break;
+            case 0x94: it.what = String(u); it.says = u === 1 ? "There is 1 of them" : u ? `There are ${amount} of them` : "There are none of them"; break;
             case 0xA4: it.says = "Remember these settings"; break;
             case 0xB4: it.says = "Back to the settings remembered"; break;
             case 0x08: {
@@ -181,7 +181,7 @@ export function why(r, q = r.faults[0]) {
         case "no name": return ["The device has no name.", "A name stands before A1 01, such as 09 05 for a game pad."];
         case "names": return ["The device has more than one name.", "Exactly one name stands before A1 01."];
         case "close": return ["This C0 closes nothing.", "Each C0 needs its own A1 before it."];
-        case "bits": { const b = q.report.bits; return [`The report has ${b} bits.`, `A report is whole bytes, so ${b % 8 === 7 ? "1 bit is" : `${8 - b % 8} bits are`} missing.`]; }
+        case "bits": { const b = q.report.bits; return [`The report has ${commas(b)} bits.`, `A report is whole bytes, so ${b % 8 === 7 ? "1 bit is" : `${8 - b % 8} bits are`} missing.`]; }
         case "outside": return ["These values belong to no device.", `${head} has its place between A1 01 and the last C0.`];
         case "nameless": return ["These values have no name.", "A name stands before the values, such as 09 30 for X."];
         case "range": return q.top && !half(r.items, q.top) ? [`The names go from ${q.top.lo} down to ${q.top.hi}.`, "29 can’t be below 19."] : ["A row of names has only one end.", "19 says where it starts and 29 where it ends. They come together."];
@@ -199,8 +199,8 @@ export function odd(r) {
         const top = f.min < 0 ? 2 ** (f.size - 1) - 1 : 2 ** f.size - 1, bare = r.values.find(v => v.f === f && v.nameless), over = f.offer - f.count, say = text => out.push({ i: f.i, text });
         if (!f.count || !f.size) { say("This row makes no bits."); continue; } if (f.fixed) continue;
         const row = r.items[f.by.max], wide = row && row.size < 4 && row.value === f.max ? f.max + 256 ** row.size : 0;                    // FF alone is −1, a slip that real labels have too
-        if (f.max < f.min) say(f.min >= 0 && f.max < 0 && wide ? `The largest number reads as ${fmt(f.max, 0)}. For ${wide} the row is ${row.size === 1 ? "26" : "27"} ${hexes([...row.bytes.slice(1), ...row.size === 1 ? [0] : [0, 0]])}.` : `The largest number, ${fmt(f.max, 0)}, is below the smallest, ${fmt(f.min, 0)}.`);
-        else if (f.max > top) say(`The largest number is ${f.max}, but ${some(f.size, "bit")} ${f.size === 1 ? "ends" : "end"} at ${top}.`);
+        if (f.max < f.min) say(f.min >= 0 && f.max < 0 && wide ? `The largest number reads as ${big(f.max, 0)}. For ${commas(wide)} the row is ${row.size === 1 ? "26" : "27"} ${hexes([...row.bytes.slice(1), ...row.size === 1 ? [0] : [0, 0]])}.` : `The largest number, ${big(f.max, 0)}, is below the smallest, ${big(f.min, 0)}.`);
+        else if (f.max > top) say(`The largest number is ${commas(f.max)}, but ${some(f.size, "bit")} ${f.size === 1 ? "ends" : "end"} at ${commas(top)}.`);
         if (bare && !f.array) say(bare.many === f.count ? `${some(f.count, "value")} without a name.` : `${some(f.count, "value")}, ${some(f.count - bare.many, "name")}: ${bare.many === 1 ? "one has" : `${bare.many} have`} no name.`); else if (over > 0 && !f.array) say(`${some(f.offer, "name")} for ${some(f.count, "value")}: ${over === 1 ? "one is" : `${over} are`} left over.`);
     }
     return out.sort((a, b) => a.i - b.i);
@@ -249,7 +249,7 @@ export function arrives(q, sent) {
 /** The numbers of a report in words: "X 200, Y 50, buttons 3 and 6". */
 export function reads(list, at) {
     const out = [], down = [];
-    for (const c of list) for (const v of c.values) { const n = at.get(v.i) ?? rest(v, c.kind); if (v.page === 9 && c.kind === "key") { if (n) down.push(String(v.use)); } else if (c.kind !== "list" && c.kind !== "data") out.push(`${c.kind === "hat" ? "D-pad" : v.name} ${fmt(n, 0)}`); }
+    for (const c of list) for (const v of c.values) { const n = at.get(v.i) ?? rest(v, c.kind); if (v.page === 9 && c.kind === "key") { if (n) down.push(String(v.use)); } else if (c.kind !== "list" && c.kind !== "data") out.push(`${c.kind === "hat" ? "D-pad" : v.name} ${big(n, 0)}`); }
     return [...out, ...down.length ? [`${down.length > 1 ? "buttons" : "button"} ${join(down)}`] : out.length ? [] : ["no button"]].join(", ");
 }
 /** The bytes of a report. at: the number of a value by its index. What has none rests. */

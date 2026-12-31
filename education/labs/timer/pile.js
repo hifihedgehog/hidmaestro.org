@@ -4,15 +4,12 @@
 
 import { Chart } from "../lib/chart.js";
 import { colors, calm, sharpCanvas } from "../lib/look.js";
-import { el, fmt } from "../lib/ui.js";
+import { el, commas, fmt } from "../lib/ui.js";
 import { column, spread, up } from "./model.js";
 
 const FONT = '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif', DASH = { median: [], mean: [9, 9], p95: [0.5, 9] }, WIDE = { median: 2.5, mean: 4.5, p95: 4.5, guess: 2, asked: 1.5 };
 /* How wide the strips beside the axis are that hold the tries beyond it. The left one has to hold its words, too. */
 const strip = w => w > 560 ? 48 : 36, left = w => w > 560 ? 84 : 58;
-
-/* Paper has another width. Each pile keeps its proportions there, and its axes keep their place under the dots. Two piles stay equally wide, so that their axes can be compared. */
-addEventListener("beforeprint", () => { for (const p of document.querySelectorAll(".pile")) { const a = p.querySelector(".axes"), w = p.offsetWidth, put = (k, v) => p.style.setProperty(k, v); put("--own", w / p.offsetHeight); put("--all", w / [...p.parentNode.querySelectorAll(".pile")].reduce((sum, q) => sum + q.offsetHeight, 0)); put("--under", `${a.offsetLeft / w * 100}%`); put("--over", `${(w - a.offsetLeft - a.offsetWidth) / w * 100}%`); } });
 
 export class Pile {
     #dots = []; #lines = new Map(); #w = 0; #size = ""; #shape = ""; #settles = false; #axis = ""; #before = 0;
@@ -77,9 +74,9 @@ export class Pile {
     }
     /* What stands in a column: its tries by name when there are few, else how many of all. */
     words(k) {
-        const c = this.columns.get(k), { r, list } = this; if (!c) return []; const big = [...c].sort((a, b) => list[b] - list[a]), digits = Math.max(0, -Math.floor(Math.log10(r.w) + 1e-9)), at = n => fmt(r.min + n * r.w, digits);
+        const c = this.columns.get(k), { r, list } = this; if (!c) return []; const big = [...c].sort((a, b) => list[b] - list[a]), digits = Math.max(0, -Math.floor(Math.log10(r.w) + 1e-9)), at = n => commas(fmt(r.min + n * r.w, digits));
         if (c.length <= (typeof k === "string" ? 6 : 3)) return big.map(i => `${this.noun[0]} ${i + 1}: ${this.text(list[i])}`);
-        return [typeof k === "string" ? `${this.text(list[big.at(-1)])} to ${this.text(list[big[0]])}` : `${at(k)} to under ${at(k + 1)} ${this.unit}`, `${c.length} of ${list.length} ${this.noun[1]}`];
+        return [typeof k === "string" ? `${this.text(list[big.at(-1)])} to ${this.text(list[big[0]])}` : `${at(k)} to under ${at(k + 1)} ${this.unit}`, `${commas(c.length)} of ${commas(list.length)} ${this.noun[1]}`];
     }
     pick(k) {
         if (this.free) k = null; const was = this.picked, w = k === null ? [] : this.words(k); this.picked = w.length ? k : null; this.tip.hidden = !w.length; if (this.r) this.aria(); if (was !== this.picked) this.ask(); if (!w.length) return;

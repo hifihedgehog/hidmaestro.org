@@ -1,7 +1,7 @@
 /* The stick's x is the angle of a pendulum, in radians. The pendulum hangs on the stage true to scale, its angle runs over time
    under it, and the lab measures how long a swing takes and whether it grows. */
 
-import { el, stat, button, slider, toggle, fmt, readNumber } from "../../lib/ui.js";
+import { el, stat, button, slider, toggle, fmt, big, readNumber } from "../../lib/ui.js";
 import { colors, sharpCanvas } from "../../lib/look.js";
 import { Chart, fit } from "../../lib/chart.js";
 
@@ -59,7 +59,7 @@ function measure({ track, num }) {
     const { tops, up } = track, n = max(0, up.length - 1), told = min(1, abs(num.angle ?? 0)), first = tops[0] > told / 2 && tops[0] < told + STEP ? told : tops[0], high = max(tops.at(-1), tops.at(-2) ?? 0);
     return { n, T: n ? (track.when(up.at(-1)) - track.when(up[0])) / n : null, first, high, size: abs(high - first) < 1.01 * STEP ? 100 : 100 * high / first, over: high >= 1 && track.cut };
 }
-const less = v => +v.toPrecision(3), percent = m => m.over ? m.first >= 1 ? null : `> ${fmt(floor(2.01 / m.first) * 50, 0)}` : m.size;
+const less = v => +v.toPrecision(3), percent = m => m.over ? m.first >= 1 ? null : `> ${big(floor(2.01 / m.first) * 50, 0)}` : m.size;
 
 export const swing = {
     id: "swing", title: "Swing", file: "C04-swing.cs", sticks: ["l"], buttons: [],
@@ -134,7 +134,7 @@ export const swing = {
             else if (run.guess && m.n > 2 && !run.told) { run.told = true; answer(m); }
         }
         const answer = m => ctx.tell(`You expected ${fmt(run.guess)} s. One swing takes ${fmt(m.T, 3)} s.`, abs(run.guess / m.T - 1) < 0.03 ? "good" : "");
-        const energy = () => { const r = run?.track.pts.length ? run : runs[0], m = r && measure(r); if (m?.size > 105) { const k = (1 - cos(m.high)) / (1 - cos(m.first)); ctx.tell(`At ${fmt(m.high)} rad it has ${m.over ? "more than " : ""}${fmt(k, k < 10 ? 1 : 0)} times the energy it started with. Nobody gave it any.`); } };
+        const energy = () => { const r = run?.track.pts.length ? run : runs[0], m = r && measure(r); if (m?.size > 105) { const k = (1 - cos(m.high)) / (1 - cos(m.first)); ctx.tell(`At ${fmt(m.high)} rad it has ${m.over ? "more than " : ""}${big(k, k < 10 ? 1 : 0)} times the energy it started with. Nobody gave it any.`); } };
 
         /* What the student saw, when the run is over. */
         function report(how) {
@@ -160,7 +160,7 @@ export const swing = {
             for (const r of runs) {
                 if (!r.row) {
                     const m = measure(r), size = percent(m), th = el("th", "", r.row = el("tr")); body.prepend(r.row); th.scope = "row"; r.field = el("input", "", th); r.field.value = name(r, m.first);
-                    el("td", "", r.row, `${fmt(m.T, 3)} s`); el("td", "", r.row, size === null ? "\u2013" : `${typeof size === "number" ? fmt(size, 0) : size} %`);
+                    el("td", "", r.row, `${fmt(m.T, 3)} s`); el("td", "", r.row, size === null ? "\u2013" : `${typeof size === "number" ? big(size, 0) : size} %`);
                 }
                 const kind = r === run ? "now" : r === old && two ? "old" : ""; r.field.parentNode.className = kind; r.field.title = ({ now: "On the stage now. ", old: "The blue line. " }[kind] ?? "") + "Type another name"; r.field.setAttribute("aria-label", r.field.title);
             }

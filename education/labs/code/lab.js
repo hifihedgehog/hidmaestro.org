@@ -6,7 +6,7 @@
 
 import { Controls, blank } from "../lib/input.js";
 import { Pad } from "../lib/pad.js";
-import { $, el, setup, keep, choice, button, toggle, tasks, top, say, fmt } from "../lib/ui.js";
+import { $, el, setup, keep, choice, button, toggle, tasks, top, say, fmt, big } from "../lib/ui.js";
 import { compile, CompileError } from "../../code/lab.mjs";
 import { Editor } from "./editor.js";
 import { members } from "./members.js";
@@ -128,7 +128,7 @@ function finish(how) {
     const t = vm.now / UNIT; flush(); mode = "idle"; ed.running(null); ask.hidden = true; view(); draw(); if (how === "fail") fault(vm.failed); rest(); live.end?.(how, t);
     if (how === "end" && missed.size) told.push({ hint: `${[...missed].map(k => NAME[k] ?? k).join(" and ")} went down and up at once. A game looks about 250 times a second and missed it. Put a Wait between Press and Release.` });
     if (how === "end" && joined.size) told.push({ hint: `${[...joined].map(k => NAME[k] ?? k).join(" and ")} came up and went down again at once. A game looks about 250 times a second and saw one long press. Put a Wait between Release and Press.` });
-    status(how === "end" ? `Ended after ${fmt(t, 2)} s` : `Stopped after ${fmt(t, 2)} s`); buttons(); tell();
+    status(how === "end" ? `Ended after ${big(t, 2)} s` : `Stopped after ${big(t, 2)} s`); buttons(); tell();
 }
 function tell() { for (const p of faultBox.querySelectorAll(".note")) p.remove(); for (const q of told) el("p", "note", faultBox, (q.line ? `Line ${q.line}: ` : "") + q.hint); if (told.length) faultBox.hidden = false; }
 function after(how) {

@@ -1,8 +1,8 @@
 /* The parts every lab is put together from. Each takes the element it fills. */
 
 import { look, setLook } from "./look.js";
-import { fmt, say, readNumber, canRead, readAloud, numbersIn } from "./say.js";
-export { fmt, say, readNumber };
+import { fmt, big, commas, isYear, say, readNumber, canRead, readAloud, numbersIn } from "./say.js";
+export { fmt, big, commas, say, readNumber };
 
 export const el = (n, c, p, t) => { const e = document.createElement(n); if (c) e.className = c; if (t !== undefined) e.textContent = t; if (p) p.append(e); return e; };
 export const $ = (s, r = document) => r.querySelector(s);
@@ -19,7 +19,7 @@ addEventListener("hashchange", () => { if (/=/.test(location.hash)) location.rel
 /* A big number with its name. unit: written small behind it. */
 export function stat(root, name, { digits = 2, unit = "", tone = "" } = {}) {
     const b = el("div", "stat " + tone + (unit.length > 3 ? " long" : ""), root); el("span", "stat-name", b, name); const v = el("span", "stat-value", b); const n = el("span", "", v, "\u2013"); if (unit) el("small", "", v, unit);
-    let old; return { root: b, set(x) { const t = x === null || x === undefined || Number.isNaN(x) ? "\u2013" : typeof x === "number" ? fmt(x, digits) : x; if (t !== old) n.textContent = old = t; } };
+    let old; return { root: b, set(x) { const t = x === null || x === undefined || Number.isNaN(x) ? "\u2013" : typeof x === "number" ? (isYear({ name }) ? fmt : big)(x, digits) : x; if (t !== old) n.textContent = old = t; } };
 }
 
 /* One of a few. options: [[value, text]]. */

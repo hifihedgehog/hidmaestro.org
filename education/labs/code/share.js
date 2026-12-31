@@ -10,5 +10,5 @@ export async function pack(text) {
     try { return "1" + to64(await through(new TextEncoder().encode(text), new CompressionStream("deflate-raw"))); } catch { return plain(text); }
 }
 export async function unpack(s) {
-    try { const b = from64(s.slice(1)); return new TextDecoder().decode(s[0] !== "1" ? b : window.DecompressionStream ? await through(b, new DecompressionStream("deflate-raw")) : (await import("./inflate.js")).inflate(b)); } catch { return null; }
+    try { const b = from64(s.slice(1)); return new TextDecoder().decode(s[0] !== "1" ? b : globalThis.DecompressionStream ? await through(b, new DecompressionStream("deflate-raw")) : (await import("./inflate.js")).inflate(b)); } catch { return null; }
 }

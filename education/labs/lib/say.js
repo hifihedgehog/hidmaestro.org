@@ -6,6 +6,11 @@ export function fmt(v, digits = 2) {
     return (+v < 0 && +s !== 0 ? "\u2212" : "") + s;
 }
 
+/* The same with a comma after the thousands: 1,054.57. big is for amounts. A year, a port or a row of bits stays as it is, with fmt. */
+export const commas = s => String(s).replace(/^(\u2212?)(\d{4,})/, (_, minus, n) => minus + n.replace(/\B(?=(\d{3})+$)/g, ","));
+export const big = (v, digits = 2) => commas(fmt(v, digits));
+export const isYear = q => q.plain ?? /\byear\b/i.test(q.name || "");       // an axis or a column that holds years
+
 /* A number for the ear: "minus 0.80". */
 export const spoken = (v, digits = 2) => fmt(v, digits).replace("\u2212", "minus ");
 

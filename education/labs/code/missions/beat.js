@@ -1,6 +1,6 @@
 /* A drum computer that listens to four buttons. The score shows every beat next to the beat it should have been. */
 
-import { el, stat, slider, choice, toggle, say, fmt } from "../../lib/ui.js";
+import { el, stat, slider, choice, toggle, say, fmt, big } from "../../lib/ui.js";
 import { colors, sharpCanvas } from "../../lib/look.js";
 import { canSound } from "../../lib/sound.js";
 import { glyph, NAME } from "../glyphs.js";
@@ -78,8 +78,8 @@ Console.WriteLine($"{tempo:F1} beats a minute");
             tick(t) { if (ctx.mode === "run") { at = t; redraw(); } else if (ctx.mode !== "idle") { at = t; } },
             end() {
                 over = true; const { m, T, L } = measure(); redraw(); if (m.length < 3 || !T) return; const off = Math.abs(T - goal);
-                if (ctx.joined) return ctx.tell(`${fmt(T, 1)} beats a minute, but a drum was hit again the moment it was let go. Two beats came as one.`);
-                ctx.tell(off < 0.4 ? `${fmt(T, 1)} beats a minute. That is the tempo you want.` : L > 0.05 ? `${fmt(T, 1)} beats a minute, not ${goal}. Each beat came a little late, and in the end it was ${fmt(L, 2)} s.` : `${fmt(T, 1)} beats a minute. The goal is ${goal}.`, off < 0.4 ? "good" : "");
+                if (ctx.joined) return ctx.tell(`${big(T, 1)} beats a minute, but a drum was hit again the moment it was let go. Two beats came as one.`);
+                ctx.tell(off < 0.4 ? `${big(T, 1)} beats a minute. That is the tempo you want.` : L > 0.05 ? `${big(T, 1)} beats a minute, not ${goal}. Each beat came a little late, and in the end it was ${fmt(L, 2)} s.` : `${big(T, 1)} beats a minute. The goal is ${goal}.`, off < 0.4 ? "good" : "");
             },
         };
     },

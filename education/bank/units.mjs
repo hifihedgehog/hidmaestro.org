@@ -70,7 +70,7 @@ export const quiz = { points: 10, minutes: 10, questions: [6, 8], room: 385 };
 /** The units of the strands Explore (U1 to U8 and U12), Build (U9 to U11), Code (CU) and Look Back (HU). points: what each lesson gives to the exam. times: every point counts that
  *  often, so that a short exam for young students still has 40 points. minutes: 0 means no exam. */
 export const units = [
-  { id: "U1", title: "Things That Shake", course: "K-2 science", band: "K-2", lessons: ["E01"], minutes: 0, project: "P1 A Sound You Can See" },
+  { id: "U1", title: "Things That Shake", course: "Grades K-2 science", band: "K-2", lessons: ["E01"], minutes: 0, project: "P1 A Sound You Can See" },
   { id: "U2", title: "Signals and Grids", course: "Grades 3-5 math and science", band: "3-5", lessons: ["E02", "E03"], minutes: 30, times: 2, points: { E02: 10, E03: 10 }, project: "P2 Invent a Code" },
   { id: "U3", title: "The Stick Is a Plane", course: "Grades 6-8 math", band: "6-8", lessons: ["E04", "E05", "E06"], minutes: 45, points: { E04: 15, E05: 15, E06: 15 }, project: "P3 The Controller Test Lab" },
   { id: "U4", title: "Switches, Light and Senses", course: "Grades 6-8 science and computer science", band: "6-8", lessons: ["E06", "E07", "E08"], minutes: 45, points: { E06: 15, E07: 15, E08: 15 }, project: "P4 Controls for Everyone" },

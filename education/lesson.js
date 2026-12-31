@@ -37,7 +37,7 @@ if (choice && !CSS.supports('selector(:has(a))')) {
 for (const box of document.querySelectorAll('.scroll:not([tabindex], .broad)')) {
   new ResizeObserver(() => {
     const wide = box.scrollWidth > box.clientWidth + 1;
-    for (const [k, v] of [['tabindex', '0'], ['role', 'region'], ['aria-label', 'Table']]) wide ? box.setAttribute(k, v) : box.removeAttribute(k);
+    for (const [k, v] of [['tabindex', '0'], ['role', 'group'], ['aria-label', 'Table']]) wide ? box.setAttribute(k, v) : box.removeAttribute(k);
   }).observe(box);
 }
 
@@ -110,7 +110,7 @@ const broad = document.querySelectorAll('.broad');
 const reach = () => broad.forEach(b => {
   if (b.scrollWidth > b.clientWidth + 1) {
     b.tabIndex = 0;
-    b.setAttribute('role', 'region');
+    b.setAttribute('role', 'group');
     b.setAttribute('aria-label', 'Figure');
   } else ['tabindex', 'role', 'aria-label'].forEach(a => b.removeAttribute(a));
 });

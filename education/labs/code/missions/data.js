@@ -2,7 +2,7 @@
    devices. Nothing is played, so the place of the controller has the words for what the list knows about a device.
    A page can't hear a program in the terminal of the PC. There its lines are pasted. */
 
-import { el, stat, choice, button, setup } from "../../lib/ui.js";
+import { el, stat, choice, button, setup, commas } from "../../lib/ui.js";
 import { unpack } from "../share.js";
 
 const LIST = `var hm = new HMContext();
@@ -71,7 +71,7 @@ export const data = {
 
         /* ---- the bars ---- */
 
-        const box = el("div", "data", ctx.stage), bar = el("div", "data-bar", box), list = el("ul", "data-rows", box), empty = el("div", "data-empty", box), hide = c => { c.root.querySelector("legend").className = "vh"; return c; }, many = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`; list.tabIndex = 0; list.setAttribute("aria-label", "A bar for each row");
+        const box = el("div", "data", ctx.stage), bar = el("div", "data-bar", box), list = el("ul", "data-rows", box), empty = el("div", "data-empty", box), hide = c => { c.root.querySelector("legend").className = "vh"; return c; }, many = (n, one) => `${commas(n)} ${one}${n === 1 ? "" : "s"}`; list.tabIndex = 0; list.setAttribute("aria-label", "A bar for each row");
         const sort = hide(choice(bar, "Order", [["long", "Longest first"], ["print", "As printed"]], order, v => { keep({ order: order = v }); draw(); })), slot = el("div", "", bar);
         el("p", "", empty, "Lines like these get a bar."); for (const [t, w] of [["apples   3", 42], ["pears    5", 70]]) { const r = el("div", "", empty); el("code", "", r, t); el("i", "", r).style.width = w + "%"; }
 

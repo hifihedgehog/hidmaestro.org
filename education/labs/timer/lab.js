@@ -3,7 +3,7 @@
    can be switched on one by one, tries can be left out, and two sets can stand above each other on one axis. No number about the data
    stands in this file: all of them are computed from the tries. */
 
-import { $, el, setup, keep, stat, choice, toggle, chips, slider, button, tasks, top, paste, say, fmt, readNumber } from "../lib/ui.js";
+import { $, el, setup, keep, stat, choice, toggle, chips, slider, button, tasks, top, paste, say, fmt, big, commas, readNumber } from "../lib/ui.js";
 import { calm, onLook, look as shade } from "../lib/look.js";
 import { numbersIn } from "../lib/say.js";
 import { Readings } from "../lib/readings.js";
@@ -12,8 +12,8 @@ import { PC, FRAME, measures, left, reach, growing, column, tallest, wide, fit, 
 import { Pile } from "./pile.js";
 
 top();
-const round = (v, digits) => +(v * (1 + 1e-12)).toFixed(digits), show = (v, digits) => fmt(round(v, digits), digits);          // 39.55 is 39.6, as by hand. Alone, toFixed makes it 39.5
-const TRIES = 500, hand = $("#hand"), notes = $("#notes"), stage = $("#stage"), big = v => Math.round(v).toLocaleString("en-US");
+const round = (v, digits) => +(v * (1 + 1e-12)).toFixed(digits), show = (v, digits) => big(round(v, digits), digits);          // 39.55 is 39.6, as by hand. Alone, toFixed makes it 39.5
+const TRIES = 500, hand = $("#hand"), notes = $("#notes"), stage = $("#stage"), whole = v => big(Math.round(v), 0);
 /* finest: the narrowest column that says something. The guess goes from 0 to most in steps of grain. */
 const KIND = {
     wait: { unit: "ms", noun: ["Try", "tries"], text: v => show(v, v < 100 ? 2 : 1) + " ms", digits: 2, finest: 0.1, most: 20, grain: 0.5, line: "Thread.Sleep(1)", file: "C09-timer.cs", program: `var clock = new Stopwatch();
@@ -168,7 +168,7 @@ function arrange(resized = false) {
     if (known.length && !live) { const key = `${r.low} ${k.unit}`; if (key !== widthKey) { widthKey = key; widthBox.replaceChildren(); widthOf = slider(widthBox, "Column width", { min: r.low, max: 20 * r.low, step: 10 ** Math.floor(Math.log10(r.low) + 1e-9), value: r.w, unit: k.unit, slim: true }, v => { width = v; last = "width"; refresh(); }); } widthOf.set(r.w); }
 }
 
-const guessText = () => `${fmt(guess[doing], KIND[doing].grain < 1 ? 1 : 0)} ${KIND[doing].unit}`, marked = q => MARKS.filter(([id]) => on.has(id)).map(([id, name]) => ({ id, name, short: id === "p95" ? "95th" : name, v: q.now[id], was: q.gone.size ? q.whole[id] : undefined }));
+const guessText = () => `${big(guess[doing], KIND[doing].grain < 1 ? 1 : 0)} ${KIND[doing].unit}`, marked = q => MARKS.filter(([id]) => on.has(id)).map(([id, name]) => ({ id, name, short: id === "p95" ? "95th" : name, v: q.now[id], was: q.gone.size ? q.whole[id] : undefined }));
 /* What the piles have to show: their tries, which of them are left out, and the lines over them. */
 function lines() {
     for (const q of lanes) {
@@ -193,21 +193,21 @@ const steps = () => check({ ...did, go: did.go || lanes[0].list.length > 0, n: r
 const START = { "browser wait": "This browser is asked to wait 1 millisecond. How long will it really take?", "pc wait": "A program on our PC asked for 1 millisecond. How long did it really take?", "pc call": "One line of a program moves the stick of a controller. How long does it take?", own: "Your own PC can answer, too. Paste what the program printed." };
 function tell(ready) {
     const q = lanes[0], n = q.list.length, m = q.now, all = q.whole, k = KIND[q.what], many = k.noun[1], t = q.text, two = lanes.length > 1 && lanes[1].now, both = f => `${f(t, m)} ${IN[q.set]} and ${f(lanes[1].text, two)} ${IN[lanes[1].set]}`, half = (t, m) => `${t(m.q1).split(" ")[0]} to ${t(m.q3)}`; let s;
-    if (run && !two) s = n ? `${n} of ${run.live ? TRIES : q.all.length}. The last one took ${t(q.list.at(-1))}.` : "Here they come.";
+    if (run && !two) s = n ? `${commas(n)} of ${commas(run.live ? TRIES : q.all.length)}. The last one took ${t(q.list.at(-1))}.` : "Here they come.";
     else if (last === "hidden") s = "The page was in the background, and there a browser slows its timers down. Ask again.";
     else if (last === "few") s = "Ten numbers or more make a picture. Paste what the program printed.";
-    else if (doing === "compare") s = pair === "both" ? said ? `One wait of ${t(m.median)} is as long as ${big(m.median / two.median)} calls of ${lanes[1].text(two.median)}. You said ${big(said)}.` : "Both were recorded on our PC. How many calls fit into one wait?" : !n ? `Both are asked for 1 millisecond, ${TRIES} times. How long does this browser take?`
+    else if (doing === "compare") s = pair === "both" ? said ? `One wait of ${t(m.median)} is as long as ${whole(m.median / two.median)} calls of ${lanes[1].text(two.median)}. You said ${whole(said)}.` : "Both were recorded on our PC. How many calls fit into one wait?" : !n ? `Both are asked for 1 millisecond, ${TRIES} times. How long does this browser take?`
         : last === "view" && view === "close" ? `Half of the tries took ${both(half)}.` : last === "median" || last === "mean" ? `The ${last} is ${both((t, m) => t(m[last]))}.` : last === "p95" ? `95 of 100 tries took no longer than ${both((t, m) => t(m.p95))}.` : `The tries took ${t(m.min)} to ${t(m.max)} ${IN[q.set]}, and ${lanes[1].text(two.min)} to ${lanes[1].text(two.max)} ${IN[lanes[1].set]}.`;
     else if (!n) s = START[`${q.set} ${q.what}`] ?? START.own;
-    else if (last === "median") s = `Put the ${m.n} ${many} in order. The middle is at ${t(m.median)}.`;
-    else if (last === "mean") s = `All ${m.n} ${many} together took ${big(m.mean * m.n)} ${k.unit}. Shared equally, that is ${t(m.mean)} for each.`;
-    else if (last === "p95") s = `In order, number ${rank(m.n, 95)} of ${m.n} took ${t(m.p95)}. 95 of 100 took no longer.`;
+    else if (last === "median") s = `Put the ${commas(m.n)} ${many} in order. The middle is at ${t(m.median)}.`;
+    else if (last === "mean") s = `All ${commas(m.n)} ${many} together took ${whole(m.mean * m.n)} ${k.unit}. Shared equally, that is ${t(m.mean)} for each.`;
+    else if (last === "p95") s = `In order, number ${commas(rank(m.n, 95))} of ${commas(m.n)} took ${t(m.p95)}. 95 of 100 took no longer.`;
     else if (last === "out") s = `${out === "5" ? `The slowest 5 are left out, from ${t(Math.min(...[...q.gone].map(i => q.list[i])))} up.` : out === "first" ? `${k.noun[0]} 1 took ${t(q.list[0])} and is left out.` : q.gone.size === 2 ? `The quickest ${k.noun[0].toLowerCase()} and the slowest one are left out, 2 percent at each end.` : q.gone.size ? `The quickest ${q.gone.size / 2} and the slowest ${q.gone.size / 2} are left out, 2 percent at each end.` : `2 percent of ${n} ${many} is less than one, so none is left out.`}${q.gone.size ? " The table shows what that changes." : ""}`;
-    else if (last === "box") s = box.pick ? `The box says ${t(all[box.pick])}. ${q.list.filter(v => v > all[box.pick]).length} of ${n} ${many} took longer.` : "One number goes on the box. Which one?";
+    else if (last === "box") s = box.pick ? `The box says ${t(all[box.pick])}. ${commas(q.list.filter(v => v > all[box.pick]).length)} of ${commas(n)} ${many} took longer.` : "One number goes on the box. Which one?";
     else if (last === "game") { const mean = 60 * q.list.filter(v => v > FRAME).length / n; s = mean ? `${lateText()}. ${show60.n > 1 ? `That makes ${show60.sum} in ${show60.n} seconds. ` : ""}On average it is ${show(mean, 1)} a second.` : `No picture comes late. Even the slowest rest took only ${t(all.max)}.`; }
     else if (last === "view" && view === "close") s = `Half of the ${many} took ${half(t, m)}. ${m.far > 1 ? `${m.far} ${many} are outliers. They lie` : m.far ? `One ${k.noun[0].toLowerCase()} is an outlier. It lies` : `No ${k.noun[0].toLowerCase()} lies`} more than 1.5 interquartile ranges away.`;
-    else if (last === "view" || last === "width") { const r = range, far = q.list.filter(v => typeof column(v, r) === "string").length; s = `The axis goes from ${+r.min.toFixed(3)} to ${+r.max.toFixed(3)} ${k.unit}, and each column is ${+r.w.toFixed(3)} ${k.unit} wide. ${far ? `${far} ${many} stand beside it.` : `All ${many} are on it.`}`; }
-    else s = `${n} ${many}. The quickest took ${t(all.min)}, the slowest ${t(all.max)}.${did.guess ? ` You guessed ${guessText()}.` : ""}`;
+    else if (last === "view" || last === "width") { const r = range, far = q.list.filter(v => typeof column(v, r) === "string").length; s = `The axis goes from ${commas(+r.min.toFixed(3))} to ${commas(+r.max.toFixed(3))} ${k.unit}, and each column is ${+r.w.toFixed(3)} ${k.unit} wide. ${far ? `${far} ${many} stand beside it.` : `All ${many} are on it.`}`; }
+    else s = `${commas(n)} ${many}. The quickest took ${t(all.min)}, the slowest ${t(all.max)}.${did.guess ? ` You guessed ${guessText()}.` : ""}`;
     if (words.textContent !== s) { words.textContent = s; if (!run) say(s); }
     const boxes = ready && doing !== "compare" && n >= 10; boxB.hidden = !boxes; boxB.setAttribute("aria-pressed", !!box); boxRow.hidden = !boxes || !box; picks.forEach((b, i) => b.setAttribute("aria-pressed", box?.pick === MARKS[i][0])); predict.hidden = !(doing === "compare" && pair === "both" && !run);
 }
@@ -218,11 +218,11 @@ function numbers(ready) {
     table.hidden = look.hidden; table.classList.toggle("old", !ready); table.classList.toggle("long", view === "close"); if (!ready) return; const two = lanes.length > 1, q = lanes[0], digits = KIND[q.what].digits, had = document.activeElement?.dataset?.id; table.replaceChildren();
     const head = el("div", "readings-head", table); el("h2", "", head, two ? "Side by side" : `In ${q.what === "wait" ? "milliseconds" : "microseconds"}`); const bar = el("div", "readings-bar", head), copy = button(bar, "Copy", () => sheet().copy().then(() => { copy.textContent = "Copied"; }), "small"), file = button(bar, "Save as CSV", () => sheet().save(), "small"); copy.dataset.id = "copy"; file.dataset.id = "file"; copy.setAttribute("aria-label", "Copy all tries"); file.setAttribute("aria-label", "Save all tries as CSV"); if (had) $(`[data-id="${had}"]`, bar)?.focus();
     const t = el("table", "table", table), h = el("tr", "", el("thead", "", t)), b = el("tbody", "", t), th = (r, s, scope) => { el("th", "", r, s).scope = scope; }, column = q => q.set === "browser" ? "Browser" : q.set === "own" ? "Yours" : pair === "both" ? { wait: "The wait", call: "The call" }[q.what] : "Our PC"; th(h, "", "col");
-    for (const c of two ? lanes.map(column) : q.gone.size ? [`All ${q.list.length}`, `Without ${q.gone.size}`, "Change"] : [`All ${q.list.length}`]) th(h, c, "col");
+    for (const c of two ? lanes.map(column) : q.gone.size ? [`All ${commas(q.list.length)}`, `Without ${q.gone.size}`, "Change"] : [`All ${commas(q.list.length)}`]) th(h, c, "col");
     for (const [id, name, isOn] of [...MARKS.map(([id, , name]) => [id, name, on.has(id)]), ["max", "Slowest", true], ...(view === "close" ? [["q1", "First quartile", true], ["q3", "Third quartile", true]] : [])]) {
         const r = el("tr", "", b), cell = s => el("td", "", r, isOn ? s : "\u2013"), a = q.whole && round(q.whole[id], digits); th(r, name, "row");
         if (two) for (const l of lanes) cell(l.now ? pair === "both" ? l.text(l.now[id]) : show(l.now[id] / l.scale, digits) : "\u2013");
-        else { cell(fmt(a, digits)); if (q.gone.size) { const z = round(q.now[id], digits); cell(fmt(z, digits)); cell((z > a ? "+" : "") + fmt(z - a, digits)); } }          // the difference of the two numbers in the row, so that a student who subtracts gets the same
+        else { cell(big(a, digits)); if (q.gone.size) { const z = round(q.now[id], digits); cell(big(z, digits)); cell((z > a ? "+" : "") + big(z - a, digits)); } }          // the difference of the two numbers in the row, so that a student who subtracts gets the same
     }
 }
 /* Every try in the order it came, in its own unit. */

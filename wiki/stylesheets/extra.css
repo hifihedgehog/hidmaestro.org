@@ -1110,4 +1110,17 @@ html .md-typeset .admonition > :last-child, html .md-typeset details > :last-chi
   .md-typeset .pf-figure img { width: auto; max-height: 72mm; }
   [data-md-color-scheme] .md-typeset .pf-hero { display: block; min-height: 0; margin: 0; padding: 0; background: none; color: inherit; }
   [data-md-color-scheme] .md-typeset .pf-hero :is(h1, .pf-lede) { max-width: none; color: var(--pf-text-1); }
+  /* Safari and Firefox do not obey break-after. There a heading keeps room below itself for the first piece of what follows,
+     and that piece moves up into the room. A program's height shows in the number of its colored words. */
+  @supports (-moz-appearance: none) or (font: -apple-system-body) {
+    .md-typeset :is(h2, h3, h4) { --keep: 130px; break-inside: avoid; }
+    .md-typeset :is(h2, h3, h4)::after { content: ""; display: block; height: var(--keep); margin-bottom: calc(-1 * var(--keep)); }
+    .md-typeset :is(h2, h3, h4):has(+ :is(h3, h4)) { --keep: 200px; }
+    .md-typeset :is(h2, h3, h4):has(+ :is(.pf-flow, .pf-cards)) { --keep: 260px; }
+    .md-typeset :is(h2, h3, h4):has(+ :is(ul, ol)), .md-typeset h2:has(+ h3 + .highlight) { --keep: 320px; }
+    .md-typeset :is(h2, h3, h4):has(+ .pf-tree) { --keep: 640px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(40)) { --keep: 200px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(90)) { --keep: 360px; }
+    .md-typeset :is(h2, h3, h4):has(+ .highlight code > :nth-child(150)) { --keep: 520px; }
+  }
 }

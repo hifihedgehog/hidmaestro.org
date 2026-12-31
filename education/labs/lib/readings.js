@@ -7,7 +7,7 @@
 
    tools: which of "copy", "save" and "clear" stand above it. A table that the lab works out itself leaves out "clear". */
 
-import { fmt, say } from "./say.js";
+import { fmt, big, isYear, say } from "./say.js";
 
 const el = (n, c, p, t) => { const e = document.createElement(n); if (c) e.className = c; if (t !== undefined) e.textContent = t; if (p) p.append(e); return e; };
 
@@ -30,7 +30,7 @@ export class Readings {
     }
 
     label(i) { return typeof this.names === "function" ? this.names(i) : this.names === "letters" ? (i < 26 ? String.fromCharCode(65 + i) : String.fromCharCode(64 + Math.floor(i / 26)) + String.fromCharCode(65 + i % 26)) : i + 1; }
-    text(c, v) { return typeof v === "number" ? fmt(v, c.digits ?? 2) : v ?? ""; }
+    text(c, v) { return typeof v === "number" ? (isYear(c) ? fmt : big)(v, c.digits ?? 2) : v ?? ""; }
 
     add(row, quiet = false) {
         if (this.rows.length >= this.max) return false;

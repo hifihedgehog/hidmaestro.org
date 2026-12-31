@@ -15,9 +15,6 @@ const { min, max, floor, ceil, round, hypot, abs } = Math, FONT = '"Segoe UI Var
 const ease = k => k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2, part = (t, from, to) => max(0, min(1, (t - from) / (to - from)));
 const known = list => [...list.filter(d => d.known), ...list.filter(d => !d.known)];
 
-/* On paper the dots keep the proportions that they have on the screen. */
-addEventListener("beforeprint", () => { const d = document.querySelector(".dots"); if (d) d.style.setProperty("--own", `${d.offsetWidth} / ${d.offsetHeight}`); });
-
 export class Crowd {
     #plan = null; #laid = ""; #since = -1e9; #back = null; #front = null; #held = null; #marks = new Map(); #were = new Map();
 

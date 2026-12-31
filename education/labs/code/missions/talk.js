@@ -3,7 +3,7 @@
    and they come again with each message. The bytes are the ones the program got. A page can't see the wire to a controller of the PC,
    so there they are worked out. */
 
-import { el, slider, choice, button, setup, fmt } from "../../lib/ui.js";
+import { el, slider, choice, button, setup, fmt, big } from "../../lib/ui.js";
 import { calm } from "../../lib/look.js";
 import { glyph, NAME } from "../glyphs.js";
 
@@ -210,10 +210,10 @@ export const talk = {
             press(k, t) {
                 const by = ctx.by, code = by === "code", open = asked?.answer ? null : asked, r = code ? push?.call ?? (loops ? open : null) : performance.now() - asked?.sent < 3000 ? open ?? (by === "real" ? call : null) : null; if (!r && by === "screen") return;
                 const ms = r && max(1, round(code ? (t - r.t) * 1000 : performance.now() - r.sent)), lag = r ? left(r) : 0;       // it starts back when the message has arrived in the picture
-                const a = row("back", r ? `+${ms} ms` : `${fmt(code ? t : now())} s`, { who: r && by, lines: new Set(code && push ? [push.line] : []), says: `${by === "screen" ? "you press" : "presses"} ${NAME[k]}` }); a.wire.append(glyph(k, 20)); a.root.dataset.who = by; a.root.style.setProperty("--lag", `${lag}ms`);
+                const a = row("back", r ? `+${big(ms, 0)} ms` : `${fmt(code ? t : now())} s`, { who: r && by, lines: new Set(code && push ? [push.line] : []), says: `${by === "screen" ? "you press" : "presses"} ${NAME[k]}` }); a.wire.append(glyph(k, 20)); a.root.dataset.who = by; a.root.style.setProperty("--lag", `${lag}ms`);
                 if (!r) { if (!code) ctx.tell("The page sees your controller. Shake it."); return; } if (r.answer) return; r.answer = ms; r.silent = false;
-                later("field", lag + way, () => { sign.replaceChildren(glyph(k, 44)); el("b", "", sign, NAME[k]); el("span", "", sign, `after ${ms} ms`); field.classList.add("lit"); later("dim", 1400, () => field.classList.remove("lit")); });
-                ctx.tell(r.kind === "stop" ? "The program answered the stop. It is a message too, with strength 0." : `${by === "screen" ? "You" : "The program"} answered with ${NAME[k]} after ${ms} ms.`);
+                later("field", lag + way, () => { sign.replaceChildren(glyph(k, 44)); el("b", "", sign, NAME[k]); el("span", "", sign, `after ${big(ms, 0)} ms`); field.classList.add("lit"); later("dim", 1400, () => field.classList.remove("lit")); });
+                ctx.tell(r.kind === "stop" ? "The program answered the stop. It is a message too, with strength 0." : `${by === "screen" ? "You" : "The program"} answered with ${NAME[k]} after ${big(ms, 0)} ms.`);
             },
             tick(t, frame) {
                 const w = vm?.main.waits; if (vm && w !== wait) { wait = w; if (w === "line" || w === "key") rests(w); }

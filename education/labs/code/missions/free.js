@@ -1,6 +1,6 @@
 /* A controller and nothing else: try anything. */
 
-import { el, stat } from "../../lib/ui.js";
+import { el, stat, big } from "../../lib/ui.js";
 import { glyph, NAME } from "../glyphs.js";
 
 export const free = {
@@ -14,7 +14,7 @@ export const free = {
         const line = (k, t) => { const r = el("div", "tape-row"); el("small", "", r, t.toFixed(2) + " s"); r.append(glyph(k, 26)); el("b", "", r, NAME[k] ?? k); const d = el("span", "", r, "down"); log.prepend(r); while (log.childElementCount > 60) log.lastChild.remove(); down[k] = { d, t }; };
         return {
             start() { count = 0; n.set(0); log.replaceChildren(); ctx.check({ runs: ctx.runs }); },
-            press(k, t) { if (!NAME[k]) return; n.set(++count); line(k, t); }, release(k, t) { const q = down[k]; if (q) q.d.textContent = `for ${Math.round((t - q.t) * 1000)} ms`; delete down[k]; },
+            press(k, t) { if (!NAME[k]) return; n.set(++count); line(k, t); }, release(k, t) { const q = down[k]; if (q) q.d.textContent = `for ${big((t - q.t) * 1000, 0)} ms`; delete down[k]; },
             move(s) { sx.set(s.lx); sy.set(s.ly); },
         };
     },

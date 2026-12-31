@@ -171,6 +171,32 @@
 .ways > div > * + * { margin-top: 10px; }
 .ls-text .ways h3 { margin-top: 0; }
 
+/* ── Go on from here ──────────────────────────────────────────────────
+   A unit is a path from left to right, with a stop for each lesson. */
+.ls-on { margin-top: clamp(72px, 9vw, 136px); }
+.ls-on h3 { font-size: clamp(1.375rem, 1.7vw, 1.625rem); }
+.ls-unit { margin-top: 34px; }
+.ls-unit + .ls-unit { margin-top: 60px; }
+.ls-unit-say { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.ls-unit-say h3 + p { margin-top: 4px; font-size: 16px; color: var(--text-2); }
+.ls-path, .ls-also { display: grid; margin: 0; padding: 0; list-style: none; }
+.ls-path { grid-template-columns: repeat(var(--n), minmax(0, 320px)); row-gap: 28px; margin-top: 30px; }
+.ls-path li { position: relative; padding: 24px 16px 0 0; border-top: 1px solid var(--line); }
+.ls-path li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--text-2); }
+.ls-path .ls-here::before { background: var(--ember); }
+.ls-on li a { display: block; text-decoration: none; }
+.ls-on li img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.2s; }
+.ls-on li a:hover img { box-shadow: 0 0 0 2px var(--text-2); }
+.ls-path .ls-here img { box-shadow: 0 0 0 2px var(--ember); }
+.ls-on strong { display: block; font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--text-1); }
+.ls-path strong { margin-top: 12px; }
+.ls-path strong + span, .ls-also small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; color: var(--text-2); }
+.ls-path .ls-here strong + span { color: var(--ember); }
+.ls-also { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(24px, 2.6vw, 40px); margin-top: 22px; }
+.ls-also a { display: grid !important; grid-template-columns: 180px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ls-also-say > span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.45; color: var(--text-sub); }
+.ls-also small { margin-top: 6px; }
+
 /* ── Standards ────────────────────────────────────────────────────── */
 .ls-std .fine { margin-top: 14px; max-width: 26rem; color: var(--text-2); }
 .ls-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
@@ -199,6 +225,22 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
 .ls-notes p { font-size: 14px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
 .ls-notes p + p { margin-top: 8px; }
 
+@media (max-width: 1320px) {
+    .ls-also a { grid-template-columns: 132px minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 1100px) {
+    .ls-path { grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); }
+    .ls-also { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 700px) {
+    /* On a phone the stops stand below each other, each with a small picture at its left. */
+    .ls-path { grid-template-columns: minmax(0, 1fr); row-gap: 0; margin-top: 20px; border-bottom: 1px solid var(--line-soft); }
+    .ls-path li { padding: 14px 0; border-top-color: var(--line-soft); }
+    .ls-path li::before { display: none; }
+    .ls-path li > * { display: grid !important; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; }
+    .ls-path picture { grid-row: 1 / 3; }
+    .ls-path strong { margin-top: 0; }
+}
 @media (max-width: 1000px) {
     .ls-row { grid-template-columns: minmax(0, 1fr); }
     .ls-side nav { position: static; max-height: none; }
@@ -240,9 +282,14 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
     .ls main, .ls-head { margin-top: 0; }                  /* the menu above them is gone */
     /* One column. In a grid a heading can stand at the foot of a sheet, without its text. */
     .ls-row { display: block; margin-top: 11mm; }
-    .ls-side, .ls-row > .ls-h2 { margin-bottom: 4mm; }
     .ls-text > section + section { margin-top: 9mm; }
     .ls-side, .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3, .ls-tables .fine { break-after: avoid; }
+    /* Not every browser obeys that line. So a heading also keeps room below itself, and what follows moves up into it: where
+       a sheet has no place for both, the heading goes to the next one. The first row of a table can be high. */
+    .ls-side, .ls-row > .ls-h2, .ls-text h3, .ls-text h4, .ls-end h3, .ls-tables h3 { --keep: 76px; --below: 12px; break-inside: avoid; padding-bottom: var(--keep); margin-bottom: calc(var(--below) - var(--keep)); }
+    .ls-side, .ls-row > .ls-h2 { --keep: 112px; --below: 4mm; }
+    .ls-text h4 { --below: 8px; }
+    .ls-tables h3 { --keep: 200px; --below: 0px; }
     .ls-side, .fine, .say, .words div, .ls-text li, .ls-text tr, .ls-tables tr, .code, figure { break-inside: avoid; }
     .say { grid-template-columns: 5rem minmax(0, 1fr); }
     .words div { grid-template-columns: 11rem minmax(0, 1fr); }
@@ -260,6 +307,6 @@ main :is(p, li, dd, td) a:not(.btn) { overflow-wrap: anywhere; }
     .ls-text figure:not(.own) img, .eq, .tex { filter: invert(1) hue-rotate(180deg); }
     .own img { box-sizing: content-box; max-width: calc(100% - 8mm); padding: 4mm; background: #0a0e15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     /* The dark picture, the buttons and the files are for the screen. */
-    .ls-art, .ls-slides, .ls-practice, .ls-side nav, .ls-pick, .sf, .actions, .ls-files, .ls-gets { display: none; }
+    .ls-art, .ls-slides, .ls-practice, .ls-on, .ls-side nav, .ls-pick, .sf, .actions, .ls-files, .ls-gets { display: none; }
     #files { display: none; }          /* the row with the downloads, heading included */
 }

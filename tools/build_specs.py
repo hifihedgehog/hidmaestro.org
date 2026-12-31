@@ -173,7 +173,7 @@ PAGE = """%(head)s
 <section class="sp" id="comparison" aria-labelledby="comparison-h">
   <div class="wrap">
     <h2 class="sp-h" id="comparison-h">Beside other tools</h2>
-    <div class="cmp-scroll" tabindex="0" role="region" aria-labelledby="comparison-h">
+    <div class="cmp-scroll" tabindex="0" role="group" aria-labelledby="comparison-h">
 %(table)s
     </div>
     <p class="cmp-note">%(note)s A dash means that the project\u2019s documentation does not list the feature.</p>

@@ -19,22 +19,47 @@ export function setLook(name) {
     for (const fn of heard) fn();
 }
 
-/* Paper gets the light look, also when the screen is dark. */
-let before = null, printing = false;
+/* Paper gets the light look, also when the screen is dark. The frame keeps the size and the rules that it has on the screen, so that a drawing and the marks on it stay together. It gets smaller as a whole. */
+let before = null, printing = false, held = [];
+function* rulesOf(list) { for (const r of list) { yield r; const inside = r.styleSheet?.cssRules ?? r.cssRules; if (inside) yield* rulesOf(inside); } }
+function hold() {
+    for (const sheet of document.styleSheets) {
+        let list; try { list = sheet.cssRules; } catch { continue; }
+        for (const { media } of rulesOf(list)) {
+            const t = media?.mediaText ?? ""; if (!/width|height|orientation|aspect/.test(t) || /print|screen/.test(t)) continue;
+            held.push([media, t]); media.mediaText = matchMedia(t).matches ? "all" : "not all";
+        }
+    }
+}
 globalThis.addEventListener?.("beforeprint", () => {
-    printing = true;
-    const stage = document.querySelector(".stage")?.getBoundingClientRect();
-    if (stage?.height) document.documentElement.style.setProperty("--shape", `${Math.round(stage.width)} / ${Math.round(stage.height)}`);
+    if (printing) return; printing = true;
+    const { width: w, height: h } = document.querySelector(".stage")?.getBoundingClientRect() ?? {};
+    if (h) {
+        const s = document.documentElement.style;
+        s.setProperty("--vw", `${innerWidth / 100}px`); s.setProperty("--vh", `${innerHeight / 100}px`); s.setProperty("--lvh", `${innerHeight / 100}px`); s.setProperty("--paper-w", `${w}px`); s.setProperty("--paper-h", `${h}px`);
+        s.setProperty("--paper-tall", Math.min(1.5, 700 / w, 850 / h)); s.setProperty("--paper-flat", Math.min(1.5, 900 / w, 610 / h));      // what fits on a sheet of Letter or A4, upright and on its side
+        hold();
+    }
     before = document.documentElement.dataset.look ?? null;
     document.documentElement.dataset.look = "light"; now = null;
     for (const fn of heard) (fn.now ?? fn)();
 });
 globalThis.addEventListener?.("afterprint", () => {
     printing = false;
+    for (const [media, t] of held) media.mediaText = t; held = [];
+    for (const v of ["--vw", "--vh", "--lvh"]) document.documentElement.style.removeProperty(v);
     if (before === null) delete document.documentElement.dataset.look; else document.documentElement.dataset.look = before;
     now = null;
     for (const fn of heard) fn();
 });
+
+/* matchMedia for a layout that a program builds. A sheet of paper counts as a narrow window, but the lab keeps the layout of its screen on it. */
+export function screenIs(query) {
+    const q = matchMedia(query), heard = new Set(); let now = q.matches;
+    const see = () => { if (printing || q.matches === now) return; now = q.matches; for (const fn of [...heard]) fn(); };
+    q.addEventListener("change", see); addEventListener("afterprint", () => setTimeout(see));
+    return { get matches() { return now; }, addEventListener(_, fn) { heard.add(fn); }, removeEventListener(_, fn) { heard.delete(fn); } };
+}
 
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 

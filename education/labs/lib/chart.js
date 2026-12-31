@@ -6,10 +6,10 @@
    kinds: line, step (a staircase), dots, stems, bars ({ points: [[left, right, height]] }), fn, hline (y), vline (x), band (from,
    to on x, or y0, y1), box (at, low, q1, median, q3, high, points: a box plot that lies at the height `at`), label (at, text).
    Each takes color, dash, wide, alpha, name (written at its end or beside it), r for dots. An axis takes min, max, step, digits, name,
-   unit, and labels ([[value, text]]) in place of numbers. chart.onMove = x => ... lets a person move a line along x. */
+   unit, and labels ([[value, text]]) in place of numbers. An axis of years carries the word Year in its name or plain: true. chart.onMove = x => ... lets a person move a line along x. */
 
 import { colors, sharpCanvas } from "./look.js";
-import { fmt } from "./say.js";
+import { fmt, big, isYear } from "./say.js";
 
 const FONT = '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
 
@@ -46,7 +46,7 @@ export class Chart {
         g.font = `500 ${size}px ${FONT}`;
         // Without a range there is nothing to draw, as when the largest of no numbers is asked for.
         for (const a of [x, y]) if (!Number.isFinite(a.min) || !Number.isFinite(a.max) || a.max <= a.min || !a.labels && !a.hide && !(a.step > 0 && (a.max - a.min) / a.step < 2000)) return;
-        const ticks = a => { if (a.labels) return a.labels; const o = []; for (let i = Math.ceil(a.min / a.step - 1e-6); i * a.step <= a.max + 1e-9; i++) o.push([i * a.step, fmt(i * a.step, digits(a))]); return o; };
+        const ticks = a => { if (a.labels) return a.labels; const o = []; for (let i = Math.ceil(a.min / a.step - 1e-6); i * a.step <= a.max + 1e-9; i++) o.push([i * a.step, (isYear(a) ? fmt : big)(i * a.step, digits(a))]); return o; };
         const ty = y.hide ? [] : ticks(y), l = y.hide ? 14 : Math.ceil(Math.max(0, ...ty.map(t => g.measureText(t[1]).width))) + 16, b = size * (x.name ? 3.3 : 1.9) + 6, t = y.name ? size * 2.1 : 12, W = w - l - 16, H = h - b - t;
         this.frame = { l, t, w: W, h: H };
         const X = v => l + (v - x.min) / (x.max - x.min) * W, Y = v => t + (y.max - v) / (y.max - y.min) * H, line = (a, d, e, f) => { g.beginPath(); g.moveTo(a, d); g.lineTo(e, f); g.stroke(); }, crisp = v => Math.round(v) + 0.5;

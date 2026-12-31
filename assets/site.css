@@ -852,6 +852,7 @@ dialog { color: var(--text-sub); }
    html.move away while the page prints) and nothing that needs a screen. */
 @media print {
     :root {
+        color-scheme: light;                        /* or the browser fills the margin of the sheet with its dark ground */
         --ground: #fff; --band: #fff; --card: #fff; --raised: #fff; --lift: #fff; --segment: #fff; --field: #fff;
         --edge: #c4ccd6; --edge-top: #c4ccd6; --line: #c4ccd6; --line-soft: #dde2e8;
         --text-1: #0a0e15; --text-sub: #1a222e; --text-2: #2c3644; --text-3: #4b5768;
@@ -897,4 +898,7 @@ dialog { color: var(--text-sub); }
     .tile, .tile-art, .ship-lead picture, .rig, .code-art, .reads-still, .ruler-bar, .ruler-in { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .tile, .ship-lead, .fold, .get-pair article, figure, tr, h1, h2, h3 { break-inside: avoid; }
     h2, h3 { break-after: avoid; }
+    /* Not every browser obeys break-after. So a section's heading also keeps room below itself, and what follows moves up into it. */
+    :is(.sp-h, h2.t-1)::after { content: ""; display: block; height: var(--keep, 160px); margin-bottom: calc(-1 * var(--keep, 160px)); }
+    .ship > .t-1 { --keep: 640px; }                     /* the first project, with its picture */
 }

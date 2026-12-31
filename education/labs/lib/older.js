@@ -1,6 +1,7 @@
 /* What the labs use and older browsers lack: Safari before 17.4, Chrome before 117, Firefox before 119. An iPad from 2014 stays at
    Safari 15, and many old Chromebooks stay at Chrome 103. Each part goes in only where it is missing, so a new browser runs a few
-   checks here and nothing else. look.js imports this file, and so every lab has it before its own code starts. */
+   checks here and nothing else. look.js imports this file, and so every lab has it before its own code starts. Outside a browser,
+   where a check of the lessons loads a lab's model, it only adds what a list lacks. */
 
 const add = (o, name, value) => { if (o && !o[name]) Object.defineProperty(o, name, { value, writable: true, configurable: true }); };
 
@@ -14,7 +15,8 @@ add(Object, "groupBy", (list, key) => { const all = Object.create(null); let n =
 /* ---- a rectangle with round corners, clockwise from the top left. One radius counts for all four corners. ---- */
 
 const fits = (side, both) => both > side ? side / both : 1;
-for (const P of [window.CanvasRenderingContext2D, window.OffscreenCanvasRenderingContext2D, window.Path2D]) add(P?.prototype, "roundRect", function (x, y, w, h, radii = 0) {
+const W = globalThis;
+for (const P of [W.CanvasRenderingContext2D, W.OffscreenCanvasRenderingContext2D, W.Path2D]) add(P?.prototype, "roundRect", function (x, y, w, h, radii = 0) {
     let [a, b = a, c = a, d = b] = [radii].flat();
     if (w < 0) { x += w; w = -w; [a, b, c, d] = [b, a, d, c]; } if (h < 0) { y += h; h = -h; [a, b, c, d] = [d, c, b, a]; }
     const k = Math.min(fits(w, a + b), fits(h, b + c), fits(w, c + d), fits(h, d + a));
@@ -23,12 +25,12 @@ for (const P of [window.CanvasRenderingContext2D, window.OffscreenCanvasRenderin
 
 /* ---- a form that a program sends ---- */
 
-add(window.HTMLFormElement?.prototype, "requestSubmit", function () { const b = document.createElement("button"); b.type = "submit"; b.hidden = true; this.append(b); b.click(); b.remove(); });
+add(W.HTMLFormElement?.prototype, "requestSubmit", function () { const b = document.createElement("button"); b.type = "submit"; b.hidden = true; this.append(b); b.click(); b.remove(); });
 
 /* ---- full screen ----
    Safari before 16.4 has it under other names, on a Mac and on an iPad. An iPhone has none. */
 
-const D = document, big = window.Element?.prototype;
+const D = W.document, big = W.Element?.prototype;
 if (big && !big.requestFullscreen && big.webkitRequestFullscreen && D.webkitFullscreenEnabled) {
     const names = ["webkitfullscreenchange", "webkitfullscreenerror"];
     const wait = start => new Promise((good, bad) => { const end = e => { for (const n of names) D.removeEventListener(n, end); if (e.type === names[0]) good(); else bad(new TypeError("No full screen")); }; for (const n of names) D.addEventListener(n, end); start(); });
@@ -46,7 +48,8 @@ if (big && !big.requestFullscreen && big.webkitRequestFullscreen && D.webkitFull
    and data-asked names the questions that hold for it. Whether a box gives its whole size or only its width can change with the window,
    and "contain" says which it is at the moment. An element that holds what a rule asks for has the number of that rule in data-has. */
 
-const HIGH = CSS.supports("height", "1dvh"), CLIP = CSS.supports("overflow", "clip"), SIZE = CSS.supports("container-type", "size"), HAS = CSS.supports("selector(:has(a))"), MIX = CSS.supports("color", "color-mix(in srgb, red, blue)"), FULL = CSS.supports("selector(:fullscreen)");
+const can = (...what) => W.CSS?.supports(...what) ?? true;          // without a page there is nothing to change
+const HIGH = can("height", "1dvh"), CLIP = can("overflow", "clip"), SIZE = can("container-type", "size"), HAS = can("selector(:has(a))"), MIX = can("color", "color-mix(in srgb, red, blue)"), FULL = can("selector(:fullscreen)");
 const boxes = [], asked = [], known = new WeakMap(), KIND = { size: "contain: size layout", "inline-size": "contain: layout", normal: "contain: none" };          // boxes: { at, name }. asked: { mark, name, ask }
 
 /** The parts of a list of selectors. A comma in brackets belongs to its part. */

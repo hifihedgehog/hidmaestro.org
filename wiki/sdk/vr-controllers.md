@@ -2,7 +2,7 @@
 
 *A pair of virtual hands inside SteamVR, moved and pressed by your program.*
 
-![A left and a right VR controller drawn in lines of light](/assets/tiles/hands.jpg)
+![A left VR controller drawn in lines of light and a right one that is solid](/assets/tiles/hands.jpg)
 
 `HMVRController` puts a left and a right VR controller into SteamVR. Your program sets
 their buttons, triggers, sticks and position, and receives their haptics. It can also read

@@ -1319,6 +1319,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#in-windows-sandbox-or-over-remote-desktop-a-browser-sees-no-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Windows Sandbox or over Remote Desktop, a browser sees no controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#your-controllers-vanish-when-another-program-starts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2237,6 +2248,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#in-windows-sandbox-or-over-remote-desktop-a-browser-sees-no-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Windows Sandbox or over Remote Desktop, a browser sees no controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#your-controllers-vanish-when-another-program-starts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2653,6 +2675,10 @@ that is running. Its buttons then stop. Create the pad again in the program that
 <p>Games and <code>joy.cpl</code> read a name once. Close the window or the game and open it again.</p>
 <h3 id="a-browser-lists-controllers-that-are-gone-or-in-another-order">A browser lists controllers that are gone, or in another order<a class="headerlink" href="#a-browser-lists-controllers-that-are-gone-or-in-another-order" title="Permanent link">¶</a></h3>
 <p>A browser keeps its own list for as long as it runs, in an order of its own. Restart the browser.</p>
+<h3 id="in-windows-sandbox-or-over-remote-desktop-a-browser-sees-no-controller">In Windows Sandbox or over Remote Desktop, a browser sees no controller<a class="headerlink" href="#in-windows-sandbox-or-over-remote-desktop-a-browser-sees-no-controller" title="Permanent link">¶</a></h3>
+<p>Windows passes no Raw Input of a game controller to a remote session, and a browser reads a
+DualShock 4 and most other controllers that way. Choose an Xbox 360 controller there. The browser
+reads it through XInput, which works in such a session.</p>
 <h3 id="your-controllers-vanish-when-another-program-starts">Your controllers vanish when another program starts<a class="headerlink" href="#your-controllers-vanish-when-another-program-starts" title="Permanent link">¶</a></h3>
 <p>The other program is built on HIDMaestro 1.x, which removes every HIDMaestro controller when it
 starts. It has to be updated (<a href="../sdk/programs-side-by-side/#beside-programs-built-on-1x">Beside programs built on 1.x</a>).</p>
@@ -2764,6 +2790,8 @@ controller was being created. Create the controller again, and Windows installs 
 <span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="kt">string</span><span class="p">.</span><span class="n">Join</span><span class="p">(</span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">AvailableAxes</span><span class="p">));</span>
 </code></pre></div>
 <p>Axes and buttons that a device lacks are left out without an error.</p>
+<p>In Windows Sandbox and over Remote Desktop, a program that reads Raw Input gets nothing from a
+controller. Test there with <code>xbox-360-wired</code> and a program that reads XInput.</p>
 <h3 id="the-right-stick-moves-the-triggers">The right stick moves the triggers<a class="headerlink" href="#the-right-stick-moves-the-triggers" title="Permanent link">¶</a></h3>
 <p>Controllers place their sticks on different axes. Set them through <code>HMGamepadStateHelpers.<wbr/>StandardAxes</code>, or
 through the axes that <code>HMProfile.Sticks</code> and <code>HMProfile.Triggers</code> name.</p>

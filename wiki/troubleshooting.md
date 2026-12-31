@@ -57,6 +57,12 @@ Games and `joy.cpl` read a name once. Close the window or the game and open it a
 
 A browser keeps its own list for as long as it runs, in an order of its own. Restart the browser.
 
+### In Windows Sandbox or over Remote Desktop, a browser sees no controller
+
+Windows passes no Raw Input of a game controller to a remote session, and a browser reads a
+DualShock 4 and most other controllers that way. Choose an Xbox 360 controller there. The browser
+reads it through XInput, which works in such a session.
+
 ### Your controllers vanish when another program starts
 
 The other program is built on HIDMaestro 1.x, which removes every HIDMaestro controller when it
@@ -156,6 +162,9 @@ Console.WriteLine(string.Join(", ", profile.AvailableAxes));
 ```
 
 Axes and buttons that a device lacks are left out without an error.
+
+In Windows Sandbox and over Remote Desktop, a program that reads Raw Input gets nothing from a
+controller. Test there with `xbox-360-wired` and a program that reads XInput.
 
 ### The right stick moves the triggers
 

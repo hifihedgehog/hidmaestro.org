@@ -22,20 +22,6 @@
 .label .t8 { --c: var(--t8); --fill: radial-gradient(circle, var(--c) 1.6px, transparent 2px) 0 0 / 5px 5px, var(--cut); }
 .label .empty { --c: transparent; --fill: none; }
 
-/* Chrome before 111 and Safari before 16.2 don't know color-mix(). They get the same colors in another way: the grounds worked out, and
-   the full color with a veil of the field over a part of it. The veil is not for all, because it prints less sharply. */
-@supports not (color: color-mix(in srgb, red, blue)) {
-    .label { --up: #54342d; --up-on: #6b3b2d; --veil: rgba(13, 19, 29, .62); }
-    :root[data-look="light"] .label { --up: #dfbeb4; --up-on: #dcae9e; --veil: rgba(255, 255, 255, .62); }
-    .label :is(.t2, .t3, .t4, .t5, .t6, .t7, .t8) { --cut: var(--veil); }
-    .label .t2 { --fill: repeating-linear-gradient(45deg, transparent 0 3px, var(--cut) 3px 5px), var(--c); }
-    .label .t4 { --fill: repeating-linear-gradient(135deg, transparent 0 3px, var(--cut) 3px 5px), var(--c); }
-    .label .t5 { --fill: repeating-linear-gradient(90deg, transparent 0 4px, var(--cut) 4px 6px), var(--c); }
-    .label .t6 { --fill: conic-gradient(transparent 25%, var(--cut) 0 50%, transparent 0 75%, var(--cut) 0) 0 0 / 7px 7px, var(--c); }
-    .label .t7 { --fill: repeating-linear-gradient(0deg, transparent 0 2px, var(--cut) 2px 4px), var(--c); }
-    .label .t8 { --fill: radial-gradient(circle, transparent 1.6px, var(--cut) 2px) 0 0 / 5px 5px, var(--c); }
-}
-
 .bench.label { grid-template-columns: 316px minmax(0, 1fr) 308px; grid-template-areas: "hand stage notes"; }
 .label .hand, .label .notes { gap: 10px; overflow-y: auto; scrollbar-width: thin; }
 .label-side { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; }

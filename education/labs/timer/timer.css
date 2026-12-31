@@ -43,9 +43,7 @@
 .game { flex: none; padding: 9px 18px 14px; border-top: 1px solid var(--line-soft); }
 .game-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14.5px; line-height: 1.35; color: var(--text-sub); }
 .game-head button { flex: none; }
-/* Chrome before 111 and Safari before 16.2 mix no colors. */
-.cells { --cell: var(--text-3); display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); align-items: end; gap: 2px; height: 34px; margin-top: 7px; }
-@supports (color: color-mix(in srgb, red, blue)) { .cells { --cell: color-mix(in srgb, var(--text-3) 62%, var(--field)); } }
+.cells { --cell: color-mix(in srgb, var(--text-3) 62%, var(--field)); display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); align-items: end; gap: 2px; height: 34px; margin-top: 7px; }
 .cells i { height: 15px; border-radius: 2px; background: var(--cell); }
 .cells i.late { height: 34px; background: var(--ember); }
 .cells i.off { opacity: .3; height: 15px; background: var(--cell); }

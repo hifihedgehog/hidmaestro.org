@@ -25,14 +25,28 @@ for (const P of [window.CanvasRenderingContext2D, window.OffscreenCanvasRenderin
 
 add(window.HTMLFormElement?.prototype, "requestSubmit", function () { const b = document.createElement("button"); b.type = "submit"; b.hidden = true; this.append(b); b.click(); b.remove(); });
 
+/* ---- full screen ----
+   Safari before 16.4 has it under other names, on a Mac and on an iPad. An iPhone has none. */
+
+const D = document, big = window.Element?.prototype;
+if (big && !big.requestFullscreen && big.webkitRequestFullscreen && D.webkitFullscreenEnabled) {
+    const names = ["webkitfullscreenchange", "webkitfullscreenerror"];
+    const wait = start => new Promise((good, bad) => { const end = e => { for (const n of names) D.removeEventListener(n, end); if (e.type === names[0]) good(); else bad(new TypeError("No full screen")); }; for (const n of names) D.addEventListener(n, end); start(); });
+    D.addEventListener(names[0], e => e.target.dispatchEvent(new Event("fullscreenchange", { bubbles: true })));
+    add(big, "requestFullscreen", function () { return wait(() => this.webkitRequestFullscreen()); });
+    add(Document.prototype, "exitFullscreen", function () { return wait(() => this.webkitExitFullscreen()); });
+    for (const [name, was] of [["fullscreenElement", "webkitFullscreenElement"], ["fullscreenEnabled", "webkitFullscreenEnabled"]]) Object.defineProperty(Document.prototype, name, { configurable: true, get() { return this[was]; } });
+}
+
 /* ---- style sheets ----
-   Five things are missing in some of these browsers: heights that follow the bars of a tablet (dvh, svh), overflow: clip, contain:
-   inline-size, rules and lengths that go by the size of a box (@container, cqw, cqh), and rules that ask what an element holds (:has).
+   Seven things are missing in some of these browsers: heights that follow the bars of a tablet (dvh, svh), overflow: clip, contain:
+   inline-size, rules and lengths that go by the size of a box (@container, cqw, cqh), rules that ask what an element holds (:has),
+   color-mix() and :fullscreen.
    A sheet that uses one of them is read again, changed and put in its own place. The size of each box then stands in --cqw and --cqh,
    and data-asked names the questions that hold for it. Whether a box gives its whole size or only its width can change with the window,
    and "contain" says which it is at the moment. An element that holds what a rule asks for has the number of that rule in data-has. */
 
-const HIGH = CSS.supports("height", "1dvh"), CLIP = CSS.supports("overflow", "clip"), SIZE = CSS.supports("container-type", "size"), HAS = CSS.supports("selector(:has(a))");
+const HIGH = CSS.supports("height", "1dvh"), CLIP = CSS.supports("overflow", "clip"), SIZE = CSS.supports("container-type", "size"), HAS = CSS.supports("selector(:has(a))"), MIX = CSS.supports("color", "color-mix(in srgb, red, blue)"), FULL = CSS.supports("selector(:fullscreen)");
 const boxes = [], asked = [], known = new WeakMap(), KIND = { size: "contain: size layout", "inline-size": "contain: layout", normal: "contain: none" };          // boxes: { at, name }. asked: { mark, name, ask }
 
 /** The parts of a list of selectors. A comma in brackets belongs to its part. */
@@ -65,7 +79,19 @@ function mark() {
     for (const [e, all] of now) { const v = [...all].join(" "); if (e.getAttribute("data-has") !== v) e.setAttribute("data-has", v); marked.add(e); }
 }
 
+/* color-mix(in srgb, var(--cold) 34%, var(--field)) becomes a sum. For this each variable with a color gets its parts beside it: --cold-r, --cold-g and --cold-b. */
+const RGB = ["r", "g", "b"], COLOR = "var\\(--[\\w-]+\\)|#(?:[\\da-f]{6}|[\\da-f]{3})";
+const part = (color, i) => { const hex = color.slice(1); return color[0] === "v" ? color.replace(")", `-${RGB[i]})`) : parseInt(hex.length === 3 ? hex[i] + hex[i] : hex.slice(2 * i, 2 * i + 2), 16); };
+const beside = (name, color) => RGB.map((k, i) => [`${name}-${k}`, part(color, i)]);
+const mixed = css => css.replace(new RegExp(`(--[\\w-]+)\\s*:\\s*(${COLOR})\\s*(?=[;}])`, "gi"), (all, name, color) => [all, ...beside(name, color).map(p => p.join(": "))].join("; "))
+    .replace(new RegExp(`color-mix\\(\\s*in srgb\\s*,\\s*(${COLOR})\\s+([\\d.]+%|calc\\((?:[^()]|\\([^()]*\\))*\\))\\s*,\\s*(${COLOR}|transparent)\\s*\\)`, "gi"), (_, a, share, b) => {
+        const n = share.endsWith("%") ? parseFloat(share) / 100 : share.replace("100%", "1"); return b === "transparent" ? `rgba(${RGB.map((_, i) => part(a, i)).join(", ")}, ${n})` : `rgb(${RGB.map((_, i) => `calc(${part(a, i)} * ${n} + ${part(b, i)} * (1 - ${n}))`).join(", ")})`;
+    });
+if (!MIX) { const set = CSSStyleDeclaration.prototype.setProperty; CSSStyleDeclaration.prototype.setProperty = function (name, value, ...more) { set.call(this, name, value, ...more); if (name.startsWith("--") && new RegExp(`^(${COLOR})$`, "i").test(value)) for (const [n, v] of beside(name, String(value))) set.call(this, n, v, ...more); }; }
+
 function changed(css) {
+    if (!FULL) css = css.replace(/:fullscreen\b/g, ":-webkit-full-screen");
+    if (!MIX) css = mixed(css);
     if (!HAS) css = holding(css);
     if (!HIGH) css = css.replace(/([\d.]+)[sdl]v(h|w|min|max)\b/g, "$1v$2");
     if (!CLIP) css = (/\boverflow-x\s*:\s*clip\b/.test(css) ? "body { overflow-x: hidden; }\n" : "") + css.replace(/\boverflow-x\s*:\s*clip\b\s*;?/g, "").replace(/(\boverflow\s*:[^;}]*)\bclip\b/g, "$1hidden");          // hidden on one side alone would make a box that scrolls, and nothing in it would stick to the window
@@ -99,7 +125,7 @@ function again(link) {
     const was = ask.responseText.replace(/\/\*[\s\S]*?\*\//g, ""), now = changed(was); if (now === was) return;
     const style = document.createElement("style"); style.media = link.media; style.textContent = now.replace(/url\((["']?)(?![a-z]+:|[/#])([^"')]+)\1\)/g, (_, q, at) => `url("${new URL(at, link.href)}")`); link.after(style); link.disabled = true;
 }
-if (!(HIGH && CLIP && SIZE && HAS)) {
+if (!(HIGH && CLIP && SIZE && HAS && MIX && FULL)) {
     for (const link of document.querySelectorAll('link[rel="stylesheet"]')) again(link);
     const look = () => { if (boxes.length) find(); if (held.length) mark(); }, names = held.join().match(/\[[\w-]+/g) ?? [];
     if (boxes.length || held.length) { look(); new MutationObserver(look).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open", ...names.map(n => n.slice(1))] }); }

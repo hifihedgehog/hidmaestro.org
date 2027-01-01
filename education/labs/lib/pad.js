@@ -18,6 +18,7 @@ NAMES.ds4 = { ...NAMES.ps, back: "Share" };
 export const buttonName = (k, look = "xbox") => (NAMES[look] || NAMES.xbox)[k] || k;
 
 const SVG = "http://www.w3.org/2000/svg", TRAVEL = 0.034, DRAG = 0.062;       // shares of the picture's width: how far a cap goes, how far a finger goes
+const W = 1200, H = 900;                                                       // the pictures of the controllers, in pixels
 const el = (n, c, p) => { const e = document.createElement(n); if (c) e.className = c; if (p) p.append(e); return e; };
 const here = new URL("./pads/", import.meta.url).href;
 
@@ -49,8 +50,9 @@ export class Pad {
             const c = at.caps[s.toUpperCase()], use = play && controls && sticks.includes(s), box = el(use ? "button" : "span", "pad-stick", root);
             if (use) { box.type = "button"; box.setAttribute("aria-label", `${s === "l" ? "Left" : "Right"} stick. Arrow keys move it, Home lets go.`); this.#stick(box, s); }
             Object.assign(box.style, { left: c.box[0] * 100 + "%", top: c.box[1] * 100 + "%", width: c.box[2] * 100 + "%", height: c.box[3] * 100 + "%" });
+            const well = el("canvas", "", box); well.setAttribute("aria-hidden", "true"); well.width = Math.round(c.box[2] * W); well.height = Math.round(c.box[3] * H); well.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
             const i = el("img", "", box); i.src = `${here}${look}-cap${s.toUpperCase()}.webp`; i.alt = ""; i.draggable = false;
-            this.caps[s] = { box, i };
+            const base = new Image(); this.caps[s] = { box, i, well, base, x: 0, y: 0 }; base.onload = () => this.#lean(s); base.src = `${here}${look}-base${s.toUpperCase()}.webp`;
         }
         if (controls) { this.off = controls.on("state", v => this.set(v)); this.set(controls.state); }
     }
@@ -95,6 +97,20 @@ export class Pad {
         g.addEventListener("blur", () => { if (held) { held = false; press(0); } });
     }
 
+    /* The base of a stick in the shell's opening. The stick leans on its joint, so every height of the base goes its own share of
+       the cap's way, the neck the most, and the opening keeps its place. */
+    #lean(s) {
+        const c = this.caps[s], { hole, levels, box: [bx, by] } = PLACE[this.look].caps[s.toUpperCase()], g = c.well.getContext("2d"), w = c.well.width, h = c.well.height;
+        if (!c.base.naturalWidth) return;
+        const oval = ([x, y, rx, ry]) => { g.beginPath(); g.ellipse((x - bx) * W, (y - by) * H, rx * W, ry * H, 0, 0, 2 * Math.PI); g.clip(); };
+        g.clearRect(0, 0, w, h); g.save(); oval(hole); g.fillStyle = "#040507"; g.fillRect(0, 0, w, h);
+        levels.forEach((l, n) => { g.save(); g.translate(c.x * TRAVEL * W * l[4], -c.y * TRAVEL * W * l[4]); if (n) oval(l); g.drawImage(c.base, 0, 0, w, h); g.restore(); });
+        const [r0, r1, low, most] = PLACE[this.look].shade;                                // the shell's shadow on it, strongest at the upper edge
+        g.translate((hole[0] - bx) * W, (hole[1] - by) * H); g.scale(hole[2] * W, hole[3] * H);
+        const f = g.createRadialGradient(0, low, r0, 0, low, r1); for (const t of [0, 0.25, 0.5, 0.75, 1]) f.addColorStop(t, `rgba(0, 0, 0, ${(t ** 1.5 * most).toFixed(3)})`);
+        g.fillStyle = f; g.fillRect(-1.1, -1.1, 2.2, 2.2); g.restore();
+    }
+
     /* Shows a state. Only what changed is touched. */
     set(v) {
         for (const s of ["l", "r"]) {
@@ -103,8 +119,8 @@ export class Pad {
             const key = `${(+x || 0).toFixed(3)} ${(+y || 0).toFixed(3)}`;
             if (this.shown[s] === key) continue;
             this.shown[s] = key;
-            const c = PLACE[this.look].caps[s.toUpperCase()].box, d = Math.hypot(x, y), k = d > 1 ? 1 / d : 1;      // a reading past the rim does not push the cap past it
-            this.caps[s].i.style.transform = `translate(${(x || 0) * k * TRAVEL / c[2] * 100}%, ${-(y || 0) * k * TRAVEL / c[3] / 0.75 * 100}%)`;
+            const c = PLACE[this.look].caps[s.toUpperCase()].box, d = Math.hypot(x || 0, y || 0), k = d > 1 ? 1 / d : 1, cap = this.caps[s];      // a reading past the rim does not push the cap past it
+            cap.x = (x || 0) * k; cap.y = (y || 0) * k; cap.i.style.transform = `translate(${cap.x * TRAVEL / c[2] * 100}%, ${-cap.y * TRAVEL / c[3] / 0.75 * 100}%)`; this.#lean(s);
         }
         for (const [k, g] of Object.entries(this.keys)) {
             const n = v.b && k in v.b ? v.b[k] : v[k];
@@ -118,7 +134,7 @@ export class Pad {
     point(k) {
         const p = PLACE[this.look].parts[k], c = k === "ls" || k === "rs" ? PLACE[this.look].caps[k[0].toUpperCase()] : null;
         this.ring.style.display = p || c ? "" : "none";
-        if (c) { this.ring.setAttribute("cx", (c.box[0] + c.box[2] / 2) * 1000); this.ring.setAttribute("cy", (c.box[1] + c.box[3] / 2) * 750); this.ring.setAttribute("r", 88); }
+        if (c) { this.ring.setAttribute("cx", c.hole[0] * 1000); this.ring.setAttribute("cy", c.hole[1] * 750); this.ring.setAttribute("r", 78); }
         else if (p) { this.ring.setAttribute("cx", p.c[0]); this.ring.setAttribute("cy", p.c[1]); this.ring.setAttribute("r", 46); }
     }
 }

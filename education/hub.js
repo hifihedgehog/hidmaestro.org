@@ -5,7 +5,7 @@ const $ = q => document.querySelector(q), art = $("#ghArt"), box = $("#ghCode"),
 const picks = [...box.querySelectorAll("select")], lines = [...box.querySelectorAll("li")], calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* The middle of each button in the picture, in percent of its width and height. */
-const AT = { Up: [29, 42.15], Down: [29.21, 53.93], Left: [25.5, 48.07], Right: [32.71, 48.15], Cross: [70.71, 56.22], Circle: [75.71, 48.3], Square: [65.96, 48.3], Triangle: [71.08, 40.3] };
+const AT = { Up: [29, 42.15], Down: [29.21, 53.93], Left: [25.5, 48.07], Right: [32.71, 48.15], Cross: [70.71, 56.22], Circle: [75.71, 48.3], Square: [65.96, 48.22], Triangle: [71.08, 40.37] };
 const HALF = 0.5, SOLID = 0.155;                       // where the seam rests, and where it has passed the whole controller
 
 const wait = ms => new Promise(yes => setTimeout(yes, ms)), list = a => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
